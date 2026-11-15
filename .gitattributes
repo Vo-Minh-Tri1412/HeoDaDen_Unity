@@ -169,3 +169,7 @@ Packages/packages-lock.json linguist-generated
 
 # Exceptions for .asset files such as lightning pre-baking
 LightingData.asset     binary
+
+# Preserve native binary TerrainData and byte-exact source provenance.
+Assets/MochiGrove/World/Generated/**/Terrain/*.asset binary
+SourceArt/** -text
