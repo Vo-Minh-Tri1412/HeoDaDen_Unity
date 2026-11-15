@@ -1,0 +1,7 @@
+{
+  "name": "MochiGrove.World.Editor",
+  "rootNamespace": "MochiGrove.World.Editor",
+  "references": ["MochiGrove.World.Runtime", "Unity.Addressables", "Unity.ResourceManager", "Unity.Addressables.Editor", "Unity.RenderPipelines.Universal.Runtime"],
+  "includePlatforms": ["Editor"],
+  "autoReferenced": true
+}

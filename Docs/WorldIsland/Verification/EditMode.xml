@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="9" result="Passed" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-15 00:51:17Z" end-time="2026-11-15 00:51:20Z" duration="2.6664505">
+  <test-suite type="TestSuite" id="1000" name="My project (1)" fullname="My project (1)" runstate="Runnable" testcasecount="10" result="Passed" start-time="2026-11-15 00:51:17Z" end-time="2026-11-15 00:51:20Z" duration="2.666451" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1015" name="MochiGrove.World.Tests.EditMode.dll" fullname="D:/Starter Game/My project (1)/Library/ScriptAssemblies/MochiGrove.World.Tests.EditMode.dll" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-11-15 00:51:17Z" end-time="2026-11-15 00:51:20Z" duration="2.627688" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="27828" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1016" name="MochiGrove" fullname="MochiGrove" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-11-15 00:51:17Z" end-time="2026-11-15 00:51:20Z" duration="2.597063" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1017" name="World" fullname="MochiGrove.World" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-11-15 00:51:17Z" end-time="2026-11-15 00:51:20Z" duration="2.594303" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1018" name="Tests" fullname="MochiGrove.World.Tests" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-11-15 00:51:17Z" end-time="2026-11-15 00:51:20Z" duration="2.593069" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestSuite" id="1019" name="EditMode" fullname="MochiGrove.World.Tests.EditMode" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-11-15 00:51:17Z" end-time="2026-11-15 00:51:20Z" duration="2.591852" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="TestFixture" id="1001" name="IslandGridTests" fullname="MochiGrove.World.Tests.EditMode.IslandGridTests" classname="MochiGrove.World.Tests.EditMode.IslandGridTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-11-15 00:51:17Z" end-time="2026-11-15 00:51:17Z" duration="0.119447" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1003" name="EveryCellCentreMapsBackToItsOwnCoordinate" fullname="MochiGrove.World.Tests.EditMode.IslandGridTests.EveryCellCentreMapsBackToItsOwnCoordinate" methodname="EveryCellCentreMapsBackToItsOwnCoordinate" classname="MochiGrove.World.Tests.EditMode.IslandGridTests" runstate="Runnable" seed="680451592" result="Passed" start-time="2026-11-15 00:51:17Z" end-time="2026-11-15 00:51:17Z" duration="0.047808" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1002" name="GridKeepsOriginalMetreSpacingAndCentredOceanPadding" fullname="MochiGrove.World.Tests.EditMode.IslandGridTests.GridKeepsOriginalMetreSpacingAndCentredOceanPadding" methodname="GridKeepsOriginalMetreSpacingAndCentredOceanPadding" classname="MochiGrove.World.Tests.EditMode.IslandGridTests" runstate="Runnable" seed="2129759540" result="Passed" start-time="2026-11-15 00:51:17Z" end-time="2026-11-15 00:51:17Z" duration="0.004195" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1004" name="OutsideAndNonFiniteCoordinatesAreRejected" fullname="MochiGrove.World.Tests.EditMode.IslandGridTests.OutsideAndNonFiniteCoordinatesAreRejected" methodname="OutsideAndNonFiniteCoordinatesAreRejected" classname="MochiGrove.World.Tests.EditMode.IslandGridTests" runstate="Runnable" seed="2138617049" result="Passed" start-time="2026-11-15 00:51:17Z" end-time="2026-11-15 00:51:17Z" duration="0.001462" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1005" name="UnsupportedHeightResolutionCannotEnterCatalog" fullname="MochiGrove.World.Tests.EditMode.IslandGridTests.UnsupportedHeightResolutionCannotEnterCatalog" methodname="UnsupportedHeightResolutionCannotEnterCatalog" classname="MochiGrove.World.Tests.EditMode.IslandGridTests" runstate="Runnable" seed="749591945" result="Passed" start-time="2026-11-15 00:51:17Z" end-time="2026-11-15 00:51:17Z" duration="0.008388" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1006" name="ProxyBoundaryTests" fullname="MochiGrove.World.Tests.EditMode.ProxyBoundaryTests" classname="MochiGrove.World.Tests.EditMode.ProxyBoundaryTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-11-15 00:51:17Z" end-time="2026-11-15 00:51:17Z" duration="0.037987" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1007" name="CoarseProxyPreservesEveryHighResolutionBoundaryHeight" fullname="MochiGrove.World.Tests.EditMode.ProxyBoundaryTests.CoarseProxyPreservesEveryHighResolutionBoundaryHeight" methodname="CoarseProxyPreservesEveryHighResolutionBoundaryHeight" classname="MochiGrove.World.Tests.EditMode.ProxyBoundaryTests" runstate="Runnable" seed="1664621819" result="Passed" start-time="2026-11-15 00:51:17Z" end-time="2026-11-15 00:51:17Z" duration="0.012398" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1008" name="SurfaceAuthoringTests" fullname="MochiGrove.World.Tests.EditMode.SurfaceAuthoringTests" classname="MochiGrove.World.Tests.EditMode.SurfaceAuthoringTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-11-15 00:51:17Z" end-time="2026-11-15 00:51:20Z" duration="2.192431" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1010" name="GeneratedReceiptRejectsManualChangesWithoutOverwritingThem" fullname="MochiGrove.World.Tests.EditMode.SurfaceAuthoringTests.GeneratedReceiptRejectsManualChangesWithoutOverwritingThem" methodname="GeneratedReceiptRejectsManualChangesWithoutOverwritingThem" classname="MochiGrove.World.Tests.EditMode.SurfaceAuthoringTests" runstate="Runnable" seed="1951160620" result="Passed" start-time="2026-11-15 00:51:17Z" end-time="2026-11-15 00:51:17Z" duration="0.051119" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1009" name="PaletteUpdatePreservesAuthoredWeightsAndTerrainGuid" fullname="MochiGrove.World.Tests.EditMode.SurfaceAuthoringTests.PaletteUpdatePreservesAuthoredWeightsAndTerrainGuid" methodname="PaletteUpdatePreservesAuthoredWeightsAndTerrainGuid" classname="MochiGrove.World.Tests.EditMode.SurfaceAuthoringTests" runstate="Runnable" seed="2042644199" result="Passed" start-time="2026-11-15 00:51:17Z" end-time="2026-11-15 00:51:20Z" duration="2.114783" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1011" name="TerrainSurfacePaletteTests" fullname="MochiGrove.World.Tests.EditMode.TerrainSurfacePaletteTests" classname="MochiGrove.World.Tests.EditMode.TerrainSurfacePaletteTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-11-15 00:51:20Z" end-time="2026-11-15 00:51:20Z" duration="0.234129" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-suite type="ParameterizedMethod" id="1014" name="MaterialMustUseTerrainContract" fullname="MochiGrove.World.Tests.EditMode.TerrainSurfacePaletteTests.MaterialMustUseTerrainContract" classname="MochiGrove.World.Tests.EditMode.TerrainSurfacePaletteTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-11-15 00:51:20Z" end-time="2026-11-15 00:51:20Z" duration="0.048642" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                  <properties />
+                  <test-case id="1012" name="MaterialMustUseTerrainContract(&quot;Universal Render Pipeline/Terrain/Lit&quot;,True)" fullname="MochiGrove.World.Tests.EditMode.TerrainSurfacePaletteTests.MaterialMustUseTerrainContract(&quot;Universal Render Pipeline/Terrain/Lit&quot;,True)" methodname="MaterialMustUseTerrainContract" classname="MochiGrove.World.Tests.EditMode.TerrainSurfacePaletteTests" runstate="Runnable" seed="700866792" result="Passed" start-time="2026-11-15 00:51:20Z" end-time="2026-11-15 00:51:20Z" duration="0.010016" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1013" name="MaterialMustUseTerrainContract(&quot;Universal Render Pipeline/Lit&quot;,False)" fullname="MochiGrove.World.Tests.EditMode.TerrainSurfacePaletteTests.MaterialMustUseTerrainContract(&quot;Universal Render Pipeline/Lit&quot;,False)" methodname="MaterialMustUseTerrainContract" classname="MochiGrove.World.Tests.EditMode.TerrainSurfacePaletteTests" runstate="Runnable" seed="1621726286" result="Passed" start-time="2026-11-15 00:51:20Z" end-time="2026-11-15 00:51:20Z" duration="0.001142" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                    <output><![CDATA[Saving results to: C:/Users/Tri/AppData/LocalLow/DefaultCompany/My project (1)\TestResults.xml
+]]></output>
+                  </test-case>
+                </test-suite>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

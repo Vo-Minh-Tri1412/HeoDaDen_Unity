@@ -1,0 +1,16 @@
+{
+  "sourceBytesUnchanged": true,
+  "missingMeta": [],
+  "duplicateGuids": [],
+  "cellSceneCount": 64,
+  "taskContentFingerprint": "edb655a3a51c2a08c9eeabca6c5f0098c1fbd96219d92c58d8b760d12fb8a139",
+  "fingerprintMethod": "SHA256 over sorted path/mode/raw-file-SHA256 records; direct workspace, no candidate Git tree",
+  "fileCount": 1470,
+  "sourceHead": null,
+  "frameTimingFileRestored": true,
+  "unityConnectFileRestored": true,
+  "editorClosedAfterNativeSettingsFlush": true,
+  "indexRawBytesUnchanged": false,
+  "stagedContentUnchanged": true,
+  "indexNote": "Git status refreshed index stat-cache bytes; complete staged binary diff remains byte-identical to baseline."
+}

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="3" result="Passed" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-14 22:16:17Z" end-time="2026-11-14 22:16:26Z" duration="9.2598432">
+  <test-suite type="TestSuite" id="1047" name="My project (1)" fullname="My project (1)" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-11-14 22:16:17Z" end-time="2026-11-14 22:16:26Z" duration="9.259843" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1052" name="MochiGrove.World.Tests.PlayMode.dll" fullname="D:/Starter Game/My project (1)/Library/ScriptAssemblies/MochiGrove.World.Tests.PlayMode.dll" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-11-14 22:16:17Z" end-time="2026-11-14 22:16:26Z" duration="9.255737" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="25880" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1053" name="MochiGrove" fullname="MochiGrove" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-11-14 22:16:17Z" end-time="2026-11-14 22:16:26Z" duration="9.252201" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1054" name="World" fullname="MochiGrove.World" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-11-14 22:16:17Z" end-time="2026-11-14 22:16:26Z" duration="9.248624" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1055" name="Tests" fullname="MochiGrove.World.Tests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-11-14 22:16:17Z" end-time="2026-11-14 22:16:26Z" duration="9.245248" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestSuite" id="1056" name="PlayMode" fullname="MochiGrove.World.Tests.PlayMode" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-11-14 22:16:17Z" end-time="2026-11-14 22:16:26Z" duration="9.241567" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="TestFixture" id="1048" name="WorldStreamingPlayTests" fullname="MochiGrove.World.Tests.PlayMode.WorldStreamingPlayTests" classname="MochiGrove.World.Tests.PlayMode.WorldStreamingPlayTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-11-14 22:16:17Z" end-time="2026-11-14 22:16:26Z" duration="9.236513" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1051" name="CapsuleCrossesCellBorderWithoutFallingThrough" fullname="MochiGrove.World.Tests.PlayMode.WorldStreamingPlayTests.CapsuleCrossesCellBorderWithoutFallingThrough" methodname="CapsuleCrossesCellBorderWithoutFallingThrough" classname="MochiGrove.World.Tests.PlayMode.WorldStreamingPlayTests" runstate="Runnable" seed="1338220757" result="Passed" start-time="2026-11-14 22:16:17Z" end-time="2026-11-14 22:16:24Z" duration="7.530983" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[WorldIsland] Ready. WASD move, hold right mouse to look, F walk/fly, Shift boost, Q/E fly down/up.
+]]></output>
+                </test-case>
+                <test-case id="1050" name="DisableDuringAnInFlightLoadReleasesEveryOwnedCell" fullname="MochiGrove.World.Tests.PlayMode.WorldStreamingPlayTests.DisableDuringAnInFlightLoadReleasesEveryOwnedCell" methodname="DisableDuringAnInFlightLoadReleasesEveryOwnedCell" classname="MochiGrove.World.Tests.PlayMode.WorldStreamingPlayTests" runstate="Runnable" seed="295697487" result="Passed" start-time="2026-11-14 22:16:24Z" end-time="2026-11-14 22:16:25Z" duration="0.506311" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[WorldIsland] Ready. WASD move, hold right mouse to look, F walk/fly, Shift boost, Q/E fly down/up.
+]]></output>
+                </test-case>
+                <test-case id="1049" name="RegionTravelKeepsCollisionAndLoadHandleBalance" fullname="MochiGrove.World.Tests.PlayMode.WorldStreamingPlayTests.RegionTravelKeepsCollisionAndLoadHandleBalance" methodname="RegionTravelKeepsCollisionAndLoadHandleBalance" classname="MochiGrove.World.Tests.PlayMode.WorldStreamingPlayTests" runstate="Runnable" seed="778053116" result="Passed" start-time="2026-11-14 22:16:25Z" end-time="2026-11-14 22:16:26Z" duration="1.190547" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[WorldIsland] Ready. WASD move, hold right mouse to look, F walk/fly, Shift boost, Q/E fly down/up.
+Saving results to: C:/Users/Tri/AppData/LocalLow/DefaultCompany/My project (1)\TestResults.xml
+]]></output>
+                </test-case>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

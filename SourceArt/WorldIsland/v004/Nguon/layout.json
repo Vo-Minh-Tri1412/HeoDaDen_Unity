@@ -1,0 +1,386 @@
+{
+  "schema": "heodaden.concept_terrain.v2",
+  "status": "Regional landform and drainage revision after rejection of the overly flat v003",
+  "reference": "SourceArt/Maps/WorldIsland/Reference.png",
+  "direction_decision": "User chose the image composition and then 16 x 16 km. Snow plateau at the back; continuous volcanic arc on the left/foreground. Keep older prose unchanged; this draft follows the explicit visual decision.",
+  "seed": 731,
+  "size_m": 16000,
+  "resolution": 4033,
+  "encoding_range_m": [
+    -180,
+    3020
+  ],
+  "coastline_m": [
+    [
+      -5100,
+      6530
+    ],
+    [
+      -1600,
+      6850
+    ],
+    [
+      2400,
+      6560
+    ],
+    [
+      4930,
+      5600
+    ],
+    [
+      5860,
+      4260
+    ],
+    [
+      6260,
+      2530
+    ],
+    [
+      5790,
+      530
+    ],
+    [
+      6800,
+      -1330
+    ],
+    [
+      6110,
+      -3330
+    ],
+    [
+      4350,
+      -5600
+    ],
+    [
+      2080,
+      -6590
+    ],
+    [
+      -640,
+      -6910
+    ],
+    [
+      -2880,
+      -6430
+    ],
+    [
+      -4930,
+      -5520
+    ],
+    [
+      -6320,
+      -3520
+    ],
+    [
+      -6560,
+      -930
+    ],
+    [
+      -6190,
+      1200
+    ],
+    [
+      -6240,
+      3810
+    ]
+  ],
+  "city": {
+    "center_m": [
+      300,
+      500
+    ],
+    "radius_m": 920,
+    "height_m": 330
+  },
+  "fossil_valley": {
+    "center_m": [
+      -2700,
+      -2200
+    ],
+    "radii_m": [
+      1150,
+      1250
+    ],
+    "height_m": 180
+  },
+  "output": "ArtBuild/Maps/WorldIsland_Regional_v004",
+  "regions": {
+    "meadow": {
+      "base_m": 155,
+      "broad_relief_m": 165,
+      "rolling_relief_m": 90,
+      "intent": "Rolling grassland and alluvial basin, not a plane"
+    },
+    "forest": {
+      "wavelength_m": 1200,
+      "relief_m": 260,
+      "base_density": 0.77,
+      "intent": "Moister, more dissected eastern foothills; clearings and separate woodland coverage"
+    },
+    "plateau": {
+      "center_m": [
+        0,
+        5200
+      ],
+      "radii_m": [
+        5350,
+        2500
+      ],
+      "uplift_m": 500,
+      "surface_relief_m": 40,
+      "south_transition_y_m": [
+        1600,
+        4600
+      ],
+      "summits": [
+        {
+          "center_m": [
+            -2300,
+            4800
+          ],
+          "radii_m": [
+            1800,
+            1650
+          ],
+          "relief_m": 210
+        },
+        {
+          "center_m": [
+            2100,
+            5200
+          ],
+          "radii_m": [
+            1800,
+            1550
+          ],
+          "relief_m": 265
+        }
+      ],
+      "valleys": [
+        {
+          "points_m": [
+            [
+              -2600,
+              1900
+            ],
+            [
+              -2900,
+              3300
+            ],
+            [
+              -2200,
+              4700
+            ],
+            [
+              -1800,
+              5600
+            ]
+          ],
+          "width_m": 850,
+          "depth_m": 120
+        },
+        {
+          "points_m": [
+            [
+              1900,
+              1600
+            ],
+            [
+              2800,
+              3000
+            ],
+            [
+              2600,
+              4300
+            ],
+            [
+              2100,
+              5600
+            ]
+          ],
+          "width_m": 1000,
+          "depth_m": 130
+        }
+      ],
+      "snow": {
+        "line_m": 760
+      },
+      "intent": "One connected dissected plateau, two main summits; snow above local snowline with exposed slopes"
+    },
+    "volcanic": {
+      "profile_xyz_m": [
+        [
+          -5150,
+          2750,
+          820
+        ],
+        [
+          -5620,
+          1000,
+          1370
+        ],
+        [
+          -5700,
+          -950,
+          1130
+        ],
+        [
+          -4750,
+          -3400,
+          790
+        ],
+        [
+          -2200,
+          -5420,
+          740
+        ],
+        [
+          900,
+          -5680,
+          620
+        ],
+        [
+          4200,
+          -4320,
+          420
+        ]
+      ],
+      "width_m": 1600,
+      "features": [
+        {
+          "center_m": [
+            -5500,
+            1100
+          ],
+          "radius_m": 2750,
+          "stretch_y": 1.22,
+          "height_m": 2550,
+          "crater_radius_m": 140,
+          "floor_m": 2070
+        },
+        {
+          "center_m": [
+            -4850,
+            -2200
+          ],
+          "radius_m": 2600,
+          "stretch_y": 1.13,
+          "height_m": 1730,
+          "crater_radius_m": 220,
+          "floor_m": 1250
+        },
+        {
+          "center_m": [
+            -2600,
+            -4820
+          ],
+          "radius_m": 2380,
+          "stretch_y": 0.9,
+          "height_m": 1430,
+          "crater_radius_m": 890,
+          "floor_m": 420
+        }
+      ],
+      "intent": "Connected volcanic highlands with drainage-cut flanks, principal cone and old caldera"
+    },
+    "dry_foothills": {
+      "inner_distance_m": [
+        1100,
+        1950
+      ],
+      "outer_distance_m": [
+        3100,
+        4300
+      ],
+      "broad_relief_m": 60,
+      "intent": "Gently dipping dry pediment/alluvial apron outside the rocky mountain front; separate from steep rock"
+    }
+  },
+  "hydrology": {
+    "resolution": 1009,
+    "stream_threshold_km2": 0.85,
+    "incision_m": 13,
+    "valley_width_m": 180,
+    "intent": "Hierarchical tributaries and coastal outlets from the terrain, not arbitrary line splits. Rainfall is an authored runoff proxy.",
+    "meander_m": 145,
+    "dry_channel_threshold_km2": 0.7
+  },
+  "pass_queries": [
+    {
+      "id": "west_to_central_saddle",
+      "start_xy_m": [
+        -1900,
+        1900
+      ],
+      "end_xy_m": [
+        -2000,
+        5300
+      ],
+      "bounds_m": [
+        -4600,
+        1000,
+        1500,
+        6100
+      ]
+    },
+    {
+      "id": "east_natural_valley",
+      "start_xy_m": [
+        1969,
+        1938
+      ],
+      "end_xy_m": [
+        1300,
+        5600
+      ],
+      "bounds_m": [
+        900,
+        4200,
+        1400,
+        6200
+      ]
+    }
+  ],
+  "review_regions": [
+    {
+      "id": "north",
+      "label": "Cao nguyên: tuyết trên cao, sườn lộ đá",
+      "bounds_m": [
+        -4200,
+        4200,
+        2200,
+        6800
+      ]
+    },
+    {
+      "id": "volcanic_apron",
+      "label": "Núi lửa và chân núi khô thoải",
+      "bounds_m": [
+        -6000,
+        -1200,
+        -3200,
+        2200
+      ]
+    },
+    {
+      "id": "meadow_basin",
+      "label": "Đồng cỏ, thung lũng và phụ lưu",
+      "bounds_m": [
+        -2400,
+        3000,
+        -4300,
+        1900
+      ]
+    },
+    {
+      "id": "forest_hills",
+      "label": "Đồi rừng và khe thoát nước",
+      "bounds_m": [
+        2500,
+        6100,
+        -2800,
+        3000
+      ]
+    }
+  ]
+}

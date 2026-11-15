@@ -1,0 +1,55 @@
+{
+  "build": {
+    "result": "Succeeded",
+    "totalBytes": 323665250,
+    "errors": 0,
+    "warnings": 34,
+    "excludedUnusedInferenceKernels": 752
+  },
+  "runtime": {
+    "schemaVersion": 1,
+    "status": "passed",
+    "error": "",
+    "unityVersion": "6000.6.9f1",
+    "graphicsDevice": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "graphicsApi": "Direct3D 12 [level 12.2]",
+    "context": "Player",
+    "width": 1920,
+    "height": 1080,
+    "systemMemoryMB": 16088,
+    "graphicsMemoryMB": 3965,
+    "completedRounds": 20,
+    "completedTeleports": 80,
+    "frameSamples": 4800,
+    "gpuTimingSamples": 3169,
+    "frameMedianMs": 8.346003480255604,
+    "frameP95Ms": 17.681101337075233,
+    "cpuMeanMs": 9.009453687499986,
+    "gpuMeanMs": 2.7526749384663938,
+    "peakAllocatedBytes": 328425259,
+    "peakGraphicsDriverBytes": 465812431,
+    "peakProcessWorkingSetBytes": 0,
+    "firstWarmAllocatedBytes": 298250883,
+    "finalWarmAllocatedBytes": 300989162,
+    "maximumResidentCells": 15,
+    "outstandingOperations": 0,
+    "loadHandleBalance": 0
+  },
+  "warmMemorySlopeBytesPerStop": -23599.84442875311,
+  "warmStopMemorySpanBytes": 28438791.0,
+  "externalProcessPeakWorkingSetBytes": 975331328,
+  "wholeDevicePeakVramMiB": 1716,
+  "assetBundleDuplicatedAssets": 0,
+  "reimport": {
+    "unchangedGuids": true,
+    "checkedMeta": 670,
+    "frameTimingRestored": true
+  },
+  "evidenceDirectory": "D:\\Starter Game\\IslandV004Evidence\\20261114T202215Z",
+  "notes": [
+    "Whole-device VRAM includes Editor and other applications.",
+    "Process.WorkingSet64 returned zero inside Mono; external process sampler is authoritative.",
+    "PlayerBenchmark01 was hidden and is excluded from rendering performance claims.",
+    "PlayerBenchmark03 showed intermittent native JobTempAlloc lifespan warnings; 20-round diagnostic rerun 04 did not reproduce them. No managed exceptions or streamer errors were observed."
+  ]
+}

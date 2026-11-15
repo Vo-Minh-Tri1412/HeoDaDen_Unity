@@ -1,0 +1,17 @@
+{
+  "pack_type": "rules_plus_bootstrap_installer_no_custom_skills",
+  "project": "Unity C#",
+  "verified_on": "2026-11-14",
+  "sources": [
+    {
+      "repo": "ilezhnin/gamedev-ai-agents",
+      "commit": "491d0c5e96306c3abc7a414b04603c441c3118fd",
+      "license": "MIT"
+    },
+    {
+      "repo": "mattpocock/skills",
+      "commit": "5863806dd4e15c63174bee4e7515a4256792ecfa",
+      "license": "MIT"
+    }
+  ]
+}

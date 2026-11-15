@@ -1,0 +1,131 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: WorldIsland_v004_Surfaces
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: WorldIsland_v004_Surfaces
+  m_GUID: 24b635926bccb444f98b39d026287d07
+  m_SerializeEntries:
+  - m_GUID: 077d6287d2ebc9e46b2db99b03110a52
+    m_Address: world-surface/077d6287d2ebc9e46b2db99b03110a52
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Snow
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 07f283cec0d702046a34d26feebce6ec
+    m_Address: world-surface/07f283cec0d702046a34d26feebce6ec
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Meadow
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 084e036250a5b074799c5a9e0bda6ed8
+    m_Address: world-surface/084e036250a5b074799c5a9e0bda6ed8
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Sand
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 097e2491217aa1143b01181e2651e3ea
+    m_Address: world-surface/097e2491217aa1143b01181e2651e3ea
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Forest
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 29868e73b638e48ca99a19ea58c48d90
+    m_Address: world-surface/29868e73b638e48ca99a19ea58c48d90
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - common
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2df2e534ab8d774479193fa99ee1f18a
+    m_Address: world-surface/2df2e534ab8d774479193fa99ee1f18a
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Snow
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 34851630cac411745927ab84ce392bab
+    m_Address: world-surface/34851630cac411745927ab84ce392bab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Sand
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 53c2c8044e4582948a15ffcc5ab54e74
+    m_Address: world-surface/53c2c8044e4582948a15ffcc5ab54e74
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Meadow
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 578dfdd3ee343c345bfee966c342d1ee
+    m_Address: world-surface/578dfdd3ee343c345bfee966c342d1ee
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Tundra
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6dd45312fc54c9042b2461cefce29b56
+    m_Address: world-surface/6dd45312fc54c9042b2461cefce29b56
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Rock
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 959c4f1fbc8e1b3449c32bf4f6e2fe3d
+    m_Address: world-surface/959c4f1fbc8e1b3449c32bf4f6e2fe3d
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Arid
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a78db861cbd43bd47a854196fbafe0ce
+    m_Address: world-surface/a78db861cbd43bd47a854196fbafe0ce
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Arid
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c0f1234729e29184b84c9962ec445def
+    m_Address: world-surface/c0f1234729e29184b84c9962ec445def
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Tundra
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: da6637f48dc09c3468fc2f1dfd81cf60
+    m_Address: world-surface/da6637f48dc09c3468fc2f1dfd81cf60
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - common
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e507fdfead5ca47e8b9a768b51c291a1
+    m_Address: world-surface/e507fdfead5ca47e8b9a768b51c291a1
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - common
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: eed0fa39407470545a707259f5b47e4b
+    m_Address: world-surface/eed0fa39407470545a707259f5b47e4b
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Forest
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f1ec465bff6952347ba2bab2fb797d4c
+    m_Address: world-surface/f1ec465bff6952347ba2bab2fb797d4c
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Rock
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f6783ab646d374f94b199774402a5144
+    m_Address: world-surface/f6783ab646d374f94b199774402a5144
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - common
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: a84918a9f8ef8dc4790b1732b3351cc9, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 328a7556ca61a8c4dbe239cbbfdbbac3, type: 2}
+    - {fileID: 11400000, guid: 88cfccf5a8bc2c84fa8b7e08c46c6a79, type: 2}

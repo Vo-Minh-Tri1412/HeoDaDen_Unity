@@ -1,0 +1,11 @@
+{
+  "resolution": [
+    4033,
+    4033
+  ],
+  "grayscale_bits": 16,
+  "exported_bed_max_downstream_rise_m": 0.0,
+  "low_slope_snow_coverage_percent": 0.0,
+  "surface_mask_sum_max_quantization_error": 2,
+  "source_files_verified": 3
+}

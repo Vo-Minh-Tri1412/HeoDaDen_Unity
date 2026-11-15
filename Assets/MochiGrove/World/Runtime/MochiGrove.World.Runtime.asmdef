@@ -1,0 +1,6 @@
+{
+  "name": "MochiGrove.World.Runtime",
+  "rootNamespace": "MochiGrove.World.Runtime",
+  "references": ["Unity.Addressables", "Unity.ResourceManager", "Unity.InputSystem"],
+  "autoReferenced": true
+}

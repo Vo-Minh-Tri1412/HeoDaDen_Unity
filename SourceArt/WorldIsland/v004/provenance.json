@@ -1,0 +1,31 @@
+{
+  "schema": "mochigrove.source.v1",
+  "suppliedPath": "D:\\Desktop\\MochiGrove_KiemKe_2026-11-13\\04_Hinh_dang_dao_v004",
+  "files": {
+    "ExportChecks.json": "c3a3fd8a81e2c4ff6c2ea439957683bbbcc2958811714d89f097a4e2b66bd126",
+    "Heightmap.png": "fe6062b25072f077e4e7b2fa5a2b8d19f6caedbca5647502155c42fc81baf795",
+    "Mask_Arid.png": "5b7e580e646eede656f112439fe4261df92c00b1f5609242979972dba22849b1",
+    "Mask_Forest.png": "1347bc99ef981937f124de150fb01f0006bc3bdb512a86b644a0dfe59407ada5",
+    "Mask_Meadow.png": "ffb392d04fb554bb8236102695b4b7eba7e39b10aacfbf603269e957dffb2cd6",
+    "Mask_Rivers.png": "c9289522bfa0df96ce0e241edc5b05f7741982ecb20e4973ae46d1afa702526f",
+    "Mask_Rock.png": "5daf017a35409bb7253a36397eb4734998cf619d6e6d851c56aca19ee884cae6",
+    "Mask_Sand.png": "4dc78040e194549e1c1a2cf38e74a57e6e45f672be72a7386e7e287036dfdbff",
+    "Mask_Snow.png": "146d91a7124381463cf3b8d9b891a7d0d0099379f2d1fdc44146cda76837a960",
+    "Mask_Tundra.png": "a7e6927f51540cb228b7fbf631f1bb13e04b6b8487323c21bf282a3408f1feaa",
+    "Nguon/layout.json": "71145d7d24b48ef94890f16743f313938a4d03422a1368037b7fbbccecd28cfe",
+    "Nguon/README.md": "698a85f2ff4263121bbfa82dd246db23cccb96003a2779606e98db78b6a193a2",
+    "Review_Regions_3D.png": "79fb7e821903edbb1604d46a55756f93bff629be34e3fad1a467cdf73fc1e85d",
+    "Review_TopDown.png": "b4e3ca0c3d646fc62fbaa418e93c1a9b7bd50ee48c013f3935804c93ae811c24",
+    "terrain.json": "c976f3151bbf82296d16c13c232857bffa910b727a55dd1ddd0b71566e0ab313"
+  },
+  "missingUpstreamFiles": [
+    "Drainage.json",
+    "Region_forest_hills.png",
+    "Region_meadow_basin.png",
+    "Region_north.png",
+    "Region_volcanic_apron.png",
+    "ReviewTerrain.npz",
+    "Review_Perspective.png",
+    "Review_Regions.png"
+  ]
+}
