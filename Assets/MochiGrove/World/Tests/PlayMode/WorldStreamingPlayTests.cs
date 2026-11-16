@@ -39,6 +39,15 @@ namespace MochiGrove.World.Tests.PlayMode
                 yield return null;
             }
             bootstrap.Explorer.ControlsEnabled = false;
+            // Batch PlayMode advances simulation without necessarily opening/rendering Game View.
+            WorldRenderProbe.RenderAndCheck(bootstrap.Explorer.GetComponentInChildren<Camera>());
+            // Asset contract checks must also be backed by a real, initialized render context.
+            foreach (var terrain in Terrain.activeTerrains)
+            {
+                Assert.That(terrain.materialTemplate, Is.Not.Null);
+                Assert.That(terrain.materialTemplate.shader.isSupported, Is.True);
+                Assert.That(terrain.materialTemplate.GetTag("TerrainCompatible", false, "False"), Is.EqualTo("true").IgnoreCase);
+            }
         }
 
         [UnityTearDown]

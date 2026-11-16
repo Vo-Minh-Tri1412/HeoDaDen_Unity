@@ -1,0 +1,14 @@
+using MochiGrove.Gameplay.Runtime.Actions;
+namespace MochiGrove.Gameplay.Runtime.Presentation
+{
+    public readonly struct CharacterPose
+    {
+        public float Movement { get; }
+        public bool Grounded { get; }
+        public ActionKind Action { get; }
+        public float MotionProgress { get; }
+        public float ExitBlend { get; }
+        public CharacterPose(float movement, bool grounded, ActionKind action, float motionProgress, float exitBlend)
+        { Movement = movement; Grounded = grounded; Action = action; MotionProgress = motionProgress; ExitBlend = exitBlend; }
+    }
+}

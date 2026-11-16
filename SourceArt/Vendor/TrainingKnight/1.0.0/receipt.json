@@ -1,0 +1,23 @@
+{
+  "completedAt": "2026-11-15T20:16:00.901Z",
+  "destination": {
+    "assetId": "mochigrove_training_knight",
+    "version": "1.0.0"
+  },
+  "evidence": {
+    "blenderNormalizationPerformed": false,
+    "gpuImportTestPerformed": false,
+    "humanVisualReviewPerformed": false,
+    "modelBytesCopiedAndHashed": true,
+    "policyValidationCompleted": true,
+    "staticInspectionCompleted": true
+  },
+  "manifestSha256": "b05e02ff14903217ff011636bed2d04a460fd96242993cb8d57f8877e7e9c218",
+  "packageId": "pkg_0f1e963fa1f60091d919b708",
+  "schema": "game_dev.package_receipt.v1",
+  "source": {
+    "bytes": 10305788,
+    "fileName": "knight-tangents.glb",
+    "sha256": "6578e04a8a4a0fae7e44e54d3e9230f0e92a33e67923588850bbc2dd631c3008"
+  }
+}

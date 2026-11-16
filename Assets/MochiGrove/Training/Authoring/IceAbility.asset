@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09c31e36a10900a4483e7014b164135e, type: 3}
+  m_Name: IceAbility
+  m_EditorClassIdentifier: MochiGrove.Gameplay.Runtime::MochiGrove.Gameplay.Runtime.Abilities.ProjectileAbilityDefinition
+  stableId: ice-drawn-v1
+  visualPrefab: {fileID: 5775886543365730704, guid: 7e50d09c9caad5f4c9de81875f3ed047, type: 3}
+  damage: 25
+  manaCost: 20
+  cooldownSeconds: 0.75
+  releaseRecoverySeconds: 0.35
+  releaseExitBlendSeconds: 0.1
+  lifetimeSeconds: 5
+  speedMetresPerSecond: 18
+  collisionRadius: 0.12
+  collisionSkin: 0.02

@@ -15,8 +15,15 @@ namespace MochiGrove.World.Editor
         internal static int ExcludedInferenceKernels;
 
         public static void Build(string outputDirectory)
+            => BuildScene(outputDirectory, WorldBootstrapBuilder.ScenePath(WorldAssetFiles.Settings()), "WorldIsland.exe");
+
+        // Alternate authored hosts share world Addressables and the same reviewed compute-stripping policy.
+        public static void BuildScene(string outputDirectory, string bootstrapScene, string executableName)
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("Exit Play Mode before building.");
+            if (string.IsNullOrWhiteSpace(bootstrapScene) || !File.Exists(bootstrapScene) ||
+                Path.GetFileName(executableName) != executableName || !executableName.EndsWith(".exe", StringComparison.OrdinalIgnoreCase))
+                throw new ArgumentException("A saved bootstrap scene and executable filename are required.");
             var settings = WorldAssetFiles.Settings();
             GeneratedAssetLedger.RequireUnchanged(settings.ReceiptPath);
             if (!BuildPipeline.IsBuildTargetSupported(BuildTargetGroup.Standalone, BuildTarget.StandaloneWindows64))
@@ -24,7 +31,7 @@ namespace MochiGrove.World.Editor
             Directory.CreateDirectory(outputDirectory);
             var catalog = AssetDatabase.LoadAssetAtPath<MochiGrove.World.Runtime.WorldCellCatalog>(settings.GeneratedDirectory + "/CellCatalog.asset");
             string[] scenes = catalog.Cells.Select(cell => TerrainCellBaker.ScenePath(settings, cell.Coordinate))
-                .Append(WorldBootstrapBuilder.ScenePath(settings)).ToArray();
+                .Append(bootstrapScene).ToArray();
             foreach (string dependency in AssetDatabase.GetDependencies(scenes, true))
                 if (dependency.EndsWith(".sentis", StringComparison.OrdinalIgnoreCase) || dependency.EndsWith(".onnx", StringComparison.OrdinalIgnoreCase) ||
                     AssetDatabase.GetMainAssetTypeAtPath(dependency)?.FullName == "Unity.InferenceEngine.ModelAsset")
@@ -40,8 +47,8 @@ namespace MochiGrove.World.Editor
                 if (!string.IsNullOrEmpty(content.Error)) throw new InvalidOperationException("Addressables build failed: " + content.Error);
                 var options = new BuildPlayerOptions
                 {
-                    scenes = new[] { WorldBootstrapBuilder.ScenePath(settings) },
-                    locationPathName = Path.Combine(outputDirectory, "WorldIsland.exe"),
+                    scenes = new[] { bootstrapScene },
+                    locationPathName = Path.Combine(outputDirectory, executableName),
                     target = BuildTarget.StandaloneWindows64,
                     options = BuildOptions.Development
                 };

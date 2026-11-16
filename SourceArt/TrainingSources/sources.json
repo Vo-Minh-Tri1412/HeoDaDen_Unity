@@ -1,0 +1,847 @@
+[
+  {
+    "id": "anymove:knight",
+    "type": "model",
+    "type_label": "3D model",
+    "title": "Animated knight in plate armour with 7 clips",
+    "title_by": "patch",
+    "description": "A medieval knight in full steel plate armour with a closed visor and a mail skirt. Rigged and animated, 1.85 m tall, 22 bones. 7 clips: Idle, Walk, Run, Attack, Hit, Jump and Kick. Walk and Run also…",
+    "tags": [
+      "animated",
+      "rigged",
+      "character",
+      "humanoid",
+      "biped",
+      "knight",
+      "medieval",
+      "armour",
+      "fantasy",
+      "idle",
+      "walk",
+      "run",
+      "attack",
+      "hit",
+      "jump",
+      "kick",
+      "root motion",
+      "ai-generated",
+      "anymove"
+    ],
+    "source": {
+      "id": "anymove",
+      "name": "anymove",
+      "ref": "knight",
+      "rev": "overnight",
+      "url": "https://github.com/patch-gg/anymove"
+    },
+    "by_patch": true,
+    "creators": [],
+    "license": {
+      "spdx": "CC0-1.0",
+      "name": "CC0 1.0 Universal",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "duties": [],
+      "text_url": "https://patch.gg/api/v1/assets/licenses/CC0-1.0",
+      "evidence": {
+        "where": "Patch's dedication of what it makes itself (approved 2026-10-28): Patch made these and dedicates them to the public domain; the image, 3D and video services used leave ownership of their output with Patch and allow commercial use and redistribution.",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "found": "CC0-1.0",
+        "checked_at": "2026-10-28T23:49:52.786Z"
+      }
+    },
+    "credit": "Animated knight in plate armour with 7 clips by Patch, made with anymove (mesh and motion generated with AI), CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). https://github.com/patch-gg/anymove",
+    "ai": true,
+    "generated_by": "image-to-3D (mesh) and AI video (motion), captured with anymove",
+    "capabilities": [
+      "visual",
+      "rigged",
+      "animated"
+    ],
+    "capabilities_on": [
+      {
+        "runtime": "patch-web@1",
+        "in_file": [
+          "visual",
+          "rigged",
+          "animated"
+        ],
+        "set_up": [
+          "visual",
+          "rigged",
+          "animated"
+        ],
+        "not_set_up": [],
+        "dropped": [],
+        "keeps": [
+          "visual",
+          "rigged",
+          "animated"
+        ]
+      },
+      {
+        "runtime": "files",
+        "in_file": [
+          "visual",
+          "rigged",
+          "animated"
+        ],
+        "set_up": [
+          "visual",
+          "rigged",
+          "animated"
+        ],
+        "not_set_up": [],
+        "dropped": [],
+        "keeps": [
+          "visual",
+          "rigged",
+          "animated"
+        ]
+      }
+    ],
+    "traits": [
+      "realistic"
+    ],
+    "facts": {
+      "bones": 22,
+      "clips": 7,
+      "dims_m": [
+        1.325,
+        1.85,
+        0.383
+      ],
+      "quality": 90,
+      "triangles": 59281,
+      "texture_px": 4096,
+      "scale_confidence": "measured"
+    },
+    "prep": {
+      "state": "ready"
+    },
+    "thumbnail_url": "https://assets.patchusercontent.com/sha256/61dd48db4811aac628c16342d971047f9f648bbf53e57aa04496c9cf1c0a2efd/thumbnail.png",
+    "loop_url": null,
+    "original": {
+      "format": "glb",
+      "size": 9728232
+    },
+    "group": null,
+    "variants": [
+      {
+        "name": "preview",
+        "runtimes": [
+          "patch-web@1"
+        ],
+        "carries": [
+          "visual"
+        ],
+        "dropped": [
+          {
+            "reason": "the preview copy is for viewing only",
+            "capability": "rigged"
+          },
+          {
+            "reason": "the preview copy is for viewing only",
+            "capability": "animated"
+          }
+        ],
+        "facts": {
+          "size": 1115052,
+          "triangles": 59281,
+          "texture_px": 512,
+          "compression": "meshopt"
+        },
+        "size": 1115052,
+        "mb": 1.12,
+        "files": [
+          {
+            "role": "model",
+            "name": "knight_preview.glb",
+            "sha256": "5648d60106ed8a37027447863371be0232358a2d2a1fe1027d413667dd062628",
+            "size": 1115052,
+            "content_type": "model/gltf-binary",
+            "url": "https://assets.patchusercontent.com/sha256/5648d60106ed8a37027447863371be0232358a2d2a1fe1027d413667dd062628/knight_preview.glb"
+          }
+        ]
+      },
+      {
+        "name": "src",
+        "runtimes": [
+          "files"
+        ],
+        "carries": [
+          "visual",
+          "rigged",
+          "animated"
+        ],
+        "dropped": [],
+        "facts": {},
+        "size": 9728232,
+        "mb": 9.73,
+        "files": [
+          {
+            "role": "model",
+            "name": "knight.glb",
+            "sha256": "1d64c95b4a1d096d70949f98dfbb197f8b4eee91e2c5f2b921684507887d0e7c",
+            "size": 9728232,
+            "content_type": "model/gltf-binary",
+            "url": "https://assets.patchusercontent.com/sha256/1d64c95b4a1d096d70949f98dfbb197f8b4eee91e2c5f2b921684507887d0e7c/knight.glb"
+          }
+        ]
+      },
+      {
+        "name": "web",
+        "runtimes": [
+          "patch-web@1",
+          "files"
+        ],
+        "carries": [
+          "visual",
+          "rigged",
+          "animated"
+        ],
+        "dropped": [],
+        "facts": {
+          "triangles": 59281
+        },
+        "size": 9711192,
+        "mb": 9.71,
+        "files": [
+          {
+            "role": "model",
+            "name": "knight.glb",
+            "sha256": "5b9423de432bd50be3e8dde47c969043af3b7d654bb045d4e7820015f8fb1ff3",
+            "size": 9711192,
+            "content_type": "model/gltf-binary",
+            "url": "https://assets.patchusercontent.com/sha256/5b9423de432bd50be3e8dde47c969043af3b7d654bb045d4e7820015f8fb1ff3/knight.glb"
+          }
+        ]
+      }
+    ],
+    "picked": {
+      "runtime": "patch-web@1",
+      "variant": "web"
+    },
+    "folder": "assets/models",
+    "usage": "GLTFLoader from three/addons/loaders/GLTFLoader.js. Y-up, metres where scale_confidence is 'measured'. dims_m is [x, y, z] = [width, height, depth] in metres. The front faces +Z (the glTF convention; not checked per asset). Pivot at bottom centre. Files that carry collision hold OMI physics: convex hull meshes referenced from the root extensions.OMI_physics_shape.shapes[].convex.mesh; on nodes, extensions.OMI_physics_body.motion (type, mass, centerOfMass) on the body and .collider {shape, physicsMaterial} on its collider children; the physics materials in the root extensions.OMI_physics_body.physicsMaterials, each with staticFriction, dynamicFriction and restitution (there is no plain friction field). Simplified LODs, where a model has them, are separate variants (web-lod1, web-lod2) with their own files, not nodes inside this file.",
+    "untrusted_fields": [
+      "title",
+      "description",
+      "tags",
+      "creators"
+    ]
+  },
+  {
+    "id": "kenney:impact-sounds/impactWood_heavy_000.ogg",
+    "type": "audio",
+    "type_label": "Sound",
+    "title": "Wood impact, heavy 1 (medium length, medium)",
+    "title_by": "patch",
+    "description": "Impact sound, take 1 of 5: 0.31 s, average -20 dB, peak -1 dB. Described from the file name and measurements, not by listening.",
+    "tags": [
+      "impact",
+      "wood",
+      "heavy",
+      "medium-length",
+      "impact sounds",
+      "kenney"
+    ],
+    "source": {
+      "id": "kenney",
+      "name": "Kenney",
+      "ref": "impact-sounds/impactWood_heavy_000.ogg",
+      "rev": "1.0",
+      "url": "https://kenney.nl/assets/impact-sounds"
+    },
+    "by_patch": false,
+    "creators": [
+      "Kenney"
+    ],
+    "license": {
+      "spdx": "CC0-1.0",
+      "name": "CC0 1.0 Universal",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "duties": [],
+      "text_url": "https://patch.gg/api/v1/assets/licenses/CC0-1.0",
+      "evidence": {
+        "where": "License.txt in the pack zip",
+        "url": "https://kenney.nl/media/pages/assets/impact-sounds/87b4ddecda-1677589768/kenney_impact-sounds.zip",
+        "found": "Creative Commons Zero, CC0",
+        "checked_at": "2026-10-27T22:04:04.028Z"
+      }
+    },
+    "credit": "impact-sounds/impactWood_heavy_000.ogg (\"Wood impact, heavy 1 (medium length, medium)\", title by Patch) by Kenney (Kenney, https://kenney.nl/assets/impact-sounds), licensed CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). Changed by Patch: credit added to the Ogg comments (not re-encoded).",
+    "ai": false,
+    "generated_by": null,
+    "capabilities": [
+      "playable"
+    ],
+    "capabilities_on": [
+      {
+        "runtime": "patch-web@1",
+        "in_file": [
+          "playable"
+        ],
+        "set_up": [
+          "playable"
+        ],
+        "not_set_up": [],
+        "dropped": [],
+        "keeps": [
+          "playable"
+        ]
+      },
+      {
+        "runtime": "files",
+        "in_file": [
+          "playable"
+        ],
+        "set_up": [
+          "playable"
+        ],
+        "not_set_up": [],
+        "dropped": [],
+        "keeps": [
+          "playable"
+        ]
+      }
+    ],
+    "traits": [
+      "sfx"
+    ],
+    "facts": {
+      "quality": 100,
+      "category": "impact",
+      "channels": 2,
+      "duration_s": 0.313,
+      "sample_rate_hz": 44100
+    },
+    "prep": {
+      "state": "ready"
+    },
+    "thumbnail_url": "https://assets.patchusercontent.com/sha256/329cddf943a5d8e38d0a8537a2cedfd77a916bc8d357ad42dde1c877034969c6/thumbnail.png",
+    "loop_url": null,
+    "original": {
+      "format": "ogg",
+      "size": 6233
+    },
+    "group": {
+      "key": "kenney:impact-sounds/impactWood_heavy",
+      "alternatives": [
+        {
+          "id": "kenney:impact-sounds/impactWood_heavy_001.ogg",
+          "title": "Wood impact, heavy 2 (medium length, medium)",
+          "source": "Kenney",
+          "prep": "ready"
+        },
+        {
+          "id": "kenney:impact-sounds/impactWood_heavy_002.ogg",
+          "title": "Wood impact, heavy 3 (medium length, medium)",
+          "source": "Kenney",
+          "prep": "ready"
+        },
+        {
+          "id": "kenney:impact-sounds/impactWood_heavy_003.ogg",
+          "title": "Wood impact, heavy 4 (medium length, soft)",
+          "source": "Kenney",
+          "prep": "ready"
+        },
+        {
+          "id": "kenney:impact-sounds/impactWood_heavy_004.ogg",
+          "title": "Wood impact, heavy 5 (medium length, soft)",
+          "source": "Kenney",
+          "prep": "ready"
+        }
+      ]
+    },
+    "variants": [
+      {
+        "name": "src",
+        "runtimes": [
+          "files"
+        ],
+        "carries": [
+          "playable"
+        ],
+        "dropped": [],
+        "facts": {},
+        "size": 6233,
+        "mb": 0.01,
+        "files": [
+          {
+            "role": "audio",
+            "name": "impactWood_heavy_000.ogg",
+            "sha256": "15ff82332f342c30e469215539e1cc57e11b221aa2cf7e11e811d313a9927f3d",
+            "size": 6233,
+            "content_type": "audio/ogg",
+            "url": "https://assets.patchusercontent.com/sha256/15ff82332f342c30e469215539e1cc57e11b221aa2cf7e11e811d313a9927f3d/impactWood_heavy_000.ogg"
+          }
+        ]
+      },
+      {
+        "name": "web",
+        "runtimes": [
+          "patch-web@1",
+          "files"
+        ],
+        "carries": [
+          "playable"
+        ],
+        "dropped": [],
+        "facts": {
+          "duration_s": 0.313
+        },
+        "size": 6669,
+        "mb": 0.01,
+        "files": [
+          {
+            "role": "audio",
+            "name": "impactWood_heavy_000.ogg",
+            "sha256": "96f5ad537222aa25efb4e1d65a500f689c3295f4ff7d4cf08bae452ecc26948d",
+            "size": 6669,
+            "content_type": "audio/ogg",
+            "url": "https://assets.patchusercontent.com/sha256/96f5ad537222aa25efb4e1d65a500f689c3295f4ff7d4cf08bae452ecc26948d/impactWood_heavy_000.ogg"
+          }
+        ]
+      }
+    ],
+    "picked": {
+      "runtime": "patch-web@1",
+      "variant": "web"
+    },
+    "folder": "assets/audio",
+    "usage": "THREE.AudioLoader with an AudioListener on the camera, or new Audio(url) for UI sounds.",
+    "untrusted_fields": [
+      "title",
+      "description",
+      "tags",
+      "creators"
+    ]
+  },
+  {
+    "id": "kenney:rpg-audio/footstep00.ogg",
+    "type": "audio",
+    "type_label": "Sound",
+    "title": "Footstep 1 (short, medium)",
+    "title_by": "patch",
+    "description": "RPG Audio sound, take 1 of 10: 0.25 s, average -20 dB, peak 0 dB. Described from the file name and measurements, not by listening.",
+    "tags": [
+      "rpg",
+      "footstep",
+      "short",
+      "rpg audio",
+      "kenney"
+    ],
+    "source": {
+      "id": "kenney",
+      "name": "Kenney",
+      "ref": "rpg-audio/footstep00.ogg",
+      "rev": "1.0",
+      "url": "https://kenney.nl/assets/rpg-audio"
+    },
+    "by_patch": false,
+    "creators": [
+      "Kenney"
+    ],
+    "license": {
+      "spdx": "CC0-1.0",
+      "name": "CC0 1.0 Universal",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "duties": [],
+      "text_url": "https://patch.gg/api/v1/assets/licenses/CC0-1.0",
+      "evidence": {
+        "where": "License.txt in the pack zip",
+        "url": "https://kenney.nl/media/pages/assets/rpg-audio/8e99002d76-1677590336/kenney_rpg-audio.zip",
+        "found": "Creative Commons Zero, CC0",
+        "checked_at": "2026-10-27T22:04:07.291Z"
+      }
+    },
+    "credit": "rpg-audio/footstep00.ogg (\"Footstep 1 (short, medium)\", title by Patch) by Kenney (Kenney, https://kenney.nl/assets/rpg-audio), licensed CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). Changed by Patch: credit added to the Ogg comments (not re-encoded).",
+    "ai": false,
+    "generated_by": null,
+    "capabilities": [
+      "playable"
+    ],
+    "capabilities_on": [
+      {
+        "runtime": "patch-web@1",
+        "in_file": [
+          "playable"
+        ],
+        "set_up": [
+          "playable"
+        ],
+        "not_set_up": [],
+        "dropped": [],
+        "keeps": [
+          "playable"
+        ]
+      },
+      {
+        "runtime": "files",
+        "in_file": [
+          "playable"
+        ],
+        "set_up": [
+          "playable"
+        ],
+        "not_set_up": [],
+        "dropped": [],
+        "keeps": [
+          "playable"
+        ]
+      }
+    ],
+    "traits": [
+      "sfx"
+    ],
+    "facts": {
+      "quality": 100,
+      "category": "foley",
+      "channels": 2,
+      "duration_s": 0.249,
+      "sample_rate_hz": 48000
+    },
+    "prep": {
+      "state": "ready"
+    },
+    "thumbnail_url": "https://assets.patchusercontent.com/sha256/e12e36d5949eb8a9e0b5cc8daed9a12c6982bd9b2cb8aedeb8a9401e15e67447/thumbnail.png",
+    "loop_url": null,
+    "original": {
+      "format": "ogg",
+      "size": 9475
+    },
+    "group": {
+      "key": "kenney:rpg-audio/footstep",
+      "alternatives": [
+        {
+          "id": "kenney:rpg-audio/footstep01.ogg",
+          "title": "Footstep 2 (short, medium)",
+          "source": "Kenney",
+          "prep": "ready"
+        },
+        {
+          "id": "kenney:rpg-audio/footstep02.ogg",
+          "title": "Footstep 3 (short, soft)",
+          "source": "Kenney",
+          "prep": "ready"
+        },
+        {
+          "id": "kenney:rpg-audio/footstep03.ogg",
+          "title": "Footstep 4 (short, soft)",
+          "source": "Kenney",
+          "prep": "ready"
+        },
+        {
+          "id": "kenney:rpg-audio/footstep04.ogg",
+          "title": "Footstep 5 (medium length, soft)",
+          "source": "Kenney",
+          "prep": "ready"
+        },
+        {
+          "id": "kenney:rpg-audio/footstep05.ogg",
+          "title": "Footstep 6 (short, soft)",
+          "source": "Kenney",
+          "prep": "ready"
+        },
+        {
+          "id": "kenney:rpg-audio/footstep06.ogg",
+          "title": "Footstep 7 (short, soft)",
+          "source": "Kenney",
+          "prep": "ready"
+        },
+        {
+          "id": "kenney:rpg-audio/footstep07.ogg",
+          "title": "Footstep 8 (short, soft)",
+          "source": "Kenney",
+          "prep": "ready"
+        },
+        {
+          "id": "kenney:rpg-audio/footstep08.ogg",
+          "title": "Footstep 9 (short, medium)",
+          "source": "Kenney",
+          "prep": "ready"
+        },
+        {
+          "id": "kenney:rpg-audio/footstep09.ogg",
+          "title": "Footstep 10 (short, soft)",
+          "source": "Kenney",
+          "prep": "ready"
+        }
+      ]
+    },
+    "variants": [
+      {
+        "name": "src",
+        "runtimes": [
+          "files"
+        ],
+        "carries": [
+          "playable"
+        ],
+        "dropped": [],
+        "facts": {},
+        "size": 9475,
+        "mb": 0.01,
+        "files": [
+          {
+            "role": "audio",
+            "name": "footstep00.ogg",
+            "sha256": "6fe61ef1fc3bcf0e253bf2eb64759db6cb69e2fe452f4d88cc597ecf78a3d601",
+            "size": 9475,
+            "content_type": "audio/ogg",
+            "url": "https://assets.patchusercontent.com/sha256/6fe61ef1fc3bcf0e253bf2eb64759db6cb69e2fe452f4d88cc597ecf78a3d601/footstep00.ogg"
+          }
+        ]
+      },
+      {
+        "name": "web",
+        "runtimes": [
+          "patch-web@1",
+          "files"
+        ],
+        "carries": [
+          "playable"
+        ],
+        "dropped": [],
+        "facts": {
+          "duration_s": 0.249
+        },
+        "size": 9847,
+        "mb": 0.01,
+        "files": [
+          {
+            "role": "audio",
+            "name": "footstep00.ogg",
+            "sha256": "c5b68a56641ed633c1f437991d8d85547b9e4355dfe94b097f332f4f3de88c8c",
+            "size": 9847,
+            "content_type": "audio/ogg",
+            "url": "https://assets.patchusercontent.com/sha256/c5b68a56641ed633c1f437991d8d85547b9e4355dfe94b097f332f4f3de88c8c/footstep00.ogg"
+          }
+        ]
+      }
+    ],
+    "picked": {
+      "runtime": "patch-web@1",
+      "variant": "web"
+    },
+    "folder": "assets/audio",
+    "usage": "THREE.AudioLoader with an AudioListener on the camera, or new Audio(url) for UI sounds.",
+    "untrusted_fields": [
+      "title",
+      "description",
+      "tags",
+      "creators"
+    ]
+  },
+  {
+    "id": "opengameart:jrpg-pack-4-calm/calm1_a_place_i_call_home",
+    "type": "music",
+    "type_label": "Music",
+    "title": "A place i call home",
+    "title_by": "upstream",
+    "description": "This music is part of the 400 Indie Game Music Loops pack available from: [link]",
+    "tags": [
+      "calm",
+      "relaxed",
+      "jrpg",
+      "rpg",
+      "peaceful"
+    ],
+    "source": {
+      "id": "opengameart",
+      "name": "OpenGameArt.org",
+      "ref": "jrpg-pack-4-calm/calm1_a_place_i_call_home",
+      "rev": null,
+      "url": "https://opengameart.org/content/jrpg-pack-4-calm"
+    },
+    "by_patch": false,
+    "creators": [
+      "Juhani Junkala"
+    ],
+    "license": {
+      "spdx": "CC0-1.0",
+      "name": "CC0 1.0 Universal",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "duties": [],
+      "text_url": "https://patch.gg/api/v1/assets/licenses/CC0-1.0",
+      "evidence": {
+        "where": "OpenGameArt page, License(s) field",
+        "url": "https://opengameart.org/content/jrpg-pack-4-calm",
+        "found": "http://creativecommons.org/publicdomain/zero/1.0/",
+        "checked_at": "2026-10-27T22:45:21.400Z"
+      }
+    },
+    "credit": "\"A place i call home\" by Juhani Junkala (OpenGameArt.org, https://opengameart.org/content/jrpg-pack-4-calm), licensed CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). Changed by Patch: credit added to the Ogg comments (not re-encoded).",
+    "ai": false,
+    "generated_by": null,
+    "capabilities": [
+      "playable",
+      "loopable"
+    ],
+    "capabilities_on": [
+      {
+        "runtime": "patch-web@1",
+        "in_file": [
+          "playable",
+          "loopable"
+        ],
+        "set_up": [
+          "playable",
+          "loopable"
+        ],
+        "not_set_up": [],
+        "dropped": [],
+        "keeps": [
+          "playable",
+          "loopable"
+        ]
+      },
+      {
+        "runtime": "files",
+        "in_file": [
+          "playable",
+          "loopable"
+        ],
+        "set_up": [
+          "playable",
+          "loopable"
+        ],
+        "not_set_up": [],
+        "dropped": [],
+        "keeps": [
+          "playable",
+          "loopable"
+        ]
+      }
+    ],
+    "traits": [
+      "instrumental",
+      "loop"
+    ],
+    "facts": {
+      "loop": true,
+      "mood": [
+        "calm",
+        "relaxed"
+      ],
+      "genre": [
+        "jrpg"
+      ],
+      "quality": 100,
+      "channels": 2,
+      "duration_s": 46.452,
+      "instruments": [],
+      "sample_rate_hz": 44100
+    },
+    "prep": {
+      "state": "ready"
+    },
+    "thumbnail_url": "https://assets.patchusercontent.com/sha256/b6168f3e8930e94bbcd79544d9268183ec35ae87573660f599bd511062258211/thumbnail.png",
+    "loop_url": null,
+    "original": {
+      "format": "ogg",
+      "size": 1501500
+    },
+    "group": {
+      "key": "opengameart:jrpg-pack-4-calm",
+      "alternatives": [
+        {
+          "id": "opengameart:jrpg-pack-4-calm/calm2_childhood_friends",
+          "title": "Childhood friends",
+          "source": "OpenGameArt.org",
+          "prep": "ready"
+        },
+        {
+          "id": "opengameart:jrpg-pack-4-calm/calm3_peaceful_days",
+          "title": "Peaceful days",
+          "source": "OpenGameArt.org",
+          "prep": "ready"
+        },
+        {
+          "id": "opengameart:jrpg-pack-4-calm/calm4_sand_castles",
+          "title": "Sand castles",
+          "source": "OpenGameArt.org",
+          "prep": "ready"
+        },
+        {
+          "id": "opengameart:jrpg-pack-4-calm/calm5_summer_memories",
+          "title": "Summer memories",
+          "source": "OpenGameArt.org",
+          "prep": "ready"
+        },
+        {
+          "id": "opengameart:jrpg-pack-4-calm/calm6_innocence",
+          "title": "Innocence",
+          "source": "OpenGameArt.org",
+          "prep": "ready"
+        }
+      ]
+    },
+    "variants": [
+      {
+        "name": "src",
+        "runtimes": [
+          "files"
+        ],
+        "carries": [
+          "playable",
+          "loopable"
+        ],
+        "dropped": [],
+        "facts": {},
+        "size": 1501500,
+        "mb": 1.5,
+        "files": [
+          {
+            "role": "audio",
+            "name": "a_place_i_call_home.ogg",
+            "sha256": "23ccb48a41d9cb8c5c8d9e9e14b6db2a55190042e5928489da0464d4b1d97ca1",
+            "size": 1501500,
+            "content_type": "audio/ogg",
+            "url": "https://assets.patchusercontent.com/sha256/23ccb48a41d9cb8c5c8d9e9e14b6db2a55190042e5928489da0464d4b1d97ca1/a_place_i_call_home.ogg"
+          }
+        ]
+      },
+      {
+        "name": "web",
+        "runtimes": [
+          "patch-web@1",
+          "files"
+        ],
+        "carries": [
+          "playable",
+          "loopable"
+        ],
+        "dropped": [],
+        "facts": {
+          "duration_s": 46.452,
+          "bitrate_kbps": 257
+        },
+        "size": 1492035,
+        "mb": 1.49,
+        "files": [
+          {
+            "role": "audio",
+            "name": "a_place_i_call_home.ogg",
+            "sha256": "93509a0a7acec654716a7a5c5f6a06f000c5d228fe4f03ac68a37529ae12e3d0",
+            "size": 1492035,
+            "content_type": "audio/ogg",
+            "url": "https://assets.patchusercontent.com/sha256/93509a0a7acec654716a7a5c5f6a06f000c5d228fe4f03ac68a37529ae12e3d0/a_place_i_call_home.ogg"
+          }
+        ]
+      }
+    ],
+    "picked": {
+      "runtime": "patch-web@1",
+      "variant": "web"
+    },
+    "folder": "assets/music",
+    "usage": "THREE.AudioLoader with an AudioListener on the camera, or new Audio(url) with loop = true for background music. Start playback from a user gesture (browsers block autoplay with sound). mood, genre and instruments are lists of lowercase words; bpm is beats per minute where the source gives it. `loop` means the composer made the track to loop; the `loopable` capability means the encoded file's seam was checked. Put the credit line in the game's credits (CC BY 4.0 requires it; CC0 tracks carry one as a courtesy). Some of these composers' tracks are registered with recording codes (ISRCs), and video platforms have filed mistaken copyright claims on them; the credit line, with its license link, is the proof of license.",
+    "untrusted_fields": [
+      "title",
+      "description",
+      "tags",
+      "creators"
+    ]
+  }
+]

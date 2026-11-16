@@ -1,0 +1,9 @@
+{
+  "origin": "imported",
+  "schema": "game_dev.asset_provenance.v1",
+  "source": {
+    "bytes": 10305788,
+    "fileName": "knight-tangents.glb",
+    "sha256": "6578e04a8a4a0fae7e44e54d3e9230f0e92a33e67923588850bbc2dd631c3008"
+  }
+}

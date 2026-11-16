@@ -1,0 +1,10 @@
+{
+  "name": "MochiGrove.Gameplay.Tests.PlayMode",
+  "rootNamespace": "MochiGrove.Gameplay.Tests.PlayMode",
+  "references": ["MochiGrove.Gameplay.Runtime", "Unity.InputSystem", "UnityEngine.TestRunner", "UnityEditor.TestRunner"],
+  "includePlatforms": [],
+  "overrideReferences": true,
+  "precompiledReferences": ["nunit.framework.dll"],
+  "autoReferenced": false,
+  "defineConstraints": ["UNITY_INCLUDE_TESTS"]
+}

@@ -1,0 +1,43 @@
+{
+  "assetId": "mochigrove_training_knight",
+  "displayName": "mochigrove-training-knight",
+  "files": [
+    {
+      "bytes": 10305788,
+      "kind": "model",
+      "path": "model.glb",
+      "sha256": "6578e04a8a4a0fae7e44e54d3e9230f0e92a33e67923588850bbc2dd631c3008"
+    },
+    {
+      "bytes": 1754,
+      "kind": "metadata",
+      "path": "metadata.json",
+      "sha256": "db0f01c9de1cfc87b784e59c472d25dadae132d287415b4b636b72dd15e558a5"
+    },
+    {
+      "bytes": 233,
+      "kind": "provenance",
+      "path": "provenance.json",
+      "sha256": "9c749a8fd9eef9d200830c3bbe2cdb4b8afaaf75d27f3d6c686fccb3fa7a37d5"
+    },
+    {
+      "bytes": 3579,
+      "kind": "validation",
+      "path": "validation.json",
+      "sha256": "63ad4c9d67c2ccca59bac434c3306d9131e00de84b80729749ce97b5b27c7a21"
+    }
+  ],
+  "license": "CC0-1.0",
+  "model": "model.glb",
+  "packageId": "pkg_0f1e963fa1f60091d919b708",
+  "provenance": {
+    "origin": "imported"
+  },
+  "schema": "game_dev.asset_package.v1",
+  "validation": {
+    "errorCount": 0,
+    "passed": true,
+    "warningCount": 0
+  },
+  "version": "1.0.0"
+}

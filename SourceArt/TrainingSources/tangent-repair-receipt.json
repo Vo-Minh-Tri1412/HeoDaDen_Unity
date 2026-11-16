@@ -1,0 +1,19 @@
+{
+  "sourceSha256": "1d64c95b4a1d096d70949f98dfbb197f8b4eee91e2c5f2b921684507887d0e7c",
+  "outputSha256": "6578e04a8a4a0fae7e44e54d3e9230f0e92a33e67923588850bbc2dd631c3008",
+  "tool": "@gltf-transform/cli@4.5.1 tangents (MikkTSpace)",
+  "animationChannelsCompared": 594,
+  "allAnimationInputsOutputsIdentical": true,
+  "jointNamesAndOrderIdentical": true,
+  "clips": [
+    "Idle",
+    "Walk",
+    "Walk_Root",
+    "Run",
+    "Run_Root",
+    "Attack",
+    "Hit",
+    "Jump",
+    "Kick"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "name": "MochiGrove.Training.Editor",
+  "rootNamespace": "MochiGrove.Training.Editor",
+  "references": [
+    "MochiGrove.Gameplay.Runtime",
+    "MochiGrove.World.Runtime",
+    "Unity.Addressables",
+    "Unity.ResourceManager",
+    "Unity.Addressables.Editor",
+    "Unity.RenderPipelines.Universal.Runtime",
+    "MochiGrove.Training.Runtime",
+    "Unity.InputSystem",
+    "Unity.ugui",
+    "Unity.Cinemachine",
+    "MochiGrove.World.Editor"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "autoReferenced": true
+}

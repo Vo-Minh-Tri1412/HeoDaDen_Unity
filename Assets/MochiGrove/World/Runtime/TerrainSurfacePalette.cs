@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 namespace MochiGrove.World.Runtime
 {
@@ -23,7 +24,7 @@ namespace MochiGrove.World.Runtime
         public void Validate()
         {
             if (terrainMaterial == null || terrainMaterial.shader == null || !terrainMaterial.shader.isSupported ||
-                !string.Equals(terrainMaterial.GetTag("TerrainCompatible", false, "False"), "True", StringComparison.OrdinalIgnoreCase))
+                !DeclaresTerrainContract(terrainMaterial.shader))
                 throw new InvalidOperationException("A Terrain-compatible material is required.");
             var ids = new HashSet<string>(StringComparer.Ordinal);
             foreach (var surface in surfaces)
@@ -38,6 +39,17 @@ namespace MochiGrove.World.Runtime
             }
             if (surfaces.Count == 0)
                 throw new InvalidOperationException("Surface palette is empty.");
+        }
+
+        private static bool DeclaresTerrainContract(Shader shader)
+        {
+            // Material.GetTag selects an active SubShader and can return the fallback before
+            // an Editor render loop initializes Shader.globalRenderPipeline. Read authored metadata.
+            var tag = new ShaderTagId("TerrainCompatible");
+            for (int index = 0; index < shader.subshaderCount; ++index)
+                if (string.Equals(shader.FindSubshaderTagValue(index, tag).name, "True", StringComparison.OrdinalIgnoreCase))
+                    return true;
+            return false;
         }
 
         public TerrainSurfaceDefinition GetSurface(string id)

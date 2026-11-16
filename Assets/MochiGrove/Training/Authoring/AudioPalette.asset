@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a05203f72f0bf8a429b666fb792779aa, type: 3}
+  m_Name: AudioPalette
+  m_EditorClassIdentifier: MochiGrove.Training.Runtime::MochiGrove.Training.Runtime.TrainingAudioProfile
+  approvedForRuntime: 0
+  footstep: {fileID: 8300000, guid: c044bf8cb68400245a79a1f5690f6637, type: 3}
+  woodImpact: {fileID: 8300000, guid: b6f1c37b9f60f1c45b7fe3b13ba269c6, type: 3}
+  music: {fileID: 8300000, guid: d4b85663e46ee31478ffdb2036671a2e, type: 3}
+  sfxGroup: {fileID: 6909678579744334498, guid: d5aa36500235cec41a32583fb5bcbcc4, type: 2}
+  musicGroup: {fileID: -3946113082326823538, guid: d5aa36500235cec41a32583fb5bcbcc4, type: 2}
+  sfxVolume: 0.55
+  musicVolume: 0.2
+  walkingStepSeconds: 0.45

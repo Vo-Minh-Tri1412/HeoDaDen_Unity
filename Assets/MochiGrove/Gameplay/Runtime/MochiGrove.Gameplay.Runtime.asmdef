@@ -1,0 +1,9 @@
+{
+  "name": "MochiGrove.Gameplay.Runtime",
+  "rootNamespace": "MochiGrove.Gameplay.Runtime",
+  "references": [
+    "Unity.InputSystem",
+    "Unity.Cinemachine"
+  ],
+  "autoReferenced": true
+}

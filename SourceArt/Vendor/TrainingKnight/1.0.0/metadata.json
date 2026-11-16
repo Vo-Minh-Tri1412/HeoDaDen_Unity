@@ -1,0 +1,75 @@
+{
+  "assetId": "mochigrove_training_knight",
+  "displayName": "mochigrove-training-knight",
+  "inspection": {
+    "animationCount": 9,
+    "boundingBox": {
+      "max": [
+        0.6626331806182861,
+        1.850000023841858,
+        0.19158916175365448
+      ],
+      "min": [
+        -0.6626331806182861,
+        0,
+        -0.19158916175365448
+      ],
+      "sizeMeters": [
+        1.3252663612365723,
+        1.850000023841858,
+        0.38317832350730896
+      ]
+    },
+    "boundingBoxEmpty": false,
+    "fileBytes": 10305788,
+    "filePath": "model.glb",
+    "generator": "glTF-Transform v4.5.1",
+    "hasNormals": true,
+    "hasSkin": true,
+    "hasTangents": true,
+    "hasUVs": true,
+    "materialCount": 1,
+    "meshCount": 1,
+    "pbr": {
+      "hasBaseColorTexture": true,
+      "hasEmissiveTexture": false,
+      "hasMetallicRoughnessTexture": true,
+      "hasNormalTexture": true,
+      "hasOcclusionTexture": false
+    },
+    "primitiveCount": 1,
+    "sceneGraphFallback": false,
+    "textureCount": 3,
+    "textureResolutions": [
+      {
+        "bytes": 970404,
+        "height": 4096,
+        "mimeType": "image/jpeg",
+        "name": "knight_normalgl",
+        "width": 4096
+      },
+      {
+        "bytes": 3638880,
+        "height": 4096,
+        "mimeType": "image/jpeg",
+        "name": "knight_color",
+        "width": 4096
+      },
+      {
+        "bytes": 2453284,
+        "height": 4096,
+        "mimeType": "image/jpeg",
+        "name": "knight_orm",
+        "width": 4096
+      }
+    ],
+    "triangleCount": 59281,
+    "undrawnMeshCount": 0,
+    "undrawnPrimitiveCount": 0,
+    "undrawnTriangleCount": 0,
+    "vertexCount": 37151,
+    "warnings": []
+  },
+  "license": "CC0-1.0",
+  "schema": "game_dev.asset_metadata.v1"
+}
