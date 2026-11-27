@@ -1,0 +1,22 @@
+{
+  "author": "SimplePolygon",
+  "terms": "Commercial game use with credit. Source redistribution and resale prohibited.",
+  "archive": {
+    "source": "https://simplepolygon.itch.io/layered-cliffs",
+    "uploadId": 20067625,
+    "sha256": "a213ced5d5eaad4366779ee1d3df758c7e4a3f2bebbd5ba91eaa23df5d4e2581",
+    "bytes": 100796
+  },
+  "files": {
+    "Assets/ThirdParty/SimplePolygon/LayeredCliffs/SimplePolygon_LayeredCliffs.fbx": {
+      "archiveMember": "LayeredCliffs.fbx",
+      "sha256": "a213ced5d5eaad4366779ee1d3df758c7e4a3f2bebbd5ba91eaa23df5d4e2581",
+      "bytes": 100796
+    },
+    "Assets/ThirdParty/SimplePolygon/LayeredCliffs/SimplePolygon_MultiColorPalette.png": {
+      "archiveMember": "LayeredCliffsPalette.png",
+      "sha256": "d05ddd482a29f9186c76dd882a94f962cfa89c4c0fae2e4f1c465b8b8552cfdd",
+      "bytes": 293507
+    }
+  }
+}

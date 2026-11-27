@@ -1,0 +1,42 @@
+{
+  "author": "BloxBits",
+  "terms": "Free for personal and commercial games; source redistribution/resale prohibited per supplied README",
+  "archive": {
+    "source": "https://bloxbits.itch.io/stylized-nature-pack",
+    "uploadId": 20799091,
+    "sha256": "f4ea3af0bcc98d659b0f5520581886787531bb8636aa6356fc55750f3cdcb429",
+    "bytes": 9182261
+  },
+  "files": {
+    "Assets/ThirdParty/BloxBits/ForestFree/LICENSE-README.txt": {
+      "archiveMember": "README.txt",
+      "sha256": "a0d8124b366fad74b564f3e692aae97ba9390b570adfc28aad3925fdd978ade8",
+      "bytes": 4768
+    },
+    "Assets/ThirdParty/BloxBits/ForestFree/Log_A.fbx": {
+      "archiveMember": "Stylized_Nature_Pack_Free/Individual/Log_A.fbx",
+      "sha256": "0924be465d5e35f22e3c9dcb9df3244c4de532e73910e16a1fcd3033b4486b57",
+      "bytes": 788508
+    },
+    "Assets/ThirdParty/BloxBits/ForestFree/Stump_A.fbx": {
+      "archiveMember": "Stylized_Nature_Pack_Free/Individual/Stump_A.fbx",
+      "sha256": "bc47bde92f3f05ab624f21c524bf9dd2653b30ef3fc5e841ee17ac600778bdf1",
+      "bytes": 786012
+    },
+    "Assets/ThirdParty/BloxBits/ForestFree/Wood_Atlas.png": {
+      "archiveMember": "Stylized_Nature_Pack_Free/Textures/Wood_Atlas.png",
+      "sha256": "c2b23106f0f8d4adfac9d1abbdaa261639c743470df2c5fa1e2a3f298afab63e",
+      "bytes": 765172
+    },
+    "Assets/ThirdParty/BloxBits/ForestFree/Nature_Palette.png": {
+      "archiveMember": "Stylized_Nature_Pack_Free/Textures/Nature_Palette.png",
+      "sha256": "266f3ecfa2277f822605e9afe6c3b1486250c71e741868359c895fd6c5976810",
+      "bytes": 5067
+    },
+    "Assets/ThirdParty/BloxBits/ForestFree/Rough.png": {
+      "archiveMember": "Stylized_Nature_Pack_Free/Textures/Rough.png",
+      "sha256": "ddd2ed0cf2bf5beea2405c6862afbf79e6d842dc3becccfc92f83751982eb7f5",
+      "bytes": 4787
+    }
+  }
+}

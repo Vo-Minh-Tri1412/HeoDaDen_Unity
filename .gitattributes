@@ -173,3 +173,8 @@ LightingData.asset     binary
 # Preserve native binary TerrainData and byte-exact source provenance.
 Assets/MochiGrove/World/Generated/**/Terrain/*.asset binary
 SourceArt/** -text
+
+# Preserve byte-exact native TerrainData in the local The Blue landscape variant.
+Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Terrain/Cell_??_06.asset binary
+Assets/ThirdParty/Quaternius/StylizedNatureMegaKitStandard/LICENSE.txt -text
+Assets/ThirdParty/BloxBits/ForestFree/LICENSE-README.txt -text
