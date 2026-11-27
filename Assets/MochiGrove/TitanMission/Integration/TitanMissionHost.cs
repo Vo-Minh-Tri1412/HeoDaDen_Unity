@@ -34,6 +34,7 @@ namespace MochiGrove.TitanMission.Integration
         [SerializeField] private GameObject bridge, egg;
         [SerializeField] private TitanV004Field field;
         [SerializeField] private TitanSandbox sandbox;
+        [SerializeField] private ForestPilotContent forestPilot;
         private MissionStore store;
         private GameplayActor actor;
         private FoundationProgress inventory;
@@ -68,6 +69,7 @@ namespace MochiGrove.TitanMission.Integration
         internal WitnessFact Pending => Session.PendingGuard;
         internal TitanV004Field Field => field;
         internal TitanSandbox Sandbox => sandbox;
+        internal ForestPilotContent ForestPilot => forestPilot;
         internal LayerMask SandboxBlockers => blockers;
         [SerializeField] private ReactionTarget sandboxEggTarget;
         private double nextObservation;
@@ -102,6 +104,17 @@ namespace MochiGrove.TitanMission.Integration
                 Session.Data.player = support.point + Vector3.up * .11f;
                 Session.Data.titan = titanSupport.point;
             }
+            if (forestPilot)
+            {
+                double deadline = Time.realtimeSinceStartupAsDouble + 45;
+                while (!forestPilot.Bound && forestPilot.Error == null && Time.realtimeSinceStartupAsDouble < deadline)
+                    yield return null;
+                if (!forestPilot.Bound)
+                {
+                    Say(forestPilot.Error ?? "Không tải được hai ô của pilot rừng.");
+                    yield break;
+                }
+            }
             SpawnActor();
         }
 
@@ -109,8 +122,11 @@ namespace MochiGrove.TitanMission.Integration
         {
             try
             {
-                string slot = sandbox ? "TitanMission-Sandbox-v1" : field ? field.Slot : "TitanMission-v1";
-                store = new MissionStore(VerifyPath() ?? Path.Combine(Application.persistentDataPath, "MochiGrove", slot));
+                string slot = forestPilot ? ForestPilotContent.Slot : sandbox ? "TitanMission-Sandbox-v1" : field ? field.Slot : "TitanMission-v1";
+                string directory = (forestPilot ? ForestPilotContent.ProofPath() : VerifyPath()) ??
+                    Path.Combine(Application.persistentDataPath, "MochiGrove", slot);
+                store = new MissionStore(directory);
+                if (forestPilot) forestPilot.Begin(directory);
                 Session = store.Load(tuning, titan.transform.position, hubSpawn.position, ValidatePayload);
                 if (field)
                 {
@@ -349,7 +365,7 @@ namespace MochiGrove.TitanMission.Integration
             vitals.Tick(dt, warm, cold, resting, inventory.Stats);
             actor.Step();
             StepExpedition(dt);
-            titan.Step(Session, actor.transform.position, dt, field);
+            titan.Step(Session, actor.transform.position, dt, field, forestPilot);
             foreach (var witness in witnesses)
             {
                 var heard = witness.Step(Session, titanTarget);
@@ -638,6 +654,7 @@ namespace MochiGrove.TitanMission.Integration
                 }
                 Session.Data.playerData = JsonUtility.ToJson(stats);
                 store.Save(Session);
+                if (forestPilot) forestPilot.Save();
                 if (feedback) Say("Đã lưu tiến trình The Blue.");
                 return true;
             }

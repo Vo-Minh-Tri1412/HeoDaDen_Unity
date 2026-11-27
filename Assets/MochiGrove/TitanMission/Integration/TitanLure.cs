@@ -15,12 +15,18 @@ namespace MochiGrove.TitanMission.Integration
         private static readonly int Death = Animator.StringToHash("Death");
         private int previousAnimation;
         private double nextTracks;
+        private ForestPilotContent forest;
+        private Vector3 detourGoal;
+        private Vector3 detourPoint;
+        private bool hasDetour;
+        private double nextDetour;
         public bool Blocked { get; private set; }
         internal string Activity { get; private set; }
 
-        internal void Step(MissionSession session, Vector3 player, float delta, TitanV004Field field)
+        internal void Step(MissionSession session, Vector3 player, float delta, TitanV004Field field, ForestPilotContent pilot = null)
         {
             var state = session.Data;
+            forest = pilot;
             var previous = state.titan;
             Blocked = false;
             if (session.Tuning.sandbox && state.titanHp <= 0) Activity = "Đã gục";
@@ -154,6 +160,33 @@ namespace MochiGrove.TitanMission.Integration
         private bool AdvanceSeeking(MissionSession session, Vector3 target, float delta, TitanV004Field field)
         {
             Vector3 from = session.Data.titan;
+            if (forest && forest.Active)
+            {
+                if (hasDetour)
+                {
+                    if (Flat(target - detourGoal).sqrMagnitude > 16 || Flat(detourPoint - from).sqrMagnitude < 1)
+                        hasDetour = false;
+                    else if (TryMove(session, detourPoint, delta, field)) return true;
+                    else hasDetour = false;
+                }
+                if (TryMove(session, target, delta, field)) return true;
+                if (session.Data.clock < nextDetour) return false;
+                nextDetour = session.Data.clock + .3;
+                Vector3 ahead = Flat(target - from).normalized;
+                for (int i = 0; i < 8; ++i)
+                {
+                    float angle = (35 + (i / 2) * 24) * (i % 2 == 0 ? 1 : -1);
+                    Vector3 tangent = Quaternion.Euler(0, angle, 0) * ahead;
+                    var point = from + tangent * (i < 4 ? 5 : 8);
+                    if (!field.CanTraverse(from, point) || Physics.SphereCast(from + Vector3.up * 2.5f, 1.5f,
+                        tangent, out _, Vector3.Distance(from, point), blockers, QueryTriggerInteraction.Ignore)) continue;
+                    detourPoint = point;
+                    detourGoal = target;
+                    hasDetour = true;
+                    return TryMove(session, point, delta, field);
+                }
+                return false;
+            }
             if (TryMove(session, target, delta, field)) return true;
             Vector3 forward = Flat(target - from).normalized;
             return TryMove(session, from + Quaternion.Euler(0, 50, 0) * forward, delta, field) ||
@@ -169,9 +202,16 @@ namespace MochiGrove.TitanMission.Integration
             Vector3 destination = state.titan + motion;
             bool riverBlocked = field ? !field.TryTitanStep(state.titan, destination, out destination) :
                 !state.riverFrozen && destination.z >= riverPass.position.z && state.titan.z < riverPass.position.z + .5f;
-            if (riverBlocked || Physics.SphereCast(state.titan + Vector3.up * 2.5f, 1.5f,
-                    motion.normalized, out _, motion.magnitude + .12f, blockers, QueryTriggerInteraction.Ignore))
-                return false;
+            if (riverBlocked) return false;
+            var source = state.titan + Vector3.up * 2.5f;
+            if (Physics.SphereCast(source, 1.5f, motion.normalized, out var hit, motion.magnitude + .12f,
+                    blockers, QueryTriggerInteraction.Ignore))
+            {
+                if (!forest || !forest.Active ||
+                    !hit.collider.TryGetComponent<ForestPilotTree>(out var tree) || !tree.TryFall(motion, field) ||
+                    Physics.SphereCast(source, 1.5f, motion.normalized, out _, motion.magnitude + .12f,
+                        blockers, QueryTriggerInteraction.Ignore)) return false;
+            }
             transform.rotation = Quaternion.LookRotation(direction);
             session.SetTitan(destination, !field && destination.z >= wallBoundary.position.z);
             if (!session.Tuning.sandbox) session.Expedition?.TitanMoved(delta, state.clock);
