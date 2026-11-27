@@ -11,9 +11,10 @@ namespace MochiGrove.Gameplay.Runtime.Movement
         private IMovementGate gate;
         private Vector3 horizontal;
         private float vertical;
+        private float speedMultiplier = 1;
         public bool Grounded => controller != null && controller.isGrounded;
         public float HorizontalSpeed { get; private set; }
-        public float RunBlend => settings.Run > 0 ? Mathf.Clamp01(HorizontalSpeed / settings.Run) : 0;
+        public float RunBlend => settings.Run > 0 ? Mathf.Clamp01(HorizontalSpeed / (settings.Run * speedMultiplier)) : 0;
         public CharacterController Controller => controller;
 
         public void Initialize(MovementSettings profile, IMovementGate movementGate)
@@ -24,6 +25,12 @@ namespace MochiGrove.Gameplay.Runtime.Movement
 
         public void ResetVelocity() { horizontal = Vector3.zero; vertical = 0; HorizontalSpeed = 0; }
 
+        public void SetSpeedMultiplier(float multiplier)
+        {
+            if (!float.IsFinite(multiplier) || multiplier <= 0) throw new ArgumentOutOfRangeException(nameof(multiplier));
+            speedMultiplier = multiplier;
+        }
+
         public void Step(MotorCommand command)
         {
             if (gate == null || !controller.enabled) return;
@@ -31,7 +38,7 @@ namespace MochiGrove.Gameplay.Runtime.Movement
             float dt = (float)SimulationClock.StepSeconds;
             Vector3 wish = command.Direction; wish.y = 0; wish = Vector3.ClampMagnitude(wish, 1);
             horizontal = command.LockHorizontal ? Vector3.zero : Vector3.MoveTowards(horizontal,
-                wish * (command.Sprint ? settings.Run : settings.Walk), settings.Acceleration * dt);
+                wish * ((command.Sprint ? settings.Run : settings.Walk) * speedMultiplier), settings.Acceleration * dt);
             Vector3 facing = command.Facing; facing.y = 0;
             if (!command.LockHorizontal && facing.sqrMagnitude > 0.0001f)
                 transform.rotation = Quaternion.RotateTowards(transform.rotation, Quaternion.LookRotation(facing), settings.TurnSpeed * dt);

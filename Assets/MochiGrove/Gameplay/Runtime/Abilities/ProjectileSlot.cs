@@ -15,6 +15,7 @@ namespace MochiGrove.Gameplay.Runtime.Abilities
         internal ProjectileRequest Request;
         internal TrajectorySweep Sweep;
         internal int Ticks;
+        internal IProjectileObserver Observer;
         internal readonly HitResolver Resolver = new HitResolver();
     }
 }

@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c9f1721b48d062c4891f817e8bdd905f, type: 3}
+  m_Name: TestGround
+  m_EditorClassIdentifier: MochiGrove.Environment.Runtime::MochiGrove.Environment.Runtime.EnvironmentalMaterialDefinition
+  materialId: TestGround
+  revision: 1
+  volumetricHeatCapacity: 100000
+  conductivity: 0.5
+  phaseTransition: 0
+  transitionCelsius: 0
+  latentEnergyPerCubicMetre: 10000
+  liquidHeatCapacity: 4000
+  provenance: Agent-authored calibration fixture. SI units; not canonical material/worldbuilding data.

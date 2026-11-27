@@ -28,7 +28,7 @@ namespace MochiGrove.World.Tests.PlayMode
                 foreach (var color in pixels.GetPixels32())
                     if (color.r > 200 && color.b > 200 && color.g < 60) ++magenta;
                 Assert.That(magenta, Is.LessThan(128 * 128 / 20), "Rendered frame contains too much error-shader magenta.");
-                string evidence = Environment.GetEnvironmentVariable("MOCHI_EVIDENCE_DIR");
+                string evidence = System.Environment.GetEnvironmentVariable("MOCHI_EVIDENCE_DIR");
                 if (!string.IsNullOrEmpty(evidence))
                     File.WriteAllBytes(Path.Combine(evidence, "World-" + TestContext.CurrentContext.Test.Name + ".png"), pixels.EncodeToPNG());
             }

@@ -10,6 +10,7 @@ namespace MochiGrove.World.Runtime
         public WorldCellLoadState State { get; set; }
         public WorldCell Cell { get; set; }
         public bool ReleaseRequested { get; set; }
+        public int ReadyGeneration { get; set; }
 
         public WorldCellLease(WorldCellEntry entry)
         {

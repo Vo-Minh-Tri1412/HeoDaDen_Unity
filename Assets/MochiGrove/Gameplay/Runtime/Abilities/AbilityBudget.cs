@@ -8,13 +8,36 @@ namespace MochiGrove.Gameplay.Runtime.Abilities
     public sealed class AbilityBudget
     {
         private readonly Dictionary<string, long> readyAt = new Dictionary<string, long>(StringComparer.Ordinal);
-        private readonly float maximum;
+        private float maximum;
         private readonly float regenerationPerTick;
         private readonly int delayTicks;
         private long lastStep;
         private long lastSpend;
         public float Mana { get; private set; }
         public float MaximumMana => maximum;
+
+        public void SetMaximum(float value)
+        {
+            if (!float.IsFinite(value) || value <= 0) throw new ArgumentOutOfRangeException(nameof(value));
+            maximum = value;
+            Mana = Math.Min(Mana, maximum);
+        }
+
+        public void RestoreMana(float value)
+        {
+            if (!float.IsFinite(value) || value < 0) throw new ArgumentOutOfRangeException(nameof(value));
+            Mana = Math.Min(value, maximum);
+        }
+
+        public long RemainingCooldown(string id, long tick) =>
+            id != null && readyAt.TryGetValue(id, out long ready) ? Math.Max(0, ready - tick) : 0;
+
+        public void RestoreCooldown(string id, long remaining, long tick)
+        {
+            if (string.IsNullOrWhiteSpace(id) || remaining < 0 || tick < 0 || tick > long.MaxValue - remaining)
+                throw new ArgumentException("Invalid restored ability cooldown.");
+            if (remaining > 0) readyAt[id] = tick + remaining;
+        }
 
         public AbilityBudget(float maximumMana, float regenerationPerSecond, int regenerationDelayTicks)
         {

@@ -13,6 +13,8 @@ namespace MochiGrove.Gameplay.Runtime.Actor
         private readonly MeleeDefinition definition;
         private readonly ActorPhysicsQuery query;
         private readonly HitResolver hits = new HitResolver();
+        private float executionBonus;
+        public float DamageBonus { get; set; }
         public MeleeExecution Execution { get; }
         public event Action<HitRequest, DamageResult> Accepted;
         public MeleeCombat(int actorId, string abilityId, Transform ownerRoot, Transform hitOrigin,
@@ -25,6 +27,7 @@ namespace MochiGrove.Gameplay.Runtime.Actor
         public bool TryBegin()
         {
             if (!Execution.TryBegin(definition.Snapshot())) return false;
+            executionBonus = DamageBonus;
             hits.Begin(actor, Execution.ExecutionId); return true;
         }
         public void Step()
@@ -46,7 +49,7 @@ namespace MochiGrove.Gameplay.Runtime.Actor
                     var other = obstacle.collider.GetComponent<Hurtbox>();
                     if (other == null || !ReferenceEquals(other.Receiver, hurtbox.Receiver)) continue;
                 }
-                hits.TryApply(hurtbox.Receiver, new HitRequest(actor, Execution.ExecutionId, id, settings.Damage, point, owner.forward));
+                hits.TryApply(hurtbox.Receiver, new HitRequest(actor, Execution.ExecutionId, id, settings.Damage + executionBonus, point, owner.forward));
             }
         }
         private void Forward(HitRequest request, DamageResult result) => Accepted?.Invoke(request, result);

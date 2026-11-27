@@ -57,6 +57,13 @@ namespace MochiGrove.Gameplay.Runtime.View
             pitch = Mathf.Clamp(pitch - delta.y * mouseDegreesPerUnit, minimumPitch, maximumPitch);
         }
 
+        public void AlignHeading(Vector3 direction)
+        {
+            if (frozen || !float.IsFinite(direction.x) || !float.IsFinite(direction.z) ||
+                direction.x * direction.x + direction.z * direction.z < .000001f) return;
+            yaw = Mathf.Atan2(direction.x, direction.z) * Mathf.Rad2Deg;
+        }
+
         public void SetAiming(bool aiming)
         {
             if (frozen) return;

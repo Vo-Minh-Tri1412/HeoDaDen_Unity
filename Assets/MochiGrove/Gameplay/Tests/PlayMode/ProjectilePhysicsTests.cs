@@ -32,6 +32,75 @@ namespace MochiGrove.Gameplay.Tests.PlayMode
         }
 
         [Test]
+        public void TraversalReportsEachPassedSegmentAndClipsTheFinalWallSegment()
+        {
+            Wall(new Vector3(0, 0, 8)); UnityEngine.Physics.SyncTransforms();
+            var observer = new RecordingProjectileObserver(); observer.Activate();
+            var sweep = new TrajectorySweep(new ActorPhysicsQuery(owner, ~0), Path(), 0.12f, 0.02f);
+            Assert.That(sweep.Advance(30, observer, out _), Is.True);
+            Assert.That(observer.Starts.Count, Is.GreaterThan(20));
+            Assert.That(observer.Distance, Is.EqualTo(Vector3.Distance(Site, sweep.Position)).Within(0.001));
+            foreach (var point in observer.Ends) Assert.That(point.z, Is.LessThan(Site.z + 8));
+            int count = observer.Ends.Count; sweep.Advance(30, observer, out _); Assert.That(observer.Ends.Count, Is.EqualTo(count));
+        }
+        [Test]
+        public void ObserverCancellationDuringTraversalCannotContinueEmittingOldSegments()
+        {
+            var observer = new RecordingProjectileObserver(); observer.Activate(); observer.OnTraversal = () => observer.Dispose();
+            var sweep = new TrajectorySweep(new ActorPhysicsQuery(owner, ~0), Path(), 0.12f, 0.02f);
+            Assert.That(sweep.Advance(20, observer, out _), Is.False);
+            Assert.That(observer.Ends.Count, Is.EqualTo(1)); Assert.That(sweep.Completed, Is.True);
+        }
+        [Test]
+        public void DisposalDuringObserverPreparationDoesNotReturnAReservationOrLeakObserver()
+        {
+            var live = Child("Live"); var staging = Child("Staging"); staging.gameObject.SetActive(false);
+            var template = Child("Template").gameObject; template.SetActive(false);
+            var factory = new RecordingProjectileObserverFactory();
+            launcher = new ProjectileLauncher(owner, live, staging, 1, ~0, factory); factory.DuringPreparation = () => launcher.Dispose();
+            var settings = new ProjectileSettings("ice", 25, 20, 45, 21, 300, 18, 0.12f, 0.02f, template);
+            Assert.That(launcher.TryPrepare(new ProjectileRequest(1, 1, settings, Path()), out var reservation), Is.EqualTo(AbilityFailure.Cancelled));
+            Assert.That(reservation, Is.Null); Assert.That(factory.Last.EndCount, Is.EqualTo(1));
+            Assert.That(launcher.ActiveCount + launcher.ReservedCount, Is.Zero);
+        }
+
+        [Test]
+        public void OldObserverCleanupCannotDisableASlotReusedByItsEndCallback()
+        {
+            var live = Child("Live"); var staging = Child("Staging"); staging.gameObject.SetActive(false);
+            var template = Child("Template").gameObject; template.SetActive(false);
+            var factory = new RecordingProjectileObserverFactory(); launcher = new ProjectileLauncher(owner, live, staging, 1, ~0, factory);
+            var settings = new ProjectileSettings("ice", 25, 20, 45, 21, 300, 2400, 0.12f, 0.02f, template); var path = Path();
+            launcher.TryPrepare(new ProjectileRequest(1, 1, settings, path), out var first); first.Activate(); var old = factory.Last;
+            old.OnEnding = () =>
+            {
+                Assert.That(launcher.TryPrepare(new ProjectileRequest(1, 2, settings, path), out var next), Is.EqualTo(AbilityFailure.None));
+                Assert.That(next.Activate(), Is.True);
+            };
+            launcher.Step(); Assert.That(launcher.ActiveCount, Is.EqualTo(1)); Assert.That(factory.Last.IsActive, Is.True);
+            Assert.That(live.GetChild(0).gameObject.activeSelf, Is.True); Assert.That(old.EndCount, Is.EqualTo(1));
+            launcher.Step(); Assert.That(launcher.ActiveCount, Is.Zero);
+        }
+        [Test]
+        public void ObserverEndFaultCannotStrandVisualsOrPreventCancellationOfOtherSlots()
+        {
+            var live = Child("Live"); var staging = Child("Staging"); staging.gameObject.SetActive(false);
+            var template = Child("Template").gameObject; template.SetActive(false);
+            var factory = new RecordingProjectileObserverFactory(); launcher = new ProjectileLauncher(owner, live, staging, 2, ~0, factory);
+            var settings = new ProjectileSettings("ice", 25, 20, 45, 21, 300, 18, 0.12f, 0.02f, template);
+            Assert.That(launcher.TryPrepare(new ProjectileRequest(1, 1, settings, Path()), out var first), Is.EqualTo(AbilityFailure.None));
+            Assert.That(first.Activate(), Is.True);
+            var broken = factory.Last;
+            broken.OnEnding = () => throw new System.InvalidOperationException("fixture-end-fault");
+            Assert.That(launcher.TryPrepare(new ProjectileRequest(1, 2, settings, Path()), out var second), Is.EqualTo(AbilityFailure.None));
+            Assert.That(second.Activate(), Is.True); var healthy = factory.Last;
+            LogAssert.Expect(LogType.Exception, "InvalidOperationException: fixture-end-fault");
+            launcher.CancelAll();
+            Assert.That(launcher.ActiveCount + launcher.ReservedCount, Is.Zero);
+            Assert.That(broken.EndCount, Is.EqualTo(1)); Assert.That(healthy.EndCount, Is.EqualTo(1));
+            foreach (Transform visual in live) Assert.That(visual.gameObject.activeSelf, Is.False);
+        }
+        [Test]
         public void ALongStepSweepsEverySegmentAndStopsAtAThinWall()
         {
             var wall = Wall(new Vector3(0, 0, 8));

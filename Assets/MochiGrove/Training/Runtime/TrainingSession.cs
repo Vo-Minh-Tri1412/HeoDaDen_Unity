@@ -81,7 +81,7 @@ namespace MochiGrove.Training.Runtime
                 var collider = context.Definition.Player.Motor.Controller;
                 CheckCapsule(playerPoint, collider);
                 actor = UnityEngine.Object.Instantiate(context.Definition.Player, playerPoint, area.PlayerSpawn.rotation, area.Actors);
-                actor.Bind(new ActorServices(context.ActorId, context.Clock, context.Time, context.Input, context.View, bridge, area.Projectiles, area.Staging));
+                actor.Bind(new ActorServices(context.ActorId, context.Clock, context.Time, context.Input, context.View, bridge, area.Projectiles, area.Staging, context.ProjectileObservers));
                 actor.HitAccepted += OnHit;
                 dummy = UnityEngine.Object.Instantiate(context.Definition.Dummy, FloorPoint(area.DummySpawn), area.DummySpawn.rotation, area.Actors);
                 dummy.Bind(context.Clock); UnityEngine.Physics.SyncTransforms();

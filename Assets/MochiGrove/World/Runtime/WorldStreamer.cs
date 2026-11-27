@@ -32,6 +32,29 @@ namespace MochiGrove.World.Runtime
         public bool IsTransitioning => teleporting;
         public bool IsSettled => running && operations == 0 && AllRequiredReady();
         public Transform Focus => focus;
+        public event Action<WorldCellNotification> CellReady;
+        public event Action<WorldCellNotification> CellUnloading;
+
+        public int CopyReadyCells(List<WorldCellNotification> destination)
+        {
+            if (destination == null) throw new ArgumentNullException(nameof(destination));
+            destination.Clear();
+            foreach (var lease in leases.Values)
+                if (lease.State == WorldCellLoadState.Ready && lease.Cell != null)
+                    destination.Add(new WorldCellNotification(lease.Cell, lease.ReadyGeneration));
+            destination.Sort((a, b) => { int x = a.Coordinate.x.CompareTo(b.Coordinate.x); return x != 0 ? x : a.Coordinate.y.CompareTo(b.Coordinate.y); });
+            return destination.Count;
+        }
+
+        private void NotifyCell(Action<WorldCellNotification> observers, WorldCell cell, int bindingGeneration)
+        {
+            if (cell == null || observers == null) return;
+            var notice = new WorldCellNotification(cell, bindingGeneration);
+            // Rare lifecycle notification allocations are outside the simulation hot path.
+            foreach (Action<WorldCellNotification> observer in observers.GetInvocationList())
+                try { observer(notice); }
+                catch (Exception error) { Debug.LogException(error, this); }
+        }
 
         public void Configure(WorldCellCatalog cells, Transform target, WorldDistantView proxies)
         { catalog = cells; focus = target; distantView = proxies; }
@@ -153,8 +176,10 @@ namespace MochiGrove.World.Runtime
                     throw new InvalidOperationException("Terrain transform/resolution no longer matches the world grid.");
                 Physics.SyncTransforms();
                 lease.State = WorldCellLoadState.Ready;
+                lease.ReadyGeneration = ownerGeneration;
                 ConnectTerrains();
                 distantView.SetDetailed(lease.Entry.Coordinate, true);
+                NotifyCell(CellReady, lease.Cell, lease.ReadyGeneration);
             }
             catch (Exception error) { Fail(lease.Entry.Id + ": " + error.Message); BeginUnload(lease, true); }
         }
@@ -162,8 +187,10 @@ namespace MochiGrove.World.Runtime
         private void BeginUnload(WorldCellLease lease, bool keepFailure)
         {
             if (lease.ReleaseRequested) return;
+            bool wasReady = lease.State == WorldCellLoadState.Ready && lease.Cell != null;
             lease.ReleaseRequested = true;
             lease.State = WorldCellLoadState.Unloading;
+            if (wasReady) NotifyCell(CellUnloading, lease.Cell, lease.ReadyGeneration);
             bool ownsSlot = leases.TryGetValue(lease.Entry.Coordinate, out var current) && ReferenceEquals(current, lease);
             if (ownsSlot && distantView != null) distantView.SetDetailed(lease.Entry.Coordinate, false);
             lease.Cell = null;

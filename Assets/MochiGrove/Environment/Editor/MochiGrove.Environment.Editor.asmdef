@@ -1,0 +1,7 @@
+{
+  "name": "MochiGrove.Environment.Editor",
+  "rootNamespace": "MochiGrove.Environment.Editor",
+  "references": ["MochiGrove.Environment.Runtime", "MochiGrove.Environment.Integration", "MochiGrove.World.Runtime", "MochiGrove.World.Editor", "MochiGrove.Gameplay.Runtime", "MochiGrove.Training.Runtime", "MochiGrove.Training.Editor", "Unity.ugui", "UnityEditor.TestRunner", "UnityEngine.TestRunner"],
+  "includePlatforms": ["Editor"],
+  "autoReferenced": true
+}

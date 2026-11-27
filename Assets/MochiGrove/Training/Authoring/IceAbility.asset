@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: IceAbility
   m_EditorClassIdentifier: MochiGrove.Gameplay.Runtime::MochiGrove.Gameplay.Runtime.Abilities.ProjectileAbilityDefinition
   stableId: ice-drawn-v1
-  visualPrefab: {fileID: 5775886543365730704, guid: 7e50d09c9caad5f4c9de81875f3ed047, type: 3}
+  visualPrefab: {fileID: 1166945425372139808, guid: 518063115ce84d97965672299865b952, type: 3}
   damage: 25
   manaCost: 20
   cooldownSeconds: 0.75
