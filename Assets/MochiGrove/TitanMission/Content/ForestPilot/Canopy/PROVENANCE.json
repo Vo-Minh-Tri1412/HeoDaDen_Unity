@@ -1,0 +1,126 @@
+{
+  "license": "CC0-1.0",
+  "author": "Quaternius",
+  "derived": {
+    "Assets/MochiGrove/TitanMission/Content/ForestPilot/Canopy/Round leaf glade.png": {
+      "source": "Assets/ThirdParty/Quaternius/StylizedNatureMegaKitStandard/Leaves_NormalTree_C.png",
+      "sourceSha256": "998612bdf0b76a22f5f54d65cd7a457815d2842d89653fa4348a4ebb42933ad3",
+      "derivedSha256": "c29b23590a737f68de778f242fddb4c90a5b8dfd19ab05ec695e3bc6db8f5477",
+      "palette": [
+        [
+          29,
+          63,
+          31
+        ],
+        [
+          70,
+          128,
+          52
+        ],
+        [
+          146,
+          173,
+          70
+        ]
+      ],
+      "seed": 271120,
+      "transform": "RGB color variation. Original atlas alpha preserved byte for byte."
+    },
+    "Assets/MochiGrove/TitanMission/Content/ForestPilot/Canopy/Round leaf olive.png": {
+      "source": "Assets/ThirdParty/Quaternius/StylizedNatureMegaKitStandard/Leaves_NormalTree_C.png",
+      "sourceSha256": "998612bdf0b76a22f5f54d65cd7a457815d2842d89653fa4348a4ebb42933ad3",
+      "derivedSha256": "dc2adbfff7eafe194681a15a1ac56de1e3a93bdba5b9a100ae5efa677f0b8f54",
+      "palette": [
+        [
+          46,
+          69,
+          35
+        ],
+        [
+          104,
+          136,
+          54
+        ],
+        [
+          171,
+          182,
+          78
+        ]
+      ],
+      "seed": 271141,
+      "transform": "RGB color variation. Original atlas alpha preserved byte for byte."
+    },
+    "Assets/MochiGrove/TitanMission/Content/ForestPilot/Canopy/Lobed leaf old growth.png": {
+      "source": "Assets/ThirdParty/Quaternius/StylizedNatureMegaKitStandard/Leaves_TwistedTree_C.png",
+      "sourceSha256": "0e459b56b14c0e81b1b7cf3d1e8c6f0bb71790eb6c46bb02a76a922d8df646ea",
+      "derivedSha256": "be472c4386685052d493b525a71d0b4dfc400e02bad492b89079c4cdb1ecdc37",
+      "palette": [
+        [
+          18,
+          43,
+          36
+        ],
+        [
+          37,
+          89,
+          61
+        ],
+        [
+          90,
+          137,
+          76
+        ]
+      ],
+      "seed": 271165,
+      "transform": "RGB color variation. Original atlas alpha preserved byte for byte."
+    },
+    "Assets/MochiGrove/TitanMission/Content/ForestPilot/Canopy/Lobed leaf young.png": {
+      "source": "Assets/ThirdParty/Quaternius/StylizedNatureMegaKitStandard/Leaves_TwistedTree_C.png",
+      "sourceSha256": "0e459b56b14c0e81b1b7cf3d1e8c6f0bb71790eb6c46bb02a76a922d8df646ea",
+      "derivedSha256": "d27235a5cd48c2effb21904df9de6bfdb344b6428c2fc87d6ecea5b57bd4fca4",
+      "palette": [
+        [
+          35,
+          66,
+          37
+        ],
+        [
+          85,
+          137,
+          59
+        ],
+        [
+          151,
+          171,
+          76
+        ]
+      ],
+      "seed": 271191,
+      "transform": "RGB color variation. Original atlas alpha preserved byte for byte."
+    },
+    "Assets/MochiGrove/TitanMission/Content/ForestPilot/Canopy/Round leaf young.png": {
+      "source": "Assets/ThirdParty/Quaternius/StylizedNatureMegaKitStandard/Leaves_NormalTree_C.png",
+      "sourceSha256": "998612bdf0b76a22f5f54d65cd7a457815d2842d89653fa4348a4ebb42933ad3",
+      "derivedSha256": "8aafb0d5ad811a6f6a84493a6314523b8a43f43c4c380650aaf3b44180a2f777",
+      "palette": [
+        [
+          37,
+          82,
+          37
+        ],
+        [
+          92,
+          147,
+          64
+        ],
+        [
+          170,
+          191,
+          77
+        ]
+      ],
+      "seed": 271209,
+      "transform": "RGB color variation. Original atlas alpha preserved byte for byte."
+    }
+  }
+}

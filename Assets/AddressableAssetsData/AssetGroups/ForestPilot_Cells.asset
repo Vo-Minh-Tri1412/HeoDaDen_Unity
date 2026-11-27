@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: ForestPilot_Cells
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: ForestPilot_Cells
+  m_GUID: a2b83eeb6fbebd24cbe3ad9932add228
+  m_SerializeEntries:
+  - m_GUID: 038c2b5298393144abd8fe9ac74595ad
+    m_Address: forest-pilot/Cell_05_06
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e4618a256a1719d488349aac071a31ef
+    m_Address: forest-pilot/Cell_04_06
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: a84918a9f8ef8dc4790b1732b3351cc9, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: e882b6ae8deba434686883180d9d9453, type: 2}
+    - {fileID: 11400000, guid: b255715c3e3387040acc74e91c13550f, type: 2}

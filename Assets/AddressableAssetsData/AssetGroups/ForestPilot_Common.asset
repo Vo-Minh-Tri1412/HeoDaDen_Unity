@@ -1,0 +1,138 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: ForestPilot_Common
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: ForestPilot_Common
+  m_GUID: 6531d934b6aa7bc41bf664135b9af220
+  m_SerializeEntries:
+  - m_GUID: 16ceeeabcc5c0154dafc4f6b133b02ba
+    m_Address: forest-pilot/common/Broadleaf B
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1a53470603012dd4e860b7802b1ac338
+    m_Address: forest-pilot/common/Cliff
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 228f497d2abc88c4eb6f09d44a93b23c
+    m_Address: forest-pilot/common/Stump
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2b77c5d168ad2e6478f137564e2be638
+    m_Address: forest-pilot/common/Woodland tussock
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4fe81ea8d970ffd419945a1524a2d27b
+    m_Address: forest-pilot/common/Pilot channel
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6b463fcd172ca9247adb7d1c74123fce
+    m_Address: forest-pilot/common/Young roundleaf
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6dc42fddda11ad34691601e18c91db22
+    m_Address: forest-pilot/common/Woodland mushrooms
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7a337c022f6652948807789e795230ab
+    m_Address: forest-pilot/common/Snow pine B
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7c37898244fda6043a222d40fa027a1d
+    m_Address: forest-pilot/common/Forest grass
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7c5cd240e54f5da4a94a2e7f3e5db21d
+    m_Address: forest-pilot/common/Shade shrub
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 824032a1146161a409d6c8da60425e1c
+    m_Address: forest-pilot/common/Meadow grass
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8c05089de9df9c6429089d743b2c8c63
+    m_Address: forest-pilot/common/Flowering understory
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 969eb0f731377c54ab70a4896b9f857d
+    m_Address: forest-pilot/common/Gnarled spreading tree
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9e38552258bf23f4591ce168028944ba
+    m_Address: forest-pilot/common/Dry grass tuft
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a02cbde4e7cd093499df500dea2593ed
+    m_Address: forest-pilot/common/Trail
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a873501b094b09043879b4f92511f7ca
+    m_Address: forest-pilot/common/Broadleaf A
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a8832db361d7b1d43a91492162d733fa
+    m_Address: forest-pilot/common/Rime grass
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ad94f92ef5c235f41808a955e7ccacea
+    m_Address: forest-pilot/common/Grass tuft
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b6ccf8152e89bd74dbc1d8ea73fb354a
+    m_Address: forest-pilot/common/Gnarled elder
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ba633343d2701f7479491575fb6b2e9b
+    m_Address: forest-pilot/common/Rock
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ba898fc2c8f2f844f8f659f3f5eaf6e0
+    m_Address: forest-pilot/common/Understory
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: bbbfa4b489b0dab4db8ebd15d75f340c
+    m_Address: forest-pilot/common/Snow pine A
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e69695f262651f740a3f7c6ebe490eca
+    m_Address: forest-pilot/common/Log
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: a84918a9f8ef8dc4790b1732b3351cc9, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 853ff3c32b0f5f1488396acac9025ebf, type: 2}
+    - {fileID: 11400000, guid: 79f17a8a48ecccc459b0efc189929e8f, type: 2}
