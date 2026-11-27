@@ -1,4 +1,5 @@
 using System.IO;
+using MochiGrove.TitanMission.Integration;
 using MochiGrove.TitanMission.Runtime;
 using NUnit.Framework;
 using UnityEditor;
@@ -98,6 +99,64 @@ namespace MochiGrove.TitanMission.Tests.EditMode
             var saved = mission.Capture();
             saved.sandbox.eggPlaced = saved.sandbox.retainedEggState = true;
             Assert.Throws<InvalidDataException>(() => new MissionSession(sandbox, default, default, saved));
+        }
+
+        [TestCase(false)]
+        [TestCase(true)]
+        public void ForestCheckpointRollsBackMissionAndFallenTreesTogether(bool damagedVersion)
+        {
+            string directory = Path.Combine(Path.GetTempPath(), "MochiGrove-forest-" + System.Guid.NewGuid().ToString("N"));
+            string primary = Path.Combine(directory, "mission.json");
+            var fall = new ForestPilotFall { id = ForestPilotTree.PilotStableId, yaw = 30, tilt = 90 };
+            try
+            {
+                using (var store = new MissionStore(directory, forestPilot: true))
+                {
+                    var mission = new MissionSession(sandbox, default, default);
+                    store.Save(mission, System.Array.Empty<ForestPilotFall>());
+                    mission.CollectSchedules();
+                    using (var blocked = File.Open(primary + ".tmp", FileMode.Create, FileAccess.Write, FileShare.None))
+                        Assert.Throws<IOException>(() => store.Save(mission, new[] { fall }));
+                    Assert.That(store.Load(sandbox, default, default).Capture().knowsSchedules, Is.False);
+                    Assert.That(store.ForestFalls, Is.Empty);
+                    store.Save(mission, new[] { fall });
+                    Assert.That(store.Load(sandbox, default, default).Capture().knowsSchedules, Is.True);
+                    Assert.That(store.ForestFalls[0].yaw, Is.EqualTo(30));
+                }
+                var corrupt = JsonUtility.FromJson<ForestPilotSave>(File.ReadAllText(primary));
+                if (damagedVersion) corrupt.version = 0;
+                else corrupt.fallen[0].tilt = 20;
+                File.WriteAllText(primary, JsonUtility.ToJson(corrupt));
+                using var reopened = new MissionStore(directory, forestPilot: true);
+                Assert.That(reopened.Load(sandbox, default, default).Capture().knowsSchedules, Is.False);
+                Assert.That(reopened.ForestFalls, Is.Empty);
+            }
+            finally { if (Directory.Exists(directory)) Directory.Delete(directory, true); }
+        }
+
+        [Test]
+        public void ForestCheckpointMigratesLegacyMissionWithRecoveredForestSidecar()
+        {
+            string directory = Path.Combine(Path.GetTempPath(), "MochiGrove-forest-legacy-" + System.Guid.NewGuid().ToString("N"));
+            string legacy = Path.Combine(directory, "forest.json");
+            try
+            {
+                using (var oldSlot = new MissionStore(directory))
+                    oldSlot.Save(new MissionSession(sandbox, default, default));
+                File.WriteAllText(legacy, "{ invalid JSON");
+                File.WriteAllText(legacy + ".bak", "{\"version\":1,\"fallen\":[{\"id\":\"v004/04_06/B-small-01\",\"yaw\":30,\"tilt\":90}]}");
+                using (var store = new MissionStore(directory, forestPilot: true))
+                {
+                    var loaded = store.Load(sandbox, default, default);
+                    Assert.That(store.ForestFalls[0].id, Is.EqualTo(ForestPilotTree.PilotStableId));
+                    store.Save(loaded, store.ForestFalls);
+                }
+                File.WriteAllText(legacy + ".bak", "{ invalid JSON");
+                using var reopened = new MissionStore(directory, forestPilot: true);
+                reopened.Load(sandbox, default, default);
+                Assert.That(reopened.ForestFalls[0].tilt, Is.EqualTo(90));
+            }
+            finally { if (Directory.Exists(directory)) Directory.Delete(directory, true); }
         }
     }
 }

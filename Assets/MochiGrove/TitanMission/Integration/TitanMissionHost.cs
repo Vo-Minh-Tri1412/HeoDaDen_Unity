@@ -125,9 +125,9 @@ namespace MochiGrove.TitanMission.Integration
                 string slot = forestPilot ? ForestPilotContent.Slot : sandbox ? "TitanMission-Sandbox-v1" : field ? field.Slot : "TitanMission-v1";
                 string directory = (forestPilot ? ForestPilotContent.ProofPath() : VerifyPath()) ??
                     Path.Combine(Application.persistentDataPath, "MochiGrove", slot);
-                store = new MissionStore(directory);
-                if (forestPilot) forestPilot.Begin(directory);
+                store = new MissionStore(directory, forestPilot);
                 Session = store.Load(tuning, titan.transform.position, hubSpawn.position, ValidatePayload);
+                if (forestPilot) forestPilot.Begin(store.ForestFalls);
                 if (field)
                 {
                     if (Session.Data.stage == MissionStage.Hub) Session.StartRouteSlice();
@@ -653,8 +653,7 @@ namespace MochiGrove.TitanMission.Integration
                     stats.waypointUv = waypoint.GetValueOrDefault();
                 }
                 Session.Data.playerData = JsonUtility.ToJson(stats);
-                store.Save(Session);
-                if (forestPilot) forestPilot.Save();
+                store.Save(Session, forestPilot ? forestPilot.CaptureFalls() : null);
                 if (feedback) Say("Đã lưu tiến trình The Blue.");
                 return true;
             }

@@ -1,11 +1,14 @@
 using System;
+using MochiGrove.TitanMission.Runtime;
 
 namespace MochiGrove.TitanMission.Integration
 {
     [Serializable]
     internal sealed class ForestPilotSave
     {
-        public int version = 1;
-        public ForestPilotFall[] fallen = Array.Empty<ForestPilotFall>();
+        internal const int CheckpointVersion = 2;
+        public int version;
+        public MissionSnapshot mission;
+        public ForestPilotFall[] fallen;
     }
 }

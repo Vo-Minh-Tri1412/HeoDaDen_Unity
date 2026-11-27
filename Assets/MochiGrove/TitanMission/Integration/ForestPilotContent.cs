@@ -20,8 +20,7 @@ namespace MochiGrove.TitanMission.Integration
         private readonly Dictionary<Vector2Int, ForestPilotCellLease> tiles = new();
         private readonly Dictionary<string, ForestPilotFall> fallen = new(StringComparer.Ordinal);
         private readonly List<WorldCellNotification> ready = new();
-        private bool started, measuringBaseline, dirty;
-        private string statePath;
+        private bool started, measuringBaseline;
         internal const string Slot = "TitanMission-ForestPilot-v2";
         internal string Error { get; private set; }
         internal bool Bound => measuringBaseline ||
@@ -41,14 +40,14 @@ namespace MochiGrove.TitanMission.Integration
             return directory;
         }
 
-        internal void Begin(string directory)
+        internal void Begin(ForestPilotFall[] savedFalls)
         {
             if (started || !world || world.enabled || !landscapeCatalog || !distantView || !canonicalLook || !sourceWater ||
                 west == null || east == null ||
                 !west.RuntimeKeyIsValid() || !east.RuntimeKeyIsValid() || west.AssetGUID == east.AssetGUID)
                 throw new InvalidOperationException("Invalid forest cell content setup.");
-            statePath = Path.Combine(directory, "forest.json");
-            if (File.Exists(statePath)) ReadState();
+            fallen.Clear();
+            foreach (var fall in savedFalls) fallen.Add(fall.id, fall);
             measuringBaseline = Debug.isDebugBuild && ProofPath() != null &&
                 System.Environment.GetCommandLineArgs().Contains("-forestPilotBaseline");
             started = true;
@@ -107,34 +106,10 @@ namespace MochiGrove.TitanMission.Integration
             if (entry.Handle.IsValid()) { Addressables.Release(entry.Handle); Releases++; }
         }
 
-        internal bool RememberFall(string id, float yaw, float tilt)
-        {
-            if (!Active || !fallen.TryAdd(id, new ForestPilotFall { id = id, yaw = yaw, tilt = tilt })) return false;
-            dirty = true;
-            return true;
-        }
+        internal bool RememberFall(string id, float yaw, float tilt) =>
+            Active && fallen.TryAdd(id, new ForestPilotFall { id = id, yaw = yaw, tilt = tilt });
 
-        private void ReadState()
-        {
-            var saved = JsonUtility.FromJson<ForestPilotSave>(File.ReadAllText(statePath));
-            if (saved == null || saved.version != 1 || saved.fallen == null || saved.fallen.Length > 8)
-                throw new InvalidDataException("Unreadable forest pilot save.");
-            foreach (var entry in saved.fallen)
-                if (entry == null || entry.id != ForestPilotTree.PilotStableId || !float.IsFinite(entry.yaw) || !float.IsFinite(entry.tilt) ||
-                    entry.tilt < 68 || entry.tilt > 110 || !fallen.TryAdd(entry.id, entry))
-                    throw new InvalidDataException("Invalid fallen tree in forest pilot save.");
-        }
-
-        internal void Save()
-        {
-            if (!dirty || measuringBaseline) return;
-            string temp = statePath + ".tmp";
-            var snapshot = new ForestPilotSave { fallen = fallen.Values.OrderBy(entry => entry.id, StringComparer.Ordinal).ToArray() };
-            File.WriteAllText(temp, JsonUtility.ToJson(snapshot, true));
-            if (File.Exists(statePath)) File.Replace(temp, statePath, statePath + ".bak");
-            else File.Move(temp, statePath);
-            dirty = false;
-        }
+        internal ForestPilotFall[] CaptureFalls() => fallen.Values.OrderBy(entry => entry.id, StringComparer.Ordinal).ToArray();
 
         private void OnDisable()
         {
