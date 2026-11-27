@@ -1,0 +1,21 @@
+{
+  "name": "MochiGrove.PlayerFoundation.Editor",
+  "rootNamespace": "MochiGrove.PlayerFoundation.Editor",
+  "includePlatforms": [
+    "Editor"
+  ],
+  "references": [
+    "MochiGrove.PlayerFoundation.Contracts",
+    "MochiGrove.PlayerFoundation.Runtime",
+    "MochiGrove.PlayerFoundation.Integration",
+    "MochiGrove.Gameplay.Runtime",
+    "MochiGrove.World.Runtime",
+    "MochiGrove.World.Editor",
+    "MochiGrove.Training.Runtime",
+    "MochiGrove.PlayerMap.Runtime",
+    "MochiGrove.PlayerEnvironment.Runtime",
+    "MochiGrove.PlayerAvatar.Runtime",
+    "Unity.InputSystem",
+    "Unity.ugui"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "name": "MochiGrove.PlayerFoundation.Tests.EditMode",
+  "rootNamespace": "MochiGrove.PlayerFoundation.Tests.EditMode",
+  "references": [
+    "MochiGrove.PlayerFoundation.Runtime",
+    "MochiGrove.PlayerFoundation.Contracts",
+    "MochiGrove.Gameplay.Runtime",
+    "UnityEngine.TestRunner",
+    "UnityEditor.TestRunner"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "overrideReferences": true,
+  "precompiledReferences": [
+    "nunit.framework.dll"
+  ],
+  "autoReferenced": false,
+  "defineConstraints": [
+    "UNITY_INCLUDE_TESTS"
+  ]
+}

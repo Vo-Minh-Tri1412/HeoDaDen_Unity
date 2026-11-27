@@ -1,0 +1,93 @@
+[
+  {
+    "cue": "footstep",
+    "id": "kenney:rpg-audio/footstep00.ogg",
+    "author": "Kenney",
+    "source": "https://kenney.nl/assets/rpg-audio",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "version": "1.0",
+    "credit": "rpg-audio/footstep00.ogg (\"Footstep 1 (short, medium)\", title by Patch) by Kenney (Kenney, https://kenney.nl/assets/rpg-audio), licensed CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). Changed by Patch: credit added to the Ogg comments (not re-encoded).",
+    "file": "footstep00.ogg",
+    "downloadUrl": "https://assets.patchusercontent.com/sha256/c5b68a56641ed633c1f437991d8d85547b9e4355dfe94b097f332f4f3de88c8c/footstep00.ogg",
+    "sha256": "c5b68a56641ed633c1f437991d8d85547b9e4355dfe94b097f332f4f3de88c8c"
+  },
+  {
+    "cue": "ice-cast",
+    "id": "kenney:interface-sounds/glass_001.ogg",
+    "author": "Kenney",
+    "source": "https://kenney.nl/assets/interface-sounds",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "version": "fa43c1dd4d-1677589452",
+    "credit": "\"Glass 001\" by Kenney (Kenney, https://kenney.nl/assets/interface-sounds), licensed CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). Changed by Patch: credit added to the Ogg comments (not re-encoded).",
+    "file": "glass_001.ogg",
+    "downloadUrl": "https://assets.patchusercontent.com/sha256/a598a641fcc0a0e548fd967d0fd845343dce74783a6e0203cf1087557c130b4d/glass_001.ogg",
+    "sha256": "a598a641fcc0a0e548fd967d0fd845343dce74783a6e0203cf1087557c130b4d"
+  },
+  {
+    "cue": "ice-impact",
+    "id": "kenney:impact-sounds/impactGlass_light_000.ogg",
+    "author": "Kenney",
+    "source": "https://kenney.nl/assets/impact-sounds",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "version": "1.0",
+    "credit": "impact-sounds/impactGlass_light_000.ogg (\"Glass impact, light 1 (short, soft)\", title by Patch) by Kenney (Kenney, https://kenney.nl/assets/impact-sounds), licensed CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). Changed by Patch: credit added to the Ogg comments (not re-encoded).",
+    "file": "impactGlass_light_000.ogg",
+    "downloadUrl": "https://assets.patchusercontent.com/sha256/6687ab697b046567430ecb57962897d8b08e92d1a12956a20c32d01b1cf7188d/impactGlass_light_000.ogg",
+    "sha256": "6687ab697b046567430ecb57962897d8b08e92d1a12956a20c32d01b1cf7188d"
+  },
+  {
+    "cue": "equip",
+    "id": "kenney:rpg-audio/clothBelt.ogg",
+    "author": "Kenney",
+    "source": "https://kenney.nl/assets/rpg-audio",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "version": "1.0",
+    "credit": "rpg-audio/clothBelt.ogg (\"Cloth belt (medium length, soft)\", title by Patch) by Kenney (Kenney, https://kenney.nl/assets/rpg-audio), licensed CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). Changed by Patch: credit added to the Ogg comments (not re-encoded).",
+    "file": "clothBelt.ogg",
+    "downloadUrl": "https://assets.patchusercontent.com/sha256/8bfa22f93e092a3c0cef6cf7a6d11161540b70f184dc4b91ddea37c1bf3b4489/clothBelt.ogg",
+    "sha256": "8bfa22f93e092a3c0cef6cf7a6d11161540b70f184dc4b91ddea37c1bf3b4489"
+  },
+  {
+    "cue": "menu-open",
+    "id": "kenney:interface-sounds/open_001.ogg",
+    "author": "Kenney",
+    "source": "https://kenney.nl/assets/interface-sounds",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "version": "fa43c1dd4d-1677589452",
+    "credit": "interface-sounds/open_001.ogg (\"Open 1 (short, medium)\", title by Patch) by Kenney (Kenney, https://kenney.nl/assets/interface-sounds), licensed CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). Changed by Patch: credit added to the Ogg comments (not re-encoded).",
+    "file": "open_001.ogg",
+    "downloadUrl": "https://assets.patchusercontent.com/sha256/a77bf5aaeb466d41d10c038368450cd76f59006d4e09805829c02111f7eef380/open_001.ogg",
+    "sha256": "a77bf5aaeb466d41d10c038368450cd76f59006d4e09805829c02111f7eef380"
+  },
+  {
+    "cue": "menu-close",
+    "id": "kenney:interface-sounds/close_001.ogg",
+    "author": "Kenney",
+    "source": "https://kenney.nl/assets/interface-sounds",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "version": "fa43c1dd4d-1677589452",
+    "credit": "\"Close 001\" by Kenney (Kenney, https://kenney.nl/assets/interface-sounds), licensed CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). Changed by Patch: credit added to the Ogg comments (not re-encoded).",
+    "file": "close_001.ogg",
+    "downloadUrl": "https://assets.patchusercontent.com/sha256/98710226a9cac0b9529760077ff19b886859458c110529faec2d659600556c9c/close_001.ogg",
+    "sha256": "98710226a9cac0b9529760077ff19b886859458c110529faec2d659600556c9c"
+  },
+  {
+    "cue": "confirm",
+    "id": "kenney:interface-sounds/confirmation_001.ogg",
+    "author": "Kenney",
+    "source": "https://kenney.nl/assets/interface-sounds",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "version": "fa43c1dd4d-1677589452",
+    "credit": "interface-sounds/confirmation_001.ogg (\"Confirmation 1 (short, loud)\", title by Patch) by Kenney (Kenney, https://kenney.nl/assets/interface-sounds), licensed CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). Changed by Patch: credit added to the Ogg comments (not re-encoded).",
+    "file": "confirmation_001.ogg",
+    "downloadUrl": "https://assets.patchusercontent.com/sha256/c66d74a778a6790c693fbbf96c16f0218e045730f38b8d862a523b7ebe0165e5/confirmation_001.ogg",
+    "sha256": "c66d74a778a6790c693fbbf96c16f0218e045730f38b8d862a523b7ebe0165e5"
+  }
+]

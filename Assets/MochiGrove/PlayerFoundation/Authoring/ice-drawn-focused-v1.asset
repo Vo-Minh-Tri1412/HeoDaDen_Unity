@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0bfac283fc8dcb44b875f33f6605f6ac, type: 3}
+  m_Name: ice-drawn-focused-v1
+  m_EditorClassIdentifier: MochiGrove.PlayerFoundation.Runtime::MochiGrove.PlayerFoundation.Runtime.FoundationSpell
+  id: ice-drawn-focused-v1
+  displayName: "B\u0103ng t\u1EADp trung"
+  description: "T\u1ED1n nhi\u1EC1u ma l\u1EF1c h\u01A1n, g\xE2y s\xE1t th\u01B0\u01A1ng l\u1EDBn h\u01A1n."
+  icon: {fileID: 21300000, guid: b10ea6c11abb49ecb14eeed6b4511d17, type: 3}
+  ability: {fileID: 11400000, guid: fb3d210a00306714fbb59f7cc2862b45, type: 2}
+  unlockCost: 1
+  prerequisiteId: ice-drawn-v1

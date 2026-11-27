@@ -1,0 +1,6 @@
+{
+    "name": "MochiGrove.PlayerUI.Editor",
+    "rootNamespace": "MochiGrove.PlayerUI.Editor",
+    "references": ["MochiGrove.PlayerUI.Runtime", "MochiGrove.PlayerFoundation.Contracts", "Unity.ugui"],
+    "includePlatforms": ["Editor"]
+}

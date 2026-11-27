@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7af76edf11855374e9d334d31c2a51c3, type: 3}
+  m_Name: KnightFootContacts
+  m_EditorClassIdentifier: MochiGrove.Gameplay.Runtime::MochiGrove.Gameplay.Runtime.Presentation.FootContactProfile
+  walk:
+    clip: {fileID: -1881101361428871385, guid: ef95676ca27a27b468c8478f49193ed1, type: 3}
+    markers:
+    - 0.34
+    - 0.59
+    - 0.83
+    - 0.09
+    supportOffsets:
+    - {x: -0.06239, y: -0.04236, z: -0.00116}
+    - {x: 0.02387, y: -0.0471, z: -0.16047}
+    - {x: -0.06458, y: -0.04193, z: -0.00138}
+    - {x: 0.06499, y: -0.0382, z: -0.028}
+    metersPerContact: 0.72425
+  run:
+    clip: {fileID: 2025402319704000096, guid: ef95676ca27a27b468c8478f49193ed1, type: 3}
+    markers:
+    - 0.18
+    - 0.43
+    - 0.68
+    - 0.93
+    supportOffsets:
+    - {x: -0.05867, y: -0.03641, z: -0.02361}
+    - {x: 0.05476, y: -0.04345, z: -0.05379}
+    - {x: -0.05885, y: -0.03609, z: -0.02023}
+    - {x: 0.05726, y: -0.04436, z: -0.03913}
+    metersPerContact: 1.219
+  minimumSpeed: 0.16
+  probeAboveSole: 0.15
+  probeBelowSole: 0.2

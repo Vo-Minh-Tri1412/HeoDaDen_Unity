@@ -1,0 +1,86 @@
+[
+  {
+    "cue": "confirm",
+    "file": "confirm.wav",
+    "sha256": "0dfc76e7a73485bbc3a736d652917ae0541fa3b75e267d62bcddc483b51e1741",
+    "durationSeconds": 0.287,
+    "peakDbfs": -3,
+    "rmsDbfs": -13.08,
+    "source": "kenney:interface-sounds/confirmation_001.ogg"
+  },
+  {
+    "cue": "drink",
+    "file": "drink.wav",
+    "sha256": "e8ea612d82d21c21759e16a80a847036cb5b4d5a9df39158986b3e42fd649c1e",
+    "durationSeconds": 0.57,
+    "peakDbfs": -3,
+    "rmsDbfs": -19.62,
+    "source": "original-procedural-foley"
+  },
+  {
+    "cue": "eat",
+    "file": "eat.wav",
+    "sha256": "245ce73201d341c2dc7917add994eb509f444cf338a3559ec2c61fda7db98881",
+    "durationSeconds": 0.45,
+    "peakDbfs": -3,
+    "rmsDbfs": -26.41,
+    "source": "original-procedural-foley"
+  },
+  {
+    "cue": "equip",
+    "file": "equip.wav",
+    "sha256": "e5dbb019c91642b2366aafd957f3af3f948daedc3c7e9a7fa91c2bcb918e4d4f",
+    "durationSeconds": 0.72,
+    "peakDbfs": -3,
+    "rmsDbfs": -30.02,
+    "source": "kenney:rpg-audio/clothBelt.ogg"
+  },
+  {
+    "cue": "footstep",
+    "file": "footstep.wav",
+    "sha256": "b6296c4b92064f7aaf30d7649d24b2a7577a9b95db7d1005fa66bc88cc44dec3",
+    "durationSeconds": 0.223,
+    "peakDbfs": -3.0,
+    "rmsDbfs": -22.94,
+    "source": "kenney:rpg-audio/footstep00.ogg",
+    "onsetMsAtMinus30Dbfs": 5.292,
+    "peakMs": 5.438,
+    "prerollTrimMs": 23
+  },
+  {
+    "cue": "ice-cast",
+    "file": "ice-cast.wav",
+    "sha256": "7ccc9f42a7813ee2fd2af68971781a40674a86438fe251e1825c2ea5eb38ba51",
+    "durationSeconds": 0.43,
+    "peakDbfs": -3,
+    "rmsDbfs": -23.61,
+    "source": "kenney:interface-sounds/glass_001.ogg"
+  },
+  {
+    "cue": "ice-impact",
+    "file": "ice-impact.wav",
+    "sha256": "e428d1836ffac511f7b3e68c958bc1b54eafc3716c0aee951039e409b699fa56",
+    "durationSeconds": 0.231,
+    "peakDbfs": -3,
+    "rmsDbfs": -21.64,
+    "source": "kenney:impact-sounds/impactGlass_light_000.ogg"
+  },
+  {
+    "cue": "menu-close",
+    "file": "menu-close.wav",
+    "sha256": "74e045d812d65c3060ebdac2a510a98c131b76815d440bcc35edee2c9c09e567",
+    "durationSeconds": 0.148,
+    "peakDbfs": -3,
+    "rmsDbfs": -14.39,
+    "source": "kenney:interface-sounds/close_001.ogg"
+  },
+  {
+    "cue": "menu-open",
+    "file": "menu-open.wav",
+    "sha256": "65c69ab8c83df3ffd8933c17619c2eb9c3cf67a69cb68566273b0cd74e065f14",
+    "durationSeconds": 0.148,
+    "peakDbfs": -3,
+    "rmsDbfs": -14.93,
+    "source": "kenney:interface-sounds/open_001.ogg"
+  }
+]
