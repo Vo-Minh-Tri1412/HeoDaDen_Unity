@@ -1,0 +1,6 @@
+{
+  "name": "MochiGrove.PlayerMap.Runtime",
+  "rootNamespace": "MochiGrove.PlayerMap.Runtime",
+  "references": [],
+  "autoReferenced": true
+}

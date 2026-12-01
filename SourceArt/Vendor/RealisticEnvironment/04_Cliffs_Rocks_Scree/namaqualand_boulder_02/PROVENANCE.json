@@ -1,0 +1,64 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "namaqualand_boulder_02",
+  "name": "Namaqualand Boulder 02",
+  "type": "models",
+  "resolution": "2k",
+  "authors": {
+    "Greg Zaal": "Photography",
+    "Rico Cilliers": "modeling"
+  },
+  "categories": [
+    "nature",
+    "rocks",
+    "collection: namaqualand"
+  ],
+  "tags": [
+    "karoo",
+    "desert",
+    "south africa",
+    "boulders",
+    "rocks",
+    "geological",
+    "rock",
+    "landscaping"
+  ],
+  "source_url": "https://polyhaven.com/a/namaqualand_boulder_02",
+  "api_url": "https://api.polyhaven.com/info/namaqualand_boulder_02",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:41:29.509548+00:00",
+  "files": [
+    {
+      "path": "namaqualand_boulder_02_2k.gltf",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/namaqualand_boulder_02/namaqualand_boulder_02_2k.gltf",
+      "bytes": 2818,
+      "sha256": "e181b722c8c8bd56f98ab8883b283b3cb3c437c372af3b831aec2f94c22fe0f2"
+    },
+    {
+      "path": "namaqualand_boulder_02.bin",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/namaqualand_boulder_02/namaqualand_boulder_02.bin",
+      "bytes": 2297768,
+      "sha256": "0f6daa7ec9b1a92207c0b09b737ff1eec904aebc1c1eada778afa6e5eacd55c0"
+    },
+    {
+      "path": "textures/namaqualand_boulder_02_diff_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/namaqualand_boulder_02/namaqualand_boulder_02_diff_2k.jpg",
+      "bytes": 3867934,
+      "sha256": "0f81c51224deb025079f10dad21530e77e42baad541eb766922fe8fc6e46a88e"
+    },
+    {
+      "path": "textures/namaqualand_boulder_02_arm_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/namaqualand_boulder_02/namaqualand_boulder_02_arm_2k.jpg",
+      "bytes": 2914937,
+      "sha256": "2314bc882e140adba4ee2eae2873f11458b359208b59240a04ae85f2e5766014"
+    },
+    {
+      "path": "textures/namaqualand_boulder_02_nor_gl_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/namaqualand_boulder_02/namaqualand_boulder_02_nor_gl_2k.jpg",
+      "bytes": 3919158,
+      "sha256": "3067767374241dec6612ad60cc806cb9e30594f784d74f19a7cda4cdc2d28cc0"
+    }
+  ],
+  "total_bytes": 13002615
+}

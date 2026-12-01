@@ -1,0 +1,23 @@
+{
+  "provider": "Sketchfab",
+  "asset_id": "b6eb627413ed40fdb8b0a1e1c9038fa9",
+  "name": "Japanese Maple Tree",
+  "author": "OliverMatheGames",
+  "source_url": "https://sketchfab.com/3d-models/japanese-maple-tree-b6eb627413ed40fdb8b0a1e1c9038fa9",
+  "format": "glb",
+  "face_count": 39764,
+  "vertex_count": 28039,
+  "texture_count": 11,
+  "license": "CC-BY-4.0",
+  "license_url": "http://creativecommons.org/licenses/by/4.0/",
+  "attribution": "\"Japanese Maple Tree\" by OliverMatheGames (https://sketchfab.com/3d-models/japanese-maple-tree-b6eb627413ed40fdb8b0a1e1c9038fa9) is licensed under CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/).",
+  "downloaded_at_utc": "2026-12-01T14:44:03.025322+00:00",
+  "files": [
+    {
+      "path": "japanese-maple-tree-b6eb627413ed40fdb8b0a1e1c9038fa9.glb",
+      "bytes": 10337652,
+      "sha256": "f77d6861a86544931497e46634c3c7c775fad704d537ac55fcb976c2f68233de"
+    }
+  ],
+  "total_bytes": 10337652
+}

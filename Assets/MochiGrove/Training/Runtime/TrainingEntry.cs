@@ -3,6 +3,7 @@ using System.Collections;
 using MochiGrove.Gameplay.Runtime.Input;
 using MochiGrove.Gameplay.Runtime.Timing;
 using MochiGrove.Gameplay.Runtime.View;
+using MochiGrove.Environment.Integration;
 using MochiGrove.World.Runtime;
 using UnityEngine;
 namespace MochiGrove.Training.Runtime
@@ -16,6 +17,7 @@ namespace MochiGrove.Training.Runtime
         [SerializeField] private ThirdPersonView view;
         [SerializeField] private TrainingHUD hud;
         [SerializeField] private TrainingAudioPresenter audioPresenter;
+        [SerializeField] private EnvironmentWorldHost environment;
         [SerializeField] private Transform returnAnchor;
         [SerializeField] private Transform contentRoot;
         [SerializeField] private bool autoStart = true;
@@ -37,6 +39,8 @@ namespace MochiGrove.Training.Runtime
         public TimeOverrideService TimeService => time;
         public InputModeRouter InputModes => modes;
         public bool OperationActive => operation;
+        public EnvironmentWorldHost Environment => environment;
+        public bool PauseOnFocusLoss { get; set; } = true;
         public TrainingResult LastResult { get; private set; }
 
         private void OnEnable()
@@ -52,6 +56,7 @@ namespace MochiGrove.Training.Runtime
                 priorBackground = Application.runInBackground; Application.runInBackground = true;
                 clock = new SimulationClock(); time = new TimeOverrideService(new UnityTimeBackend());
                 modes = new InputModeRouter(new UnityCursorBackend()); controls = new GameplayInputSource(bindings, modes);
+                if (environment != null) environment.Initialize(world, clock, true);
                 hud.BindControls(controls.Actions); view.BindTarget(returnAnchor, true);
                 hud.StartRequested += RequestStart; hud.ResumeRequested += Resume;
                 hud.ResetRequested += RequestReset; hud.ExitRequested += RequestExit;
@@ -67,9 +72,9 @@ namespace MochiGrove.Training.Runtime
             if (frame.Pause && operation && session?.Phase == TrainingPhase.Loading) RequestExit();
             if (frame.Pause && !operation && session != null && (session.Phase == TrainingPhase.Active || session.Phase == TrainingPhase.Paused))
             { if (hud.MenuVisible) Resume(); else OpenMenu(); }
-            session?.ProcessInput(frame, Time.unscaledTimeAsDouble);
+            if (!operation) session?.ProcessInput(frame, Time.unscaledTimeAsDouble);
             clock.Accumulate(Time.unscaledDeltaTime * time.EffectiveScale);
-            while (clock.TryStep()) { session?.Step(); audioPresenter?.Step(); }
+            while (clock.TryStep()) { session?.Step(); environment?.Step(clock.Tick); audioPresenter?.Step(); }
             if (!operation && session != null && session.NeedsReturn) StartReset(false);
             if (!operation && session?.Phase == TrainingPhase.Failed && menu == null) OpenMenu();
             hud.Refresh(session, operation);
@@ -77,7 +82,7 @@ namespace MochiGrove.Training.Runtime
         private void LateUpdate() => session?.Present();
         private void OnApplicationFocus(bool focused)
         {
-            if (!focused && initialized && !Application.isBatchMode && !operation && session?.Phase == TrainingPhase.Active) OpenMenu();
+            if (!focused && PauseOnFocusLoss && initialized && !Application.isBatchMode && !operation && session?.Phase == TrainingPhase.Active) OpenMenu();
         }
         public void RequestStart()
         {
@@ -90,7 +95,10 @@ namespace MochiGrove.Training.Runtime
             session = new TrainingSession(); session.Ended += OnEnded;
             try
             {
-                yield return session.Begin(new TrainingContext(definition, world, clock, time, modes, view, contentRoot, ++actorSequence));
+                yield return session.Begin(new TrainingContext(definition, world, clock, time, modes, view, contentRoot, ++actorSequence,
+                    environment != null ? environment.ProjectileObservers : null));
+                if (session.Phase == TrainingPhase.Active && environment != null)
+                    if (!BindEnvironmentContents()) yield break;
                 if (session.Phase == TrainingPhase.Active) audioPresenter?.Bind(session.Actor, clock);
                 if (session.Error != null) Debug.LogWarning("[Training] " + session.Error);
                 if (session.Phase != TrainingPhase.Active) OpenMenu();
@@ -98,6 +106,11 @@ namespace MochiGrove.Training.Runtime
             finally { operation = false; }
         }
         public void RequestReset() => StartReset(true);
+        private bool BindEnvironmentContents()
+        {
+            try { environment.BindHierarchy(contentRoot, new Guid(actorSequence, 0x0114, 0x0B01, new byte[8])); return true; }
+            catch (Exception) { session.Abort(); OpenMenu(); return false; }
+        }
         private void StartReset(bool clear)
         {
             if (operation || session == null) return;
@@ -142,6 +155,7 @@ namespace MochiGrove.Training.Runtime
             // This entry is the standalone host. A borrowed integration calls TrainingSession directly.
             if (world != null) world.enabled = false;
             session?.Abort();
+            environment?.Dispose();
             if (session != null) session.Ended -= OnEnded;
             CloseScopes();
             if (hud != null)

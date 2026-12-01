@@ -21,7 +21,7 @@ namespace MochiGrove.World.Runtime
 
         private IEnumerator Start()
         {
-            string[] args = Environment.GetCommandLineArgs();
+            string[] args = System.Environment.GetCommandLineArgs();
             if (!args.Contains("-worldBenchmark")) yield break;
             int index = Array.IndexOf(args, "-worldEvidence");
             string output = index >= 0 && index + 1 < args.Length ? args[index + 1] : Path.Combine(Application.persistentDataPath, "WorldIslandBenchmark");

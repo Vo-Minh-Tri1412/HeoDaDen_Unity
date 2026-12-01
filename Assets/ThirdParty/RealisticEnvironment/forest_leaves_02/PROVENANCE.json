@@ -1,0 +1,80 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "forest_leaves_02",
+  "name": "Forest Leaves 02",
+  "type": "textures",
+  "resolution": "2k",
+  "authors": {
+    "Rob Tuytel": "All"
+  },
+  "categories": [
+    "outdoor",
+    "terrain",
+    "natural"
+  ],
+  "tags": [
+    "moss",
+    "sticks",
+    "leaves",
+    "twigs",
+    "autumn",
+    "mossy",
+    "mosscovered",
+    "mossy patches",
+    "forest floor",
+    "fallen leaves",
+    "leaf litter",
+    "organic",
+    "plant debris"
+  ],
+  "source_url": "https://polyhaven.com/a/forest_leaves_02",
+  "api_url": "https://api.polyhaven.com/info/forest_leaves_02",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:07:33.375725+00:00",
+  "files": [
+    {
+      "path": "forest_leaves_02_diffuse_2k.jpg",
+      "map": "Diffuse",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/forest_leaves_02/forest_leaves_02_diffuse_2k.jpg",
+      "bytes": 1668009,
+      "sha256": "9c38b2b151a0415457a6914966422cfca5a546c94674442e5395e0b1e908a196"
+    },
+    {
+      "path": "forest_leaves_02_nor_gl_2k.png",
+      "map": "nor_gl",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/forest_leaves_02/forest_leaves_02_nor_gl_2k.png",
+      "bytes": 10708761,
+      "sha256": "b352e89611239796aa307afd3d34a83aca77b8e2a98244e3458ec3fa5b635af2"
+    },
+    {
+      "path": "forest_leaves_02_arm_2k.jpg",
+      "map": "arm",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/forest_leaves_02/forest_leaves_02_arm_2k.jpg",
+      "bytes": 1066850,
+      "sha256": "d8423b522d86285e26036d27fc51f4db7b8c6716b1558deb4575b288e14c28b7"
+    },
+    {
+      "path": "forest_leaves_02_ao_2k.jpg",
+      "map": "AO",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/forest_leaves_02/forest_leaves_02_ao_2k.jpg",
+      "bytes": 1377630,
+      "sha256": "515e0e6dfc4ebf34d90def7455531cf99dfddef52870d45b8d2c08886b0f0312"
+    },
+    {
+      "path": "forest_leaves_02_disp_2k.png",
+      "map": "Displacement",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/forest_leaves_02/forest_leaves_02_disp_2k.png",
+      "bytes": 6503840,
+      "sha256": "97a110abde191c2cf1dd30cf93c169c9e4395792568a4a7dd3757571f5a704bd"
+    },
+    {
+      "path": "forest_leaves_02_rough_2k.jpg",
+      "map": "Rough",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/forest_leaves_02/forest_leaves_02_rough_2k.jpg",
+      "bytes": 723748,
+      "sha256": "ed2dd60a10242640b1738760015cfae85c8526a79dbf5da563fdffdf30828eae"
+    }
+  ],
+  "total_bytes": 22048838
+}

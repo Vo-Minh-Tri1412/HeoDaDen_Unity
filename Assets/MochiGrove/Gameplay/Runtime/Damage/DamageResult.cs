@@ -7,11 +7,13 @@ namespace MochiGrove.Gameplay.Runtime.Damage
         public float AppliedDamage { get; }
         public float RemainingHealth { get; }
         public bool Applied => AppliedDamage > 0;
-        public DamageResult(float appliedDamage, float remainingHealth)
+        public bool Evaded { get; }
+        public DamageResult(float appliedDamage, float remainingHealth, bool evaded = false)
         {
-            if (!float.IsFinite(appliedDamage) || appliedDamage < 0 || !float.IsFinite(remainingHealth) || remainingHealth < 0)
+            if (!float.IsFinite(appliedDamage) || appliedDamage < 0 || !float.IsFinite(remainingHealth) || remainingHealth < 0 ||
+                evaded && appliedDamage > 0)
                 throw new ArgumentException("Invalid damage result.");
-            AppliedDamage = appliedDamage; RemainingHealth = remainingHealth;
+            AppliedDamage = appliedDamage; RemainingHealth = remainingHealth; Evaded = evaded;
         }
     }
 }

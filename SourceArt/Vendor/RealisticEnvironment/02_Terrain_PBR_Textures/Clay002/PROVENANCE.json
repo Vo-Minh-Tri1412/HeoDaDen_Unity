@@ -1,0 +1,77 @@
+{
+  "provider": "ambientCG",
+  "asset_id": "Clay002",
+  "display_name": "Clay 002",
+  "attribute": "2K-JPG",
+  "tags": [
+    "2",
+    "brown",
+    "clay"
+  ],
+  "categories": [],
+  "source_url": "https://ambientcg.com/a/Clay002",
+  "download_url": "https://ambientcg.com/get?file=Clay002_2K-JPG.zip",
+  "archive_sha256": "bc180095433906cf1e84b22157412040a03cddbc8a36a17c7646692a072d770f",
+  "archive_bytes": 29628902,
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:41:52.497017+00:00",
+  "files": [
+    {
+      "path": "Clay002.png",
+      "bytes": 224721,
+      "sha256": "5f239d3998d373563c9769cebdec8db672d3504cb5162884379d1b19cf76b43f"
+    },
+    {
+      "path": "Clay002_2K-JPG.blend",
+      "bytes": 1108804,
+      "sha256": "31bda56dedf557eb5d10b424318bc1036f2eaa9c1cd1f4759ef5e809e52c0ec6"
+    },
+    {
+      "path": "Clay002_2K-JPG.mtlx",
+      "bytes": 2242,
+      "sha256": "b1d7137d385356d89b2d9558ce3bbf7055d49f52037dbaebfc75c46fe1d6315a"
+    },
+    {
+      "path": "Clay002_2K-JPG.tres",
+      "bytes": 1010,
+      "sha256": "3c01d88806b5e2dec0dbe4ecd5f6b52d07324328d5eb0d8cc52db5a8a82d9c33"
+    },
+    {
+      "path": "Clay002_2K-JPG.usdc",
+      "bytes": 2953,
+      "sha256": "b47a3c1c372ef5a4b9cee475dba554dae1edb1a4f6d30c65c2295acf1433aa66"
+    },
+    {
+      "path": "Clay002_2K-JPG_AmbientOcclusion.jpg",
+      "bytes": 2560022,
+      "sha256": "01f125521f38295730f761b176ce6fd3b4c9b624b645747f40b1db9066985418"
+    },
+    {
+      "path": "Clay002_2K-JPG_Color.jpg",
+      "bytes": 2503798,
+      "sha256": "137fdf28807cbe03c5fb8a13b0ebf57f29fa7c89c96db4091527f6d6c3edcfc8"
+    },
+    {
+      "path": "Clay002_2K-JPG_Displacement.jpg",
+      "bytes": 2195768,
+      "sha256": "5b54a182b3bf80a6ae4253973f791e2de6344eea8ee6dcd072cb1ad97d646dd7"
+    },
+    {
+      "path": "Clay002_2K-JPG_NormalDX.jpg",
+      "bytes": 9049837,
+      "sha256": "d43e129c9418cf2a4dfe0b6a853fe283deb61805e4f789603e673f48a21947d7"
+    },
+    {
+      "path": "Clay002_2K-JPG_NormalGL.jpg",
+      "bytes": 9048797,
+      "sha256": "e82c24ec175f6c407d2400db9cc241c910c832a180dfd92ce56464799a595c35"
+    },
+    {
+      "path": "Clay002_2K-JPG_Roughness.jpg",
+      "bytes": 2928930,
+      "sha256": "a5d308f8a7d2acdfddcdf189ee12a628e1336d64a50ef605465e7e442bb912c2"
+    }
+  ],
+  "total_bytes": 29626882
+}

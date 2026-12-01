@@ -1,0 +1,83 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "snow_02",
+  "name": "Snow 02",
+  "type": "textures",
+  "resolution": "2k",
+  "authors": {
+    "Rob Tuytel": "All"
+  },
+  "categories": [
+    "terrain",
+    "natural",
+    "outdoor",
+    "snow"
+  ],
+  "tags": [
+    "snow",
+    "uneven",
+    "smooth",
+    "powdery",
+    "frosty",
+    "snowfield",
+    "soft",
+    "wintery"
+  ],
+  "source_url": "https://polyhaven.com/a/snow_02",
+  "api_url": "https://api.polyhaven.com/info/snow_02",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:07:48.069522+00:00",
+  "files": [
+    {
+      "path": "snow_02_diff_2k.jpg",
+      "map": "Diffuse",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/snow_02/snow_02_diff_2k.jpg",
+      "bytes": 1314409,
+      "sha256": "d185c2853c7e674161789db4eed1c5708d85e4f6e3dcb5698209568adf02aa98"
+    },
+    {
+      "path": "snow_02_nor_gl_2k.png",
+      "map": "nor_gl",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/snow_02/snow_02_nor_gl_2k.png",
+      "bytes": 8901048,
+      "sha256": "719e5acd81ee61cf19506a8e0069ea297ed00d2eb71a40101c4002cf35ac2e19"
+    },
+    {
+      "path": "snow_02_bump_2k.jpg",
+      "map": "Bump",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/snow_02/snow_02_bump_2k.jpg",
+      "bytes": 1855058,
+      "sha256": "888e3e2ace8df214a94145e678a2fd27b57622062957f6e310277c6df904f034"
+    },
+    {
+      "path": "snow_02_arm_2k.jpg",
+      "map": "arm",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/snow_02/snow_02_arm_2k.jpg",
+      "bytes": 390341,
+      "sha256": "b17b8e2f1be87aa72e024993b4353a897af041fb76e6a9b31887fb0c09eac2d2"
+    },
+    {
+      "path": "snow_02_ao_2k.jpg",
+      "map": "AO",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/snow_02/snow_02_ao_2k.jpg",
+      "bytes": 1356103,
+      "sha256": "3bb1a13af0ce8d5b8a0cc80e1d5b4f36a36b0d612b65b3dc16ebc4b7ea36f4cb"
+    },
+    {
+      "path": "snow_02_disp_2k.png",
+      "map": "Displacement",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/snow_02/snow_02_disp_2k.png",
+      "bytes": 7218660,
+      "sha256": "f2b979bc78989333ebfffb2063ba9ca72edc3ffc929f6a6d94ba39d80eb0358a"
+    },
+    {
+      "path": "snow_02_rough_2k.jpg",
+      "map": "Rough",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/snow_02/snow_02_rough_2k.jpg",
+      "bytes": 628467,
+      "sha256": "9cfa994318ef190d4540875a166c7c745184c1a166e82271bca7c0a628f8820f"
+    }
+  ],
+  "total_bytes": 21664086
+}

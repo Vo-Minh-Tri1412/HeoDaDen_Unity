@@ -1,0 +1,38 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "qwantani_night_puresky",
+  "name": "Qwantani Night (Pure Sky)",
+  "type": "hdris",
+  "resolution": "2k",
+  "authors": {
+    "Greg Zaal": "Photography",
+    "Jarod Guest": "Processing"
+  },
+  "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "clear",
+    "low contrast",
+    "night",
+    "pure skies"
+  ],
+  "tags": [
+    "pure skies"
+  ],
+  "source_url": "https://polyhaven.com/a/qwantani_night_puresky",
+  "api_url": "https://api.polyhaven.com/info/qwantani_night_puresky",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:07:29.273152+00:00",
+  "files": [
+    {
+      "path": "qwantani_night_puresky_2k.hdr",
+      "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/qwantani_night_puresky_2k.hdr",
+      "bytes": 5461210,
+      "sha256": "d458fe7f20969d89eedbb7ae12d346abf68c86d844235696e7d70baad3e04cf0"
+    }
+  ],
+  "total_bytes": 5461210
+}

@@ -1,0 +1,76 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "castle_wall_slates",
+  "name": "Castle Wall Slates",
+  "type": "textures",
+  "resolution": "2k",
+  "authors": {
+    "Rob Tuytel": "All"
+  },
+  "categories": [
+    "rock",
+    "outdoor",
+    "wall",
+    "clean",
+    "man made"
+  ],
+  "tags": [
+    "wall",
+    "rough",
+    "blocks",
+    "stacked",
+    "old",
+    "castle",
+    "medieval"
+  ],
+  "source_url": "https://polyhaven.com/a/castle_wall_slates",
+  "api_url": "https://api.polyhaven.com/info/castle_wall_slates",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:41:02.881007+00:00",
+  "files": [
+    {
+      "path": "castle_wall_slates_diff_2k.jpg",
+      "map": "Diffuse",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/castle_wall_slates/castle_wall_slates_diff_2k.jpg",
+      "bytes": 2381426,
+      "sha256": "89e1dce61cf53decf586bd123b9280365e447019ebedaf3b8e48663ab37eab30"
+    },
+    {
+      "path": "castle_wall_slates_nor_gl_2k.png",
+      "map": "nor_gl",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/castle_wall_slates/castle_wall_slates_nor_gl_2k.png",
+      "bytes": 25772651,
+      "sha256": "99b1c3eac84ef4108e75f136d9d064b3d226b30a0518e874394e3d175d4f0088"
+    },
+    {
+      "path": "castle_wall_slates_arm_2k.jpg",
+      "map": "arm",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/castle_wall_slates/castle_wall_slates_arm_2k.jpg",
+      "bytes": 1149678,
+      "sha256": "0d233f78fde99498001339f5ae87d5e95f1ccd1950f1328868fd273473eb6e37"
+    },
+    {
+      "path": "castle_wall_slates_ao_2k.jpg",
+      "map": "AO",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/castle_wall_slates/castle_wall_slates_ao_2k.jpg",
+      "bytes": 1653941,
+      "sha256": "dee95cf4b7f88c7a214e3a55163553c7552d804cdb3d11ec3ebc1079a71c6106"
+    },
+    {
+      "path": "castle_wall_slates_disp_2k.png",
+      "map": "Displacement",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/castle_wall_slates/castle_wall_slates_disp_2k.png",
+      "bytes": 7379741,
+      "sha256": "9ec0c71e08ee39c504a8fbc88651d80ac395a6f54e8c9f2df3c556ebe6ee9246"
+    },
+    {
+      "path": "castle_wall_slates_rough_2k.jpg",
+      "map": "Rough",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/castle_wall_slates/castle_wall_slates_rough_2k.jpg",
+      "bytes": 2005253,
+      "sha256": "84fe81f77d25e4dc37be41174b0a1fa85e8aece244eabe54ed48c542cb5bed08"
+    }
+  ],
+  "total_bytes": 40342690
+}

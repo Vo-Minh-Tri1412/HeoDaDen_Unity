@@ -1,0 +1,101 @@
+{
+  "seed": 817361,
+  "detailResolution": 512,
+  "regions": [
+    {
+      "name": "Snow",
+      "tile": "Snow",
+      "canopySpacing": 19,
+      "canopyDensity": 0.48,
+      "youngSpacing": 13,
+      "youngDensity": 0.31,
+      "shrubSpacing": 12,
+      "shrubDensity": 0.18,
+      "rockSpacing": 17,
+      "rockDensity": 0.61,
+      "grassCoverage": 0.09,
+      "grassClumps": 0.1,
+      "maxSlope": 40,
+      "mature": [
+        7,
+        8,
+        20,
+        21,
+        22
+      ],
+      "young": [
+        8,
+        20,
+        21,
+        22
+      ],
+      "shrubs": [
+        9,
+        11
+      ],
+      "rocks": [
+        16,
+        17
+      ]
+    },
+    {
+      "name": "Forest",
+      "tile": "Forest",
+      "canopySpacing": 10,
+      "canopyDensity": 0.86,
+      "youngSpacing": 9,
+      "youngDensity": 0.78,
+      "shrubSpacing": 7.5,
+      "shrubDensity": 0.7,
+      "rockSpacing": 17,
+      "rockDensity": 0.39,
+      "grassCoverage": 0.99,
+      "grassClumps": 0.63,
+      "maxSlope": 42,
+      "mature": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "young": [
+        4,
+        0,
+        1
+      ],
+      "shrubs": [
+        9,
+        10,
+        11,
+        15
+      ],
+      "rocks": [
+        16,
+        17
+      ]
+    }
+  ],
+  "protected": [
+    {
+      "reason": "Alder Run, Rime Pass and The Blue mission",
+      "minX": 1880,
+      "maxX": 2240,
+      "minZ": 4660,
+      "maxZ": 4930
+    }
+  ],
+  "terrainLook": [
+    {
+      "name": "Snow",
+      "albedo": "Assets/MochiGrove/EnvironmentLookPreview/Textures/PowderSnow_Albedo.png",
+      "normal": "Assets/MochiGrove/EnvironmentLookPreview/Textures/PowderSnow_Normal.png",
+      "tileMetres": 3.8
+    },
+    {
+      "name": "Forest",
+      "albedo": "Assets/MochiGrove/World/BiomeCover/Forest sward soil.png",
+      "normal": "Assets/ThirdParty/Patch/TheBlueLandscape/forest_ground_06_normal.jpg",
+      "tileMetres": 5.2
+    }
+  ]
+}

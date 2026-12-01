@@ -1,0 +1,6 @@
+{
+  "name": "MochiGrove.Environment.Integration",
+  "rootNamespace": "MochiGrove.Environment.Integration",
+  "references": ["MochiGrove.Environment.Runtime", "MochiGrove.Gameplay.Runtime", "MochiGrove.World.Runtime", "Unity.ugui"],
+  "autoReferenced": true
+}

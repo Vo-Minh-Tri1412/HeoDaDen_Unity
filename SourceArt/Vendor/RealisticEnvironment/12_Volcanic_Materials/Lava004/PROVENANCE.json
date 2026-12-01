@@ -1,0 +1,43 @@
+{
+  "files": [
+    {
+      "name": "lava004_baseColor.jpg",
+      "bytes": 1483788,
+      "sha256": "0372a89696bb5af031deb296c351838c3f3b095724b61ac5a2a71b6701e0a161",
+      "role": "baseColor",
+      "url": "https://assets.patchusercontent.com/sha256/0372a89696bb5af031deb296c351838c3f3b095724b61ac5a2a71b6701e0a161/lava004_baseColor.jpg"
+    },
+    {
+      "name": "lava004_normal.jpg",
+      "bytes": 1861319,
+      "sha256": "b4010c6cdf0601a138e4e9d10a806ae9049da03210d454b17a75ca5665e2c462",
+      "role": "normal",
+      "url": "https://assets.patchusercontent.com/sha256/b4010c6cdf0601a138e4e9d10a806ae9049da03210d454b17a75ca5665e2c462/lava004_normal.jpg"
+    },
+    {
+      "name": "lava004_roughness.jpg",
+      "bytes": 526010,
+      "sha256": "df8f4287524e383f65d54cae0b0f3995eaa0a1defb739beb96ab0894571d800c",
+      "role": "roughness",
+      "url": "https://assets.patchusercontent.com/sha256/df8f4287524e383f65d54cae0b0f3995eaa0a1defb739beb96ab0894571d800c/lava004_roughness.jpg"
+    },
+    {
+      "name": "lava004_displacement.jpg",
+      "bytes": 297585,
+      "sha256": "6f156b12140209f484efcfc6962688a1c42ee0d866bc9af164c1333a6c29a75b",
+      "role": "displacement",
+      "url": "https://assets.patchusercontent.com/sha256/6f156b12140209f484efcfc6962688a1c42ee0d866bc9af164c1333a6c29a75b/lava004_displacement.jpg"
+    }
+  ],
+  "author": "ambientCG",
+  "patch_asset_id": "ambientcg:Lava004",
+  "name": "Lava 004",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "license": "CC0-1.0",
+  "state": "Acquired",
+  "intended_role": "Molten flows in the volcanic belt",
+  "source_url": "https://ambientcg.com/a/Lava004",
+  "provider": "ambientCG via Patch",
+  "asset_id": "Lava004",
+  "resolution": "1k"
+}

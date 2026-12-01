@@ -1,0 +1,23 @@
+{
+  "provider": "Sketchfab",
+  "asset_id": "aa842dffd9654d33b8b91170ce83c172",
+  "name": "Birch tree",
+  "author": "evolveduk",
+  "source_url": "https://sketchfab.com/3d-models/birch-tree-aa842dffd9654d33b8b91170ce83c172",
+  "format": "glb",
+  "face_count": 7413,
+  "vertex_count": 5156,
+  "texture_count": 8,
+  "license": "CC-BY-4.0",
+  "license_url": "http://creativecommons.org/licenses/by/4.0/",
+  "attribution": "\"Birch tree\" by evolveduk (https://sketchfab.com/3d-models/birch-tree-aa842dffd9654d33b8b91170ce83c172) is licensed under CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/).",
+  "downloaded_at_utc": "2026-12-01T14:43:00.835401+00:00",
+  "files": [
+    {
+      "path": "birch-tree-aa842dffd9654d33b8b91170ce83c172.glb",
+      "bytes": 6400940,
+      "sha256": "b2e0004221892f3336cc6fb3de0f529376c63edf7b98db8ad06f64870d3a1915"
+    }
+  ],
+  "total_bytes": 6400940
+}

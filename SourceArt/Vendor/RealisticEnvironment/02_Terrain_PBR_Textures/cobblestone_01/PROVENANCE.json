@@ -1,0 +1,73 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "cobblestone_01",
+  "name": "Cobblestone 01",
+  "type": "textures",
+  "resolution": "2k",
+  "authors": {
+    "Rob Tuytel": "All"
+  },
+  "categories": [
+    "floor",
+    "man made",
+    "outdoor",
+    "dirty",
+    "cobblestone"
+  ],
+  "tags": [
+    "cobblestone",
+    "old",
+    "garden",
+    "moss"
+  ],
+  "source_url": "https://polyhaven.com/a/cobblestone_01",
+  "api_url": "https://api.polyhaven.com/info/cobblestone_01",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:07:56.773896+00:00",
+  "files": [
+    {
+      "path": "cobblestone_01_diff_2k.jpg",
+      "map": "Diffuse",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/cobblestone_01/cobblestone_01_diff_2k.jpg",
+      "bytes": 1922533,
+      "sha256": "c224786e89cae7e2835a8dfafa6473c47d4d6deac0cca1db358002b8b6c4877e"
+    },
+    {
+      "path": "cobblestone_01_nor_gl_2k.png",
+      "map": "nor_gl",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/cobblestone_01/cobblestone_01_nor_gl_2k.png",
+      "bytes": 5743263,
+      "sha256": "b20948e49799ad71497ed9bf85677f418cad92a7c6b4cf4cdbba37f8892b2bd2"
+    },
+    {
+      "path": "cobblestone_01_bump_2k.jpg",
+      "map": "Bump",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/cobblestone_01/cobblestone_01_bump_2k.jpg",
+      "bytes": 2270902,
+      "sha256": "05cf4f27305e85a0b420d1d4952e36b40488818bfde7a4a83e5b0d8525ebcd0e"
+    },
+    {
+      "path": "cobblestone_01_arm_2k.jpg",
+      "map": "arm",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/cobblestone_01/cobblestone_01_arm_2k.jpg",
+      "bytes": 886227,
+      "sha256": "24b0c3e5c0e949a31b586fbc095d6bedfade8b96239e711fa72bf2e67cf7bad6"
+    },
+    {
+      "path": "cobblestone_01_disp_2k.png",
+      "map": "Displacement",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/cobblestone_01/cobblestone_01_disp_2k.png",
+      "bytes": 1267357,
+      "sha256": "5e17aee4030a1211945b66f7679fe37ba541615ccb898a8968564b4d8c4c007d"
+    },
+    {
+      "path": "cobblestone_01_rough_2k.jpg",
+      "map": "Rough",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/cobblestone_01/cobblestone_01_rough_2k.jpg",
+      "bytes": 1731519,
+      "sha256": "6c4617c644879d64b8d73921a384faf3bfcdbc11f1688bef0ac8ea6b3df62268"
+    }
+  ],
+  "total_bytes": 13821801
+}

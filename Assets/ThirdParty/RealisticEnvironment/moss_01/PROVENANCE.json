@@ -1,0 +1,71 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "moss_01",
+  "name": "Moss 01",
+  "type": "models",
+  "resolution": "2k",
+  "authors": {
+    "Rob Tuytel": "All"
+  },
+  "categories": [
+    "nature",
+    "plants",
+    "ground cover",
+    "collection: pine_forest"
+  ],
+  "tags": [
+    "moss",
+    "ground cover",
+    "forest",
+    "woodland",
+    "foliage",
+    "nature",
+    "plant",
+    "natural",
+    "botany",
+    "small",
+    "geometry nodes",
+    "outdoor",
+    "undergrowth",
+    "vegetation",
+    "shrubs"
+  ],
+  "source_url": "https://polyhaven.com/a/moss_01",
+  "api_url": "https://api.polyhaven.com/info/moss_01",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:09:46.422601+00:00",
+  "files": [
+    {
+      "path": "moss_01_2k.gltf",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/moss_01/moss_01_2k.gltf",
+      "bytes": 18481,
+      "sha256": "16c490f2d8c932d85455a6943b0a45283fb867669d6139054b2b7951d66fe13a"
+    },
+    {
+      "path": "textures/moss_01_nor_gl_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/moss_01/moss_01_nor_gl_2k.jpg",
+      "bytes": 1632699,
+      "sha256": "1d8489019937af3dd4c72b6a187c84baa166d18b6712fcbb037034e04c6182e7"
+    },
+    {
+      "path": "textures/moss_01_diff_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/moss_01/moss_01_diff_2k.jpg",
+      "bytes": 511727,
+      "sha256": "75acf965b37418e1f35401a307d759bb2f7171f231e88e0c327f94d142d2499a"
+    },
+    {
+      "path": "textures/moss_01_arm_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/moss_01/moss_01_arm_2k.jpg",
+      "bytes": 1095803,
+      "sha256": "91d01f1f37d3bc1ce9b699878dc42bd5ca7cf5508b8513607f900e643237b561"
+    },
+    {
+      "path": "moss_01.bin",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/moss_01/moss_01.bin",
+      "bytes": 7260,
+      "sha256": "440e3cadbd93ad383cdbb9b4c17c3236774924c33ff62ac409ab00b8ed622861"
+    }
+  ],
+  "total_bytes": 3265970
+}

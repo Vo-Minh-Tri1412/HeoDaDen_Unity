@@ -1,0 +1,86 @@
+{
+  "provider": "ambientCG",
+  "asset_id": "Foliage008",
+  "display_name": "Foliage 008",
+  "attribute": "2K-PNG",
+  "tags": [
+    "8",
+    "blades",
+    "foliage",
+    "garden",
+    "grass",
+    "green",
+    "lawn"
+  ],
+  "categories": [],
+  "source_url": "https://ambientcg.com/a/Foliage008",
+  "download_url": "https://ambientcg.com/get?file=Foliage008_2K-PNG.zip",
+  "archive_sha256": "9d09de2c1cc96b818485984e1f6fcacaf11c4119b28f988689cf6c5d82fad98b",
+  "archive_bytes": 22660774,
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:42:00.314199+00:00",
+  "files": [
+    {
+      "path": "Foliage008.png",
+      "bytes": 103449,
+      "sha256": "1bba0b9b94aeadc3bd746210ce3150ba187b2003e0de751c65d423f684c586ee"
+    },
+    {
+      "path": "Foliage008_2K-PNG.blend",
+      "bytes": 1120340,
+      "sha256": "08dc9931a10df34f6e1a04c7d97326471b4a8536883ad4a518eb82c9ee1d41dd"
+    },
+    {
+      "path": "Foliage008_2K-PNG.mtlx",
+      "bytes": 2626,
+      "sha256": "0e28b40d73e4e5cf7a68ed2c72af975eadd72e59081ac1e4897c189d0ff4c962"
+    },
+    {
+      "path": "Foliage008_2K-PNG.tres",
+      "bytes": 1042,
+      "sha256": "4c732b1ee7a51ac58e74dfcab787f1404fd040740e4712e6bdcf0e7969c0d719"
+    },
+    {
+      "path": "Foliage008_2K-PNG.usdc",
+      "bytes": 3006,
+      "sha256": "490837212cd524f459413625ae4b491c7a0339a547262db530899a66b66254cd"
+    },
+    {
+      "path": "Foliage008_2K-PNG_Color.png",
+      "bytes": 1208833,
+      "sha256": "9df6d50f3914039e79a1f981809b5d33a0601e61214583571c34c47b30e02356"
+    },
+    {
+      "path": "Foliage008_2K-PNG_Displacement.png",
+      "bytes": 3049786,
+      "sha256": "65c9313b800a99411f5a65f05987e12a2e0861d1a77653e2f6aba6cfbd25e761"
+    },
+    {
+      "path": "Foliage008_2K-PNG_NormalDX.png",
+      "bytes": 7795632,
+      "sha256": "d9011ac20e1724cb73e84d3d99ee776b0583cd6d37f35f1cb5fbd753e9f04a0d"
+    },
+    {
+      "path": "Foliage008_2K-PNG_NormalGL.png",
+      "bytes": 7795750,
+      "sha256": "c993b7a0a9620dfda699dc314903320a78106bce6cf73aceb3481e4adb2b8a48"
+    },
+    {
+      "path": "Foliage008_2K-PNG_Opacity.png",
+      "bytes": 90299,
+      "sha256": "143a53e12f8db7150bab336d926bcd78cb5aadcedbdc9b23a206621fe4cdc535"
+    },
+    {
+      "path": "Foliage008_2K-PNG_Roughness.png",
+      "bytes": 260394,
+      "sha256": "6147bbe820c28e25a0ace46c687c5f4d98f6e55325b3687a8933d4fbb879ceec"
+    },
+    {
+      "path": "Foliage008_2K-PNG_Scattering.png",
+      "bytes": 1227373,
+      "sha256": "a0d725404a6addb4a76e59bf5df937c616936470fdc3b23d285ac8a7dbd14034"
+    }
+  ],
+  "total_bytes": 22658530
+}

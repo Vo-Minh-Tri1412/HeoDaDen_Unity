@@ -1,0 +1,23 @@
+{
+  "provider": "Sketchfab",
+  "asset_id": "e01a6a0f9ed843279adfac2427c99679",
+  "name": "Hay bale",
+  "author": "NoodlePoodle",
+  "source_url": "https://sketchfab.com/3d-models/hay-bale-e01a6a0f9ed843279adfac2427c99679",
+  "format": "glb",
+  "face_count": 9492,
+  "vertex_count": 8206,
+  "texture_count": 5,
+  "license": "CC-BY-4.0",
+  "license_url": "http://creativecommons.org/licenses/by/4.0/",
+  "attribution": "\"Hay bale\" by NoodlePoodle (https://sketchfab.com/3d-models/hay-bale-e01a6a0f9ed843279adfac2427c99679) is licensed under CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/).",
+  "downloaded_at_utc": "2026-12-01T14:43:31.672338+00:00",
+  "files": [
+    {
+      "path": "hay-bale-e01a6a0f9ed843279adfac2427c99679.glb",
+      "bytes": 6198408,
+      "sha256": "53a42c483c32c4df359735de8658d5e3e1787f08c3a625bd296df75379fdab34"
+    }
+  ],
+  "total_bytes": 6198408
+}

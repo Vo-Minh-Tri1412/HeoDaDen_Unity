@@ -1,4 +1,7 @@
+using System;
 using System.Collections;
+using System.Collections.Generic;
+using System.Text.RegularExpressions;
 using MochiGrove.World.Runtime;
 using NUnit.Framework;
 using UnityEngine;
@@ -63,6 +66,31 @@ namespace MochiGrove.World.Tests.PlayMode
             SceneManager.SetActiveScene(empty);
             yield return SceneManager.UnloadSceneAsync(scene);
             bootstrap = null;
+        }
+
+        [UnityTest]
+        public IEnumerator CellLifecycleObserversCannotBreakReadinessOrAddressablesCleanup()
+        {
+            var streamer = bootstrap.Streamer; bool faulted = false, validReady = true, validLeaving = true;
+            int readyEvents = 0, leavingEvents = 0; var snapshot = new List<WorldCellNotification>();
+            Action<WorldCellNotification> fault = notice => { if (!faulted) { faulted = true; throw new InvalidOperationException("Expected environment observer fault"); } };
+            Action<WorldCellNotification> ready = notice => { ++readyEvents; validReady &= notice.Cell.CollisionReady && notice.Generation > 0; };
+            Action<WorldCellNotification> leaving = notice =>
+            {
+                ++leavingEvents; streamer.CopyReadyCells(snapshot);
+                foreach (var item in snapshot) if (item.Cell == notice.Cell) validLeaving = false;
+            };
+            streamer.CellReady += fault; streamer.CellReady += ready; streamer.CellUnloading += leaving;
+            try
+            {
+                LogAssert.Expect(LogType.Exception, new Regex("Expected environment observer fault"));
+                bool arrived = false; yield return streamer.Teleport(bootstrap.Explorer.transform, new Vector3(-5000, 0, 1000), ok => arrived = ok);
+                yield return WaitSettled();
+                Assert.That(arrived && validReady && validLeaving && faulted, Is.True);
+                Assert.That(readyEvents, Is.GreaterThan(0)); Assert.That(leavingEvents, Is.GreaterThan(0));
+                Assert.That(streamer.LoadsStarted - streamer.LoadsReleased, Is.EqualTo(streamer.ActiveCellCount));
+            }
+            finally { streamer.CellReady -= fault; streamer.CellReady -= ready; streamer.CellUnloading -= leaving; }
         }
 
         [UnityTest]

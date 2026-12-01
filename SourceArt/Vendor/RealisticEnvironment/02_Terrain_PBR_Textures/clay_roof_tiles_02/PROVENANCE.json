@@ -1,0 +1,78 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "clay_roof_tiles_02",
+  "name": "Clay Roof Tiles 02",
+  "type": "textures",
+  "resolution": "2k",
+  "authors": {
+    "Amal Kumar": "All"
+  },
+  "categories": [
+    "man made",
+    "roofing",
+    "outdoor"
+  ],
+  "tags": [
+    "weathered",
+    "old",
+    "interlocking",
+    "roof",
+    "roofing",
+    "tile roofing",
+    "clay",
+    "clay tiles",
+    "traditional",
+    "traditional roofing ",
+    "overlapping tiles"
+  ],
+  "source_url": "https://polyhaven.com/a/clay_roof_tiles_02",
+  "api_url": "https://api.polyhaven.com/info/clay_roof_tiles_02",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:41:07.932383+00:00",
+  "files": [
+    {
+      "path": "clay_roof_tiles_02_diff_2k.jpg",
+      "map": "Diffuse",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/clay_roof_tiles_02/clay_roof_tiles_02_diff_2k.jpg",
+      "bytes": 3459427,
+      "sha256": "570e1878985993bf81433d785b4fa2d4ab9f6d32447706193089b11ff0851731"
+    },
+    {
+      "path": "clay_roof_tiles_02_nor_gl_2k.png",
+      "map": "nor_gl",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/clay_roof_tiles_02/clay_roof_tiles_02_nor_gl_2k.png",
+      "bytes": 22043810,
+      "sha256": "49109d12e60213e6f89b5beb5f32305a5d4ad26a774cc482fb52795b3806ef49"
+    },
+    {
+      "path": "clay_roof_tiles_02_arm_2k.jpg",
+      "map": "arm",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/clay_roof_tiles_02/clay_roof_tiles_02_arm_2k.jpg",
+      "bytes": 2014906,
+      "sha256": "8e7cb954ebff60591bb19fb950f6e85727793caca16077bc2b42222e050efbb7"
+    },
+    {
+      "path": "clay_roof_tiles_02_ao_2k.jpg",
+      "map": "AO",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/clay_roof_tiles_02/clay_roof_tiles_02_ao_2k.jpg",
+      "bytes": 2053038,
+      "sha256": "c49e8cc0175ed764ca3e25c4bfeb71184acb80049570959be8def17e271e943e"
+    },
+    {
+      "path": "clay_roof_tiles_02_disp_2k.png",
+      "map": "Displacement",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/clay_roof_tiles_02/clay_roof_tiles_02_disp_2k.png",
+      "bytes": 6201530,
+      "sha256": "09f49ee7be65bce1d54c1d75eed6c418d27e28d00cd8a4b56a195e8d88306e02"
+    },
+    {
+      "path": "clay_roof_tiles_02_rough_2k.jpg",
+      "map": "Rough",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/clay_roof_tiles_02/clay_roof_tiles_02_rough_2k.jpg",
+      "bytes": 1392056,
+      "sha256": "a70d571203b80f763a6bcd4463330d8e2a5480ee6e29b559d1a05f1a61d5a81e"
+    }
+  ],
+  "total_bytes": 37164767
+}

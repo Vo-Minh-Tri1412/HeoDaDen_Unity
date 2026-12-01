@@ -1,0 +1,200 @@
+{
+  "id": "Timberline",
+  "seed": 662913,
+  "first": 1005,
+  "last": 1360,
+  "protectedRadius": 5.8,
+  "transition": [
+    1080,
+    1250
+  ],
+  "meshStep": 0.85,
+  "nearRadius": 46,
+  "viewshedRadius": 610,
+  "chunk": 34,
+  "path": {
+    "snow": [
+      0.82,
+      1.38
+    ],
+    "forest": [
+      0.66,
+      1.14
+    ],
+    "meadow": [
+      0.7,
+      1.07
+    ],
+    "paddy": [
+      0.52,
+      0.92
+    ],
+    "rural": [
+      1.05,
+      1.64
+    ],
+    "gate": [
+      1.45,
+      2.4
+    ]
+  },
+  "formations": [
+    [
+      1010,
+      1044,
+      "snow-copse",
+      -1,
+      9,
+      1.1
+    ],
+    [
+      1048,
+      1087,
+      "rock-shelf",
+      1,
+      7,
+      1.26
+    ],
+    [
+      1080,
+      1126,
+      "snow-copse",
+      -1,
+      8,
+      0.98
+    ],
+    [
+      1110,
+      1152,
+      "stony-clearing",
+      1,
+      13,
+      1
+    ],
+    [
+      1142,
+      1190,
+      "mixed-grove",
+      -1,
+      8,
+      1.14
+    ],
+    [
+      1172,
+      1218,
+      "mixed-grove",
+      1,
+      7,
+      0.96
+    ],
+    [
+      1210,
+      1244,
+      "clearing",
+      -1,
+      11,
+      1.04
+    ],
+    [
+      1235,
+      1282,
+      "fern-hollow",
+      1,
+      7,
+      1.16
+    ],
+    [
+      1260,
+      1314,
+      "old-growth",
+      -1,
+      8,
+      1.19
+    ],
+    [
+      1303,
+      1345,
+      "moss-bank",
+      1,
+      7,
+      1.13
+    ],
+    [
+      1330,
+      1360,
+      "old-growth",
+      -1,
+      8,
+      1
+    ]
+  ],
+  "assets": [
+    "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Broadleaf A.prefab",
+    "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Broadleaf B.prefab",
+    "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Gnarled elder.prefab",
+    "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Gnarled spreading tree.prefab",
+    "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Young roundleaf.prefab",
+    "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Starter spruce spread.prefab",
+    "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Starter spruce taper.prefab",
+    "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Snow pine A.prefab",
+    "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Snow pine B.prefab",
+    "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Shade shrub.prefab",
+    "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Flowering understory.prefab",
+    "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Woodland tussock.prefab",
+    "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Starter wildflowers.prefab",
+    "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Log.prefab",
+    "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Stump.prefab",
+    "Assets/MochiGrove/TitanMission/Content/ForestPilot/Visual/Woodland fern.prefab",
+    "Assets/MochiGrove/TitanMission/Content/ForestPilot/Visual/Layered moss boulder.prefab",
+    "Assets/MochiGrove/TitanMission/Content/ForestPilot/Visual/Cracked moss boulder.prefab",
+    "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Starter dead branch.prefab",
+    "Assets/MochiGrove/TitanMission/Content/ForestPilot/Visual/Detailed bank grass.prefab",
+    "Assets/MochiGrove/World/BlueCorridor/Timberline/Palette/Rime spruce 1.glb",
+    "Assets/MochiGrove/World/BlueCorridor/Timberline/Palette/Rime spruce 2.glb",
+    "Assets/MochiGrove/World/BlueCorridor/Timberline/Palette/Rime spruce 3.glb",
+    "Assets/ThirdParty/Quaternius/StylizedNatureMegaKitStandard/Grass_Common_Short.gltf",
+    "Assets/ThirdParty/Quaternius/StylizedNatureMegaKitStandard/Grass_Wispy_Short.gltf"
+  ],
+  "grassLayers": {
+    "seed": 209878,
+    "cardSpacingMetres": 0.37,
+    "surfaceTexture": "Assets/ThirdParty/Patch/LeafyGrass/leafy_grass_baseColor.jpg",
+    "surfaceNormal": "Assets/ThirdParty/Patch/LeafyGrass/leafy_grass_normal.jpg",
+    "shortBladeAtlas": "Assets/MochiGrove/World/BlueCorridor/Timberline/Palette/Short sward.png",
+    "snowTreeLastStation": 1190,
+    "minimumSnowForSnowTrees": 0.49,
+    "forest": {
+      "surfaceCoverage": 0.96,
+      "shadeMultiplier": 0.69,
+      "shortHeightMetres": [
+        0.039,
+        0.094
+      ],
+      "clumpsPerSquareMetre": 0.052,
+      "clumpHeightMetres": [
+        0.14,
+        0.27
+      ],
+      "clumpAssetIndices": [
+        23,
+        24
+      ]
+    },
+    "snow": {
+      "surfaceCoverage": 0.31,
+      "shadeMultiplier": 0.76,
+      "shortHeightMetres": [
+        0.038,
+        0.08
+      ],
+      "clumpsPerSquareMetre": 0.006,
+      "clumpHeightMetres": [
+        0.1,
+        0.19
+      ],
+      "clumpAssetIndices": [
+        24
+      ]
+    }
+  }
+}

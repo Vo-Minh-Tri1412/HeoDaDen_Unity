@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0036d1ab65bf90b438fec67610c056df, type: 3}
+  m_Name: CookMeat
+  m_EditorClassIdentifier: MochiGrove.TitanMission.Integration::MochiGrove.TitanMission.Integration.SandboxThermalRecipe
+  id: cook-meat
+  ingredient: {fileID: 11400000, guid: abe145004f798904cae7237af6851f16, type: 2}
+  product: {fileID: 11400000, guid: 4ad36f2e343455042b75e1be7249091a, type: 2}
+  prefab: {fileID: 9065562324169017922, guid: 985527e4e63553d4188f3c46bb84186c, type: 3}
+  rawName: raw meat
+  readyName: cooked meat
+  placementHeight: 0.14
+  minimumCelsius: 55
+  seconds: 2.5
+  scentRange: 22
+  readyColor: {r: 0.73, g: 0.27, b: 0.08, a: 1}

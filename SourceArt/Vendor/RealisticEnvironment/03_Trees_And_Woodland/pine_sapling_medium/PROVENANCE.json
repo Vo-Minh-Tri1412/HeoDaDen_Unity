@@ -1,0 +1,94 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "pine_sapling_medium",
+  "name": "Pine Sapling Medium",
+  "type": "models",
+  "resolution": "2k",
+  "authors": {
+    "Rob Tuytel": "photography",
+    "Rico Cilliers": "modeling"
+  },
+  "categories": [
+    "nature",
+    "plants",
+    "trees",
+    "collection: pine_forest"
+  ],
+  "tags": [
+    "woodland",
+    "needles",
+    "pine",
+    "tree",
+    "sapling",
+    "branches",
+    "environment",
+    "coniferous",
+    "plants",
+    "trunk",
+    "bark",
+    "geometry nodes",
+    "foliage",
+    "natural",
+    "evergreen",
+    "twig",
+    "forest",
+    "vegetation",
+    "forest floor"
+  ],
+  "source_url": "https://polyhaven.com/a/pine_sapling_medium",
+  "api_url": "https://api.polyhaven.com/info/pine_sapling_medium",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:08:59.899498+00:00",
+  "files": [
+    {
+      "path": "pine_sapling_medium_2k.gltf",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/pine_sapling_medium/pine_sapling_medium_2k.gltf",
+      "bytes": 16365,
+      "sha256": "91d60b025e8c0ea6c69897eb0134923b49df95154acdb914ec9623d11d8dccf9"
+    },
+    {
+      "path": "textures/pine_sapling_medium_bark_nor_gl_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/pine_sapling_medium/pine_sapling_medium_bark_nor_gl_2k.jpg",
+      "bytes": 3373886,
+      "sha256": "5b0cc5c45f8f42c2bb7f20518f6a06485d4eaa5444380907916e278517cc5b1e"
+    },
+    {
+      "path": "textures/pine_sapling_medium_bark_diff_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/pine_sapling_medium/pine_sapling_medium_bark_diff_2k.jpg",
+      "bytes": 2700448,
+      "sha256": "359bb1be7aab30f5b79d391af9ef088503d6d135d529c9fc06bce60adf28ef60"
+    },
+    {
+      "path": "textures/pine_sapling_medium_bark_arm_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/pine_sapling_medium/pine_sapling_medium_bark_arm_2k.jpg",
+      "bytes": 2941366,
+      "sha256": "7afccadf4d239dfbcb99338067bf1b4d0c3316b42021ac2d7cdf17f8dddb7346"
+    },
+    {
+      "path": "textures/pine_sapling_medium_twig_nor_gl_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/pine_sapling_medium/pine_sapling_medium_twig_nor_gl_2k.jpg",
+      "bytes": 2924424,
+      "sha256": "d1275b97c77199d22aa523bb408389d1c661517fee1a73961b2f64d0697819c2"
+    },
+    {
+      "path": "textures/pine_sapling_medium_twig_diff_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/pine_sapling_medium/pine_sapling_medium_twig_diff_2k.jpg",
+      "bytes": 1623201,
+      "sha256": "288f8752514dfcfb78e5d6bc927b585605a13b050a1a79de78044f7c0574c0fc"
+    },
+    {
+      "path": "textures/pine_sapling_medium_twig_arm_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/pine_sapling_medium/pine_sapling_medium_twig_arm_2k.jpg",
+      "bytes": 1524195,
+      "sha256": "4906628f36f545db1bb9fb3d83ce247ef1266ae2ad77942f23066030c3abce22"
+    },
+    {
+      "path": "pine_sapling_medium.bin",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/pine_sapling_medium/pine_sapling_medium.bin",
+      "bytes": 263481032,
+      "sha256": "0a15a43c8b2ff9abfc495a3bbdbeb39d6c208e14e3095dc75c6375cd699eecc4"
+    }
+  ],
+  "total_bytes": 278584917
+}

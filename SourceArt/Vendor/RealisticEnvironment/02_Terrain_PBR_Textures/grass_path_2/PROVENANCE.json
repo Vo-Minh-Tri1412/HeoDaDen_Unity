@@ -1,0 +1,82 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "grass_path_2",
+  "name": "Grass Path 2",
+  "type": "textures",
+  "resolution": "2k",
+  "authors": {
+    "Rob Tuytel": "All"
+  },
+  "categories": [
+    "terrain",
+    "natural",
+    "outdoor"
+  ],
+  "tags": [
+    "grass",
+    "pathway",
+    "path",
+    "ground",
+    "stones",
+    "sidewalk",
+    "rural",
+    "farm"
+  ],
+  "source_url": "https://polyhaven.com/a/grass_path_2",
+  "api_url": "https://api.polyhaven.com/info/grass_path_2",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:07:34.903516+00:00",
+  "files": [
+    {
+      "path": "grass_path_2_diff_2k.jpg",
+      "map": "Diffuse",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/grass_path_2/grass_path_2_diff_2k.jpg",
+      "bytes": 2788295,
+      "sha256": "e6b353085d0fc0062832e70cfdf1b77f8b886a1fbb303541479e4f99a3b3ee79"
+    },
+    {
+      "path": "grass_path_2_nor_gl_2k.png",
+      "map": "nor_gl",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/grass_path_2/grass_path_2_nor_gl_2k.png",
+      "bytes": 7614639,
+      "sha256": "9f3a023ec4752bd941208f88ac6926f7496b179d4185e1dfd232cba600af0153"
+    },
+    {
+      "path": "grass_path_2_bump_2k.jpg",
+      "map": "Bump",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/grass_path_2/grass_path_2_bump_2k.jpg",
+      "bytes": 2762892,
+      "sha256": "d7fb0bc3f256d746cda6ac3d243f297ac0890cd1963b4c229f60fa7c2d536185"
+    },
+    {
+      "path": "grass_path_2_arm_2k.jpg",
+      "map": "arm",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/grass_path_2/grass_path_2_arm_2k.jpg",
+      "bytes": 759730,
+      "sha256": "d348ba2ac0b0b2f67d50824638a0e3755a64f1d53a4c346955cf498e55ee782c"
+    },
+    {
+      "path": "grass_path_2_ao_2k.jpg",
+      "map": "AO",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/grass_path_2/grass_path_2_ao_2k.jpg",
+      "bytes": 1364400,
+      "sha256": "cbbafab428de4d73c02b7a45da52ef12ede624feb1eb9610726f1eb3dbba9b7e"
+    },
+    {
+      "path": "grass_path_2_disp_2k.png",
+      "map": "Displacement",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/grass_path_2/grass_path_2_disp_2k.png",
+      "bytes": 6754060,
+      "sha256": "73960229b75046f05fc746340f4d5293f76ee5df17ba702dd41b1278d63354f1"
+    },
+    {
+      "path": "grass_path_2_rough_2k.jpg",
+      "map": "Rough",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/grass_path_2/grass_path_2_rough_2k.jpg",
+      "bytes": 1329811,
+      "sha256": "96bc66d10e0f29ca5d1a9efda7734fd0522b5e0c01ba4a828415176d754667b5"
+    }
+  ],
+  "total_bytes": 23373827
+}

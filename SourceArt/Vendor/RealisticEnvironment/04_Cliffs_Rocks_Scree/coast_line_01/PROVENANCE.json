@@ -1,0 +1,72 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "coast_line_01",
+  "name": "Coast Line 01",
+  "type": "models",
+  "resolution": "2k",
+  "authors": {
+    "Rob Tuytel": "Photography, processing",
+    "Rico Cilliers": "cleanup"
+  },
+  "categories": [
+    "nature",
+    "rocks",
+    "collection: smugglers_cove"
+  ],
+  "tags": [
+    "coast",
+    "shoreline",
+    "coastline",
+    "seaside",
+    "shore",
+    "coastal",
+    "geology",
+    "rock",
+    "rocks",
+    "stones",
+    "formation",
+    "weathered",
+    "landscape",
+    "ocean",
+    "cove",
+    "beach"
+  ],
+  "source_url": "https://polyhaven.com/a/coast_line_01",
+  "api_url": "https://api.polyhaven.com/info/coast_line_01",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:41:09.124634+00:00",
+  "files": [
+    {
+      "path": "coast_line_01_2k.gltf",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/coast_line_01/coast_line_01_2k.gltf",
+      "bytes": 2820,
+      "sha256": "7bccff2e6888782f447bf93915236c2cd5113473439427616598aa78e06dc998"
+    },
+    {
+      "path": "textures/coast_line_01_nor_gl_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/coast_line_01/coast_line_01_nor_gl_2k.jpg",
+      "bytes": 4118881,
+      "sha256": "5b88aee85b0d79f9a5b096614fad794d74c600e423a64ce7c0b5bf80152578c9"
+    },
+    {
+      "path": "textures/coast_line_01_arm_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/coast_line_01/coast_line_01_arm_2k.jpg",
+      "bytes": 2971370,
+      "sha256": "f9685dbb5d849d00ca1789ea8bfaf9177554106034b2907b590b33f0c4733a98"
+    },
+    {
+      "path": "coast_line_01.bin",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/coast_line_01/coast_line_01.bin",
+      "bytes": 15197348,
+      "sha256": "bc718c04d8fe6d9f305ea99b1de9ec91ab254d02cf2491255dc5d2cd9f16dd8e"
+    },
+    {
+      "path": "textures/coast_line_01_diff_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/coast_line_01/coast_line_01_diff_2k.jpg",
+      "bytes": 2788979,
+      "sha256": "958d85c53ea58081357c248544f65914d825abec09dfcd23a2178e2b6a959d98"
+    }
+  ],
+  "total_bytes": 25079398
+}

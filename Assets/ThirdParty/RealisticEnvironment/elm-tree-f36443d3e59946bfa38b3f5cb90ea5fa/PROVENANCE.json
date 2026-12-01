@@ -1,0 +1,23 @@
+{
+  "provider": "Sketchfab",
+  "asset_id": "f36443d3e59946bfa38b3f5cb90ea5fa",
+  "name": "Elm tree",
+  "author": "evolveduk",
+  "source_url": "https://sketchfab.com/3d-models/elm-tree-f36443d3e59946bfa38b3f5cb90ea5fa",
+  "format": "glb",
+  "face_count": 4512,
+  "vertex_count": 3646,
+  "texture_count": 6,
+  "license": "CC-BY-4.0",
+  "license_url": "http://creativecommons.org/licenses/by/4.0/",
+  "attribution": "\"Elm tree\" by evolveduk (https://sketchfab.com/3d-models/elm-tree-f36443d3e59946bfa38b3f5cb90ea5fa) is licensed under CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/).",
+  "downloaded_at_utc": "2026-12-01T14:42:57.348675+00:00",
+  "files": [
+    {
+      "path": "elm-tree-f36443d3e59946bfa38b3f5cb90ea5fa.glb",
+      "bytes": 4470844,
+      "sha256": "522effe8912b61b61d4bfc42a68f42be850a56fdeebb0ba40fa4ea3e4044095c"
+    }
+  ],
+  "total_bytes": 4470844
+}

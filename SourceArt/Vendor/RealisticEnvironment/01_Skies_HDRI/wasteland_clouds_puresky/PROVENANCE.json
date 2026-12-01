@@ -1,0 +1,38 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "wasteland_clouds_puresky",
+  "name": "Wasteland Clouds (Pure Sky)",
+  "type": "hdris",
+  "resolution": "2k",
+  "authors": {
+    "Jarod Guest": "Sky Edits",
+    "Sergej Majboroda": "Original"
+  },
+  "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "partly cloudy",
+    "medium contrast",
+    "natural light",
+    "pure skies"
+  ],
+  "tags": [
+    "pure skies"
+  ],
+  "source_url": "https://polyhaven.com/a/wasteland_clouds_puresky",
+  "api_url": "https://api.polyhaven.com/info/wasteland_clouds_puresky",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:41:37.156529+00:00",
+  "files": [
+    {
+      "path": "wasteland_clouds_puresky_2k.hdr",
+      "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/wasteland_clouds_puresky_2k.hdr",
+      "bytes": 4614016,
+      "sha256": "c9be5b722797528f2deae5969d6af061e75fca912675bcb11d467de5eea427c6"
+    }
+  ],
+  "total_bytes": 4614016
+}

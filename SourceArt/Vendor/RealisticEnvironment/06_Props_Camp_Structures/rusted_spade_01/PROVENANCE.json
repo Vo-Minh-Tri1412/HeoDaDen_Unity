@@ -1,0 +1,70 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "rusted_spade_01",
+  "name": "Rusted Spade 01",
+  "type": "models",
+  "resolution": "2k",
+  "authors": {
+    "Blemonade": "All"
+  },
+  "categories": [
+    "tools",
+    "props",
+    "collection: the_shed"
+  ],
+  "tags": [
+    "wood",
+    "old",
+    "vintage",
+    "wooden",
+    "worn",
+    "colonial",
+    "farmhouse",
+    "spade",
+    "digging",
+    "garden",
+    "gardening",
+    "workshop",
+    "shed",
+    "greenhouse",
+    "farm"
+  ],
+  "source_url": "https://polyhaven.com/a/rusted_spade_01",
+  "api_url": "https://api.polyhaven.com/info/rusted_spade_01",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:41:36.494772+00:00",
+  "files": [
+    {
+      "path": "rusted_spade_01_2k.gltf",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/rusted_spade_01/rusted_spade_01_2k.gltf",
+      "bytes": 2799,
+      "sha256": "8cfb0ad8fc67f1eaa973373a52a28223359b3260660a7b85e859d88d4387d979"
+    },
+    {
+      "path": "textures/rusted_spade_01_arm_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/rusted_spade_01/rusted_spade_01_arm_2k.jpg",
+      "bytes": 2821399,
+      "sha256": "b8d45d3805111468d3308edb98b2c7b428cf96fc2e005094c119243f7530269d"
+    },
+    {
+      "path": "rusted_spade_01.bin",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/rusted_spade_01/rusted_spade_01.bin",
+      "bytes": 281064,
+      "sha256": "43b162f092edc382e6f10fc9df1ae0fd1101cfc0f7d7d545773b37114c94310f"
+    },
+    {
+      "path": "textures/rusted_spade_01_nor_gl_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/rusted_spade_01/rusted_spade_01_nor_gl_2k.jpg",
+      "bytes": 3131784,
+      "sha256": "e24d7be8baeffc9ebcf8abfe4bcfaa66213510df0b85361d46c2abd6c13b4b36"
+    },
+    {
+      "path": "textures/rusted_spade_01_diff_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/rusted_spade_01/rusted_spade_01_diff_2k.jpg",
+      "bytes": 2296492,
+      "sha256": "e9b1c2895dbfa8b77796a7dad8e0cd513342c39b7727486df44a856a98f57648"
+    }
+  ],
+  "total_bytes": 8533538
+}

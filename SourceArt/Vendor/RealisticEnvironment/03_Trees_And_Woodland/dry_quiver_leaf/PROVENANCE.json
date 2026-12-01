@@ -1,0 +1,64 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "dry_quiver_leaf",
+  "name": "Dry Quiver Leaf",
+  "type": "models",
+  "resolution": "2k",
+  "authors": {
+    "Greg Zaal": "photography",
+    "Rico Cilliers": "modeling"
+  },
+  "categories": [
+    "nature",
+    "plants",
+    "ground cover",
+    "collection: namaqualand"
+  ],
+  "tags": [
+    "karoo",
+    "desert",
+    "south africa",
+    "dry",
+    "dried",
+    "dead",
+    "debris"
+  ],
+  "source_url": "https://polyhaven.com/a/dry_quiver_leaf",
+  "api_url": "https://api.polyhaven.com/info/dry_quiver_leaf",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:41:19.620486+00:00",
+  "files": [
+    {
+      "path": "dry_quiver_leaf_2k.gltf",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/dry_quiver_leaf/dry_quiver_leaf_2k.gltf",
+      "bytes": 4517,
+      "sha256": "9dda784d4b389abf512fa5f601a268df96f74ea1fe5c65305f6760f0f5dc18ca"
+    },
+    {
+      "path": "textures/dry_quiver_leaf_nor_gl_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/dry_quiver_leaf/dry_quiver_leaf_nor_gl_2k.jpg",
+      "bytes": 4288802,
+      "sha256": "d2d0517dad9a2ded2b850445b861898d8b75d66398bb281884f86720826dca6d"
+    },
+    {
+      "path": "textures/dry_quiver_leaf_arm_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/dry_quiver_leaf/dry_quiver_leaf_arm_2k.jpg",
+      "bytes": 2574772,
+      "sha256": "b7f4d1a48b4716dd2abd18406fee2838d8b1f15afcc00730e4eb7a94aa0dd8c1"
+    },
+    {
+      "path": "textures/dry_quiver_leaf_diff_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/dry_quiver_leaf/dry_quiver_leaf_diff_2k.jpg",
+      "bytes": 2621055,
+      "sha256": "8c086fac6768273e59e391e09897bd002078ddb2063d81362e768174f6b2dd5c"
+    },
+    {
+      "path": "dry_quiver_leaf.bin",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/dry_quiver_leaf/dry_quiver_leaf.bin",
+      "bytes": 1836000,
+      "sha256": "a750ec4a371d2b1c0cbcdd0d94d885cd12dc26c38730683176c5a2ad471cd6f1"
+    }
+  ],
+  "total_bytes": 11325146
+}

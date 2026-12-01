@@ -1,4 +1,4 @@
-# RPG engineering contract for Codex
+# RPG engineering contract for coding agents
 
 Scope: enduring engineering rules for a Unity C# project aiming at a large, evolving RPG world. These rules are not a game design document and do not prescribe Genshin Impact's internal architecture. Never infer actual project architecture from a genre comparison.
 
@@ -13,6 +13,8 @@ Scope: enduring engineering rules for a Unity C# project aiming at a large, evol
 - Profile before optimising. Evaluate update-loop cost, memory/GC pressure, culling, navmesh/pathfinding, streaming and cross-platform constraints as applicable. Do not claim that the game actually uses an online server or any specific render pipeline without evidence.
 
 ## Each feature's architectural review
+
+For gameplay work, start with the character's choices in the situation and the world's response to those choices. Apply the shared gameplay design rule in `AGENTS.md` (section "Gameplay from the character's perspective") before turning a scenario into code or acceptance tests.
 
 Ask internally, then show concise answers when the task is nontrivial:
 1. What existing subsystem owns this behavior? What files/assets change?

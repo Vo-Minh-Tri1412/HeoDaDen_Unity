@@ -1,0 +1,15 @@
+{
+  "name": "BlueDemon",
+  "author": "Quaternius",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "author_page": "https://quaternius.com/packs/ultimatemonsters.html",
+  "official_file_listing": "https://drive.google.com/file/d/1mcxtHj9Aw1uu1FWYhl1rfPenuq3My-Z4/view",
+  "download_url": "https://raw.githubusercontent.com/511action/descent-3d-assets/7c5af55b84faf6dbe4a9bada9f11627151acbe62/models/BlueDemon.gltf",
+  "download_note": "Creator Drive download reports quota exceeded. Pinned GitHub mirror JSON, filename, 1190068-byte length, embedded Atlas_Monsters, and rig verified. Upstream file hash unavailable for comparison. Asset copied without modification.",
+  "retrieved_at_utc": "2026-11-26T16:41:09.006094+00:00",
+  "sha256": "9eb899fc619dff9a973669e0962452990c8ec44d4501dd41fe4f4fe5afd631f4",
+  "bytes": 1190068,
+  "format": "glTF 2.0, embedded buffers and texture",
+  "use": "Temporary v004 Titan visual. Architect owns Unity import and scene bindings."
+}

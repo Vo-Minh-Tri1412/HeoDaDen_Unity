@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bab7b750f719d284188f51359aac0c92, type: 3}
+  m_Name: TerrainPhysicalMapping
+  m_EditorClassIdentifier: MochiGrove.Environment.Integration::MochiGrove.Environment.Integration.TerrainMaterialBinding
+  surfaces:
+  - surfaceId: Snow
+    material: {fileID: 11400000, guid: c8b6d70f1da7f014daadc7f966dda188, type: 2}
+    surfaceProfile: {fileID: 11400000, guid: c3e8a7e14b247434b95dcd4bec8b3754, type: 2}
+  - surfaceId: Rock
+    material: {fileID: 11400000, guid: c8b6d70f1da7f014daadc7f966dda188, type: 2}
+    surfaceProfile: {fileID: 11400000, guid: 9d8d6d27d0debba42ba5e68af7580fe0, type: 2}
+  - surfaceId: Arid
+    material: {fileID: 11400000, guid: c8b6d70f1da7f014daadc7f966dda188, type: 2}
+    surfaceProfile: {fileID: 11400000, guid: f4997ecd81d6ac446b4dd9f388ec5b8d, type: 2}
+  - surfaceId: Forest
+    material: {fileID: 11400000, guid: c8b6d70f1da7f014daadc7f966dda188, type: 2}
+    surfaceProfile: {fileID: 11400000, guid: e042da4dc18adbd4ab9f1969ba3e6d76, type: 2}
+  - surfaceId: Meadow
+    material: {fileID: 11400000, guid: c8b6d70f1da7f014daadc7f966dda188, type: 2}
+    surfaceProfile: {fileID: 11400000, guid: e042da4dc18adbd4ab9f1969ba3e6d76, type: 2}
+  - surfaceId: Sand
+    material: {fileID: 11400000, guid: c8b6d70f1da7f014daadc7f966dda188, type: 2}
+    surfaceProfile: {fileID: 11400000, guid: f4997ecd81d6ac446b4dd9f388ec5b8d, type: 2}
+  - surfaceId: Tundra
+    material: {fileID: 11400000, guid: c8b6d70f1da7f014daadc7f966dda188, type: 2}
+    surfaceProfile: {fileID: 11400000, guid: e042da4dc18adbd4ab9f1969ba3e6d76, type: 2}
+  air: {fileID: 11400000, guid: 7140b66bb75d1bc4f84c90004fae7e10, type: 2}
+  calibrationDataOnly: 1
+  localOverrides: []

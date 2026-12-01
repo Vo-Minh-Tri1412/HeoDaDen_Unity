@@ -72,7 +72,8 @@ namespace MochiGrove.World.Editor
                 }
                 if (maxHeightError > 0.15f || maxCollisionError > 0.15f || maxSeamGap > 0.002f)
                     throw new InvalidOperationException($"Pilot fidelity failed: height={maxHeightError}, collision={maxCollisionError}, seam={maxSeamGap}");
-                JObject uv = TerrainUvValidation.Validate(definition.CellSize);
+                string uvImage = settings.Revision == "v004" ? "pilot-uv-probe.png" : $"pilot-uv-{settings.Revision}.png";
+                JObject uv = TerrainUvValidation.Validate(definition.CellSize, uvImage);
                 var palette = TerrainSurfaceAuthoring.GetPalette(source, settings.AuthoringDirectory);
                 var report = new JObject
                 {

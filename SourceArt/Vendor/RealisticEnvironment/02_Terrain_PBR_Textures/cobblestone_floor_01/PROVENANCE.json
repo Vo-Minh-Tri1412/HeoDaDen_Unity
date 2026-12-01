@@ -1,0 +1,73 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "cobblestone_floor_01",
+  "name": "Cobblestone Floor 01",
+  "type": "textures",
+  "resolution": "2k",
+  "authors": {
+    "Rob Tuytel": "All"
+  },
+  "categories": [
+    "outdoor",
+    "floor",
+    "man made",
+    "dirty",
+    "cobblestone"
+  ],
+  "tags": [
+    "cobblestone",
+    "mud",
+    "path",
+    "pavement"
+  ],
+  "source_url": "https://polyhaven.com/a/cobblestone_floor_01",
+  "api_url": "https://api.polyhaven.com/info/cobblestone_floor_01",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:08:00.830734+00:00",
+  "files": [
+    {
+      "path": "cobblestone_floor_01_diff_2k.jpg",
+      "map": "Diffuse",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/cobblestone_floor_01/cobblestone_floor_01_diff_2k.jpg",
+      "bytes": 1911840,
+      "sha256": "c0e10581fa805b3fb316c26082e534e8aa6f8f5dd74c28a6b838659f37194d1a"
+    },
+    {
+      "path": "cobblestone_floor_01_nor_gl_2k.png",
+      "map": "nor_gl",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/cobblestone_floor_01/cobblestone_floor_01_nor_gl_2k.png",
+      "bytes": 24526011,
+      "sha256": "7fe3aaa839c3688df8806ff4ec5a889105518aefa291e3e73c14c38c477ff804"
+    },
+    {
+      "path": "cobblestone_floor_01_arm_2k.jpg",
+      "map": "arm",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/cobblestone_floor_01/cobblestone_floor_01_arm_2k.jpg",
+      "bytes": 714005,
+      "sha256": "a8e2aa807967f6c51f03e95c13eeed5e1c6b63cbf5b56a0372ac6fff756bd228"
+    },
+    {
+      "path": "cobblestone_floor_01_ao_2k.jpg",
+      "map": "AO",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/cobblestone_floor_01/cobblestone_floor_01_ao_2k.jpg",
+      "bytes": 1567477,
+      "sha256": "ce626a426dcd248d949393c737dd801a2af143eea8e15f5469c155325e5d86e6"
+    },
+    {
+      "path": "cobblestone_floor_01_disp_2k.png",
+      "map": "Displacement",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/cobblestone_floor_01/cobblestone_floor_01_disp_2k.png",
+      "bytes": 7324761,
+      "sha256": "bbbac1f2665a81a68f59c2be273bd670bc87bf034c5333d1c189616b0f51b5df"
+    },
+    {
+      "path": "cobblestone_floor_01_rough_2k.jpg",
+      "map": "Rough",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/cobblestone_floor_01/cobblestone_floor_01_rough_2k.jpg",
+      "bytes": 1397413,
+      "sha256": "507c28bf00e8addaf529170b254f3d4f874fff7e0e6bc12aacd25b9b13cb6585"
+    }
+  ],
+  "total_bytes": 37441507
+}

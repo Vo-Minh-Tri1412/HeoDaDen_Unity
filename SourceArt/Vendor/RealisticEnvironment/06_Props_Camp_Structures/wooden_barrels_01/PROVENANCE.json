@@ -1,0 +1,105 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "wooden_barrels_01",
+  "name": "Wooden Barrels 01",
+  "type": "models",
+  "resolution": "2k",
+  "authors": {
+    "James Ray Cock": "All"
+  },
+  "categories": [
+    "containers",
+    "props",
+    "collection: smugglers_cove"
+  ],
+  "tags": [
+    "barrel",
+    "celler",
+    "old",
+    "worn",
+    "wood",
+    "antique",
+    "prop",
+    "maritime",
+    "colonial",
+    "cove",
+    "farmhouse",
+    "farm",
+    "furniture",
+    "wooden"
+  ],
+  "source_url": "https://polyhaven.com/a/wooden_barrels_01",
+  "api_url": "https://api.polyhaven.com/info/wooden_barrels_01",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:09:56.841958+00:00",
+  "files": [
+    {
+      "path": "wooden_barrels_01_2k.gltf",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/wooden_barrels_01/wooden_barrels_01_2k.gltf",
+      "bytes": 31017,
+      "sha256": "6df3e8e0c056ba12b0f560ab464119e8e9c04f0b6da8dfe4faa55fb6ab3eeffe"
+    },
+    {
+      "path": "textures/wooden_barrels_01_barrel01_diff_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/wooden_barrels_01/wooden_barrels_01_barrel01_diff_2k.jpg",
+      "bytes": 2233903,
+      "sha256": "9712db80b6ce8e8afc85fa67855abef7261339cb5efc6d366e1ffd96476f7089"
+    },
+    {
+      "path": "textures/wooden_barrels_01_barrel02_diff_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/wooden_barrels_01/wooden_barrels_01_barrel02_diff_2k.jpg",
+      "bytes": 2266264,
+      "sha256": "82ef7f7c95f46205d08bf1b357d73ceee0d41857c7c8e4bf1f5c50ce40372357"
+    },
+    {
+      "path": "textures/wooden_barrels_01_pieces_diff_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/wooden_barrels_01/wooden_barrels_01_pieces_diff_2k.jpg",
+      "bytes": 2423770,
+      "sha256": "de4a266727e4c1beda7f4a2d5d508fffebd66419cfb77a3eef16d7ff1f490431"
+    },
+    {
+      "path": "wooden_barrels_01.bin",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/wooden_barrels_01/wooden_barrels_01.bin",
+      "bytes": 1243556,
+      "sha256": "7de8294b07ecb6bd57ea3542760fa45bbefc296a47dd044723eb599ffc56084f"
+    },
+    {
+      "path": "textures/wooden_barrels_01_barrel02_nor_gl_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/wooden_barrels_01/wooden_barrels_01_barrel02_nor_gl_2k.jpg",
+      "bytes": 2065462,
+      "sha256": "6b38d0c9be7ac930e688cf3d34e455bcc54ed39efa045406c4d43a8980531a56"
+    },
+    {
+      "path": "textures/wooden_barrels_01_pieces_nor_gl_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/wooden_barrels_01/wooden_barrels_01_pieces_nor_gl_2k.jpg",
+      "bytes": 2293610,
+      "sha256": "9b0a16897b4f8cefb427dff47591c8cfd8dba894b5e3027f600dd523a1636c88"
+    },
+    {
+      "path": "textures/wooden_barrels_01_barrel01_nor_gl_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/wooden_barrels_01/wooden_barrels_01_barrel01_nor_gl_2k.jpg",
+      "bytes": 2012613,
+      "sha256": "1688fe3dd19beef088ed5880bc4c5ff82ad3dcee468a94ef89a43ba01fbcccb0"
+    },
+    {
+      "path": "textures/wooden_barrels_01_barrel01_arm_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/wooden_barrels_01/wooden_barrels_01_barrel01_arm_2k.jpg",
+      "bytes": 3030842,
+      "sha256": "f6b51c989a84179c63f04f63382019087ead88b55d28569df2879101c76cd730"
+    },
+    {
+      "path": "textures/wooden_barrels_01_barrel02_arm_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/wooden_barrels_01/wooden_barrels_01_barrel02_arm_2k.jpg",
+      "bytes": 2998260,
+      "sha256": "35b90d35093550357db30f66ff92373c5d9dd2d4dad8290c0b7e1ee554422af8"
+    },
+    {
+      "path": "textures/wooden_barrels_01_pieces_arm_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/wooden_barrels_01/wooden_barrels_01_pieces_arm_2k.jpg",
+      "bytes": 3200774,
+      "sha256": "90685b98ab179dd7bb410563ccd7ace601a2f9a9a3bf09ec7d15f63f9b1de169"
+    }
+  ],
+  "total_bytes": 23800071
+}

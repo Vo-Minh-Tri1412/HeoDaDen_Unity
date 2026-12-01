@@ -1,0 +1,64 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "wooden_ladder",
+  "name": "Wooden Ladder",
+  "type": "models",
+  "resolution": "2k",
+  "authors": {
+    "Miroslav Turura": "All"
+  },
+  "categories": [
+    "collection: project_lighthouse",
+    "tools",
+    "industrial"
+  ],
+  "tags": [
+    "scaffolding",
+    "steps",
+    "construction",
+    "workshop",
+    "ladder",
+    "step-ladder",
+    "maintenance",
+    "utility",
+    "wooden"
+  ],
+  "source_url": "https://polyhaven.com/a/wooden_ladder",
+  "api_url": "https://api.polyhaven.com/info/wooden_ladder",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:41:42.699252+00:00",
+  "files": [
+    {
+      "path": "wooden_ladder_2k.gltf",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/wooden_ladder/wooden_ladder_2k.gltf",
+      "bytes": 4390,
+      "sha256": "dadf9b89d209f6f8531ccdf4e86e3780e4164ec10e9029693bfa9a630f480fc7"
+    },
+    {
+      "path": "textures/wooden_ladder_nor_gl_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/wooden_ladder/wooden_ladder_nor_gl_2k.jpg",
+      "bytes": 2624568,
+      "sha256": "5152428a6ce81ea4071e6a7dc152493c96904bb3e9a138635572578067a246dd"
+    },
+    {
+      "path": "textures/wooden_ladder_diff_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/wooden_ladder/wooden_ladder_diff_2k.jpg",
+      "bytes": 2917245,
+      "sha256": "e18c8bba0498791b9b987ef9152ac90c77e39a39b7a579a1aedf7599298f2c27"
+    },
+    {
+      "path": "textures/wooden_ladder_arm_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/wooden_ladder/wooden_ladder_arm_2k.jpg",
+      "bytes": 3090590,
+      "sha256": "a8c5bf86cd03f27d96dc75c0b0df7ebb5013c1db43ba2ef5624eea9e18e10e97"
+    },
+    {
+      "path": "wooden_ladder.bin",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/wooden_ladder/wooden_ladder.bin",
+      "bytes": 282184,
+      "sha256": "a86818f7a4a6fbedf147d413cc761983fa03b2d5b88dfdda346ffb3ed71698ef"
+    }
+  ],
+  "total_bytes": 8918977
+}

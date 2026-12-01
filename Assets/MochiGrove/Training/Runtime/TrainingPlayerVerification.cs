@@ -28,7 +28,7 @@ namespace MochiGrove.Training.Runtime
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         private static void StartRequestedVerification()
         {
-            if (!Debug.isDebugBuild || !Environment.GetCommandLineArgs().Contains("-trainingVerify")) return;
+            if (!Debug.isDebugBuild || !System.Environment.GetCommandLineArgs().Contains("-trainingVerify")) return;
             var hosts = UnityEngine.Object.FindObjectsByType<TrainingEntry>(FindObjectsSortMode.None);
             if (hosts.Length != 1) { Debug.LogError("[TrainingVerify] Exactly one host required."); Application.Quit(1); return; }
             hosts[0].gameObject.AddComponent<TrainingPlayerVerification>();
@@ -36,7 +36,7 @@ namespace MochiGrove.Training.Runtime
         private void Start()
         {
             entry = GetComponent<TrainingEntry>(); report = new TrainingVerificationReport();
-            output = Environment.GetEnvironmentVariable("MOCHI_EVIDENCE_DIR");
+            output = System.Environment.GetEnvironmentVariable("MOCHI_EVIDENCE_DIR");
             if (string.IsNullOrEmpty(output) || !Path.IsPathRooted(output)) { Debug.LogError("[TrainingVerify] External evidence path required."); Application.Quit(1); return; }
             Directory.CreateDirectory(output); Application.logMessageReceived += ObserveLog;
             settings = InputSystem.settings; previousBackground = settings.backgroundBehavior;

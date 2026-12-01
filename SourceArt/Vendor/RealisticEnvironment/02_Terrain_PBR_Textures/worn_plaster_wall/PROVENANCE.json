@@ -1,0 +1,80 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "worn_plaster_wall",
+  "name": "Worn Plaster Wall",
+  "type": "textures",
+  "resolution": "2k",
+  "authors": {
+    "Dimitrios Savva": "All"
+  },
+  "categories": [
+    "wall",
+    "concrete",
+    "plaster-concrete",
+    "plaster"
+  ],
+  "tags": [
+    "uneven",
+    "rough",
+    "plaster",
+    "concrete",
+    "wall",
+    "crumbling",
+    "chipped",
+    "weathered",
+    "cracked",
+    "damaged",
+    "plasterconcrete",
+    "deteriorating"
+  ],
+  "source_url": "https://polyhaven.com/a/worn_plaster_wall",
+  "api_url": "https://api.polyhaven.com/info/worn_plaster_wall",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:41:45.040716+00:00",
+  "files": [
+    {
+      "path": "worn_plaster_wall_ao_2k.jpg",
+      "map": "AO",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/worn_plaster_wall/worn_plaster_wall_ao_2k.jpg",
+      "bytes": 1675976,
+      "sha256": "ab636e099f2b0bc03a2d8190bcb08580c2e515a36079577ae8dc7e71ff9f0cae"
+    },
+    {
+      "path": "worn_plaster_wall_arm_2k.jpg",
+      "map": "arm",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/worn_plaster_wall/worn_plaster_wall_arm_2k.jpg",
+      "bytes": 1644844,
+      "sha256": "228ec3a51edbb51c1442ffe15b94656f3e15e748e23c138216199681e4928863"
+    },
+    {
+      "path": "worn_plaster_wall_diff_2k.jpg",
+      "map": "Diffuse",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/worn_plaster_wall/worn_plaster_wall_diff_2k.jpg",
+      "bytes": 3096042,
+      "sha256": "1cf28fcd1a0aa5873055fbfaf791e4a1528e03d3eeea8f66af23aba651e71f54"
+    },
+    {
+      "path": "worn_plaster_wall_disp_2k.png",
+      "map": "Displacement",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/worn_plaster_wall/worn_plaster_wall_disp_2k.png",
+      "bytes": 3892260,
+      "sha256": "f7a72bc9c16c21647a8c3da5fddf83277171e159e1bae6528d80fc52930b5f0c"
+    },
+    {
+      "path": "worn_plaster_wall_nor_gl_2k.png",
+      "map": "nor_gl",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/worn_plaster_wall/worn_plaster_wall_nor_gl_2k.png",
+      "bytes": 21443530,
+      "sha256": "6fb1430e75064d72b7e7a5710c4504592ef5fdf76222afb96416f60611e75da8"
+    },
+    {
+      "path": "worn_plaster_wall_rough_2k.jpg",
+      "map": "Rough",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/worn_plaster_wall/worn_plaster_wall_rough_2k.jpg",
+      "bytes": 1012956,
+      "sha256": "1063b53b2cba33f791b895f0d7ac0ee5f3434a54a674164e53405d9cf358f7b1"
+    }
+  ],
+  "total_bytes": 32765608
+}

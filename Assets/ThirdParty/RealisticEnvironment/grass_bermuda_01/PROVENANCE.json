@@ -1,0 +1,68 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "grass_bermuda_01",
+  "name": "Grass Bermuda 01",
+  "type": "models",
+  "resolution": "2k",
+  "authors": {
+    "Rico Cilliers": "All"
+  },
+  "categories": [
+    "grass",
+    "nature",
+    "ground cover",
+    "collection: smugglers_cove"
+  ],
+  "tags": [
+    "plant",
+    "grass",
+    "nature",
+    "shrub",
+    "field",
+    "foliage",
+    "natural",
+    "outdoor",
+    "botany",
+    "small",
+    "green",
+    "bermuda"
+  ],
+  "source_url": "https://polyhaven.com/a/grass_bermuda_01",
+  "api_url": "https://api.polyhaven.com/info/grass_bermuda_01",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:09:48.060096+00:00",
+  "files": [
+    {
+      "path": "grass_bermuda_01_2k.gltf",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/grass_bermuda_01/grass_bermuda_01_2k.gltf",
+      "bytes": 32912,
+      "sha256": "52e20d25fc126ebb59e724b49baff7a38737d33ce2a245a39796647e8d0b9f34"
+    },
+    {
+      "path": "textures/grass_bermuda_01_nor_gl_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/grass_bermuda_01/grass_bermuda_01_nor_gl_2k.jpg",
+      "bytes": 2556691,
+      "sha256": "d8a16471065a1206e455d0c4128694b56d265d7cb9908718fc83c581fddb1dc8"
+    },
+    {
+      "path": "textures/grass_bermuda_01_diff_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/grass_bermuda_01/grass_bermuda_01_diff_2k.jpg",
+      "bytes": 494673,
+      "sha256": "30183c203739dee9812b70f21916fcdcd88719dcfe4fa3270d8ce208369ec933"
+    },
+    {
+      "path": "textures/grass_bermuda_01_arm_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/grass_bermuda_01/grass_bermuda_01_arm_2k.jpg",
+      "bytes": 1656451,
+      "sha256": "ab8f1a577b768906222f52c7e51855408c795e497344b15e337bf87ec0aabd1f"
+    },
+    {
+      "path": "grass_bermuda_01.bin",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/grass_bermuda_01/grass_bermuda_01.bin",
+      "bytes": 32260,
+      "sha256": "b98be48b43afb9d57f6c722d918a49996635064b829b16dc14ef4a48c0f04dae"
+    }
+  ],
+  "total_bytes": 4772987
+}

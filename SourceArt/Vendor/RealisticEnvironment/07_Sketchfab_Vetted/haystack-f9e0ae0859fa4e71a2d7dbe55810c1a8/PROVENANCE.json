@@ -1,0 +1,23 @@
+{
+  "provider": "Sketchfab",
+  "asset_id": "f9e0ae0859fa4e71a2d7dbe55810c1a8",
+  "name": "Haystack",
+  "author": "ljungman",
+  "source_url": "https://sketchfab.com/3d-models/haystack-f9e0ae0859fa4e71a2d7dbe55810c1a8",
+  "format": "glb",
+  "face_count": 1443,
+  "vertex_count": 807,
+  "texture_count": 6,
+  "license": "CC-BY-4.0",
+  "license_url": "http://creativecommons.org/licenses/by/4.0/",
+  "attribution": "\"Haystack\" by ljungman (https://sketchfab.com/3d-models/haystack-f9e0ae0859fa4e71a2d7dbe55810c1a8) is licensed under CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/).",
+  "downloaded_at_utc": "2026-12-01T14:43:33.892494+00:00",
+  "files": [
+    {
+      "path": "haystack-f9e0ae0859fa4e71a2d7dbe55810c1a8.glb",
+      "bytes": 2559660,
+      "sha256": "f7c17d32cbfcdecada29c90e3930df8d8a10a3235027597a96394fb3f1d0b4f4"
+    }
+  ],
+  "total_bytes": 2559660
+}

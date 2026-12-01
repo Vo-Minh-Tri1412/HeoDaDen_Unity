@@ -1,0 +1,69 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "calathea_orbifolia_01",
+  "name": "Calathea Orbifolia 01",
+  "type": "models",
+  "resolution": "2k",
+  "authors": {
+    "Rob Tuytel": "scanning",
+    "Rico Cilliers": "modeling"
+  },
+  "categories": [
+    "plants",
+    "nature",
+    "ground cover",
+    "collection: smugglers_cove"
+  ],
+  "tags": [
+    "nature",
+    "bush",
+    "leaf",
+    "shrub",
+    "green",
+    "leaves",
+    "forest",
+    "plant",
+    "jungle",
+    "outdoor",
+    "botany",
+    "decorative"
+  ],
+  "source_url": "https://polyhaven.com/a/calathea_orbifolia_01",
+  "api_url": "https://api.polyhaven.com/info/calathea_orbifolia_01",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:41:01.139285+00:00",
+  "files": [
+    {
+      "path": "calathea_orbifolia_01_2k.gltf",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/calathea_orbifolia_01/calathea_orbifolia_01_2k.gltf",
+      "bytes": 9309,
+      "sha256": "d6584f61dda3140304152cfcab411ffeb2fe53a90eb642d7a6e993d73ebe9a53"
+    },
+    {
+      "path": "textures/calathea_orbifolia_01_diff_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/calathea_orbifolia_01/calathea_orbifolia_01_diff_2k.jpg",
+      "bytes": 1584695,
+      "sha256": "05d7612420762e5a52a91c6f94ef454fd1d50feb3543d14f85c1b6219845bf39"
+    },
+    {
+      "path": "textures/calathea_orbifolia_01_arm_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/calathea_orbifolia_01/calathea_orbifolia_01_arm_2k.jpg",
+      "bytes": 1426349,
+      "sha256": "f914f9887c7c6a483aa8036ac6c24818f08b9bbea2a3c4ddbde48bfc91a0e610"
+    },
+    {
+      "path": "textures/calathea_orbifolia_01_nor_gl_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/calathea_orbifolia_01/calathea_orbifolia_01_nor_gl_2k.jpg",
+      "bytes": 2319308,
+      "sha256": "ff40a3028646fcb41b9264930b1ce681a3f1673651731ad358fb2153b924788f"
+    },
+    {
+      "path": "calathea_orbifolia_01.bin",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/calathea_orbifolia_01/calathea_orbifolia_01.bin",
+      "bytes": 407968,
+      "sha256": "df1668bcb44914abac046217bbdae9867a3702198f7c374135f2b4456df8b038"
+    }
+  ],
+  "total_bytes": 5747629
+}

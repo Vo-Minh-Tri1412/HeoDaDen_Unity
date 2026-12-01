@@ -1,0 +1,88 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 506e93292fbcdde428c1fc20ab77ef8e, type: 3}
+  m_Name: Catalog
+  m_EditorClassIdentifier: MochiGrove.PlayerFoundation.Runtime::MochiGrove.PlayerFoundation.Runtime.FoundationCatalog
+  items:
+  - {fileID: 11400000, guid: ffd08c172bb40c943872aafa52acf564, type: 2}
+  - {fileID: 11400000, guid: 83ddfab34879e904aa46b6bb7b60a8db, type: 2}
+  - {fileID: 11400000, guid: 5413af4370fd68245a5f2b09cbcbd782, type: 2}
+  - {fileID: 11400000, guid: 55eb2fa2f44cfd14da715c7e1f7dd69a, type: 2}
+  - {fileID: 11400000, guid: bb0565637c716324bb3286ff67fd1867, type: 2}
+  - {fileID: 11400000, guid: dc522c2f587e3f4448af1451d0ac0b4e, type: 2}
+  - {fileID: 11400000, guid: dbe249929e602ca4ca7e8103d9ffd41f, type: 2}
+  - {fileID: 11400000, guid: abe145004f798904cae7237af6851f16, type: 2}
+  - {fileID: 11400000, guid: 4ad36f2e343455042b75e1be7249091a, type: 2}
+  - {fileID: 11400000, guid: 3a48872e15cfa324eb2407c863d4e268, type: 2}
+  - {fileID: 11400000, guid: ee2a539d219ac7f49acd38c0017f2f58, type: 2}
+  - {fileID: 11400000, guid: 52fccd3951f142dbb40ebd7e97399c15, type: 2}
+  spells:
+  - {fileID: 11400000, guid: 59a4a62137f410e4586261dccce86324, type: 2}
+  - {fileID: 11400000, guid: 7a8456e468cb18148b85342856638f0c, type: 2}
+  - {fileID: 11400000, guid: 281286bb950c0094d9679a44e67befa2, type: 2}
+  - {fileID: 11400000, guid: c366a3e901c545a099acf0fe73a6296e, type: 2}
+  - {fileID: 11400000, guid: 1b0c47f282e43724c81a7ded878b7235, type: 2}
+  - {fileID: 11400000, guid: 0ebe4a53971951c498f4ea1171fa9cc5, type: 2}
+  - {fileID: 11400000, guid: 7ded1e352c7716f48b632caad106b767, type: 2}
+  - {fileID: 11400000, guid: 0dac4c7816d3f8f449d78a7cbbde6a3d, type: 2}
+  - {fileID: 11400000, guid: 77673697cb59a394fb42449d696ac305, type: 2}
+  - {fileID: 11400000, guid: 1d2f42711e7028c44b17dfa955695e11, type: 2}
+  - {fileID: 11400000, guid: 19e38eabe56504540845ea889ca42d5b, type: 2}
+  - {fileID: 11400000, guid: ea1cab4c540f8374280685773fe9b95c, type: 2}
+  starterInventory:
+  - id: food.travel-ration
+    quantity: 5
+  - id: drink.water-flask
+    quantity: 4
+  - id: armor.field-coat
+    quantity: 1
+  - id: armor.wool-cap
+    quantity: 1
+  - id: weapon.training-blade
+    quantity: 1
+  - id: skill.insight
+    quantity: 2
+  - id: material.frost-shard
+    quantity: 7
+  - id: sandbox.lure-egg
+    quantity: 1
+  - id: mission.raw-meat
+    quantity: 2
+  starterHotbar:
+  - kind: 0
+    id: 
+  - kind: 0
+    id: 
+  - kind: 0
+    id: 
+  - kind: 0
+    id: 
+  - kind: 0
+    id: 
+  - kind: 0
+    id: 
+  - kind: 0
+    id: 
+  - kind: 0
+    id: 
+  insightItemId: skill.insight
+  capacity: 24
+  maxHealth: 100
+  maxMana: 100
+  foodSeconds: 1
+  drinkSeconds: 0.75
+  restSeconds: 8
+  hungerPerSecond: 0.15
+  thirstPerSecond: 0.23
+  fatiguePerSecond: 0.12
+  coldLossPerSecond: 3
+  shelteredGainPerSecond: 4

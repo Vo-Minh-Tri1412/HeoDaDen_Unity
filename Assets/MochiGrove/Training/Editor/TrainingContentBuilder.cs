@@ -20,6 +20,18 @@ namespace MochiGrove.Training.Editor
             var geometry = TrainingAssetFiles.CreateOnce(TrainingAssetFiles.Authoring + "/Trajectory.asset", ScriptableObject.CreateInstance<TrajectoryProfile>);
             var movement = TrainingAssetFiles.CreateOnce(TrainingAssetFiles.Authoring + "/Movement.asset", ScriptableObject.CreateInstance<CharacterMovementProfile>);
             var melee = TrainingAssetFiles.CreateOnce(TrainingAssetFiles.Authoring + "/Melee.asset", ScriptableObject.CreateInstance<MeleeDefinition>);
+            var dodge = TrainingAssetFiles.CreateOnce(TrainingAssetFiles.Authoring + "/GroundDodge.asset", ScriptableObject.CreateInstance<DodgeDefinition>);
+            var shortDodge = TrainingAssetFiles.CreateOnce(TrainingAssetFiles.Authoring + "/ShortDodge.asset", () =>
+            {
+                var profile = ScriptableObject.CreateInstance<DodgeDefinition>();
+                var fields = new SerializedObject(profile);
+                fields.FindProperty("distanceMetres").floatValue = 1.65f;
+                fields.FindProperty("activeStartSeconds").floatValue = .05f;
+                fields.FindProperty("activeEndSeconds").floatValue = .233333f;
+                fields.FindProperty("motionSeconds").floatValue = .35f;
+                fields.ApplyModifiedPropertiesWithoutUndo();
+                return profile;
+            });
             var drawing = TrainingAssetFiles.CreateOnce(TrainingAssetFiles.Authoring + "/Drawing.asset", () =>
             {
                 var value = ScriptableObject.CreateInstance<DrawingProfile>(); TrainingAuthoring.Reference(value, "trajectory", geometry); return value;
@@ -38,8 +50,10 @@ namespace MochiGrove.Training.Editor
             var clips = Clips();
             var clear = TrainingAuthoring.Material("ClearTrajectory", new Color(0.1f, 1, 0.75f), true);
             var blocked = TrainingAuthoring.Material("BlockedTrajectory", new Color(1, 0.2f, 0.1f), true);
-            var player = TrainingAuthoring.Prefab(TrainingAssetFiles.Prefabs + "/Player.prefab", () => Player(movement, melee, ability, drawing, clips, clear, blocked, false));
-            var alternate = TrainingAuthoring.Prefab(TrainingAssetFiles.Prefabs + "/PlayerAlternate.prefab", () => Player(movement, melee, ability, drawing, clips, clear, blocked, true));
+            var player = TrainingAuthoring.Prefab(TrainingAssetFiles.Prefabs + "/Player.prefab",
+                () => Player(movement, melee, dodge, ability, drawing, clips, clear, blocked, false));
+            var alternate = TrainingAuthoring.Prefab(TrainingAssetFiles.Prefabs + "/PlayerAlternate.prefab",
+                () => Player(movement, melee, shortDodge, ability, drawing, clips, clear, blocked, true));
             var wood = TrainingAuthoring.Material("DummyWood", new Color(0.45f, 0.25f, 0.1f));
             var paleWood = TrainingAuthoring.Material("PaleWood", new Color(0.72f, 0.52f, 0.27f));
             var dummy = TrainingAuthoring.Prefab(TrainingAssetFiles.Prefabs + "/Dummy.prefab", () => Dummy(wood, paleWood));
@@ -86,7 +100,7 @@ namespace MochiGrove.Training.Editor
             });
         }
 
-        private static GameObject Player(CharacterMovementProfile movement, MeleeDefinition melee, ProjectileAbilityDefinition ability,
+        private static GameObject Player(CharacterMovementProfile movement, MeleeDefinition melee, DodgeDefinition dodge, ProjectileAbilityDefinition ability,
             DrawingProfile drawing, CharacterClipSet clips, Material clear, Material blocked, bool alternate)
         {
             var root = TrainingAuthoring.Node(alternate ? "PlayerAlternate" : "Player", null, Vector3.zero); root.tag = "Player";
@@ -112,6 +126,7 @@ namespace MochiGrove.Training.Editor
             TrainingAuthoring.Reference(interaction, "blockedLine", Line(root.transform, "BlockedPreview", blocked));
             var actor = root.AddComponent<GameplayActor>();
             TrainingAuthoring.Reference(actor, "movement", movement); TrainingAuthoring.Reference(actor, "melee", melee);
+            TrainingAuthoring.Reference(actor, "dodge", dodge);
             TrainingAuthoring.Reference(actor, "projectile", ability); TrainingAuthoring.Reference(actor, "motor", motor);
             TrainingAuthoring.Reference(actor, "presentation", presentation); TrainingAuthoring.Reference(actor, "interaction", interaction);
             TrainingAuthoring.Reference(actor, "meleeOrigin", meleeOrigin); TrainingAuthoring.Reference(actor, "cameraAnchor", camera);

@@ -1,0 +1,1 @@
+"Lava 004" by ambientCG (ambientCG, https://ambientcg.com/a/Lava004), licensed CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). Changed by Patch: 1K JPEG maps selected from the zip, credit added to each file.

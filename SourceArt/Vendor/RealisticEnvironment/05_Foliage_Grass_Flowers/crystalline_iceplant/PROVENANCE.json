@@ -1,0 +1,65 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "crystalline_iceplant",
+  "name": "Crystalline Iceplant",
+  "type": "models",
+  "resolution": "2k",
+  "authors": {
+    "James Ray Cock": "modeling",
+    "Jenelle van Heerden": "Photography"
+  },
+  "categories": [
+    "nature",
+    "plants",
+    "ground cover",
+    "collection: namaqualand"
+  ],
+  "tags": [
+    "leaf",
+    "small",
+    "succulent",
+    "foliage",
+    "leaves",
+    "karoo",
+    "botanical",
+    "south africa"
+  ],
+  "source_url": "https://polyhaven.com/a/crystalline_iceplant",
+  "api_url": "https://api.polyhaven.com/info/crystalline_iceplant",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:41:12.857139+00:00",
+  "files": [
+    {
+      "path": "crystalline_iceplant_2k.gltf",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/crystalline_iceplant/crystalline_iceplant_2k.gltf",
+      "bytes": 13607,
+      "sha256": "fe3e8a64296a95a1229a44efaec68191e92c656e2bfd68d7e032ffd42b5c0f96"
+    },
+    {
+      "path": "textures/crystalline_iceplant_diff_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/crystalline_iceplant/crystalline_iceplant_diff_2k.jpg",
+      "bytes": 1913680,
+      "sha256": "84f90a2a51d4f635e25451b5b33492ae88e88bfb1beebaa62cc7193615e45130"
+    },
+    {
+      "path": "textures/crystalline_iceplant_arm_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/crystalline_iceplant/crystalline_iceplant_arm_2k.jpg",
+      "bytes": 2931374,
+      "sha256": "1bf390532f77d4dee6847e9202fc15d6fc8ff3ebb97baded284a6df813eeacd8"
+    },
+    {
+      "path": "crystalline_iceplant.bin",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/crystalline_iceplant/crystalline_iceplant.bin",
+      "bytes": 330436,
+      "sha256": "f51b43e9235e1765eb44495edf4f68e53c693a4ea1bab93830ac2e9f8e0d183a"
+    },
+    {
+      "path": "textures/crystalline_iceplant_nor_gl_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/crystalline_iceplant/crystalline_iceplant_nor_gl_2k.jpg",
+      "bytes": 3209491,
+      "sha256": "db62188ea40bcfafe6dfb58d05c2c6eae97dddf20fae3caf8afb6ff6dd6dc529"
+    }
+  ],
+  "total_bytes": 8398588
+}

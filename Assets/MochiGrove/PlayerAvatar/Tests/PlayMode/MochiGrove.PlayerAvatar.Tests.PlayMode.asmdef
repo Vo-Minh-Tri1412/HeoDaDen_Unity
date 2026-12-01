@@ -1,0 +1,10 @@
+{
+  "name": "MochiGrove.PlayerAvatar.Tests.PlayMode",
+  "rootNamespace": "MochiGrove.PlayerAvatar.Tests.PlayMode",
+  "references": ["MochiGrove.PlayerAvatar.Runtime", "UnityEngine.TestRunner", "UnityEditor.TestRunner"],
+  "includePlatforms": [],
+  "overrideReferences": true,
+  "precompiledReferences": ["nunit.framework.dll"],
+  "autoReferenced": false,
+  "defineConstraints": ["UNITY_INCLUDE_TESTS"]
+}

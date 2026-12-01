@@ -1,0 +1,290 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a76e9b0daa38d7c42a204d18c75016be, type: 3}
+  m_Name: WorldDressing
+  m_EditorClassIdentifier: MochiGrove.TitanMission.Editor::MochiGrove.TitanMission.Editor.WorldDressingProfile
+  seed: 40042026
+  minClearanceFromSpawn: 16
+  reservedZoneRadius: 6.5
+  maxSlopeCosine: 0.8
+  treeCategories:
+  - label: Meadow Saplings
+    prefabNames:
+    - Sapling
+    minScale: 0.72
+    maxScale: 1.02
+    clearance: 3.2
+    occupiedRadius: 2.6
+    weight: 0.9
+    rootPrefabName: 
+    rootChance: 0
+    minScaleForRoots: 1.05
+    allowInSnow: 0
+    allowInBarren: 0
+    requireSnow: 0
+    minSlopeCosine: 0
+    companionPrefabs:
+    - WoodlandFern
+    - FloweringBush
+    - Shrub
+    minCompanions: 1
+    maxCompanions: 2
+  - label: Forest Broadleaf Canopy
+    prefabNames:
+    - OakTree
+    - BirchTree
+    - Tree
+    - TwistedTree
+    minScale: 0.95
+    maxScale: 1.65
+    clearance: 5
+    occupiedRadius: 4.1
+    weight: 1.65
+    rootPrefabName: ExposedRoots
+    rootChance: 0.45
+    minScaleForRoots: 1.25
+    allowInSnow: 0
+    allowInBarren: 0
+    requireSnow: 0
+    minSlopeCosine: 0
+    companionPrefabs:
+    - WoodlandFern
+    - BerryBush
+    - AzaleaBush
+    - FloweringBush
+    - MushroomCluster
+    - Shrub
+    - FernBoulder
+    - Log
+    - Stump
+    minCompanions: 2
+    maxCompanions: 4
+  - label: Alpine & Conifer Stand
+    prefabNames:
+    - Spruce
+    - PineSpruce
+    - TallSpruce
+    minScale: 0.92
+    maxScale: 1.72
+    clearance: 4.6
+    occupiedRadius: 3.8
+    weight: 1.3
+    rootPrefabName: ExposedRoots
+    rootChance: 0.35
+    minScaleForRoots: 1.25
+    allowInSnow: 1
+    allowInBarren: 0
+    requireSnow: 0
+    minSlopeCosine: 0
+    companionPrefabs:
+    - WoodlandFern
+    - MushroomCluster
+    - Boulder
+    - CrackedBoulder
+    - Stump
+    minCompanions: 1
+    maxCompanions: 2
+  rockCategories:
+  - label: Small & Medium Boulders
+    prefabNames:
+    - Boulder
+    - CrackedBoulder
+    minScale: 0.72
+    maxScale: 1.42
+    clearance: 2.2
+    occupiedRadius: 1.8
+    weight: 1.35
+    rootPrefabName: 
+    rootChance: 0
+    minScaleForRoots: 1.05
+    allowInSnow: 1
+    allowInBarren: 1
+    requireSnow: 0
+    minSlopeCosine: 0.72
+    companionPrefabs: []
+    minCompanions: 0
+    maxCompanions: 0
+  - label: Moss & Fern Boulders
+    prefabNames:
+    - MossRockCluster
+    - FernBoulder
+    minScale: 0.92
+    maxScale: 1.48
+    clearance: 2.8
+    occupiedRadius: 2.4
+    weight: 1
+    rootPrefabName: 
+    rootChance: 0
+    minScaleForRoots: 1.05
+    allowInSnow: 0
+    allowInBarren: 0
+    requireSnow: 0
+    minSlopeCosine: 0.72
+    companionPrefabs: []
+    minCompanions: 0
+    maxCompanions: 0
+  - label: Coastal & High Ridge Boulders
+    prefabNames:
+    - CoastalBoulder
+    - CrackedBoulder
+    minScale: 1.2
+    maxScale: 1.95
+    clearance: 3
+    occupiedRadius: 2.5
+    weight: 0.75
+    rootPrefabName: 
+    rootChance: 0
+    minScaleForRoots: 1.05
+    allowInSnow: 1
+    allowInBarren: 1
+    requireSnow: 0
+    minSlopeCosine: 0.72
+    companionPrefabs: []
+    minCompanions: 0
+    maxCompanions: 0
+  cliffCategories:
+  - label: Macro Cliff Walls & Outcrops
+    prefabNames:
+    - CliffOutcrop
+    - CoastalBoulder
+    minScale: 1.15
+    maxScale: 1.85
+    clearance: 4.4
+    occupiedRadius: 3.8
+    weight: 1
+    rootPrefabName: 
+    rootChance: 0
+    minScaleForRoots: 1.05
+    allowInSnow: 1
+    allowInBarren: 1
+    requireSnow: 0
+    minSlopeCosine: 0.72
+    companionPrefabs: []
+    minCompanions: 0
+    maxCompanions: 0
+  floraCategories:
+  - label: Ferns & Forest Bushes
+    prefabNames:
+    - WoodlandFern
+    - FloweringBush
+    - BerryBush
+    - AzaleaBush
+    - Shrub
+    minScale: 0.86
+    maxScale: 1.28
+    clearance: 1.65
+    occupiedRadius: 1.4
+    weight: 2.6
+    rootPrefabName: 
+    rootChance: 0
+    minScaleForRoots: 1.05
+    allowInSnow: 0
+    allowInBarren: 0
+    requireSnow: 0
+    minSlopeCosine: 0
+    companionPrefabs: []
+    minCompanions: 0
+    maxCompanions: 0
+  - label: Mushrooms & Deadwood
+    prefabNames:
+    - MushroomCluster
+    - Log
+    - Stump
+    - ExposedRoots
+    minScale: 0.85
+    maxScale: 1.22
+    clearance: 1.9
+    occupiedRadius: 1.6
+    weight: 1
+    rootPrefabName: 
+    rootChance: 0
+    minScaleForRoots: 1.05
+    allowInSnow: 0
+    allowInBarren: 0
+    requireSnow: 0
+    minSlopeCosine: 0
+    companionPrefabs: []
+    minCompanions: 0
+    maxCompanions: 0
+  zones:
+  - label: West Foothills
+    minX: 1030
+    maxX: 1240
+    minZ: 3860
+    maxZ: 4050
+    treeCount: 68
+    rockCount: 38
+    cliffCount: 12
+    floraCount: 110
+  - label: Midland Ridge
+    minX: 1230
+    maxX: 1460
+    minZ: 4050
+    maxZ: 4270
+    treeCount: 56
+    rockCount: 36
+    cliffCount: 10
+    floraCount: 95
+  - label: Pine Pass
+    minX: 1465
+    maxX: 1690
+    minZ: 4275
+    maxZ: 4480
+    treeCount: 54
+    rockCount: 34
+    cliffCount: 10
+    floraCount: 90
+  - label: Highland Approach
+    minX: 1695
+    maxX: 1885
+    minZ: 4485
+    maxZ: 4655
+    treeCount: 48
+    rockCount: 34
+    cliffCount: 9
+    floraCount: 82
+  - label: Timberline Approach
+    minX: 1890
+    maxX: 1978
+    minZ: 4660
+    maxZ: 4780
+    treeCount: 42
+    rockCount: 30
+    cliffCount: 8
+    floraCount: 68
+  - label: Valley Clearing
+    minX: 1974
+    maxX: 2046
+    minZ: 4706
+    maxZ: 4812
+    treeCount: 44
+    rockCount: 32
+    cliffCount: 8
+    floraCount: 85
+  - label: River Crossing
+    minX: 2036
+    maxX: 2096
+    minZ: 4732
+    maxZ: 4795
+    treeCount: 32
+    rockCount: 28
+    cliffCount: 6
+    floraCount: 70
+  - label: Alder Run Glade
+    minX: 2078
+    maxX: 2145
+    minZ: 4796
+    maxZ: 4854
+    treeCount: 42
+    rockCount: 28
+    cliffCount: 8
+    floraCount: 78

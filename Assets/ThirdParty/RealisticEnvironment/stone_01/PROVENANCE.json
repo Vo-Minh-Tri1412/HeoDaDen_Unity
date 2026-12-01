@@ -1,0 +1,63 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "stone_01",
+  "name": "Stone 01",
+  "type": "models",
+  "resolution": "2k",
+  "authors": {
+    "Dario Barresi": "Photography",
+    "Rico Cilliers": "photography, processing"
+  },
+  "categories": [
+    "rocks",
+    "nature",
+    "collection: verdant_trail"
+  ],
+  "tags": [
+    "rock",
+    "stone",
+    "pebbles",
+    "dirt",
+    "terrain",
+    "gravel",
+    "quartz"
+  ],
+  "source_url": "https://polyhaven.com/a/stone_01",
+  "api_url": "https://api.polyhaven.com/info/stone_01",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:09:32.622387+00:00",
+  "files": [
+    {
+      "path": "stone_01_2k.gltf",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/stone_01/stone_01_2k.gltf",
+      "bytes": 2750,
+      "sha256": "64cb8690fc70e9eff7bc8bc432ec9f9b82890de4e8e36f92f1f3fd7571d29b9e"
+    },
+    {
+      "path": "stone_01.bin",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/stone_01/stone_01.bin",
+      "bytes": 1213536,
+      "sha256": "ad037d15be3619be6aa3ddb144d450aea43b5efb66b670ba756272bf839418e3"
+    },
+    {
+      "path": "textures/stone_01_nor_gl_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/stone_01/stone_01_nor_gl_2k.jpg",
+      "bytes": 3816774,
+      "sha256": "67f5efbac31e18687634bc024c1d72e9a63089dd72adb93ac732ad42d7e9fcbe"
+    },
+    {
+      "path": "textures/stone_01_arm_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/stone_01/stone_01_arm_2k.jpg",
+      "bytes": 2933234,
+      "sha256": "32b37ed7dc4b16f0847c8fe631d031a427cc61c69c5167b10a071af4b433e8ba"
+    },
+    {
+      "path": "textures/stone_01_diff_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/stone_01/stone_01_diff_2k.jpg",
+      "bytes": 2167339,
+      "sha256": "304c8bdeccb1f0d112984cc14642c981526a3bc913d7a2116b857be82d71e3c9"
+    }
+  ],
+  "total_bytes": 10133633
+}

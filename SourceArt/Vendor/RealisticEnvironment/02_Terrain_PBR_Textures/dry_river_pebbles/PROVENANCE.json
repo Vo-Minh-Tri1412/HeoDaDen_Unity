@@ -1,0 +1,76 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "dry_river_pebbles",
+  "name": "Dry River Pebbles",
+  "type": "textures",
+  "resolution": "2k",
+  "authors": {
+    "Amal Kumar": "All"
+  },
+  "categories": [
+    "outdoor",
+    "natural",
+    "rock"
+  ],
+  "tags": [
+    "river",
+    "rocks",
+    "pebbles",
+    "loose stones",
+    "loose rocks",
+    "rounded rocks",
+    "rounded pebbles",
+    "debris",
+    "riverbed"
+  ],
+  "source_url": "https://polyhaven.com/a/dry_river_pebbles",
+  "api_url": "https://api.polyhaven.com/info/dry_river_pebbles",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:07:52.709591+00:00",
+  "files": [
+    {
+      "path": "dry_river_pebbles_ao_2k.jpg",
+      "map": "AO",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/dry_river_pebbles/dry_river_pebbles_ao_2k.jpg",
+      "bytes": 2666455,
+      "sha256": "f49ddfdccbd4f6b8901684ef5d960f0ef5786e8e07f6cdb8061c01b4a714539d"
+    },
+    {
+      "path": "dry_river_pebbles_arm_2k.jpg",
+      "map": "arm",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/dry_river_pebbles/dry_river_pebbles_arm_2k.jpg",
+      "bytes": 2885568,
+      "sha256": "6a8bda9f85511b20427d86eab51cf27ccf5f3c28613668f21bc3bf3c518d8872"
+    },
+    {
+      "path": "dry_river_pebbles_diff_2k.jpg",
+      "map": "Diffuse",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/dry_river_pebbles/dry_river_pebbles_diff_2k.jpg",
+      "bytes": 3251744,
+      "sha256": "f3d3b581bffc78be28b1eb4b73101bff574841944fb6867be901b3bc03d1bda7"
+    },
+    {
+      "path": "dry_river_pebbles_disp_2k.png",
+      "map": "Displacement",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/dry_river_pebbles/dry_river_pebbles_disp_2k.png",
+      "bytes": 6195696,
+      "sha256": "335c190a4cea4192de8a16d6b73cb5e8f6ee25f861d4f204d158c252602218bf"
+    },
+    {
+      "path": "dry_river_pebbles_nor_gl_2k.png",
+      "map": "nor_gl",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/dry_river_pebbles/dry_river_pebbles_nor_gl_2k.png",
+      "bytes": 26201783,
+      "sha256": "c3adbfb9b12c201603f7e93d0bfc70bfd5d07531bc092cdec1f5b0140ad4c630"
+    },
+    {
+      "path": "dry_river_pebbles_rough_2k.jpg",
+      "map": "Rough",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/dry_river_pebbles/dry_river_pebbles_rough_2k.jpg",
+      "bytes": 2144156,
+      "sha256": "f3f39740c59548607ddcfdb5fb0d817bab21e705b7d96ad7aaf1bee56c0d2a2f"
+    }
+  ],
+  "total_bytes": 43345402
+}

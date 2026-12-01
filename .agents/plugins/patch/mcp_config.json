@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "patch": {
+      "url": "https://patch.gg/api/mcp"
+    }
+  }
+}

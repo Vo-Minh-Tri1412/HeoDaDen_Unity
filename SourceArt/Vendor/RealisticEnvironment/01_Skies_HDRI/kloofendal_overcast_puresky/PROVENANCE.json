@@ -1,0 +1,37 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "kloofendal_overcast_puresky",
+  "name": "Kloofendal Overcast (Pure Sky)",
+  "type": "hdris",
+  "resolution": "2k",
+  "authors": {
+    "Greg Zaal": "All"
+  },
+  "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "natural light",
+    "overcast",
+    "low contrast",
+    "morning-afternoon",
+    "pure skies"
+  ],
+  "tags": [
+    "pure skies"
+  ],
+  "source_url": "https://polyhaven.com/a/kloofendal_overcast_puresky",
+  "api_url": "https://api.polyhaven.com/info/kloofendal_overcast_puresky",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:41:26.436146+00:00",
+  "files": [
+    {
+      "path": "kloofendal_overcast_puresky_2k.hdr",
+      "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/kloofendal_overcast_puresky_2k.hdr",
+      "bytes": 4335717,
+      "sha256": "312b1b04b7f10057a4f1418abc59d1166c8933cc93fc72051502edaf8d6b2fcd"
+    }
+  ],
+  "total_bytes": 4335717
+}

@@ -1,0 +1,19 @@
+[gd_resource type="StandardMaterial3D" load_steps=6 format=3 uid="acg_69t3hlj5"]
+
+[ext_resource type="Texture2D" uid="uid://acg_53p4a2hy" id="Color" path="./LeafSet025_2K-PNG_Color.png"]
+[ext_resource type="Texture2D" uid="uid://acg_tkdesc79" id="Displacement" path="./LeafSet025_2K-PNG_Displacement.png"]
+[ext_resource type="Texture2D" uid="uid://acg_xvg1ewrm" id="Roughness" path="./LeafSet025_2K-PNG_Roughness.png"]
+[ext_resource type="Texture2D" uid="uid://acg_nc9e6mxv" id="NormalGL" path="./LeafSet025_2K-PNG_NormalGL.png"]
+[ext_resource type="Texture2D" uid="uid://acg_2qog7rbx" id="Scattering" path="./LeafSet025_2K-PNG_Scattering.png"]
+[resource]
+albedo_texture = ExtResource("Color")
+roughness_texture = ExtResource("Roughness")
+roughness_texture_channel = 4
+normal_texture = ExtResource("NormalGL")
+normal_enabled = true
+heightmap_texture = ExtResource("Displacement")
+heightmap_scale = 1.0
+heightmap_enabled = true
+subsurf_scatter_enabled = true
+subsurf_scatter_strength = 0.25
+subsurf_scatter_texture = ExtResource("Scattering")

@@ -1,0 +1,69 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "sand_rocks_small_01",
+  "name": "Sand Rocks Small 01",
+  "type": "models",
+  "resolution": "2k",
+  "authors": {
+    "Rob Tuytel": "Photography, processing",
+    "Rico Cilliers": "cleanup"
+  },
+  "categories": [
+    "nature",
+    "rocks",
+    "collection: smugglers_cove",
+    "collection: verdant_trail"
+  ],
+  "tags": [
+    "sand",
+    "rocks",
+    "seaside",
+    "shore",
+    "stones",
+    "pebbles",
+    "shoreline",
+    "coastal",
+    "beach",
+    "landscape",
+    "geology",
+    "rock"
+  ],
+  "source_url": "https://polyhaven.com/a/sand_rocks_small_01",
+  "api_url": "https://api.polyhaven.com/info/sand_rocks_small_01",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:09:40.837749+00:00",
+  "files": [
+    {
+      "path": "sand_rocks_small_01_2k.gltf",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/sand_rocks_small_01/sand_rocks_small_01_2k.gltf",
+      "bytes": 2887,
+      "sha256": "a4b05d1ab4323aa0ffc4af1092093be3e957548a79cc55e9a1ebee0b556c8d12"
+    },
+    {
+      "path": "sand_rocks_small_01.bin",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/sand_rocks_small_01/sand_rocks_small_01.bin",
+      "bytes": 21253052,
+      "sha256": "77ea63c7cb39654b3e804f3b3a3dafdb5a39ff828192465276908dc3a963a44e"
+    },
+    {
+      "path": "textures/sand_rocks_small_01_diff_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/sand_rocks_small_01/sand_rocks_small_01_diff_2k.jpg",
+      "bytes": 2785116,
+      "sha256": "6bd0ad55a3f4e628cc291b7d6eb34958471fcdd5cd9fe931bef94bcec88ffd1a"
+    },
+    {
+      "path": "textures/sand_rocks_small_01_nor_gl_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/sand_rocks_small_01/sand_rocks_small_01_nor_gl_2k.jpg",
+      "bytes": 4231854,
+      "sha256": "8452cb2079a822256339acbc23158e1f8b0980bb76f350f64c2da62203c1574f"
+    },
+    {
+      "path": "textures/sand_rocks_small_01_arm_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/sand_rocks_small_01/sand_rocks_small_01_arm_2k.jpg",
+      "bytes": 2683303,
+      "sha256": "8504aa069f4429f18b9e2c439635f9f5bb88a3ffda425f02bfcd3d7413c1a6c2"
+    }
+  ],
+  "total_bytes": 30956212
+}

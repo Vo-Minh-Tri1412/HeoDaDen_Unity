@@ -1,0 +1,72 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "celandine_01",
+  "name": "Celandine 01",
+  "type": "models",
+  "resolution": "2k",
+  "authors": {
+    "Rob Tuytel": "Photography",
+    "Rico Cilliers": "modeling"
+  },
+  "categories": [
+    "nature",
+    "plants",
+    "ground cover",
+    "flowers"
+  ],
+  "tags": [
+    "field",
+    "nature",
+    "green",
+    "shrub",
+    "plant",
+    "outdoor",
+    "leaf",
+    "botany",
+    "leaves",
+    "meadow",
+    "floral",
+    "flower",
+    "small",
+    "natural",
+    "celandine"
+  ],
+  "source_url": "https://polyhaven.com/a/celandine_01",
+  "api_url": "https://api.polyhaven.com/info/celandine_01",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:09:50.853093+00:00",
+  "files": [
+    {
+      "path": "celandine_01_2k.gltf",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/celandine_01/celandine_01_2k.gltf",
+      "bytes": 8770,
+      "sha256": "c4506e16ee6cb87556f5834cb222e0e4f495b582b6010710e1083e6e6dd58101"
+    },
+    {
+      "path": "textures/celandine_01_nor_gl_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/celandine_01/celandine_01_nor_gl_2k.jpg",
+      "bytes": 1316330,
+      "sha256": "4d28da6f9939d55ddc1ed03bf8e3188014ff09a2f6feda9c1452e1cf370afe24"
+    },
+    {
+      "path": "textures/celandine_01_diff_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/celandine_01/celandine_01_diff_2k.jpg",
+      "bytes": 1245607,
+      "sha256": "2f602608fcc2d00da1ba65043c6c125f93db226b952db22add1e9396fde3c60e"
+    },
+    {
+      "path": "textures/celandine_01_arm_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/celandine_01/celandine_01_arm_2k.jpg",
+      "bytes": 1252878,
+      "sha256": "7c3b0d3ef3a1352a95453c900903f31a0d7649cbad126438d46841f8ca1fca9b"
+    },
+    {
+      "path": "celandine_01.bin",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/celandine_01/celandine_01.bin",
+      "bytes": 325768,
+      "sha256": "7d2c6d2cc44da3a0c08e0fea725af42becdcbb06635d968f42892a1a3dfae7d6"
+    }
+  ],
+  "total_bytes": 4149353
+}

@@ -1,0 +1,80 @@
+{
+  "provider": "ambientCG",
+  "asset_id": "Ground068",
+  "display_name": "Ground 068",
+  "attribute": "2K-JPG",
+  "tags": [
+    "68",
+    "dirt",
+    "ground",
+    "moss",
+    "rock",
+    "stone"
+  ],
+  "categories": [],
+  "source_url": "https://ambientcg.com/a/Ground068",
+  "download_url": "https://ambientcg.com/get?file=Ground068_2K-JPG.zip",
+  "archive_sha256": "68762adfb880057de03a2370c20df9566842aa65f87723ebcfcd8b8f7dc8ebe8",
+  "archive_bytes": 35231031,
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:42:09.465098+00:00",
+  "files": [
+    {
+      "path": "Ground068.png",
+      "bytes": 492794,
+      "sha256": "0ddad1f4c74d3e40e52a1b53ffc202f98a912e7930b508eb148b99c741650ca6"
+    },
+    {
+      "path": "Ground068_2K-JPG.blend",
+      "bytes": 1109428,
+      "sha256": "afe199094a5a87bf8395553bba0b1e0bebeead8f0c18d1b654eed7c1ba5666a6"
+    },
+    {
+      "path": "Ground068_2K-JPG.mtlx",
+      "bytes": 2272,
+      "sha256": "e592107770a846b292b6f651b74e36e28b9700b9038c8c06b8ad489c94f64669"
+    },
+    {
+      "path": "Ground068_2K-JPG.tres",
+      "bytes": 1020,
+      "sha256": "5fc126a94fb490d51431350a7ea0178ddd7998f64e75641da977d1926077567e"
+    },
+    {
+      "path": "Ground068_2K-JPG.usdc",
+      "bytes": 2998,
+      "sha256": "df9d8fb5f44ccdf63dbecf2ba3fce12fdd7a564a437a7ee1213861c740415459"
+    },
+    {
+      "path": "Ground068_2K-JPG_AmbientOcclusion.jpg",
+      "bytes": 2961838,
+      "sha256": "7cdb07071dd2e2d647f978726e3cd9e67e3a812f65b64910bbb622b5fb5ad01b"
+    },
+    {
+      "path": "Ground068_2K-JPG_Color.jpg",
+      "bytes": 7281929,
+      "sha256": "d4d2af12488a3506b43630d10f545272b2ccfe9fc55eb53b0111ed09176d9c07"
+    },
+    {
+      "path": "Ground068_2K-JPG_Displacement.jpg",
+      "bytes": 1813975,
+      "sha256": "b08833b4bb93c0896cb01985635d1eb4da65bb79620eeb226aa2c87b91b7ed5c"
+    },
+    {
+      "path": "Ground068_2K-JPG_NormalDX.jpg",
+      "bytes": 9406679,
+      "sha256": "8a812cea73404be8d81c7236bb7a8774db0b32a14c0101a3d7ac57c4b79e4081"
+    },
+    {
+      "path": "Ground068_2K-JPG_NormalGL.jpg",
+      "bytes": 9402407,
+      "sha256": "33347cadf9b1c776f5e47d68651a6fe155b0aabefdeb2e200c409b139023f7aa"
+    },
+    {
+      "path": "Ground068_2K-JPG_Roughness.jpg",
+      "bytes": 2753591,
+      "sha256": "c45059785e6fd839656cd992b8be39d591c5619fbc0c3da376416290295a188e"
+    }
+  ],
+  "total_bytes": 35228931
+}

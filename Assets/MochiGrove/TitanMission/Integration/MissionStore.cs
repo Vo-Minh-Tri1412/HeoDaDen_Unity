@@ -1,0 +1,140 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using MochiGrove.Environment.Integration;
+using MochiGrove.TitanMission.Runtime;
+using UnityEngine;
+
+namespace MochiGrove.TitanMission.Integration
+{
+    internal sealed class MissionStore : IDisposable
+    {
+        private readonly string primary;
+        private readonly FileStream lease;
+        private readonly bool includesWorldObjects;
+        private bool recovered;
+        private string migrationSource;
+
+        internal WorldObjectChange[] WorldObjects { get; private set; } = Array.Empty<WorldObjectChange>();
+
+        internal MissionStore(string directory, bool includesWorldObjects = false)
+        {
+            this.includesWorldObjects = includesWorldObjects;
+            Directory.CreateDirectory(directory);
+            primary = Path.Combine(directory, "mission.json");
+            lease = new FileStream(primary + ".lock", FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None);
+        }
+
+        internal MissionSession Load(MissionTuning tuning, Vector3 titan, Vector3 player, Action<MissionSession> validatePayload = null)
+        {
+            try
+            {
+                if (File.Exists(primary)) return LoadFile(primary, tuning, titan, player, validatePayload);
+            }
+            catch (InvalidDataException) when (File.Exists(primary + ".bak"))
+            {
+                recovered = true;
+                return LoadFile(primary + ".bak", tuning, titan, player, validatePayload);
+            }
+            if (File.Exists(primary + ".bak"))
+            {
+                recovered = true;
+                return LoadFile(primary + ".bak", tuning, titan, player, validatePayload);
+            }
+            if (File.Exists(primary + ".tmp")) throw new InvalidDataException("Interrupted first save requires recovery.");
+            var fresh = new MissionSession(tuning, titan, player);
+            validatePayload?.Invoke(fresh);
+            return fresh;
+        }
+
+        private MissionSession LoadFile(string path, MissionTuning tuning, Vector3 titan, Vector3 player,
+            Action<MissionSession> validatePayload)
+        {
+            var session = Read(path, tuning, titan, player, out int version, out var changes);
+            validatePayload?.Invoke(session);
+            WorldObjects = changes;
+            migrationSource = tuning.sandbox && version < MissionSnapshot.SandboxVersion ? path : null;
+            return session;
+        }
+
+        private MissionSession Read(string path, MissionTuning tuning, Vector3 titan, Vector3 player, out int version,
+            out WorldObjectChange[] changes)
+        {
+            MissionSnapshot saved;
+            changes = Array.Empty<WorldObjectChange>();
+            try
+            {
+                string text = File.ReadAllText(path);
+                if (includesWorldObjects)
+                {
+                    var checkpoint = JsonUtility.FromJson<MissionCheckpoint>(text);
+                    if (checkpoint == null || checkpoint.version != MissionCheckpoint.CurrentVersion ||
+                        checkpoint.worldObjects == null || checkpoint.mission?.schemaVersion != MissionSnapshot.SandboxVersion)
+                        throw new InvalidDataException("Invalid v004 world checkpoint.");
+                    var ids = new HashSet<Guid>();
+                    foreach (var change in checkpoint.worldObjects)
+                        if (change == null || !change.IsValid() || !ids.Add(Guid.ParseExact(change.id, "N")))
+                            throw new InvalidDataException("Invalid or duplicate world object change.");
+                    changes = checkpoint.worldObjects;
+                    saved = checkpoint.mission;
+                }
+                else saved = JsonUtility.FromJson<MissionSnapshot>(text);
+            }
+            catch (ArgumentException problem) { throw new InvalidDataException("Invalid mission JSON.", problem); }
+            if (saved == null) throw new InvalidDataException("Empty mission save.");
+            version = saved.schemaVersion;
+            if (version == MissionSnapshot.SandboxVersion && tuning.sandbox && (saved.sandbox?.portions == null ||
+                saved.sandbox.portions.Exists(portion => portion == null || !portion.hasThermalSample)))
+                throw new InvalidDataException("A v5 save must include the thermal sample for every placed portion.");
+            if (tuning.sandbox ? version < MissionSnapshot.LegacyEggVersion || version > MissionSnapshot.SandboxVersion :
+                saved.schemaVersion != MissionSnapshot.Version && saved.schemaVersion != MissionSnapshot.PreviousVersion)
+                throw new NotSupportedException("Save does not belong to the configured mission format: " + saved.schemaVersion);
+            if (saved.schemaVersion == MissionSnapshot.PreviousVersion) saved.expedition = null;
+            if (!tuning.sandbox) saved.sandbox = null;
+            return new MissionSession(tuning, titan, player, saved);
+        }
+
+        internal void Save(MissionSession session, WorldObjectChange[] changes = null)
+        {
+            string temporary = primary + ".tmp";
+            var mission = session.Capture();
+            string text = includesWorldObjects
+                ? JsonUtility.ToJson(new MissionCheckpoint
+                {
+                    version = MissionCheckpoint.CurrentVersion,
+                    mission = mission,
+                    worldObjects = changes ?? throw new ArgumentNullException(nameof(changes))
+                }, true)
+                : JsonUtility.ToJson(mission, true);
+            using (var file = new FileStream(temporary, FileMode.Create, FileAccess.Write, FileShare.None))
+            using (var writer = new StreamWriter(file))
+            {
+                writer.Write(text);
+                writer.Flush();
+                file.Flush(true);
+            }
+            if (File.ReadAllText(temporary) != text) throw new IOException("Mission save verification failed.");
+            Read(temporary, session.Tuning, default, default, out _, out _);
+            if (migrationSource != null)
+            {
+                // Keep the validated input even when it came from .bak. Ordinary autosaves rotate .bak.
+                string backup = primary + ".pre-v5-" + Guid.NewGuid().ToString("N");
+                using (var input = File.OpenRead(migrationSource))
+                using (var output = new FileStream(backup + ".partial", FileMode.CreateNew, FileAccess.Write, FileShare.None))
+                {
+                    input.CopyTo(output);
+                    output.Flush(true);
+                }
+                File.Move(backup + ".partial", backup);
+                migrationSource = null;
+            }
+            if (File.Exists(primary))
+                File.Replace(temporary, primary, recovered ? primary + ".corrupt-" + Guid.NewGuid().ToString("N") : primary + ".bak");
+            else
+                File.Move(temporary, primary);
+            recovered = false;
+        }
+
+        public void Dispose() => lease.Dispose();
+    }
+}

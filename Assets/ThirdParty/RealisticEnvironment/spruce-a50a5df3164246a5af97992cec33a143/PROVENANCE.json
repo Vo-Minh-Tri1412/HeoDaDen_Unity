@@ -1,0 +1,23 @@
+{
+  "provider": "Sketchfab",
+  "asset_id": "a50a5df3164246a5af97992cec33a143",
+  "name": "Spruce",
+  "author": "evolveduk",
+  "source_url": "https://sketchfab.com/3d-models/spruce-a50a5df3164246a5af97992cec33a143",
+  "format": "glb",
+  "face_count": 7822,
+  "vertex_count": 4679,
+  "texture_count": 11,
+  "license": "CC-BY-4.0",
+  "license_url": "http://creativecommons.org/licenses/by/4.0/",
+  "attribution": "\"Spruce\" by evolveduk (https://sketchfab.com/3d-models/spruce-a50a5df3164246a5af97992cec33a143) is licensed under CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/).",
+  "downloaded_at_utc": "2026-12-01T14:44:52.052742+00:00",
+  "files": [
+    {
+      "path": "spruce-a50a5df3164246a5af97992cec33a143.glb",
+      "bytes": 5381616,
+      "sha256": "a96901829509c02279ace09fc86a4240243cfa9319b350fb2360a74d77e98374"
+    }
+  ],
+  "total_bytes": 5381616
+}

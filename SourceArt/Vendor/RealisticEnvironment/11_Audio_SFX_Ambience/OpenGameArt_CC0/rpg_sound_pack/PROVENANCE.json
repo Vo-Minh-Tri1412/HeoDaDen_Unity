@@ -1,0 +1,1115 @@
+{
+  "provider": "OpenGameArt",
+  "asset_id": "rpg_sound_pack",
+  "name": "rpg_sound_pack",
+  "author": "artisticdude",
+  "source_url": "https://opengameart.org/content/rpg-sound-pack",
+  "download_url": "https://opengameart.org/sites/default/files/rpg_sound_pack.zip",
+  "archive_sha256": "f80754a9c04854e30c9da89d0186540ad097309d98b41387b6e83029e2601421",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T15:01:56.888355+00:00",
+  "files": [
+    {
+      "path": "__MACOSX/RPG Sound Pack/._.DS_Store",
+      "bytes": 82,
+      "sha256": "ba73ce065915631181920868d96cf742163ef205eab9c7e58ce0d9fbe92cdddd"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/battle/._.DS_Store",
+      "bytes": 82,
+      "sha256": "ba73ce065915631181920868d96cf742163ef205eab9c7e58ce0d9fbe92cdddd"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/battle/._magic1.wav",
+      "bytes": 82,
+      "sha256": "f0d979420055d91dd883ebb75f59df8ef605794c89e76990382a117a78d48b1d"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/battle/._spell.wav",
+      "bytes": 82,
+      "sha256": "f0d979420055d91dd883ebb75f59df8ef605794c89e76990382a117a78d48b1d"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/battle/._swing.wav",
+      "bytes": 82,
+      "sha256": "f0d979420055d91dd883ebb75f59df8ef605794c89e76990382a117a78d48b1d"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/battle/._swing2.wav",
+      "bytes": 82,
+      "sha256": "f0d979420055d91dd883ebb75f59df8ef605794c89e76990382a117a78d48b1d"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/battle/._swing3.wav",
+      "bytes": 82,
+      "sha256": "f0d979420055d91dd883ebb75f59df8ef605794c89e76990382a117a78d48b1d"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/battle/._sword-unsheathe.wav",
+      "bytes": 82,
+      "sha256": "f0d979420055d91dd883ebb75f59df8ef605794c89e76990382a117a78d48b1d"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/battle/._sword-unsheathe2.wav",
+      "bytes": 82,
+      "sha256": "f0d979420055d91dd883ebb75f59df8ef605794c89e76990382a117a78d48b1d"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/battle/._sword-unsheathe3.wav",
+      "bytes": 82,
+      "sha256": "f0d979420055d91dd883ebb75f59df8ef605794c89e76990382a117a78d48b1d"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/battle/._sword-unsheathe4.wav",
+      "bytes": 82,
+      "sha256": "f0d979420055d91dd883ebb75f59df8ef605794c89e76990382a117a78d48b1d"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/battle/._sword-unsheathe5.wav",
+      "bytes": 82,
+      "sha256": "f0d979420055d91dd883ebb75f59df8ef605794c89e76990382a117a78d48b1d"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/interface/._.DS_Store",
+      "bytes": 82,
+      "sha256": "ba73ce065915631181920868d96cf742163ef205eab9c7e58ce0d9fbe92cdddd"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/interface/._interface1.wav",
+      "bytes": 82,
+      "sha256": "f0d979420055d91dd883ebb75f59df8ef605794c89e76990382a117a78d48b1d"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/interface/._interface2.wav",
+      "bytes": 82,
+      "sha256": "f0d979420055d91dd883ebb75f59df8ef605794c89e76990382a117a78d48b1d"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/interface/._interface3.wav",
+      "bytes": 82,
+      "sha256": "f0d979420055d91dd883ebb75f59df8ef605794c89e76990382a117a78d48b1d"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/interface/._interface4.wav",
+      "bytes": 82,
+      "sha256": "bdc2f53a4b7f7921dc688b052084d8677caeb4614c7e3c2027a97342b9bd0d6c"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/interface/._interface5.wav",
+      "bytes": 82,
+      "sha256": "bdc2f53a4b7f7921dc688b052084d8677caeb4614c7e3c2027a97342b9bd0d6c"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/interface/._interface6.wav",
+      "bytes": 82,
+      "sha256": "bdc2f53a4b7f7921dc688b052084d8677caeb4614c7e3c2027a97342b9bd0d6c"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/inventory/._.DS_Store",
+      "bytes": 82,
+      "sha256": "ba73ce065915631181920868d96cf742163ef205eab9c7e58ce0d9fbe92cdddd"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/inventory/._armor-light.wav",
+      "bytes": 82,
+      "sha256": "bdc2f53a4b7f7921dc688b052084d8677caeb4614c7e3c2027a97342b9bd0d6c"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/inventory/._beads.wav",
+      "bytes": 82,
+      "sha256": "bdc2f53a4b7f7921dc688b052084d8677caeb4614c7e3c2027a97342b9bd0d6c"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/inventory/._bottle.wav",
+      "bytes": 82,
+      "sha256": "f0d979420055d91dd883ebb75f59df8ef605794c89e76990382a117a78d48b1d"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/inventory/._bubble.wav",
+      "bytes": 82,
+      "sha256": "f0d979420055d91dd883ebb75f59df8ef605794c89e76990382a117a78d48b1d"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/inventory/._bubble2.wav",
+      "bytes": 82,
+      "sha256": "f0d979420055d91dd883ebb75f59df8ef605794c89e76990382a117a78d48b1d"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/inventory/._bubble3.wav",
+      "bytes": 82,
+      "sha256": "f0d979420055d91dd883ebb75f59df8ef605794c89e76990382a117a78d48b1d"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/inventory/._chainmail1.wav",
+      "bytes": 82,
+      "sha256": "f0d979420055d91dd883ebb75f59df8ef605794c89e76990382a117a78d48b1d"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/inventory/._chainmail2.wav",
+      "bytes": 82,
+      "sha256": "f0d979420055d91dd883ebb75f59df8ef605794c89e76990382a117a78d48b1d"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/inventory/._cloth-heavy.wav",
+      "bytes": 82,
+      "sha256": "f0d979420055d91dd883ebb75f59df8ef605794c89e76990382a117a78d48b1d"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/inventory/._cloth.wav",
+      "bytes": 82,
+      "sha256": "f0d979420055d91dd883ebb75f59df8ef605794c89e76990382a117a78d48b1d"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/inventory/._coin.wav",
+      "bytes": 82,
+      "sha256": "f0d979420055d91dd883ebb75f59df8ef605794c89e76990382a117a78d48b1d"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/inventory/._coin2.wav",
+      "bytes": 82,
+      "sha256": "f0d979420055d91dd883ebb75f59df8ef605794c89e76990382a117a78d48b1d"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/inventory/._coin3.wav",
+      "bytes": 82,
+      "sha256": "f0d979420055d91dd883ebb75f59df8ef605794c89e76990382a117a78d48b1d"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/inventory/._metal-ringing.wav",
+      "bytes": 82,
+      "sha256": "f0d979420055d91dd883ebb75f59df8ef605794c89e76990382a117a78d48b1d"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/inventory/._metal-small1.wav",
+      "bytes": 82,
+      "sha256": "f0d979420055d91dd883ebb75f59df8ef605794c89e76990382a117a78d48b1d"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/inventory/._metal-small2.wav",
+      "bytes": 82,
+      "sha256": "f0d979420055d91dd883ebb75f59df8ef605794c89e76990382a117a78d48b1d"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/inventory/._metal-small3.wav",
+      "bytes": 82,
+      "sha256": "f0d979420055d91dd883ebb75f59df8ef605794c89e76990382a117a78d48b1d"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/inventory/._wood-small.wav",
+      "bytes": 82,
+      "sha256": "f0d979420055d91dd883ebb75f59df8ef605794c89e76990382a117a78d48b1d"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/misc/._.DS_Store",
+      "bytes": 82,
+      "sha256": "ba73ce065915631181920868d96cf742163ef205eab9c7e58ce0d9fbe92cdddd"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/misc/._burp.wav",
+      "bytes": 82,
+      "sha256": "f0d979420055d91dd883ebb75f59df8ef605794c89e76990382a117a78d48b1d"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/misc/._random1.wav",
+      "bytes": 82,
+      "sha256": "bdc2f53a4b7f7921dc688b052084d8677caeb4614c7e3c2027a97342b9bd0d6c"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/misc/._random2.wav",
+      "bytes": 82,
+      "sha256": "f0d979420055d91dd883ebb75f59df8ef605794c89e76990382a117a78d48b1d"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/misc/._random3.wav",
+      "bytes": 82,
+      "sha256": "f0d979420055d91dd883ebb75f59df8ef605794c89e76990382a117a78d48b1d"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/misc/._random4.wav",
+      "bytes": 82,
+      "sha256": "f0d979420055d91dd883ebb75f59df8ef605794c89e76990382a117a78d48b1d"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/misc/._random5.wav",
+      "bytes": 82,
+      "sha256": "f0d979420055d91dd883ebb75f59df8ef605794c89e76990382a117a78d48b1d"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/misc/._random6.wav",
+      "bytes": 82,
+      "sha256": "f0d979420055d91dd883ebb75f59df8ef605794c89e76990382a117a78d48b1d"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/NPC/._.DS_Store",
+      "bytes": 82,
+      "sha256": "ba73ce065915631181920868d96cf742163ef205eab9c7e58ce0d9fbe92cdddd"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/NPC/beetle/._.DS_Store",
+      "bytes": 82,
+      "sha256": "ba73ce065915631181920868d96cf742163ef205eab9c7e58ce0d9fbe92cdddd"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/NPC/beetle/._bite-small.wav",
+      "bytes": 82,
+      "sha256": "bdc2f53a4b7f7921dc688b052084d8677caeb4614c7e3c2027a97342b9bd0d6c"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/NPC/beetle/._bite-small2.wav",
+      "bytes": 82,
+      "sha256": "f0d979420055d91dd883ebb75f59df8ef605794c89e76990382a117a78d48b1d"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/NPC/beetle/._bite-small3.wav",
+      "bytes": 82,
+      "sha256": "f0d979420055d91dd883ebb75f59df8ef605794c89e76990382a117a78d48b1d"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/NPC/giant/._.DS_Store",
+      "bytes": 82,
+      "sha256": "ba73ce065915631181920868d96cf742163ef205eab9c7e58ce0d9fbe92cdddd"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/NPC/giant/._giant1.wav",
+      "bytes": 82,
+      "sha256": "f0d979420055d91dd883ebb75f59df8ef605794c89e76990382a117a78d48b1d"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/NPC/giant/._giant2.wav",
+      "bytes": 82,
+      "sha256": "f0d979420055d91dd883ebb75f59df8ef605794c89e76990382a117a78d48b1d"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/NPC/giant/._giant3.wav",
+      "bytes": 82,
+      "sha256": "f0d979420055d91dd883ebb75f59df8ef605794c89e76990382a117a78d48b1d"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/NPC/giant/._giant4.wav",
+      "bytes": 82,
+      "sha256": "f0d979420055d91dd883ebb75f59df8ef605794c89e76990382a117a78d48b1d"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/NPC/giant/._giant5.wav",
+      "bytes": 82,
+      "sha256": "f0d979420055d91dd883ebb75f59df8ef605794c89e76990382a117a78d48b1d"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/NPC/gutteral beast/._.DS_Store",
+      "bytes": 82,
+      "sha256": "ba73ce065915631181920868d96cf742163ef205eab9c7e58ce0d9fbe92cdddd"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/NPC/gutteral beast/._mnstr1.wav",
+      "bytes": 82,
+      "sha256": "f0d979420055d91dd883ebb75f59df8ef605794c89e76990382a117a78d48b1d"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/NPC/gutteral beast/._mnstr10.wav",
+      "bytes": 82,
+      "sha256": "f0d979420055d91dd883ebb75f59df8ef605794c89e76990382a117a78d48b1d"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/NPC/gutteral beast/._mnstr11.wav",
+      "bytes": 82,
+      "sha256": "f0d979420055d91dd883ebb75f59df8ef605794c89e76990382a117a78d48b1d"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/NPC/gutteral beast/._mnstr12.wav",
+      "bytes": 82,
+      "sha256": "f0d979420055d91dd883ebb75f59df8ef605794c89e76990382a117a78d48b1d"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/NPC/gutteral beast/._mnstr13.wav",
+      "bytes": 82,
+      "sha256": "f0d979420055d91dd883ebb75f59df8ef605794c89e76990382a117a78d48b1d"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/NPC/gutteral beast/._mnstr14.wav",
+      "bytes": 82,
+      "sha256": "f0d979420055d91dd883ebb75f59df8ef605794c89e76990382a117a78d48b1d"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/NPC/gutteral beast/._mnstr15.wav",
+      "bytes": 82,
+      "sha256": "f0d979420055d91dd883ebb75f59df8ef605794c89e76990382a117a78d48b1d"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/NPC/gutteral beast/._mnstr2.wav",
+      "bytes": 82,
+      "sha256": "f0d979420055d91dd883ebb75f59df8ef605794c89e76990382a117a78d48b1d"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/NPC/gutteral beast/._mnstr3.wav",
+      "bytes": 82,
+      "sha256": "f0d979420055d91dd883ebb75f59df8ef605794c89e76990382a117a78d48b1d"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/NPC/gutteral beast/._mnstr4.wav",
+      "bytes": 82,
+      "sha256": "f0d979420055d91dd883ebb75f59df8ef605794c89e76990382a117a78d48b1d"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/NPC/gutteral beast/._mnstr5.wav",
+      "bytes": 82,
+      "sha256": "f0d979420055d91dd883ebb75f59df8ef605794c89e76990382a117a78d48b1d"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/NPC/gutteral beast/._mnstr6.wav",
+      "bytes": 82,
+      "sha256": "f0d979420055d91dd883ebb75f59df8ef605794c89e76990382a117a78d48b1d"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/NPC/gutteral beast/._mnstr7.wav",
+      "bytes": 82,
+      "sha256": "f0d979420055d91dd883ebb75f59df8ef605794c89e76990382a117a78d48b1d"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/NPC/gutteral beast/._mnstr8.wav",
+      "bytes": 82,
+      "sha256": "f0d979420055d91dd883ebb75f59df8ef605794c89e76990382a117a78d48b1d"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/NPC/gutteral beast/._mnstr9.wav",
+      "bytes": 82,
+      "sha256": "f0d979420055d91dd883ebb75f59df8ef605794c89e76990382a117a78d48b1d"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/NPC/misc/._.DS_Store",
+      "bytes": 82,
+      "sha256": "ba73ce065915631181920868d96cf742163ef205eab9c7e58ce0d9fbe92cdddd"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/NPC/misc/._wolfman.wav",
+      "bytes": 82,
+      "sha256": "f0d979420055d91dd883ebb75f59df8ef605794c89e76990382a117a78d48b1d"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/NPC/ogre/._.DS_Store",
+      "bytes": 82,
+      "sha256": "ba73ce065915631181920868d96cf742163ef205eab9c7e58ce0d9fbe92cdddd"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/NPC/ogre/._ogre1.wav",
+      "bytes": 82,
+      "sha256": "f0d979420055d91dd883ebb75f59df8ef605794c89e76990382a117a78d48b1d"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/NPC/ogre/._ogre2.wav",
+      "bytes": 82,
+      "sha256": "f0d979420055d91dd883ebb75f59df8ef605794c89e76990382a117a78d48b1d"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/NPC/ogre/._ogre3.wav",
+      "bytes": 82,
+      "sha256": "f0d979420055d91dd883ebb75f59df8ef605794c89e76990382a117a78d48b1d"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/NPC/ogre/._ogre4.wav",
+      "bytes": 82,
+      "sha256": "f0d979420055d91dd883ebb75f59df8ef605794c89e76990382a117a78d48b1d"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/NPC/ogre/._ogre5.wav",
+      "bytes": 82,
+      "sha256": "f0d979420055d91dd883ebb75f59df8ef605794c89e76990382a117a78d48b1d"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/NPC/shade/._.DS_Store",
+      "bytes": 82,
+      "sha256": "ba73ce065915631181920868d96cf742163ef205eab9c7e58ce0d9fbe92cdddd"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/NPC/shade/._shade1.wav",
+      "bytes": 82,
+      "sha256": "f0d979420055d91dd883ebb75f59df8ef605794c89e76990382a117a78d48b1d"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/NPC/shade/._shade10.wav",
+      "bytes": 82,
+      "sha256": "f0d979420055d91dd883ebb75f59df8ef605794c89e76990382a117a78d48b1d"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/NPC/shade/._shade11.wav",
+      "bytes": 82,
+      "sha256": "f0d979420055d91dd883ebb75f59df8ef605794c89e76990382a117a78d48b1d"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/NPC/shade/._shade12.wav",
+      "bytes": 82,
+      "sha256": "f0d979420055d91dd883ebb75f59df8ef605794c89e76990382a117a78d48b1d"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/NPC/shade/._shade13.wav",
+      "bytes": 82,
+      "sha256": "f0d979420055d91dd883ebb75f59df8ef605794c89e76990382a117a78d48b1d"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/NPC/shade/._shade14.wav",
+      "bytes": 82,
+      "sha256": "f0d979420055d91dd883ebb75f59df8ef605794c89e76990382a117a78d48b1d"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/NPC/shade/._shade15.wav",
+      "bytes": 82,
+      "sha256": "f0d979420055d91dd883ebb75f59df8ef605794c89e76990382a117a78d48b1d"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/NPC/shade/._shade2.wav",
+      "bytes": 82,
+      "sha256": "f0d979420055d91dd883ebb75f59df8ef605794c89e76990382a117a78d48b1d"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/NPC/shade/._shade3.wav",
+      "bytes": 82,
+      "sha256": "f0d979420055d91dd883ebb75f59df8ef605794c89e76990382a117a78d48b1d"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/NPC/shade/._shade4.wav",
+      "bytes": 82,
+      "sha256": "f0d979420055d91dd883ebb75f59df8ef605794c89e76990382a117a78d48b1d"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/NPC/shade/._shade5.wav",
+      "bytes": 82,
+      "sha256": "f0d979420055d91dd883ebb75f59df8ef605794c89e76990382a117a78d48b1d"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/NPC/shade/._shade6.wav",
+      "bytes": 82,
+      "sha256": "f0d979420055d91dd883ebb75f59df8ef605794c89e76990382a117a78d48b1d"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/NPC/shade/._shade7.wav",
+      "bytes": 82,
+      "sha256": "f0d979420055d91dd883ebb75f59df8ef605794c89e76990382a117a78d48b1d"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/NPC/shade/._shade8.wav",
+      "bytes": 82,
+      "sha256": "f0d979420055d91dd883ebb75f59df8ef605794c89e76990382a117a78d48b1d"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/NPC/shade/._shade9.wav",
+      "bytes": 82,
+      "sha256": "f0d979420055d91dd883ebb75f59df8ef605794c89e76990382a117a78d48b1d"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/NPC/slime/._.DS_Store",
+      "bytes": 82,
+      "sha256": "ba73ce065915631181920868d96cf742163ef205eab9c7e58ce0d9fbe92cdddd"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/NPC/slime/._slime1.wav",
+      "bytes": 82,
+      "sha256": "bdc2f53a4b7f7921dc688b052084d8677caeb4614c7e3c2027a97342b9bd0d6c"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/NPC/slime/._slime10.wav",
+      "bytes": 82,
+      "sha256": "bdc2f53a4b7f7921dc688b052084d8677caeb4614c7e3c2027a97342b9bd0d6c"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/NPC/slime/._slime2.wav",
+      "bytes": 82,
+      "sha256": "bdc2f53a4b7f7921dc688b052084d8677caeb4614c7e3c2027a97342b9bd0d6c"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/NPC/slime/._slime3.wav",
+      "bytes": 82,
+      "sha256": "bdc2f53a4b7f7921dc688b052084d8677caeb4614c7e3c2027a97342b9bd0d6c"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/NPC/slime/._slime4.wav",
+      "bytes": 82,
+      "sha256": "bdc2f53a4b7f7921dc688b052084d8677caeb4614c7e3c2027a97342b9bd0d6c"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/NPC/slime/._slime5.wav",
+      "bytes": 82,
+      "sha256": "bdc2f53a4b7f7921dc688b052084d8677caeb4614c7e3c2027a97342b9bd0d6c"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/NPC/slime/._slime6.wav",
+      "bytes": 82,
+      "sha256": "bdc2f53a4b7f7921dc688b052084d8677caeb4614c7e3c2027a97342b9bd0d6c"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/NPC/slime/._slime7.wav",
+      "bytes": 82,
+      "sha256": "bdc2f53a4b7f7921dc688b052084d8677caeb4614c7e3c2027a97342b9bd0d6c"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/NPC/slime/._slime8.wav",
+      "bytes": 82,
+      "sha256": "bdc2f53a4b7f7921dc688b052084d8677caeb4614c7e3c2027a97342b9bd0d6c"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/NPC/slime/._slime9.wav",
+      "bytes": 82,
+      "sha256": "bdc2f53a4b7f7921dc688b052084d8677caeb4614c7e3c2027a97342b9bd0d6c"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/world/._.DS_Store",
+      "bytes": 82,
+      "sha256": "ba73ce065915631181920868d96cf742163ef205eab9c7e58ce0d9fbe92cdddd"
+    },
+    {
+      "path": "__MACOSX/RPG Sound Pack/world/._door.wav",
+      "bytes": 82,
+      "sha256": "f0d979420055d91dd883ebb75f59df8ef605794c89e76990382a117a78d48b1d"
+    },
+    {
+      "path": "RPG Sound Pack/.DS_Store",
+      "bytes": 15364,
+      "sha256": "e1539f41d08cde2c42f9c4ca942c5406969bc4a6d3f3a98f44f4d2c8922e0e6e"
+    },
+    {
+      "path": "RPG Sound Pack/battle/.DS_Store",
+      "bytes": 6148,
+      "sha256": "2e27804454ed91612fb5968ff8d8eaf6cdef68aad3024a59d8ebce3a44f1ddd4"
+    },
+    {
+      "path": "RPG Sound Pack/battle/magic1.wav",
+      "bytes": 232576,
+      "sha256": "cadea162f3fe91c27666ab2a0516fa3bf156997d92d4f8145919126bca7b1e8a"
+    },
+    {
+      "path": "RPG Sound Pack/battle/spell.wav",
+      "bytes": 861816,
+      "sha256": "61d79416a7cbb04e1f46618ded72386f82bb6bd9dc170170480d271f4efb3958"
+    },
+    {
+      "path": "RPG Sound Pack/battle/swing.wav",
+      "bytes": 61462,
+      "sha256": "c7d50b9cb20ccda5aee6c023f4450915594061e36f3f9e78af241ca9fde0f817"
+    },
+    {
+      "path": "RPG Sound Pack/battle/swing2.wav",
+      "bytes": 39384,
+      "sha256": "2e4064e294d136e06c40cc562df969493907e6873f39895ca86b4a6b2e034c6e"
+    },
+    {
+      "path": "RPG Sound Pack/battle/swing3.wav",
+      "bytes": 37316,
+      "sha256": "d725421956c9958de6d7a17c4fca299abe583a1800c59eaec358ec2e82d79bae"
+    },
+    {
+      "path": "RPG Sound Pack/battle/sword-unsheathe.wav",
+      "bytes": 156950,
+      "sha256": "2cc0518b65d3a11b4f7cf22a5be6700d36fa1e681491dfb71b87ae5bce2296f6"
+    },
+    {
+      "path": "RPG Sound Pack/battle/sword-unsheathe2.wav",
+      "bytes": 107086,
+      "sha256": "1df8bdb5e4f852821a9b5b7cf27b2c1c516c3a6382cb14b2865005d786503b0a"
+    },
+    {
+      "path": "RPG Sound Pack/battle/sword-unsheathe3.wav",
+      "bytes": 148990,
+      "sha256": "4a1a54402789bd08278c332086ed427805dc5d42c3e7c3fce0f30d1e19e20c91"
+    },
+    {
+      "path": "RPG Sound Pack/battle/sword-unsheathe4.wav",
+      "bytes": 138926,
+      "sha256": "89202f82cfac83bdadbf41c88998cd5f60c00609a53c1ae769c00bf1031cd272"
+    },
+    {
+      "path": "RPG Sound Pack/battle/sword-unsheathe5.wav",
+      "bytes": 123006,
+      "sha256": "7a6a08b555cd0948a7460b26f411448fbd28c03d0ef1baa3443008c0fb52efb7"
+    },
+    {
+      "path": "RPG Sound Pack/interface/.DS_Store",
+      "bytes": 6148,
+      "sha256": "a2248231f21da9b58a8456b7618817bf59aeaafb73ff95eee0b65c3c1d4cab07"
+    },
+    {
+      "path": "RPG Sound Pack/interface/interface1.wav",
+      "bytes": 50150,
+      "sha256": "89290b137f013eb02f7f192069c7e3819a71cb87f56ce3832544cd49d410d5f8"
+    },
+    {
+      "path": "RPG Sound Pack/interface/interface2.wav",
+      "bytes": 119004,
+      "sha256": "b900ac84cd3d7fa6e07f8accd68fd96c2b9493ea5dea7b6d29fa6ec676f0cb3a"
+    },
+    {
+      "path": "RPG Sound Pack/interface/interface3.wav",
+      "bytes": 119010,
+      "sha256": "68f25d638cf4f82b26bcbe525a393b60b069591ad7054f62854215c81207a86f"
+    },
+    {
+      "path": "RPG Sound Pack/interface/interface4.wav",
+      "bytes": 72414,
+      "sha256": "e9c30727c763338f64d17da1f338197ace4e59f6917c654f061daa8b3e89b1a8"
+    },
+    {
+      "path": "RPG Sound Pack/interface/interface5.wav",
+      "bytes": 72326,
+      "sha256": "68ad13be55417e8ad6ebe150af9381b0ff4ab726f777458432b00c74c9c21aa8"
+    },
+    {
+      "path": "RPG Sound Pack/interface/interface6.wav",
+      "bytes": 88434,
+      "sha256": "f35b9705613b208a9b7b351763016edec96ffe55d4a869af3f52e3ee60903708"
+    },
+    {
+      "path": "RPG Sound Pack/inventory/.DS_Store",
+      "bytes": 12292,
+      "sha256": "b1266ec6d97ead2863c880fe41681a1bf28b2ae8214ca5365148cf18672e230e"
+    },
+    {
+      "path": "RPG Sound Pack/inventory/armor-light.wav",
+      "bytes": 88434,
+      "sha256": "1600329c7607eede7a441f66152f0626dd84e4b13f84ccd07887d020ba1c6b9e"
+    },
+    {
+      "path": "RPG Sound Pack/inventory/beads.wav",
+      "bytes": 88434,
+      "sha256": "dd8ae313bcb28b50725050780fe0d312d248e3aad15f33d7bea2ba58cbb2093b"
+    },
+    {
+      "path": "RPG Sound Pack/inventory/bottle.wav",
+      "bytes": 127698,
+      "sha256": "b80e52ce602f0e8f75b3a80516771a759b815416f749888f72cadcd9448ecea0"
+    },
+    {
+      "path": "RPG Sound Pack/inventory/bubble.wav",
+      "bytes": 121630,
+      "sha256": "c5f15d81e2b169784b737d31876ef67eb6957232f3e9c8186dde12c2370c822e"
+    },
+    {
+      "path": "RPG Sound Pack/inventory/bubble2.wav",
+      "bytes": 116662,
+      "sha256": "fea5d8f0049a71b0a73b3086271fc18d0b5d733965b53fbfe550b6de26b1bef9"
+    },
+    {
+      "path": "RPG Sound Pack/inventory/bubble3.wav",
+      "bytes": 193934,
+      "sha256": "d6a3d8e0119b902f5d01ceeda42bf34f31da6b53e854742db65f06b805a9c302"
+    },
+    {
+      "path": "RPG Sound Pack/inventory/chainmail1.wav",
+      "bytes": 155298,
+      "sha256": "44d4d6b0cda8138c9d5545ba4f434f53b7817ba32d98ddfdf5bff6ae7acdefdf"
+    },
+    {
+      "path": "RPG Sound Pack/inventory/chainmail2.wav",
+      "bytes": 199456,
+      "sha256": "74b5e34233ea69fd76b6f016bae74f3432d7ca1921fa403c32f6c45cab2fdfa8"
+    },
+    {
+      "path": "RPG Sound Pack/inventory/cloth-heavy.wav",
+      "bytes": 108792,
+      "sha256": "73bbbd383b5bbc8b8313f6fee84040aecc1de09714afbe51ba4e5162cbac3528"
+    },
+    {
+      "path": "RPG Sound Pack/inventory/cloth.wav",
+      "bytes": 132918,
+      "sha256": "d829b5ed7a47086771c639495713498e44ce28814f4ea6ddf30cb1f18c085c3f"
+    },
+    {
+      "path": "RPG Sound Pack/inventory/coin.wav",
+      "bytes": 174974,
+      "sha256": "ee72adacc8630cb590f22130a9c7c855f6eeb698d9fce6461667255ec45ed184"
+    },
+    {
+      "path": "RPG Sound Pack/inventory/coin2.wav",
+      "bytes": 289122,
+      "sha256": "4147e7fbe404d2cd97ba7b5af61e88ebe4f652626589c4ee9d570595262b8802"
+    },
+    {
+      "path": "RPG Sound Pack/inventory/coin3.wav",
+      "bytes": 89812,
+      "sha256": "b7ee8ca02c9ba9293e6ea91bc518213b44aea39636c05801af7b7d8c542e738e"
+    },
+    {
+      "path": "RPG Sound Pack/inventory/metal-ringing.wav",
+      "bytes": 149740,
+      "sha256": "55b1ba32e57070ef150c3fe88e1e04f0a4dc382f47e0bfc77249d1ac62dba517"
+    },
+    {
+      "path": "RPG Sound Pack/inventory/metal-small1.wav",
+      "bytes": 140536,
+      "sha256": "8ebfaf55f946fd2af5086c333551dfc7c774a908759022081010c32085d600b3"
+    },
+    {
+      "path": "RPG Sound Pack/inventory/metal-small2.wav",
+      "bytes": 96422,
+      "sha256": "19c13a87e0f241cf05417506760d32eb1e2a61dc77c7798ea86b22fa9260f596"
+    },
+    {
+      "path": "RPG Sound Pack/inventory/metal-small3.wav",
+      "bytes": 132918,
+      "sha256": "d68a259dfe36bd8cb5974154cfabb7baeaf1c92bce4526352dbb103f1865e1e8"
+    },
+    {
+      "path": "RPG Sound Pack/inventory/wood-small.wav",
+      "bytes": 83546,
+      "sha256": "679184e2a0c37e68450f8f2b511daca8ce187af306789215197dc73c0193386e"
+    },
+    {
+      "path": "RPG Sound Pack/misc/.DS_Store",
+      "bytes": 6148,
+      "sha256": "0dfafbcb85815b7f92de418226f5059312122794fd9b1d52cb2692cc828ed894"
+    },
+    {
+      "path": "RPG Sound Pack/misc/burp.wav",
+      "bytes": 349200,
+      "sha256": "cebc5ef40701bd7916b7e9661f23fe431efa5df1d4a52aad769e27b4c7f29f15"
+    },
+    {
+      "path": "RPG Sound Pack/misc/random1.wav",
+      "bytes": 174594,
+      "sha256": "78e5e6ff5761e168c099437f80c0d77cabaa274725e79ab9ca3499c6c40f272c"
+    },
+    {
+      "path": "RPG Sound Pack/misc/random2.wav",
+      "bytes": 120904,
+      "sha256": "a9737e601ec31caf58d059c6fc7c3bb673426a254dd2644122f5a2d242eb1306"
+    },
+    {
+      "path": "RPG Sound Pack/misc/random3.wav",
+      "bytes": 114896,
+      "sha256": "9cbcccd429442d5ae83ae4a243ce5e4f6d8900e9478f14f4001bc06bb2330744"
+    },
+    {
+      "path": "RPG Sound Pack/misc/random4.wav",
+      "bytes": 199004,
+      "sha256": "a8870e97cab64305b2f8eeb10eee18c7c6e52bece60864f69f0d78f94ac41442"
+    },
+    {
+      "path": "RPG Sound Pack/misc/random5.wav",
+      "bytes": 103000,
+      "sha256": "d1ebe23940f65efbfc952c7bfa05fdee514fc09259c7b5d6bab551287366e860"
+    },
+    {
+      "path": "RPG Sound Pack/misc/random6.wav",
+      "bytes": 133220,
+      "sha256": "fb36dc8557f581f9d1e0e795f58f50cfafb3ba1e789549c9ba32cee8c0869e32"
+    },
+    {
+      "path": "RPG Sound Pack/NPC/.DS_Store",
+      "bytes": 21508,
+      "sha256": "daa4cecfef1f14f83a7e6965b3495c3af6f276ace9e5a41e163c9c17e5fd1f73"
+    },
+    {
+      "path": "RPG Sound Pack/NPC/beetle/.DS_Store",
+      "bytes": 6148,
+      "sha256": "3b9fbed7c62a503e91dacd68e58aa4e97076c800a320def548383b234688e7dd"
+    },
+    {
+      "path": "RPG Sound Pack/NPC/beetle/bite-small.wav",
+      "bytes": 73804,
+      "sha256": "bc0e9d150aaf71aefa99111cfff90ca1deea5e72fb31c7371df75288d74ab2b5"
+    },
+    {
+      "path": "RPG Sound Pack/NPC/beetle/bite-small2.wav",
+      "bytes": 101078,
+      "sha256": "58318528da572fc30eb50487aa733a6dc7f9c06d2ca5141dae8ab57aac022c96"
+    },
+    {
+      "path": "RPG Sound Pack/NPC/beetle/bite-small3.wav",
+      "bytes": 149290,
+      "sha256": "6451f3d697ba8e741e1d4bc032d771a5bd3ee33c3c01e81417c60947d3d1b25d"
+    },
+    {
+      "path": "RPG Sound Pack/NPC/giant/.DS_Store",
+      "bytes": 6148,
+      "sha256": "124a7ad94fe09e6f273d0c2a6f5fbbaf425fc0fe0be07998cbbfd33b665cf286"
+    },
+    {
+      "path": "RPG Sound Pack/NPC/giant/giant1.wav",
+      "bytes": 186990,
+      "sha256": "e9aeb6012c03fb426019f8d485d0da8a6aaf2e46499acd3636afe05966cd752e"
+    },
+    {
+      "path": "RPG Sound Pack/NPC/giant/giant2.wav",
+      "bytes": 267794,
+      "sha256": "3e5b30a8fa8f6eb8f94bb50a43fb410669f78da13f4108f60f8a851ddde2f2a8"
+    },
+    {
+      "path": "RPG Sound Pack/NPC/giant/giant3.wav",
+      "bytes": 180982,
+      "sha256": "90ecb38bb1a454668e95f85453c782a6b779addc2fe35f588c002c589f46b30e"
+    },
+    {
+      "path": "RPG Sound Pack/NPC/giant/giant4.wav",
+      "bytes": 156950,
+      "sha256": "ad27630c04029a3b454f8e99d4b61aa3516666a0437d28e3ba2f67e4f6d46801"
+    },
+    {
+      "path": "RPG Sound Pack/NPC/giant/giant5.wav",
+      "bytes": 205314,
+      "sha256": "663f4dbafdd680b9103f58066a433cfd4ba7150a759fdbeb510f7f753dab6f25"
+    },
+    {
+      "path": "RPG Sound Pack/NPC/gutteral beast/.DS_Store",
+      "bytes": 6148,
+      "sha256": "366a3a40d52b4831563a0217b6c17155df7ee2c6302701297f90977001e74b8f"
+    },
+    {
+      "path": "RPG Sound Pack/NPC/gutteral beast/mnstr1.wav",
+      "bytes": 126912,
+      "sha256": "4d4979bb409239dee5e7848c9931d2c28c165069db4cdab5a2e38be52d8fb10d"
+    },
+    {
+      "path": "RPG Sound Pack/NPC/gutteral beast/mnstr10.wav",
+      "bytes": 157702,
+      "sha256": "57572215ae5c5fc093e500c2b68a4b5614bb1d314c0c23f2af6f50208a7e1c65"
+    },
+    {
+      "path": "RPG Sound Pack/NPC/gutteral beast/mnstr11.wav",
+      "bytes": 217028,
+      "sha256": "d50f050e6de5557064e566b46646f7eeb337f9d7e04e6a538e350f5882c17239"
+    },
+    {
+      "path": "RPG Sound Pack/NPC/gutteral beast/mnstr12.wav",
+      "bytes": 126912,
+      "sha256": "01a9842de18b0df4520aebdc864d4fa6235b4234fc4fb3352050c508ea71219b"
+    },
+    {
+      "path": "RPG Sound Pack/NPC/gutteral beast/mnstr13.wav",
+      "bytes": 156800,
+      "sha256": "1742bd5415c37bbbbcbc1e6d99871a714a6f958ba0bc4af15f1fea1250dc1924"
+    },
+    {
+      "path": "RPG Sound Pack/NPC/gutteral beast/mnstr14.wav",
+      "bytes": 305042,
+      "sha256": "c00485d1a395575ed85c7f49073cd9affa7fafcaaad2b23fcbea6cd162a4e366"
+    },
+    {
+      "path": "RPG Sound Pack/NPC/gutteral beast/mnstr15.wav",
+      "bytes": 108888,
+      "sha256": "6fcfe0e796ac8746785c4ae36e85675395e0c5d6b06659cc150e100dd1ce1f1b"
+    },
+    {
+      "path": "RPG Sound Pack/NPC/gutteral beast/mnstr2.wav",
+      "bytes": 144934,
+      "sha256": "5a017cb86406c3c6f4ffc1a26170654a41571c383091607392c491578cc33a60"
+    },
+    {
+      "path": "RPG Sound Pack/NPC/gutteral beast/mnstr3.wav",
+      "bytes": 156950,
+      "sha256": "c0876bdcff8443cd50389ca296cb79dab225091a690b47b8f28ba4c520b196d2"
+    },
+    {
+      "path": "RPG Sound Pack/NPC/gutteral beast/mnstr4.wav",
+      "bytes": 203510,
+      "sha256": "10ab9dbd3d804e86c84f37db4d17c054bb76505079ae616866237033e45b2389"
+    },
+    {
+      "path": "RPG Sound Pack/NPC/gutteral beast/mnstr5.wav",
+      "bytes": 266292,
+      "sha256": "2037e71b73377e367764f9b0d8cae58073f1c0d15e951f69ef2951ffe7e2aebb"
+    },
+    {
+      "path": "RPG Sound Pack/NPC/gutteral beast/mnstr6.wav",
+      "bytes": 205012,
+      "sha256": "508d933792943f0c68d1dd56d6d595a1c66b8f6372b307ebd030363d7babdedf"
+    },
+    {
+      "path": "RPG Sound Pack/NPC/gutteral beast/mnstr7.wav",
+      "bytes": 188040,
+      "sha256": "16a9ed40187c22a16f8dac15eaba4ba0563e793ccbcc040a7d8968c2c4b47eeb"
+    },
+    {
+      "path": "RPG Sound Pack/NPC/gutteral beast/mnstr8.wav",
+      "bytes": 168966,
+      "sha256": "d0d2fc0fb04e3f71a15b777671b04086c88f71cefeef6fdf18039a6ec68d0017"
+    },
+    {
+      "path": "RPG Sound Pack/NPC/gutteral beast/mnstr9.wav",
+      "bytes": 217780,
+      "sha256": "a316d05d02e1afff715426280017baeebbe54a0820f276f7e8087bdb6ea4691c"
+    },
+    {
+      "path": "RPG Sound Pack/NPC/misc/.DS_Store",
+      "bytes": 6148,
+      "sha256": "88831734a40700de37cc13ec5f49f91bd810592b2b9e0280843f1e300a68860b"
+    },
+    {
+      "path": "RPG Sound Pack/NPC/misc/wolfman.wav",
+      "bytes": 120152,
+      "sha256": "32664036a8102ca6c733287d9e1483682daed3930304390d1d7adcfc2f8c38a6"
+    },
+    {
+      "path": "RPG Sound Pack/NPC/ogre/.DS_Store",
+      "bytes": 6148,
+      "sha256": "b7861018e4606cbcce89448ebaa5d32eb53d465e307920164aec4a0e67f77e6a"
+    },
+    {
+      "path": "RPG Sound Pack/NPC/ogre/ogre1.wav",
+      "bytes": 117148,
+      "sha256": "acd9428134c6a7c02458983596a084702a9317466c86e586e008a59dc623ea8c"
+    },
+    {
+      "path": "RPG Sound Pack/NPC/ogre/ogre2.wav",
+      "bytes": 170468,
+      "sha256": "d2d27137448f24471cd401d8248920d8a2e9b903a097be7629b5c1927cd69daa"
+    },
+    {
+      "path": "RPG Sound Pack/NPC/ogre/ogre3.wav",
+      "bytes": 167614,
+      "sha256": "06c563b15bcc99393492c5ac04bb58c57a591a85d158c963abebe1600a505910"
+    },
+    {
+      "path": "RPG Sound Pack/NPC/ogre/ogre4.wav",
+      "bytes": 167464,
+      "sha256": "9c35b3748dbeb8c4f079996ce26a87237f513897fb66ce397f18c923a3cdfdb8"
+    },
+    {
+      "path": "RPG Sound Pack/NPC/ogre/ogre5.wav",
+      "bytes": 99426,
+      "sha256": "893a01f352904ad3aa500d6a43fbed3af5d704565bc52d333c498a06e37cdeac"
+    },
+    {
+      "path": "RPG Sound Pack/NPC/shade/.DS_Store",
+      "bytes": 6148,
+      "sha256": "79aded3c5b0665c4e0895f343bd1c0be82686caded3a8a617ba63a3ff3c73f2d"
+    },
+    {
+      "path": "RPG Sound Pack/NPC/shade/shade1.wav",
+      "bytes": 153646,
+      "sha256": "962c30499b62b49eb78e70ae72073b26f3a6328bf3bab1ad093f3d7a4db26f7c"
+    },
+    {
+      "path": "RPG Sound Pack/NPC/shade/shade10.wav",
+      "bytes": 292426,
+      "sha256": "fa24e693ffd4b900ac619b86f17e5bdd6fd9454108f9a89eec0baed99f0d97f5"
+    },
+    {
+      "path": "RPG Sound Pack/NPC/shade/shade11.wav",
+      "bytes": 325168,
+      "sha256": "159cc829c0c411cb92805f580755fdae224dfeeb4b9cd05e012f2868e883e9b9"
+    },
+    {
+      "path": "RPG Sound Pack/NPC/shade/shade12.wav",
+      "bytes": 379240,
+      "sha256": "1665fbb30a5707ad73b27dd451460a609ff531a29e74ec0b109df0ba97195e93"
+    },
+    {
+      "path": "RPG Sound Pack/NPC/shade/shade13.wav",
+      "bytes": 331176,
+      "sha256": "e1706d07ba4e58f4624318c61c2c0e7712e4315040fef287b7c5947ee18e9f6c"
+    },
+    {
+      "path": "RPG Sound Pack/NPC/shade/shade14.wav",
+      "bytes": 162958,
+      "sha256": "921ae98ce3775c60922d07caec1107690d9fd4f89ff3f46ec4d18bc83d8fc18f"
+    },
+    {
+      "path": "RPG Sound Pack/NPC/shade/shade15.wav",
+      "bytes": 186990,
+      "sha256": "96558b2db7f912951e25cbe434bcb3801b80718d5c4a22c93fd33512b43e6601"
+    },
+    {
+      "path": "RPG Sound Pack/NPC/shade/shade2.wav",
+      "bytes": 159654,
+      "sha256": "f83ebcb33463c08a8b1845adaee0df836f047ad05c91ac6ad57f9acd6813a76e"
+    },
+    {
+      "path": "RPG Sound Pack/NPC/shade/shade3.wav",
+      "bytes": 172120,
+      "sha256": "e3835f7d72240580a609e40159a70cd084a4d9a851c5f6c469db385ba9691a05"
+    },
+    {
+      "path": "RPG Sound Pack/NPC/shade/shade4.wav",
+      "bytes": 193448,
+      "sha256": "94ef9090546c68994b9cd4bef4099165834dd145a2be7b81c76a6c14e74e88e8"
+    },
+    {
+      "path": "RPG Sound Pack/NPC/shade/shade5.wav",
+      "bytes": 192996,
+      "sha256": "7ab407c705e68e14b3c7c23aa2900b5e169241449b074e613864fdef81e71794"
+    },
+    {
+      "path": "RPG Sound Pack/NPC/shade/shade6.wav",
+      "bytes": 316908,
+      "sha256": "7df08dffae2ab909de29f9b9349c38138b085f4f15aa6a47fedd6b8a6646936d"
+    },
+    {
+      "path": "RPG Sound Pack/NPC/shade/shade7.wav",
+      "bytes": 358062,
+      "sha256": "225aeab01150fb8231b7a484a4651c3e163013b1c5b2725d017884ed08019ebd"
+    },
+    {
+      "path": "RPG Sound Pack/NPC/shade/shade8.wav",
+      "bytes": 472510,
+      "sha256": "8e55517982029ffd12c4d4c1c4b84809d1c245dd757569754138a8ed6957cc5f"
+    },
+    {
+      "path": "RPG Sound Pack/NPC/shade/shade9.wav",
+      "bytes": 451332,
+      "sha256": "43fce90072fd37e3084e2048160a371b2c805a1bc844d61961ad8450a39bd604"
+    },
+    {
+      "path": "RPG Sound Pack/NPC/slime/.DS_Store",
+      "bytes": 6148,
+      "sha256": "f3954c5439e9f44bafb7390ae4b2e58104b4f96dbc83c0943d0750c0ef126258"
+    },
+    {
+      "path": "RPG Sound Pack/NPC/slime/slime1.wav",
+      "bytes": 49566,
+      "sha256": "522bbe111f080fa762d0109e99db5fef8e23d030003294562972d8dd49a744a8"
+    },
+    {
+      "path": "RPG Sound Pack/NPC/slime/slime10.wav",
+      "bytes": 61942,
+      "sha256": "d1fb3c56e73d9739e71123f5ece3d9ba1b4a06af2c08e85d0d61b86f2658031d"
+    },
+    {
+      "path": "RPG Sound Pack/NPC/slime/slime2.wav",
+      "bytes": 55846,
+      "sha256": "decdb2ac4c3dcc8db1a1b24a12bf4af2f599f993ed6aff0b180efeb3f192a3c2"
+    },
+    {
+      "path": "RPG Sound Pack/NPC/slime/slime3.wav",
+      "bytes": 44524,
+      "sha256": "ed8d37011ad1b575553b6b683ad0b8e6cfe93940b79aead709acd3ba30eabf5b"
+    },
+    {
+      "path": "RPG Sound Pack/NPC/slime/slime4.wav",
+      "bytes": 49566,
+      "sha256": "c190101f421fbcb2f364d3766e2c8ab5dbc9ee16bdab77e6fb84b666362d3fc7"
+    },
+    {
+      "path": "RPG Sound Pack/NPC/slime/slime5.wav",
+      "bytes": 49566,
+      "sha256": "8e740858df62cc5e0604921d24875d1876b483040d03103953a2a1805578637a"
+    },
+    {
+      "path": "RPG Sound Pack/NPC/slime/slime6.wav",
+      "bytes": 74318,
+      "sha256": "0a84418a672321c5615988062c71c7d28f31b132c5484275c2ef56389a62b8bd"
+    },
+    {
+      "path": "RPG Sound Pack/NPC/slime/slime7.wav",
+      "bytes": 61942,
+      "sha256": "8145ccd81fc086aba7e05706c19833db20e165e96446d6ffc66130ec8dd6dac3"
+    },
+    {
+      "path": "RPG Sound Pack/NPC/slime/slime8.wav",
+      "bytes": 99070,
+      "sha256": "2219772fd3a123cd5a9c1837c0b3b5b8df6c92739907e904cf1d3385e076d982"
+    },
+    {
+      "path": "RPG Sound Pack/NPC/slime/slime9.wav",
+      "bytes": 86694,
+      "sha256": "b4c189ca09eac001aab23c52c260b48a59106b9dba2e04281e80804af9571560"
+    },
+    {
+      "path": "RPG Sound Pack/world/.DS_Store",
+      "bytes": 6148,
+      "sha256": "ead94efc61cb1c8625349ae2b297ed9121a8c7b26c315be7d0c7cb1a641af943"
+    },
+    {
+      "path": "RPG Sound Pack/world/door.wav",
+      "bytes": 265692,
+      "sha256": "a49cc72a835c1cbdb60877f8b926400e06d544a8d44f5eea2a7686a5f120a32d"
+    }
+  ],
+  "total_bytes": 16202408
+}

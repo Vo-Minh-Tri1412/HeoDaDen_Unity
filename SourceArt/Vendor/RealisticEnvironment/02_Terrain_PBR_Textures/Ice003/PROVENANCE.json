@@ -1,0 +1,76 @@
+{
+  "provider": "ambientCG",
+  "asset_id": "Ice003",
+  "display_name": "Ice 003",
+  "attribute": "2K-JPG",
+  "tags": [
+    "3",
+    "frozen",
+    "green",
+    "ice",
+    "lake",
+    "shiny",
+    "water"
+  ],
+  "categories": [],
+  "source_url": "https://ambientcg.com/a/Ice003",
+  "download_url": "https://ambientcg.com/get?file=Ice003_2K-JPG.zip",
+  "archive_sha256": "7e46df58180500ce8d7aae37a5ae64c96d484b00107a4afd3c658240bb18446d",
+  "archive_bytes": 15559387,
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:08:10.993891+00:00",
+  "files": [
+    {
+      "path": "Ice003.png",
+      "bytes": 250960,
+      "sha256": "57e8a6c29a472d231bc007059f977ad7d8de0cb41573f8998abd6f08a0c5991c"
+    },
+    {
+      "path": "Ice003_2K-JPG.blend",
+      "bytes": 1099412,
+      "sha256": "bf89ba14242b0134ba8c18ab3d4e1073cffda798cb488ac9fb02b33788c2865a"
+    },
+    {
+      "path": "Ice003_2K-JPG.mtlx",
+      "bytes": 2227,
+      "sha256": "d201a20542344deb58fd518813c7c161014c6e3fd47856cdd85814515371dc7e"
+    },
+    {
+      "path": "Ice003_2K-JPG.tres",
+      "bytes": 796,
+      "sha256": "d8c41c18bcdbf44d249830d730d7483eed160651de97a6609363639d6d32d891"
+    },
+    {
+      "path": "Ice003_2K-JPG.usdc",
+      "bytes": 2906,
+      "sha256": "6b3e471da98917ee91f25f5f7b5c32350434a37e1e5584c8b1a548ebc3cbe551"
+    },
+    {
+      "path": "Ice003_2K-JPG_Color.jpg",
+      "bytes": 3256448,
+      "sha256": "a5cdfc4237fc9c4d0200daa7715f553e6938ee202d1e4eaa2acaf12c3626626b"
+    },
+    {
+      "path": "Ice003_2K-JPG_Displacement.jpg",
+      "bytes": 1446144,
+      "sha256": "e22174c03ead7b594a0ed17d1a883c8ba31f6fdab9e0226dc423f1e5f9fa1255"
+    },
+    {
+      "path": "Ice003_2K-JPG_NormalDX.jpg",
+      "bytes": 3937877,
+      "sha256": "f18a5c53a5ed41a5aa817f4d283faeb10aaad12981b4a550da748b282f31d8e5"
+    },
+    {
+      "path": "Ice003_2K-JPG_NormalGL.jpg",
+      "bytes": 3915950,
+      "sha256": "3194c255600bca13ebe20f66963b2454304429ac79cbd9ba5aef36d1fe22ad5d"
+    },
+    {
+      "path": "Ice003_2K-JPG_Roughness.jpg",
+      "bytes": 1644779,
+      "sha256": "2921af9a0cd4fc8cdc778ab7ea54634b16b675afd8559da2834eb1912aff803e"
+    }
+  ],
+  "total_bytes": 15557499
+}

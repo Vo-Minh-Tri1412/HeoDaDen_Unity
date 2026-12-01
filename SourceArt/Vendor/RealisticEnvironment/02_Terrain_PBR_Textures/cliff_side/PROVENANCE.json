@@ -1,0 +1,81 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "cliff_side",
+  "name": "Cliff Side",
+  "type": "textures",
+  "resolution": "2k",
+  "authors": {
+    "James Ray Cock": "Photography",
+    "Jenelle van Heerden": "Processing",
+    "Dario Barresi": "Photography"
+  },
+  "categories": [
+    "outdoor",
+    "rock",
+    "natural",
+    "collection: namaqualand"
+  ],
+  "tags": [
+    "cliff",
+    "rock face",
+    "rugged",
+    "eroded",
+    "boulder",
+    "landscape",
+    "mountain",
+    "terrain",
+    "orange",
+    "sediment",
+    "canyon"
+  ],
+  "source_url": "https://polyhaven.com/a/cliff_side",
+  "api_url": "https://api.polyhaven.com/info/cliff_side",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:07:44.199326+00:00",
+  "files": [
+    {
+      "path": "cliff_side_ao_2k.jpg",
+      "map": "AO",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/cliff_side/cliff_side_ao_2k.jpg",
+      "bytes": 1248581,
+      "sha256": "1eece16c4b89c4acc5e2d3e66cf1b34403e8404f75630df227a854f735c495cd"
+    },
+    {
+      "path": "cliff_side_arm_2k.jpg",
+      "map": "arm",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/cliff_side/cliff_side_arm_2k.jpg",
+      "bytes": 2130381,
+      "sha256": "4c7eda3983f14892717baea852690840e6b4f6e7f30fb95f4f2c7c25b1856230"
+    },
+    {
+      "path": "cliff_side_diff_2k.jpg",
+      "map": "Diffuse",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/cliff_side/cliff_side_diff_2k.jpg",
+      "bytes": 3387348,
+      "sha256": "bc6f92d72eb6383ecc3a1094ed9f5b37efb36ccf83cf29699bb5990e6775afee"
+    },
+    {
+      "path": "cliff_side_disp_2k.png",
+      "map": "Displacement",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/cliff_side/cliff_side_disp_2k.png",
+      "bytes": 5312142,
+      "sha256": "be974eb7ef5ecb17be1a574c8cadf09d47794983cacc0c27e953bbe47dedfd6f"
+    },
+    {
+      "path": "cliff_side_nor_gl_2k.png",
+      "map": "nor_gl",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/cliff_side/cliff_side_nor_gl_2k.png",
+      "bytes": 22276572,
+      "sha256": "7674007afe533d0073ff373e028c29048362d14224bf0eb2e6045bb42fc18c89"
+    },
+    {
+      "path": "cliff_side_rough_2k.jpg",
+      "map": "Rough",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/cliff_side/cliff_side_rough_2k.jpg",
+      "bytes": 1765122,
+      "sha256": "7fd4f6d289b1b44c812533eaea7802e640dda55070b9746025a9d33117a1bd1f"
+    }
+  ],
+  "total_bytes": 36120146
+}

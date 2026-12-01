@@ -1,0 +1,71 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "namaqualand_cliff_02",
+  "name": "Namaqualand Cliff 02",
+  "type": "models",
+  "resolution": "2k",
+  "authors": {
+    "Dario Barresi": "Photography",
+    "Rico Cilliers": "modeling"
+  },
+  "categories": [
+    "nature",
+    "rocks",
+    "collection: namaqualand"
+  ],
+  "tags": [
+    "karoo",
+    "south africa",
+    "desert",
+    "boulders",
+    "rock face",
+    "rock",
+    "cliff side",
+    "cliff",
+    "eroded cliff",
+    "rock wall",
+    "weathered rock",
+    "rock outcrop",
+    "rock formation",
+    "boulder",
+    "boulder formation"
+  ],
+  "source_url": "https://polyhaven.com/a/namaqualand_cliff_02",
+  "api_url": "https://api.polyhaven.com/info/namaqualand_cliff_02",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:41:36.074802+00:00",
+  "files": [
+    {
+      "path": "namaqualand_cliff_02_2k.gltf",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/namaqualand_cliff_02/namaqualand_cliff_02_2k.gltf",
+      "bytes": 2857,
+      "sha256": "42b5aa0c33e4aab50dd04f01dc0b24a57e48043ea16cefeb8a7292e243a05630"
+    },
+    {
+      "path": "textures/namaqualand_cliff_02_diff_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/namaqualand_cliff_02/namaqualand_cliff_02_diff_2k.jpg",
+      "bytes": 2845716,
+      "sha256": "9618e2a42155b93189e0bac9edebcc46a6af1357f4f6ed56f79ca1714690d4f0"
+    },
+    {
+      "path": "textures/namaqualand_cliff_02_nor_gl_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/namaqualand_cliff_02/namaqualand_cliff_02_nor_gl_2k.jpg",
+      "bytes": 4125317,
+      "sha256": "634bc52174130d6992a7539d1f7bb923c4a103f117ab09966782c0e89eb571f6"
+    },
+    {
+      "path": "textures/namaqualand_cliff_02_arm_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/namaqualand_cliff_02/namaqualand_cliff_02_arm_2k.jpg",
+      "bytes": 2846951,
+      "sha256": "3b4d733be37186ab6b62b8ddde90f9dc439f5b42a17293f1b65844a0f0d9e02f"
+    },
+    {
+      "path": "namaqualand_cliff_02.bin",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/namaqualand_cliff_02/namaqualand_cliff_02.bin",
+      "bytes": 5697152,
+      "sha256": "da05a038b3a1f3b46cd8cf074d20b8d3e2b2148d30806e1feb0309e941200595"
+    }
+  ],
+  "total_bytes": 15517993
+}

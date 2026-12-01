@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09c31e36a10900a4483e7014b164135e, type: 3}
+  m_Name: ColdDrawing
+  m_EditorClassIdentifier: MochiGrove.Gameplay.Runtime::MochiGrove.Gameplay.Runtime.Abilities.ProjectileAbilityDefinition
+  stableId: element.cold.draw
+  visualPrefab: {fileID: 384750822960287011, guid: 837e419b72aa5b74aa0c918add22a555, type: 3}
+  damage: 25
+  manaCost: 20
+  cooldownSeconds: 0.75
+  releaseRecoverySeconds: 0.35
+  releaseExitBlendSeconds: 0.1
+  lifetimeSeconds: 5
+  speedMetresPerSecond: 18
+  collisionRadius: 0.12
+  collisionSkin: 0.02
+  worldInfluences: []
+  suppressDefaultImpactPresentation: 0
+  impactVisualPrefab: {fileID: 1111548730665183133, guid: 23f6827714d29bf40b62c4373b63d7e6, type: 3}
+  allowAimedCast: 0

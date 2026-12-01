@@ -1,0 +1,62 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "wooden_bucket_01",
+  "name": "Wooden Bucket 01",
+  "type": "models",
+  "resolution": "2k",
+  "authors": {
+    "James Ray Cock": "All"
+  },
+  "categories": [
+    "props",
+    "containers",
+    "collection: smugglers_cove"
+  ],
+  "tags": [
+    "wooden",
+    "bucket",
+    "old",
+    "worn",
+    "wood",
+    "prop",
+    "container"
+  ],
+  "source_url": "https://polyhaven.com/a/wooden_bucket_01",
+  "api_url": "https://api.polyhaven.com/info/wooden_bucket_01",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:09:55.576571+00:00",
+  "files": [
+    {
+      "path": "wooden_bucket_01_2k.gltf",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/wooden_bucket_01/wooden_bucket_01_2k.gltf",
+      "bytes": 4248,
+      "sha256": "00fbe1118716d6dff68b08b88a2b630b458e0fae219fc4c183aecc0612367538"
+    },
+    {
+      "path": "textures/wooden_bucket_01_diff_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/wooden_bucket_01/wooden_bucket_01_diff_2k.jpg",
+      "bytes": 2656660,
+      "sha256": "81c56fadd487ed6ee106f2c02fda074851df3935a3780862e7237f2832475179"
+    },
+    {
+      "path": "textures/wooden_bucket_01_nor_gl_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/wooden_bucket_01/wooden_bucket_01_nor_gl_2k.jpg",
+      "bytes": 2926119,
+      "sha256": "842de72ec1638dc1cca8656dccef0bf4aa7455d08acb49da297fee2e0247599f"
+    },
+    {
+      "path": "wooden_bucket_01.bin",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/wooden_bucket_01/wooden_bucket_01.bin",
+      "bytes": 158408,
+      "sha256": "7dbce867270cbb1efe7b0970ebeb9b0d40dd53bcb62f57bfa541c04726ed4b7e"
+    },
+    {
+      "path": "textures/wooden_bucket_01_arm_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/wooden_bucket_01/wooden_bucket_01_arm_2k.jpg",
+      "bytes": 2758514,
+      "sha256": "7db02f629d749be87377661df227d4872472c566dec0592ca7e447a95f7305d3"
+    }
+  ],
+  "total_bytes": 8503949
+}

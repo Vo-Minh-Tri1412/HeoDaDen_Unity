@@ -1,0 +1,74 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "aerial_grass_rock",
+  "name": "Aerial Grass Rock",
+  "type": "textures",
+  "resolution": "2k",
+  "authors": {
+    "Rob Tuytel": "All"
+  },
+  "categories": [
+    "terrain",
+    "rock",
+    "outdoor",
+    "natural",
+    "aerial"
+  ],
+  "tags": [
+    "moss",
+    "grass",
+    "cliff",
+    "cave",
+    "rock face"
+  ],
+  "source_url": "https://polyhaven.com/a/aerial_grass_rock",
+  "api_url": "https://api.polyhaven.com/info/aerial_grass_rock",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:07:33.329188+00:00",
+  "files": [
+    {
+      "path": "aerial_grass_rock_diff_2k.jpg",
+      "map": "Diffuse",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/aerial_grass_rock/aerial_grass_rock_diff_2k.jpg",
+      "bytes": 2624635,
+      "sha256": "1a2ddfa4652adbe00447b940c40019d46f4b88245bc1b341cdf622c2110b7bc5"
+    },
+    {
+      "path": "aerial_grass_rock_nor_gl_2k.png",
+      "map": "nor_gl",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/aerial_grass_rock/aerial_grass_rock_nor_gl_2k.png",
+      "bytes": 25610587,
+      "sha256": "e78b6f7012c60d50da2ea295c2351427df415cfa1d5ec865b36859c31da211cc"
+    },
+    {
+      "path": "aerial_grass_rock_arm_2k.jpg",
+      "map": "arm",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/aerial_grass_rock/aerial_grass_rock_arm_2k.jpg",
+      "bytes": 945301,
+      "sha256": "a7daabd9aa877f861ced2830b792709f31a399324db47df2bdac256c0414fc14"
+    },
+    {
+      "path": "aerial_grass_rock_ao_2k.jpg",
+      "map": "AO",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/aerial_grass_rock/aerial_grass_rock_ao_2k.jpg",
+      "bytes": 2162395,
+      "sha256": "2eb11d2282c78126dff97697ae87a35ac5c1e2b7a3aa0b1c67473a0ae0621d03"
+    },
+    {
+      "path": "aerial_grass_rock_disp_2k.png",
+      "map": "Displacement",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/aerial_grass_rock/aerial_grass_rock_disp_2k.png",
+      "bytes": 7364831,
+      "sha256": "4588acc4bdc3091758d6f08b0aaaaf82908f307d1609cbbc8c3a5e549c35583b"
+    },
+    {
+      "path": "aerial_grass_rock_rough_2k.jpg",
+      "map": "Rough",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/aerial_grass_rock/aerial_grass_rock_rough_2k.jpg",
+      "bytes": 1495844,
+      "sha256": "fc0fff40e3378f2f54d225db6e3e566a8563bb2c143eef0f09b543c9d4698776"
+    }
+  ],
+  "total_bytes": 40203593
+}

@@ -1,0 +1,23 @@
+{
+  "provider": "Sketchfab",
+  "asset_id": "5f4edcd6f22242c197bb58405c6063ac",
+  "name": "Ice Cluster 4 (Free)",
+  "author": "chrismartin1337",
+  "source_url": "https://sketchfab.com/3d-models/ice-cluster-4-free-5f4edcd6f22242c197bb58405c6063ac",
+  "format": "glb",
+  "face_count": 5175,
+  "vertex_count": 2590,
+  "texture_count": 1,
+  "license": "CC-BY-4.0",
+  "license_url": "http://creativecommons.org/licenses/by/4.0/",
+  "attribution": "\"Ice Cluster 4 (Free)\" by chrismartin1337 (https://sketchfab.com/3d-models/ice-cluster-4-free-5f4edcd6f22242c197bb58405c6063ac) is licensed under CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/).",
+  "downloaded_at_utc": "2026-12-01T14:43:42.985684+00:00",
+  "files": [
+    {
+      "path": "ice-cluster-4-free-5f4edcd6f22242c197bb58405c6063ac.glb",
+      "bytes": 1201376,
+      "sha256": "bb431c9f989a3cc9cea3001c63e5178cef0998af2bee7ab8d42ebcfc0e16ab6f"
+    }
+  ],
+  "total_bytes": 1201376
+}

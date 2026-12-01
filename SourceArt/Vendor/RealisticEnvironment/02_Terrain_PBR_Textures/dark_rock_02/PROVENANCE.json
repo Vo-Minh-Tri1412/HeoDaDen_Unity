@@ -1,0 +1,82 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "dark_rock_02",
+  "name": "Dark Rock 02",
+  "type": "textures",
+  "resolution": "2k",
+  "authors": {
+    "Amal Kumar": "All"
+  },
+  "categories": [
+    "outdoor",
+    "natural",
+    "rock"
+  ],
+  "tags": [
+    "rough",
+    "rock face",
+    "rock",
+    "weathered",
+    "fractured",
+    "stratified",
+    "craggy",
+    "striated",
+    "fissured",
+    "geological",
+    "veined",
+    "weathered rock",
+    "rock formation",
+    "striations",
+    "exposed rock"
+  ],
+  "source_url": "https://polyhaven.com/a/dark_rock_02",
+  "api_url": "https://api.polyhaven.com/info/dark_rock_02",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:41:15.557988+00:00",
+  "files": [
+    {
+      "path": "dark_rock_02_ao_2k.jpg",
+      "map": "AO",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/dark_rock_02/dark_rock_02_ao_2k.jpg",
+      "bytes": 2227048,
+      "sha256": "a2999bb18c58189e228cbc86841339c91a574865b90033896a2328581e6d97b0"
+    },
+    {
+      "path": "dark_rock_02_arm_2k.jpg",
+      "map": "arm",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/dark_rock_02/dark_rock_02_arm_2k.jpg",
+      "bytes": 2575178,
+      "sha256": "e34aa572f0c578eadbf9d812ad514a22775880c7b19a6b98e979d99474fccbb5"
+    },
+    {
+      "path": "dark_rock_02_diff_2k.jpg",
+      "map": "Diffuse",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/dark_rock_02/dark_rock_02_diff_2k.jpg",
+      "bytes": 2441558,
+      "sha256": "da78fb6dd90414ada98f6e1627aca6bc1acb480c8bce7aabfbde8e3beb666a71"
+    },
+    {
+      "path": "dark_rock_02_disp_2k.png",
+      "map": "Displacement",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/dark_rock_02/dark_rock_02_disp_2k.png",
+      "bytes": 5456217,
+      "sha256": "f1f452f2bbc13b2c094f52262b39e0e4e7fd7114bb4eaea33f805f1cd972ae4f"
+    },
+    {
+      "path": "dark_rock_02_nor_gl_2k.png",
+      "map": "nor_gl",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/dark_rock_02/dark_rock_02_nor_gl_2k.png",
+      "bytes": 25557970,
+      "sha256": "5dde27931ec17e3f664b0cef14665315dbadbd18b78627b67b7e82327ec7002b"
+    },
+    {
+      "path": "dark_rock_02_rough_2k.jpg",
+      "map": "Rough",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/dark_rock_02/dark_rock_02_rough_2k.jpg",
+      "bytes": 2022528,
+      "sha256": "862e12577eb957fd34f181895965623cbcd0a55c9106d4ded6eac3d8cd503f89"
+    }
+  ],
+  "total_bytes": 40280499
+}

@@ -1,0 +1,65 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "didelta_spinosa",
+  "name": "Didelta Spinosa",
+  "type": "models",
+  "resolution": "2k",
+  "authors": {
+    "Jenelle van Heerden": "All"
+  },
+  "categories": [
+    "plants",
+    "collection: namaqualand"
+  ],
+  "tags": [
+    "green",
+    "dessert",
+    "shrub",
+    "leaves",
+    "nature",
+    "botany",
+    "natural",
+    "bush",
+    "foliage",
+    "leaf",
+    "flower"
+  ],
+  "source_url": "https://polyhaven.com/a/didelta_spinosa",
+  "api_url": "https://api.polyhaven.com/info/didelta_spinosa",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:41:15.750270+00:00",
+  "files": [
+    {
+      "path": "didelta_spinosa_2k.gltf",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/didelta_spinosa/didelta_spinosa_2k.gltf",
+      "bytes": 5730,
+      "sha256": "fcfc0d7562c0ede62a5402981b02c984b64f9a1c65250fbed84410af19193ec8"
+    },
+    {
+      "path": "textures/didelta_spinosa_nor_gl_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/didelta_spinosa/didelta_spinosa_nor_gl_2k.jpg",
+      "bytes": 1259452,
+      "sha256": "18d60517723f044481687e2d131500fdaca9c05182779fb9fd4a5ecc1eb19a78"
+    },
+    {
+      "path": "textures/didelta_spinosa_diff_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/didelta_spinosa/didelta_spinosa_diff_2k.jpg",
+      "bytes": 1689113,
+      "sha256": "163ff4428e70ffbe50718729b6e2619c13ead75eda03b32e7d3e0781eea9a94e"
+    },
+    {
+      "path": "textures/didelta_spinosa_arm_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/didelta_spinosa/didelta_spinosa_arm_2k.jpg",
+      "bytes": 378952,
+      "sha256": "82dc22a33e4123beaed0e77d5cc39abe706b3d0dbb1ada07e8239ed490a0d7e1"
+    },
+    {
+      "path": "didelta_spinosa.bin",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/didelta_spinosa/didelta_spinosa.bin",
+      "bytes": 13653652,
+      "sha256": "1fb2d8139326cdc6ce93f469e557ec153fc5808fa9509959023e3600e6985797"
+    }
+  ],
+  "total_bytes": 16986899
+}

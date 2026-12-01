@@ -1,0 +1,82 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "knotted_pine_bark",
+  "name": "Knotted Pine Bark",
+  "type": "textures",
+  "resolution": "2k",
+  "authors": {
+    "Dimitrios Savva": "All"
+  },
+  "categories": [
+    "bark",
+    "natural"
+  ],
+  "tags": [
+    "bark",
+    "tree",
+    "tree bark",
+    "tree trunk",
+    "pine",
+    "knotty pine",
+    "pine bark ",
+    "tree bark texture",
+    "organic",
+    "environment",
+    "natural",
+    "forest",
+    "rough",
+    "nature",
+    "outdoors",
+    "tree texture"
+  ],
+  "source_url": "https://polyhaven.com/a/knotted_pine_bark",
+  "api_url": "https://api.polyhaven.com/info/knotted_pine_bark",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:41:30.802744+00:00",
+  "files": [
+    {
+      "path": "knotted_pine_bark_diff_2k.jpg",
+      "map": "Diffuse",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/knotted_pine_bark/knotted_pine_bark_diff_2k.jpg",
+      "bytes": 3243094,
+      "sha256": "ec059bbf8a1dfb00ac22161ace6f7839d9986f92fca025833db41619dc3f994e"
+    },
+    {
+      "path": "knotted_pine_bark_nor_gl_2k.png",
+      "map": "nor_gl",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/knotted_pine_bark/knotted_pine_bark_nor_gl_2k.png",
+      "bytes": 23999439,
+      "sha256": "89b192cb675067a6ae3ecf6ff0bdcda0e00ed4942b1c57a4b6ec910e2124220a"
+    },
+    {
+      "path": "knotted_pine_bark_arm_2k.jpg",
+      "map": "arm",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/knotted_pine_bark/knotted_pine_bark_arm_2k.jpg",
+      "bytes": 3396911,
+      "sha256": "b2fc3a05d8811000d50a1027f800f16432fa7c45191ceecaf9970db3e28dbb31"
+    },
+    {
+      "path": "knotted_pine_bark_ao_2k.jpg",
+      "map": "AO",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/knotted_pine_bark/knotted_pine_bark_ao_2k.jpg",
+      "bytes": 3194467,
+      "sha256": "aa44f50320a759b7b5222db143b3e0bef8211e1c1943c8674aca357c03afea08"
+    },
+    {
+      "path": "knotted_pine_bark_disp_2k.png",
+      "map": "Displacement",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/knotted_pine_bark/knotted_pine_bark_disp_2k.png",
+      "bytes": 6306850,
+      "sha256": "106f400197e9f4d2fd54b915a1b7d72a3d13926489c74eb5521a4a31937f8825"
+    },
+    {
+      "path": "knotted_pine_bark_rough_2k.jpg",
+      "map": "Rough",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/knotted_pine_bark/knotted_pine_bark_rough_2k.jpg",
+      "bytes": 2244117,
+      "sha256": "edf078e30f5da62d19c9e607de2d0af54305c9096b7a323a36d18436d934a18a"
+    }
+  ],
+  "total_bytes": 42384878
+}

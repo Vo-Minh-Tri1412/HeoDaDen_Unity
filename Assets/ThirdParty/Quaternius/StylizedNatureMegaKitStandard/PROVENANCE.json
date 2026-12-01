@@ -1,0 +1,187 @@
+{
+  "author": "Quaternius",
+  "terms": "CC0-1.0",
+  "archive": {
+    "source": "https://quaternius.itch.io/stylized-nature-megakit",
+    "uploadId": 11055123,
+    "sha256": "298f6732b872e4cf7b30e6e7abf9641c7f6dc6b326df37ac089533ed7e3d58c9",
+    "bytes": 104088529
+  },
+  "files": {
+    "Assets/ThirdParty/Quaternius/StylizedNatureMegaKitStandard/LICENSE.txt": {
+      "archiveMember": "License_Standard.txt",
+      "sha256": "120710e542c3ebaf83856c4eb55b4a1e680593b39302eba7fdc5d942dfe78c58",
+      "bytes": 852
+    },
+    "Assets/ThirdParty/Quaternius/StylizedNatureMegaKitStandard/CommonTree_1.gltf": {
+      "archiveMember": "glTF/CommonTree_1.gltf",
+      "sha256": "b51cdea6545edb51d102dd6c27caafe62aa75e3c328ac8f9039f4e7bfd690bfa",
+      "bytes": 3869
+    },
+    "Assets/ThirdParty/Quaternius/StylizedNatureMegaKitStandard/CommonTree_1.bin": {
+      "archiveMember": "glTF/CommonTree_1.bin",
+      "sha256": "9dd689e84e1aa2f5b08db8def591254d582783c73737af54ba0d89b3e549c3ae",
+      "bytes": 491576
+    },
+    "Assets/ThirdParty/Quaternius/StylizedNatureMegaKitStandard/Bark_NormalTree_Normal.png": {
+      "archiveMember": "glTF/Bark_NormalTree_Normal.png",
+      "sha256": "852f6155404b8c39e100e41e26970e02a6a5c81b482d3726618dab28e3ad03a2",
+      "bytes": 4384496
+    },
+    "Assets/ThirdParty/Quaternius/StylizedNatureMegaKitStandard/Bark_NormalTree.png": {
+      "archiveMember": "glTF/Bark_NormalTree.png",
+      "sha256": "f36e94fdd73255347325b998e02a0b2575fdf714b0315bfe5e8ff34bc8e13603",
+      "bytes": 3894788
+    },
+    "Assets/ThirdParty/Quaternius/StylizedNatureMegaKitStandard/Leaves_NormalTree_C.png": {
+      "archiveMember": "glTF/Leaves_NormalTree_C.png",
+      "sha256": "998612bdf0b76a22f5f54d65cd7a457815d2842d89653fa4348a4ebb42933ad3",
+      "bytes": 158796
+    },
+    "Assets/ThirdParty/Quaternius/StylizedNatureMegaKitStandard/CommonTree_3.gltf": {
+      "archiveMember": "glTF/CommonTree_3.gltf",
+      "sha256": "17c6537aa8042bb7255fbb501bf7aeb2b6db87c16766f794f9c37be3ce70c976",
+      "bytes": 3864
+    },
+    "Assets/ThirdParty/Quaternius/StylizedNatureMegaKitStandard/CommonTree_3.bin": {
+      "archiveMember": "glTF/CommonTree_3.bin",
+      "sha256": "24541f46fd9553e2389aba15575f2697009226e82118ed76868284114fd12b49",
+      "bytes": 296984
+    },
+    "Assets/ThirdParty/Quaternius/StylizedNatureMegaKitStandard/Pine_1.gltf": {
+      "archiveMember": "glTF/Pine_1.gltf",
+      "sha256": "adc85a72e6f46f71317ca5f7630876bfb207f687427bc9e37cd97ec4af5f2cbc",
+      "bytes": 3832
+    },
+    "Assets/ThirdParty/Quaternius/StylizedNatureMegaKitStandard/Pine_1.bin": {
+      "archiveMember": "glTF/Pine_1.bin",
+      "sha256": "0cc0900d156359cab7028d87cd5d8897fbcb0479ddf1ddf524d5462c11e17af2",
+      "bytes": 275492
+    },
+    "Assets/ThirdParty/Quaternius/StylizedNatureMegaKitStandard/Leaf_Pine_C.png": {
+      "archiveMember": "glTF/Leaf_Pine_C.png",
+      "sha256": "86f7ff7a214f5424de48d269568f36a15485e61c80677e426c7be9f45181eef9",
+      "bytes": 70055
+    },
+    "Assets/ThirdParty/Quaternius/StylizedNatureMegaKitStandard/Pine_3.gltf": {
+      "archiveMember": "glTF/Pine_3.gltf",
+      "sha256": "54c72a4d614f053dd4b3d4404076a361de6085ec6a34560e42a76d7e79d89830",
+      "bytes": 3827
+    },
+    "Assets/ThirdParty/Quaternius/StylizedNatureMegaKitStandard/Pine_3.bin": {
+      "archiveMember": "glTF/Pine_3.bin",
+      "sha256": "73edd69d7e789b12bfa32ab202c62d74ae98f0bba67975205211bf51906d8c82",
+      "bytes": 345288
+    },
+    "Assets/ThirdParty/Quaternius/StylizedNatureMegaKitStandard/Bush_Common.gltf": {
+      "archiveMember": "glTF/Bush_Common.gltf",
+      "sha256": "77811fca92610cb254713d3d49d5029ab6cf13050c3afb61aa942786a7b2ca90",
+      "bytes": 2101
+    },
+    "Assets/ThirdParty/Quaternius/StylizedNatureMegaKitStandard/Bush_Common.bin": {
+      "archiveMember": "glTF/Bush_Common.bin",
+      "sha256": "a5e1a773c8ba78fd9c05a8b342131eba4879302a8fddd2c5186cab9ee1ef4966",
+      "bytes": 91800
+    },
+    "Assets/ThirdParty/Quaternius/StylizedNatureMegaKitStandard/Leaves_TwistedTree_C.png": {
+      "archiveMember": "glTF/Leaves_TwistedTree_C.png",
+      "sha256": "0e459b56b14c0e81b1b7cf3d1e8c6f0bb71790eb6c46bb02a76a922d8df646ea",
+      "bytes": 70353
+    },
+    "Assets/ThirdParty/Quaternius/StylizedNatureMegaKitStandard/Grass_Common_Short.gltf": {
+      "archiveMember": "glTF/Grass_Common_Short.gltf",
+      "sha256": "6957b50622c9e26e7296c1b47ea8653bc0d957e0a547de444e2ed96f0075a21a",
+      "bytes": 2023
+    },
+    "Assets/ThirdParty/Quaternius/StylizedNatureMegaKitStandard/Grass_Common_Short.bin": {
+      "archiveMember": "glTF/Grass_Common_Short.bin",
+      "sha256": "7a0f0f7a9ac39cfa4b303bac03a6594f43e48d873b73553fa06a79e4df1271e9",
+      "bytes": 7052
+    },
+    "Assets/ThirdParty/Quaternius/StylizedNatureMegaKitStandard/Grass.png": {
+      "archiveMember": "glTF/Grass.png",
+      "sha256": "5d69048193b246a73c996b892607fb36c75d0c60afcb2dab8aa12de3c0b2d9bd",
+      "bytes": 33605
+    },
+    "Assets/ThirdParty/Quaternius/StylizedNatureMegaKitStandard/Grass_Wispy_Short.gltf": {
+      "archiveMember": "glTF/Grass_Wispy_Short.gltf",
+      "sha256": "3c1d3bdd332420e070abde72d73611d1f13acfbe027e26b2fb943f9bcbd6b1c5",
+      "bytes": 2025
+    },
+    "Assets/ThirdParty/Quaternius/StylizedNatureMegaKitStandard/Grass_Wispy_Short.bin": {
+      "archiveMember": "glTF/Grass_Wispy_Short.bin",
+      "sha256": "c38f46e5a66ed3917fd45104effb914228d43d3724f4659416e1533dcd71776d",
+      "bytes": 25324
+    },
+    "Assets/ThirdParty/Quaternius/StylizedNatureMegaKitStandard/Rock_Medium_2.gltf": {
+      "archiveMember": "glTF/Rock_Medium_2.gltf",
+      "sha256": "fac2d05a05f2d0d2098de59c09b58f42cc875c9caca4fd4c4bd57f3d36e7b12e",
+      "bytes": 1825
+    },
+    "Assets/ThirdParty/Quaternius/StylizedNatureMegaKitStandard/Rock_Medium_2.bin": {
+      "archiveMember": "glTF/Rock_Medium_2.bin",
+      "sha256": "76b60bf8349f71abdb0ed462b3223d93c2dcabdfb5754bc132e18b021cc6c805",
+      "bytes": 9432
+    },
+    "Assets/ThirdParty/Quaternius/StylizedNatureMegaKitStandard/Rocks_Diffuse.png": {
+      "archiveMember": "glTF/Rocks_Diffuse.png",
+      "sha256": "b813696df6081f469a127092eb0ce45cc39d56f3ccc0699152bfcd3804810b48",
+      "bytes": 2517398
+    },
+    "Assets/ThirdParty/Quaternius/StylizedNatureMegaKitStandard/TwistedTree_2.gltf": {
+      "archiveMember": "glTF/TwistedTree_2.gltf",
+      "sha256": "7d57307e4ba817e807d84cf8020693ed31a82297593cca32e1780cfcdc6397c2",
+      "bytes": 3815
+    },
+    "Assets/ThirdParty/Quaternius/StylizedNatureMegaKitStandard/Bark_TwistedTree_Normal.png": {
+      "archiveMember": "glTF/Bark_TwistedTree_Normal.png",
+      "sha256": "692da2f58909263f074cb17b36defd09f56bf89ab7efda567a9a3e59261747b3",
+      "bytes": 5728199
+    },
+    "Assets/ThirdParty/Quaternius/StylizedNatureMegaKitStandard/Bark_TwistedTree.png": {
+      "archiveMember": "glTF/Bark_TwistedTree.png",
+      "sha256": "01608a96c42954eb725b32824530b51e67a2f3d85432d21a8d8adff958d2084a",
+      "bytes": 4630805
+    },
+    "Assets/ThirdParty/Quaternius/StylizedNatureMegaKitStandard/TwistedTree_2.bin": {
+      "archiveMember": "glTF/TwistedTree_2.bin",
+      "sha256": "968895bfe950e40a2a0ba82c5a7f67571a5959629ec03ad23076990280386d69",
+      "bytes": 698340
+    },
+    "Assets/ThirdParty/Quaternius/StylizedNatureMegaKitStandard/TwistedTree_5.gltf": {
+      "archiveMember": "glTF/TwistedTree_5.gltf",
+      "sha256": "c193b23d5dc52e7b9c9d5ddda2bc0b89cd1cbbd4b8f1c08fae3216424bd1e982",
+      "bytes": 3822
+    },
+    "Assets/ThirdParty/Quaternius/StylizedNatureMegaKitStandard/TwistedTree_5.bin": {
+      "archiveMember": "glTF/TwistedTree_5.bin",
+      "sha256": "687fe8183da031a2c6b66668081bf1bc8e5c408b49f165a2b13b45742280e07b",
+      "bytes": 811680
+    },
+    "Assets/ThirdParty/Quaternius/StylizedNatureMegaKitStandard/CommonTree_5.gltf": {
+      "archiveMember": "glTF/CommonTree_5.gltf",
+      "sha256": "fb7061f2bf9fe850870b056431f8f66cd8fdeb443c90695c5efbcf1fe6876d53",
+      "bytes": 3860
+    },
+    "Assets/ThirdParty/Quaternius/StylizedNatureMegaKitStandard/CommonTree_5.bin": {
+      "archiveMember": "glTF/CommonTree_5.bin",
+      "sha256": "0e617612d50e6bb2ca3c64338383f8938ce9e04d55b548ff11cec7a7b7d8f072",
+      "bytes": 252996
+    },
+    "Assets/ThirdParty/Quaternius/StylizedNatureMegaKitStandard/Bush_Common_Flowers.gltf": {
+      "archiveMember": "glTF/Bush_Common_Flowers.gltf",
+      "sha256": "08768c680e3abeafd25858c9d3f369bcb7eed014661d3b6825a397f2a6a3deea",
+      "bytes": 3654
+    },
+    "Assets/ThirdParty/Quaternius/StylizedNatureMegaKitStandard/Flowers.png": {
+      "archiveMember": "glTF/Flowers.png",
+      "sha256": "5c531f2329c241c625aafd6cb769de29f33b480ef2a16491c2489f3c68e62a6a",
+      "bytes": 444609
+    },
+    "Assets/ThirdParty/Quaternius/StylizedNatureMegaKitStandard/Bush_Common_Flowers.bin": {
+      "archiveMember": "glTF/Bush_Common_Flowers.bin",
+      "sha256": "15f56a013afe0eecaded0eb97fd8f323305af11e1f0f7bb9b68472ec4cdc20d5",
+      "bytes": 128928
+    }
+  }
+}

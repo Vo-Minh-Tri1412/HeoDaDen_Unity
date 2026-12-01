@@ -1,0 +1,68 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "stone_fire_pit",
+  "name": "Stone Fire Pit",
+  "type": "models",
+  "resolution": "2k",
+  "authors": {
+    "Sebastian Platen": "All"
+  },
+  "categories": [
+    "structures",
+    "buildings",
+    "furniture",
+    "collection: the_shed"
+  ],
+  "tags": [
+    "outdoor",
+    "garden",
+    "fire",
+    "bbq",
+    "farm",
+    "farmhouse",
+    "landscaping",
+    "patio",
+    "backyard",
+    "entertainment",
+    "relaxation",
+    "stone"
+  ],
+  "source_url": "https://polyhaven.com/a/stone_fire_pit",
+  "api_url": "https://api.polyhaven.com/info/stone_fire_pit",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:09:53.050473+00:00",
+  "files": [
+    {
+      "path": "stone_fire_pit_2k.gltf",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/stone_fire_pit/stone_fire_pit_2k.gltf",
+      "bytes": 2792,
+      "sha256": "ec9fbcbde245600ee8ea7c53de99599c1877e1fe10760cf90faac6988048c56c"
+    },
+    {
+      "path": "textures/stone_fire_pit_arm_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/stone_fire_pit/stone_fire_pit_arm_2k.jpg",
+      "bytes": 2511948,
+      "sha256": "e710477110468a6f154ca8a106ce3a8dc33007be418c45565cdcae092de58400"
+    },
+    {
+      "path": "textures/stone_fire_pit_nor_gl_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/stone_fire_pit/stone_fire_pit_nor_gl_2k.jpg",
+      "bytes": 3844732,
+      "sha256": "abb35b4c48a221f5ca5a4ca4f3ae63cfa12a3cf5002021a90e9b96bb780f8134"
+    },
+    {
+      "path": "stone_fire_pit.bin",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/stone_fire_pit/stone_fire_pit.bin",
+      "bytes": 96220,
+      "sha256": "83528a314ac1ff67a583a59640612e7f8dca803dbb581188b8226d9b661ef0d6"
+    },
+    {
+      "path": "textures/stone_fire_pit_diff_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/stone_fire_pit/stone_fire_pit_diff_2k.jpg",
+      "bytes": 3161409,
+      "sha256": "79a4a9a09d1654077fd07b354b95ed6996a0670171bfad8aa320f348d3c73c7e"
+    }
+  ],
+  "total_bytes": 9617101
+}

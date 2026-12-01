@@ -1,0 +1,23 @@
+{
+  "provider": "Sketchfab",
+  "asset_id": "2dc75ae22f1c4d11abbfd32819312a12",
+  "name": "Icicle 01",
+  "author": "Elin",
+  "source_url": "https://sketchfab.com/3d-models/icicle-01-2dc75ae22f1c4d11abbfd32819312a12",
+  "format": "glb",
+  "face_count": 778,
+  "vertex_count": 387,
+  "texture_count": 3,
+  "license": "CC-BY-4.0",
+  "license_url": "http://creativecommons.org/licenses/by/4.0/",
+  "attribution": "\"Icicle 01\" by Elin (https://sketchfab.com/3d-models/icicle-01-2dc75ae22f1c4d11abbfd32819312a12) is licensed under CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/).",
+  "downloaded_at_utc": "2026-12-01T14:43:49.872998+00:00",
+  "files": [
+    {
+      "path": "icicle-01-2dc75ae22f1c4d11abbfd32819312a12.glb",
+      "bytes": 4016924,
+      "sha256": "67f016f37998e80272e14f34e4c7c7bf06f9cbb59cfa5ef063c3b285e2f62762"
+    }
+  ],
+  "total_bytes": 4016924
+}

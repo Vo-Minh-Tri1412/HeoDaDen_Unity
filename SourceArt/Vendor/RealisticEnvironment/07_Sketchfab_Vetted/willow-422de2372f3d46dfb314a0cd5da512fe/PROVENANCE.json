@@ -1,0 +1,23 @@
+{
+  "provider": "Sketchfab",
+  "asset_id": "422de2372f3d46dfb314a0cd5da512fe",
+  "name": "Willow",
+  "author": "evolveduk",
+  "source_url": "https://sketchfab.com/3d-models/willow-422de2372f3d46dfb314a0cd5da512fe",
+  "format": "glb",
+  "face_count": 9082,
+  "vertex_count": 6456,
+  "texture_count": 7,
+  "license": "CC-BY-4.0",
+  "license_url": "http://creativecommons.org/licenses/by/4.0/",
+  "attribution": "\"Willow\" by evolveduk (https://sketchfab.com/3d-models/willow-422de2372f3d46dfb314a0cd5da512fe) is licensed under CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/).",
+  "downloaded_at_utc": "2026-12-01T14:45:07.244900+00:00",
+  "files": [
+    {
+      "path": "willow-422de2372f3d46dfb314a0cd5da512fe.glb",
+      "bytes": 5510480,
+      "sha256": "48f971f12792fe3c25ca1636e88d5ab6c32e4e10888ab10268369936cd6415cc"
+    }
+  ],
+  "total_bytes": 5510480
+}

@@ -1,0 +1,65 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "boulder_01",
+  "name": "Boulder 01",
+  "type": "models",
+  "resolution": "2k",
+  "authors": {
+    "Rico Cilliers": "All"
+  },
+  "categories": [
+    "rocks",
+    "nature",
+    "collection: verdant_trail"
+  ],
+  "tags": [
+    "rocks",
+    "boulder",
+    "lichen",
+    "landscape",
+    "rock",
+    "geology",
+    "formation",
+    "weathered",
+    "rock face",
+    "cliff"
+  ],
+  "source_url": "https://polyhaven.com/a/boulder_01",
+  "api_url": "https://api.polyhaven.com/info/boulder_01",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:09:30.123818+00:00",
+  "files": [
+    {
+      "path": "boulder_01_2k.gltf",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/boulder_01/boulder_01_2k.gltf",
+      "bytes": 2773,
+      "sha256": "52d118b56748a18509e4ec0075d07b254d72a0401793f22363c0bb3a682e7361"
+    },
+    {
+      "path": "textures/boulder_01_nor_gl_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/boulder_01/boulder_01_nor_gl_2k.jpg",
+      "bytes": 4649207,
+      "sha256": "5174b318712ac7725cbcb55d422607f9c66d7f8d035c5412ab897b5939e2db6b"
+    },
+    {
+      "path": "textures/boulder_01_diff_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/boulder_01/boulder_01_diff_2k.jpg",
+      "bytes": 3672483,
+      "sha256": "90bbaa17c1fe0254d2b0b6e5148264fa834953a72724d566f14af029eebe3ca3"
+    },
+    {
+      "path": "boulder_01.bin",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/boulder_01/boulder_01.bin",
+      "bytes": 2938808,
+      "sha256": "7f5b06503d62bd95bfe9c6b8a354a5cc8ff04a4d271a8cf87a3e3125db4232d7"
+    },
+    {
+      "path": "textures/boulder_01_arm_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/boulder_01/boulder_01_arm_2k.jpg",
+      "bytes": 2273068,
+      "sha256": "ab52859dde519b4822111aa60916b6d21f8a6966c67b6cec44d1cd0775b8a86a"
+    }
+  ],
+  "total_bytes": 13536339
+}

@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4fbdf379668b7a54ca59399598cac384, type: 3}
+  m_Name: RiverSupply
+  m_EditorClassIdentifier: MochiGrove.TitanMission.Integration::MochiGrove.TitanMission.Integration.RiverSupplyDefinition
+  cargoPrefab: {fileID: 3172639539844608823, guid: f488cde99709497f8c6e2efc567d09e7, type: 3}
+  stationPrefab: {fileID: 3172639539844608823, guid: 13a991c164e4450a83407016254c5cd4, type: 3}
+  meal: {fileID: 11400000, guid: 4ad36f2e343455042b75e1be7249091a, type: 2}
+  water: {fileID: 11400000, guid: 52fccd3951f142dbb40ebd7e97399c15, type: 2}
+  coldStroke: {fileID: 11400000, guid: ffd9b631081d45a8a74a3193e9c308d3, type: 2}
+  mana: 22
+  strokeSpeed: 9
+  depot: {x: 2092.7, y: 0, z: 4798.7}
+  station: {x: 2067.9, y: 0, z: 4773.9}
+  detour:
+  - {x: 2082.6, y: 0, z: 4804.1}
+  - {x: 2078.5, y: 0, z: 4804.9}
+  - {x: 2072.5, y: 0, z: 4798.8}
+  - {x: 2068, y: 0, z: 4794.3}
+  - {x: 2063.4, y: 0, z: 4789.7}
+  - {x: 2061.6, y: 0, z: 4785.6}
+  - {x: 2063.5, y: 0, z: 4782.0}
+  - {x: 2067.0, y: 0, z: 4776.8}
+  - {x: 2089.192, y: 0, z: 4800.849}
+  - {x: 2038.988, y: 0, z: 4852.468}
+  - {x: 2012.118, y: 0, z: 4825.598}
+  - {x: 2038.281, y: 0, z: 4775.393}
+  - {x: 2101.1, y: 0, z: 4787.9}
+  - {x: 2097.6, y: 0, z: 4782.0}
+  - {x: 2090.5, y: 0, z: 4775.2}
+  - {x: 2082.2, y: 0, z: 4770.9}
+  - {x: 2076.2, y: 0, z: 4769.3}

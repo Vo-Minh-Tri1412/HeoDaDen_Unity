@@ -1,0 +1,71 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "wooden_crate_02",
+  "name": "Wooden Crate 02",
+  "type": "models",
+  "resolution": "2k",
+  "authors": {
+    "James Ray Cock": "modeling",
+    "Jurita Burger": "graphic design"
+  },
+  "categories": [
+    "containers",
+    "props",
+    "collection: smugglers_cove"
+  ],
+  "tags": [
+    "vintage",
+    "wood",
+    "old",
+    "wooden",
+    "worn",
+    "colonial",
+    "commercial",
+    "maritime",
+    "chest",
+    "box",
+    "container",
+    "prop",
+    "farmhouse",
+    "crate",
+    "farm"
+  ],
+  "source_url": "https://polyhaven.com/a/wooden_crate_02",
+  "api_url": "https://api.polyhaven.com/info/wooden_crate_02",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:09:54.438566+00:00",
+  "files": [
+    {
+      "path": "wooden_crate_02_2k.gltf",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/wooden_crate_02/wooden_crate_02_2k.gltf",
+      "bytes": 4150,
+      "sha256": "0cedea3c3942fa2cd6896235f2d704ebdabcf9b1490fd451cef79c94da9cb782"
+    },
+    {
+      "path": "textures/wooden_crate_02_nor_gl_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/wooden_crate_02/wooden_crate_02_nor_gl_2k.jpg",
+      "bytes": 2280942,
+      "sha256": "04274163275dc16b9dbd829aa45145796bd129cf980c916280fcad352cf5542e"
+    },
+    {
+      "path": "textures/wooden_crate_02_arm_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/wooden_crate_02/wooden_crate_02_arm_2k.jpg",
+      "bytes": 2983795,
+      "sha256": "c426597684b4e86bc2189bfaaf9d162118b54a01523ed4eec625cdbe2f1e52c8"
+    },
+    {
+      "path": "textures/wooden_crate_02_diff_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/wooden_crate_02/wooden_crate_02_diff_2k.jpg",
+      "bytes": 2739157,
+      "sha256": "e39ab2f122698069f4ee7d56f22624349eaf587dc9af51109d450f632d25f7ae"
+    },
+    {
+      "path": "wooden_crate_02.bin",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/wooden_crate_02/wooden_crate_02.bin",
+      "bytes": 150064,
+      "sha256": "e68e272641f704e5241e4108894f0b97363d511944db8b991a48787d0160ea5e"
+    }
+  ],
+  "total_bytes": 8158108
+}

@@ -588,6 +588,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: MochiGrove.Gameplay.Runtime::MochiGrove.Gameplay.Runtime.Actor.GameplayActor
   movement: {fileID: 11400000, guid: c8d9cf7af731db04aab3ed26ee74150d, type: 2}
   melee: {fileID: 11400000, guid: 5925c0e48f9597d499d3961125a63247, type: 2}
+  dodge: {fileID: 11400000, guid: 0616f9acb89646baa1e75362ea467d16, type: 2}
   projectile: {fileID: 11400000, guid: 8350567e37e3fb34da6f523465ad396f, type: 2}
   meleeId: unarmed-light
   motor: {fileID: 5131073878341535589}

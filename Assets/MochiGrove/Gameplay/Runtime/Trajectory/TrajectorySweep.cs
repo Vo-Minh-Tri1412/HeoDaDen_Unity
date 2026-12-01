@@ -23,7 +23,9 @@ namespace MochiGrove.Gameplay.Runtime.Trajectory
             radius = collisionRadius; skin = collisionSkin; Position = path[0];
         }
 
-        public bool Advance(float distance, out ProjectileImpact impact)
+        public bool Advance(float distance, out ProjectileImpact impact) => Advance(distance, null, out impact);
+
+        public bool Advance(float distance, IPathSegmentObserver observer, out ProjectileImpact impact)
         {
             impact = default;
             if (!float.IsFinite(distance) || distance < 0) throw new ArgumentOutOfRangeException(nameof(distance));
@@ -36,6 +38,7 @@ namespace MochiGrove.Gameplay.Runtime.Trajectory
             }
             while (distance > 1e-6f && next < path.Count)
             {
+                if (observer != null && !observer.IsActive) { Completed = true; return false; }
                 Vector3 delta = path[next] - Position;
                 float length = delta.magnitude;
                 if (length < 1e-6f) { Position = path[next++]; continue; }
@@ -43,13 +46,19 @@ namespace MochiGrove.Gameplay.Runtime.Trajectory
                 Vector3 direction = delta / length;
                 if (query.SphereCast(new Ray(Position, direction), radius, step, out var hit))
                 {
-                    Position += direction * Mathf.Max(0, hit.distance - skin);
+                    Vector3 from = Position;
+                    float travelled = Mathf.Max(0, hit.distance - skin);
+                    Position += direction * travelled;
                     impact = new ProjectileImpact(hit.collider, hit.point, hit.normal);
-                    Completed = true; return true;
+                    Completed = true;
+                    if (Position != from) observer?.Traversed(from, Position, Vector3.Distance(from, Position));
+                    return true;
                 }
+                Vector3 previous = Position;
                 Position += direction * step;
                 distance -= step;
                 if (step >= length - 1e-6f) Position = path[next++];
+                observer?.Traversed(previous, Position, Vector3.Distance(previous, Position));
             }
             Completed = next >= path.Count;
             return false;

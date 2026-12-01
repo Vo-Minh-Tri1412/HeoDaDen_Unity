@@ -1,0 +1,10 @@
+{
+  "name": "MochiGrove.PlayerFoundation.Integration",
+  "rootNamespace": "MochiGrove.PlayerFoundation.Integration",
+  "references": [
+    "MochiGrove.PlayerFoundation.Contracts",
+    "MochiGrove.PlayerFoundation.Runtime",
+    "MochiGrove.PlayerMap.Runtime",
+    "MochiGrove.PlayerAvatar.Runtime"
+  ]
+}

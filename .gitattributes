@@ -173,3 +173,6 @@ LightingData.asset     binary
 # Preserve native binary TerrainData and byte-exact source provenance.
 Assets/MochiGrove/World/Generated/**/Terrain/*.asset binary
 SourceArt/** -text
+
+# glTF binary buffers staged from vendor sources
+*.bin                   lfs

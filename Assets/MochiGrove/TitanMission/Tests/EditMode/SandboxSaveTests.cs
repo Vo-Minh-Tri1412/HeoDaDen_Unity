@@ -1,0 +1,186 @@
+using System.IO;
+using MochiGrove.Environment.Integration;
+using MochiGrove.TitanMission.Integration;
+using MochiGrove.TitanMission.Runtime;
+using NUnit.Framework;
+using UnityEditor;
+using UnityEngine;
+
+namespace MochiGrove.TitanMission.Tests.EditMode
+{
+    public sealed class SandboxSaveTests
+    {
+        private MissionTuning legacy;
+        private MissionTuning sandbox;
+
+        [SetUp]
+        public void SetUp()
+        {
+            legacy = AssetDatabase.LoadAssetAtPath<MissionTuning>("Assets/MochiGrove/TitanMission/Content/MissionTuning.asset");
+            sandbox = Object.Instantiate(legacy);
+            sandbox.sandbox = true;
+            sandbox.eggSlots = System.Array.Empty<Vector3>();
+        }
+
+        [TearDown] public void Cleanup() => Object.DestroyImmediate(sandbox);
+
+        [Test]
+        public void SandboxPreservesSpatialBaitAndMemoryAndOldProfilesRejectIt()
+        {
+            var mission = new MissionSession(sandbox, default, default);
+            mission.StartRouteSlice();
+            var state = mission.Data.sandbox;
+            state.eggOwner = SandboxEggOwner.Ground;
+            state.eggPosition = new Vector3(3, 9, 5);
+            state.titanHasScent = true;
+            state.titanLastScent = state.eggPosition;
+            state.titanSearchUntil = 4;
+            var meal = PlacedFoodState.At(Vector3.one);
+            meal.cooked = true;
+            state.portions.Add(meal);
+            state.fireSequence = 1;
+            state.fireUntil = 8;
+            var saved = mission.Capture();
+            var restored = new MissionSession(sandbox, default, default, saved);
+            Assert.That(restored.TryEggPosition(out var position), Is.True);
+            Assert.That(position, Is.EqualTo(new Vector3(3, 9, 5)));
+            Assert.That(restored.Capture().sandbox.fireUntil, Is.EqualTo(8));
+            Assert.That(restored.Capture().sandbox.titanSearchUntil, Is.EqualTo(4));
+            Assert.That(restored.Capture().sandbox.portions[0].cooked, Is.True);
+            Assert.Throws<InvalidDataException>(() => new MissionSession(legacy, default, default, saved));
+            Assert.That(new MissionSession(legacy, default, default).Capture().sandbox, Is.Null);
+            Assert.That(restored.EatEgg(true), Is.False);
+            Assert.That(restored.EatEgg(false), Is.False);
+            Assert.That(mission.TryEggPosition(out _), Is.True);
+        }
+
+        [Test]
+        public void LegacySandboxKeepsSightAndMigratesAnExistingWorldEgg()
+        {
+            var mission = new MissionSession(sandbox, default, default);
+            mission.StartRouteSlice();
+            mission.Advance(6);
+            var old = mission.Capture();
+            old.schemaVersion = MissionSnapshot.LegacyEggVersion;
+            old.sandbox.eggPlaced = true;
+            old.sandbox.eggPosition = Vector3.one;
+            old.sandbox.scoutGuardPosition = Vector3.right * 2;
+            old.sandbox.scoutGuardAt = 3;
+            old.lastObservedAt = 4;
+            old.lastObserved = Vector3.one * 2;
+            var restored = new MissionSession(sandbox, default, default, old);
+            Assert.That(restored.Data.schemaVersion, Is.EqualTo(MissionSnapshot.SandboxVersion));
+            Assert.That(restored.Data.sandbox.eggOwner, Is.EqualTo(SandboxEggOwner.Ground));
+            Assert.That(restored.Data.sandbox.Last("guard-route").observedAt, Is.EqualTo(3));
+            Assert.That(restored.Data.sandbox.Last("the-blue").position, Is.EqualTo(Vector3.one * 2));
+        }
+
+        [Test]
+        public void SandboxHitStartsPursuitAndDropsCarriedEggAtZeroWithoutQuestEnding()
+        {
+            var mission = new MissionSession(sandbox, new Vector3(8, 9, 10), default);
+            mission.StartRouteSlice();
+            mission.Data.sandbox.eggOwner = SandboxEggOwner.TheBlue;
+            mission.DamageTitan(5);
+            Assert.That(mission.Data.sandbox.titanPursuing, Is.True);
+            Assert.That(mission.Data.sandbox.eggOwner, Is.EqualTo(SandboxEggOwner.TheBlue));
+            mission.DamageTitan(sandbox.titanHp);
+            Assert.That(mission.Data.titanHp, Is.Zero);
+            Assert.That(mission.Data.sandbox.titanPursuing, Is.False);
+            Assert.That(mission.Data.sandbox.eggOwner, Is.EqualTo(SandboxEggOwner.Ground));
+            Assert.That(mission.Data.sandbox.eggPosition, Is.EqualTo(mission.Data.titan));
+            Assert.That(mission.Data.stage, Is.EqualTo(MissionStage.Campaign));
+            Assert.That(mission.Data.hasSummoning, Is.False);
+            Assert.DoesNotThrow(() => new MissionSession(sandbox, default, default, mission.Capture()));
+        }
+
+        [Test]
+        public void SaveRejectsLegacyFlagsInCurrentSchema()
+        {
+            var mission = new MissionSession(sandbox, default, default);
+            var saved = mission.Capture();
+            saved.sandbox.eggPlaced = saved.sandbox.retainedEggState = true;
+            Assert.Throws<InvalidDataException>(() => new MissionSession(sandbox, default, default, saved));
+        }
+
+        [Test]
+        public void ReactiveWorldRollsBackMissionAndObjectChangesTogether()
+        {
+            string directory = Path.Combine(Path.GetTempPath(), "HeoDaDen-unified-" + System.Guid.NewGuid().ToString("N"));
+            try
+            {
+                var session = new MissionSession(sandbox, default, default);
+                session.StartRouteSlice();
+                string id = System.Guid.NewGuid().ToString("N");
+                var down = Quaternion.Euler(86, 0, 0);
+                using var store = new MissionStore(directory, includesWorldObjects: true);
+                session.Advance(1);
+                store.Save(session, new[] { new WorldObjectChange { id = id, toppled = true, fallRotation = down, burnSecondsRemaining = 2 } });
+                session.Advance(4);
+                store.Save(session, new[] { new WorldObjectChange { id = id, toppled = true, fallRotation = down, spent = true } });
+                Assert.That(store.Load(sandbox, default, default).Data.clock, Is.EqualTo(5));
+                Assert.That(store.WorldObjects[0].spent, Is.True);
+                File.WriteAllText(Path.Combine(directory, "mission.json"), "{\"version\":1,\"mission\":null}");
+                Assert.That(store.Load(sandbox, default, default).Data.clock, Is.EqualTo(1));
+                Assert.That(store.WorldObjects[0].id, Is.EqualTo(id));
+                Assert.That(store.WorldObjects[0].burnSecondsRemaining, Is.EqualTo(2));
+                Assert.That(Quaternion.Angle(store.WorldObjects[0].fallRotation, down), Is.LessThan(.01f));
+            }
+            finally
+            {
+                if (Directory.Exists(directory))
+                {
+                    foreach (string file in new[] { "mission.json", "mission.json.bak", "mission.json.lock", "mission.json.tmp" })
+                        File.Delete(Path.Combine(directory, file));
+                    Directory.Delete(directory);
+                }
+            }
+        }
+
+        [TestCase(3)]
+        [TestCase(4)]
+        public void FirstV5WriteKeepsLegacyBytesAcrossFurtherAutosaves(int version)
+        {
+            string directory = Path.Combine(Path.GetTempPath(), "HeoDaDen-food-" + System.Guid.NewGuid().ToString("N"));
+            Directory.CreateDirectory(directory);
+            try
+            {
+                var old = new MissionSession(sandbox, default, default).Capture();
+                old.schemaVersion = version;
+                old.sandbox.foodPlaced = true;
+                old.sandbox.foodPosition = Vector3.right;
+                old.sandbox.foodHeatSeconds = 1.5f;
+                string primary = Path.Combine(directory, "mission.json");
+                File.WriteAllText(primary, JsonUtility.ToJson(old));
+                byte[] original = File.ReadAllBytes(primary);
+                using var store = new MochiGrove.TitanMission.Integration.MissionStore(directory);
+                var restored = store.Load(sandbox, default, default);
+                var meal = restored.Data.sandbox.portions[0];
+                Assert.That(meal.position, Is.EqualTo(Vector3.right));
+                Assert.That(meal.heatSeconds, Is.EqualTo(1.5f));
+                Assert.That(meal.hasThermalSample, Is.False);
+                meal.hasThermalSample = true;
+                meal.celsius = 57.5;
+                store.Save(restored);
+                store.Save(restored);
+                var persisted = store.Load(sandbox, default, default).Data.sandbox.portions[0];
+                Assert.That(persisted.instanceId, Is.EqualTo(meal.instanceId));
+                Assert.That(persisted.celsius, Is.EqualTo(57.5));
+                var backups = Directory.GetFiles(directory, "mission.json.pre-v5-*");
+                Assert.That(backups, Has.Length.EqualTo(1));
+                Assert.That(File.ReadAllBytes(backups[0]), Is.EqualTo(original));
+            }
+            finally { Directory.Delete(directory, true); }
+        }
+
+        [Test]
+        public void RefusesDuplicateInstanceIdsInV5()
+        {
+            var saved = new MissionSession(sandbox, default, default).Capture();
+            var portion = PlacedFoodState.At(Vector3.zero);
+            saved.sandbox.portions.Add(portion);
+            saved.sandbox.portions.Add(portion);
+            Assert.Throws<InvalidDataException>(() => new MissionSession(sandbox, default, default, saved));
+        }
+    }
+}

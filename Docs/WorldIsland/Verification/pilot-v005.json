@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "sourceDigest": "7b2c16dd480376850f533a1d3f32315f7c5b19c9b7cf4fb9c2adf83cccd84ba6",
+  "generatedReceiptSha256": "8938a5d3b47714f62b1524e32e06819e27e24d44f8c6eeeacccc7ffe84f5ba92",
+  "paletteDependencyHash": "c7eff7b67aa82333165e83dc4715a4f7",
+  "editor": "6000.6.9f1",
+  "cells": 4,
+  "colliderRays": 1024,
+  "maximumHeightErrorMetres": 0.0325622559,
+  "maximumCollisionErrorMetres": 0.032333374,
+  "maximumSeamGapMetres": 0.0,
+  "texturePhase": {
+    "passed": true,
+    "maximumSeamColourDelta": 0.0,
+    "visibleGradient": 0.192156881,
+    "image": "pilot-uv-v005.png"
+  }
+}

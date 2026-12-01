@@ -1,0 +1,81 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "green_metal_rust",
+  "name": "Green Metal Rust",
+  "type": "textures",
+  "resolution": "2k",
+  "authors": {
+    "Rob Tuytel": "All"
+  },
+  "categories": [
+    "metal",
+    "outdoor",
+    "indoor",
+    "man made",
+    "dirty"
+  ],
+  "tags": [
+    "painted",
+    "ship",
+    "tank",
+    "industrial",
+    "canister"
+  ],
+  "source_url": "https://polyhaven.com/a/green_metal_rust",
+  "api_url": "https://api.polyhaven.com/info/green_metal_rust",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:41:24.805511+00:00",
+  "files": [
+    {
+      "path": "green_metal_rust_diff_2k.jpg",
+      "map": "Diffuse",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/green_metal_rust/green_metal_rust_diff_2k.jpg",
+      "bytes": 787402,
+      "sha256": "727515554ffb6410be82d3625a2837fe46612cb186ec391f77c50bd52c4d7ab2"
+    },
+    {
+      "path": "green_metal_rust_nor_gl_2k.png",
+      "map": "nor_gl",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/green_metal_rust/green_metal_rust_nor_gl_2k.png",
+      "bytes": 11611798,
+      "sha256": "103eeb774e68bee61292e5a95de1b9ad040c56185c39a7485c5cefca8b064326"
+    },
+    {
+      "path": "green_metal_rust_bump_2k.jpg",
+      "map": "Bump",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/green_metal_rust/green_metal_rust_bump_2k.jpg",
+      "bytes": 1417328,
+      "sha256": "c84a1b44f1874b0991c760eb07e61d8d0588602cc9171b95e4b38c3dc1a5f899"
+    },
+    {
+      "path": "green_metal_rust_arm_2k.jpg",
+      "map": "arm",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/green_metal_rust/green_metal_rust_arm_2k.jpg",
+      "bytes": 477556,
+      "sha256": "5e6592a800b82bff8cd24fa0ceb84588c1396ee56992ab8c85fd44f607f4de46"
+    },
+    {
+      "path": "green_metal_rust_ao_2k.jpg",
+      "map": "AO",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/green_metal_rust/green_metal_rust_ao_2k.jpg",
+      "bytes": 1488796,
+      "sha256": "3d33ff3a82c9b52080b0ee8667b019f388f2f14d7ecc3d06f4826d1a62103378"
+    },
+    {
+      "path": "green_metal_rust_disp_2k.png",
+      "map": "Displacement",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/green_metal_rust/green_metal_rust_disp_2k.png",
+      "bytes": 8077302,
+      "sha256": "13d587a117400fe87d778d6c3e952d3948817ae8293202a47f9024dc5ffaa74b"
+    },
+    {
+      "path": "green_metal_rust_rough_2k.jpg",
+      "map": "Rough",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/green_metal_rust/green_metal_rust_rough_2k.jpg",
+      "bytes": 690649,
+      "sha256": "0a691b35df773ab86dbbc86b787f8efaa81497780820abec0832b1e7aac309a6"
+    }
+  ],
+  "total_bytes": 24550831
+}

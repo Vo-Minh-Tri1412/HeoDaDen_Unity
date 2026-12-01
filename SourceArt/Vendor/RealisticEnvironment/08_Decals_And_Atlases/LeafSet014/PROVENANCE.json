@@ -1,0 +1,80 @@
+{
+  "provider": "ambientCG",
+  "asset_id": "LeafSet014",
+  "display_name": "Leaf Set 014",
+  "attribute": "2K-PNG",
+  "tags": [
+    "14",
+    "green",
+    "leaf",
+    "leaves",
+    "set",
+    "spring"
+  ],
+  "categories": [],
+  "source_url": "https://ambientcg.com/a/LeafSet014",
+  "download_url": "https://ambientcg.com/get?file=LeafSet014_2K-PNG.zip",
+  "archive_sha256": "4f0cfaa6d47cbea0d34d4f47b163e9e1f303b893a9f1632caf08bac8e50b27d6",
+  "archive_bytes": 28883328,
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:42:15.016114+00:00",
+  "files": [
+    {
+      "path": "LeafSet014.png",
+      "bytes": 224085,
+      "sha256": "4c8532ab930a457e186393ba8820775f2584bee6821eab5650b716c8321d3a5c"
+    },
+    {
+      "path": "LeafSet014_2K-PNG.blend",
+      "bytes": 1109796,
+      "sha256": "4bfab0eae98c4aacd56570d13878477f540bc323045f3f583d2b11fa6e983be0"
+    },
+    {
+      "path": "LeafSet014_2K-PNG.mtlx",
+      "bytes": 2626,
+      "sha256": "cefc654bc24e629c72fa24d986151d6f4feb2cf657d8face44234346f49404d8"
+    },
+    {
+      "path": "LeafSet014_2K-PNG.tres",
+      "bytes": 812,
+      "sha256": "dc8916d81cd7b0cca149464f0aca05a626cd8d65e61c763f19f7d489997f652b"
+    },
+    {
+      "path": "LeafSet014_2K-PNG.usdc",
+      "bytes": 2992,
+      "sha256": "12acb66e09760eacb00d4ab22dc05e48c89b9e5478a4a900bf0ded0bb21d3cb3"
+    },
+    {
+      "path": "LeafSet014_2K-PNG_Color.png",
+      "bytes": 3103167,
+      "sha256": "9eada6c32fb4b0ad695d7819b4aab22e956a02c917e7971218f913f10af77b53"
+    },
+    {
+      "path": "LeafSet014_2K-PNG_Displacement.png",
+      "bytes": 2746434,
+      "sha256": "55b09411cd570eb9b57f841630289bc9003d7cf8f4db1900806eae7e02165662"
+    },
+    {
+      "path": "LeafSet014_2K-PNG_NormalDX.png",
+      "bytes": 10312921,
+      "sha256": "30cb6d55989a43c37c92f8ca5ef90085c1b487433e150cb3a9c8a488aaff2800"
+    },
+    {
+      "path": "LeafSet014_2K-PNG_NormalGL.png",
+      "bytes": 10313587,
+      "sha256": "15b97fd2a5238d10457d711323f42d2a36c5cf33461a42d857a4d78431fc59ca"
+    },
+    {
+      "path": "LeafSet014_2K-PNG_Opacity.png",
+      "bytes": 100265,
+      "sha256": "d487cef5970e5388fbac1a99ec8acdaaeca87b77ebb198bdeeffe30c5adacb3b"
+    },
+    {
+      "path": "LeafSet014_2K-PNG_Roughness.png",
+      "bytes": 964451,
+      "sha256": "c7ba110f2ef8edb4fc070f4f5a79c15b7f272c00f6e7e1e92e0a5c1555d003f6"
+    }
+  ],
+  "total_bytes": 28881136
+}

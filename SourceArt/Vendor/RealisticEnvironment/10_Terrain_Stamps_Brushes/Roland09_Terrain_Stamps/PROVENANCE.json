@@ -1,0 +1,145 @@
+{
+  "provider": "GitHub",
+  "asset_id": "Roland09_Terrain-Stamps",
+  "name": "Terrain-Stamps (20 PNG)",
+  "author": "Roland09",
+  "source_url": "https://github.com/Roland09/Terrain-Stamps",
+  "license": "MIT",
+  "license_url": "https://opensource.org/licenses/MIT",
+  "downloaded_at_utc": "2026-12-01T14:50:18.539980+00:00",
+  "files": [
+    {
+      "path": "Stamp 001 - Hills.png",
+      "url": "https://raw.githubusercontent.com/Roland09/Terrain-Stamps/master/Assets/Terrain%20Stamps/Stamp%20001%20-%20Hills.png",
+      "bytes": 7377984,
+      "sha256": "f04a421303908a0933a2b89d4f00f23033db91b2d49bae5fd4563c58a6f68ee5"
+    },
+    {
+      "path": "Stamp 002 - Hills.png",
+      "url": "https://raw.githubusercontent.com/Roland09/Terrain-Stamps/master/Assets/Terrain%20Stamps/Stamp%20002%20-%20Hills.png",
+      "bytes": 7370337,
+      "sha256": "e78954537bd09d3ce372501f49354cfa67a9d72b996c432f0b03097ad1b75f2a"
+    },
+    {
+      "path": "Stamp 003 - Hills.png",
+      "url": "https://raw.githubusercontent.com/Roland09/Terrain-Stamps/master/Assets/Terrain%20Stamps/Stamp%20003%20-%20Hills.png",
+      "bytes": 7391664,
+      "sha256": "faa0818842962122a1baf5aeace5c73b39b1cc4c92342c48922c9bdcd21d5912"
+    },
+    {
+      "path": "Stamp 004 - Hills.png",
+      "url": "https://raw.githubusercontent.com/Roland09/Terrain-Stamps/master/Assets/Terrain%20Stamps/Stamp%20004%20-%20Hills.png",
+      "bytes": 4285767,
+      "sha256": "01bc586303d18a34fef288541efb75e091392e653b4a0393873a0725903ab315"
+    },
+    {
+      "path": "Stamp 005 - Ridged.png",
+      "url": "https://raw.githubusercontent.com/Roland09/Terrain-Stamps/master/Assets/Terrain%20Stamps/Stamp%20005%20-%20Ridged.png",
+      "bytes": 4163820,
+      "sha256": "f17bcdcaed3812c7b3c0bb11fe2a07a5aacaa7c011502e046b6e59a8a8faea0a"
+    },
+    {
+      "path": "Stamp 006 - Ridged.png",
+      "url": "https://raw.githubusercontent.com/Roland09/Terrain-Stamps/master/Assets/Terrain%20Stamps/Stamp%20006%20-%20Ridged.png",
+      "bytes": 4151841,
+      "sha256": "bd1393b3f00ee5375787fadf42c51a134b35e3fff8343cbf9f53b07b6ec2229a"
+    },
+    {
+      "path": "Stamp 007 - Ridged.png",
+      "url": "https://raw.githubusercontent.com/Roland09/Terrain-Stamps/master/Assets/Terrain%20Stamps/Stamp%20007%20-%20Ridged.png",
+      "bytes": 4095816,
+      "sha256": "50d71f3fdd78bbf1bddfa4bfbe8a52f8c7a4f3d899516504ebf5dce6aa88d6ef"
+    },
+    {
+      "path": "Stamp 008 - Ridged.png",
+      "url": "https://raw.githubusercontent.com/Roland09/Terrain-Stamps/master/Assets/Terrain%20Stamps/Stamp%20008%20-%20Ridged.png",
+      "bytes": 4133494,
+      "sha256": "ff931279231956f975161ef7d582b7b523629af39df91d62a5eed04c56651f0b"
+    },
+    {
+      "path": "Stamp 009 - Plateaus.png",
+      "url": "https://raw.githubusercontent.com/Roland09/Terrain-Stamps/master/Assets/Terrain%20Stamps/Stamp%20009%20-%20Plateaus.png",
+      "bytes": 4494183,
+      "sha256": "74f15f09b917125ac82924c317631b48bdb6cba06acea9f156ab581a934b34b6"
+    },
+    {
+      "path": "Stamp 010 - Plateaus.png",
+      "url": "https://raw.githubusercontent.com/Roland09/Terrain-Stamps/master/Assets/Terrain%20Stamps/Stamp%20010%20-%20Plateaus.png",
+      "bytes": 4531560,
+      "sha256": "ca42c654a23b20aa0c137d3e0c4ac4205719795cd7fa8a2852d76b8e24a71186"
+    },
+    {
+      "path": "Stamp 011 - Plateaus.png",
+      "url": "https://raw.githubusercontent.com/Roland09/Terrain-Stamps/master/Assets/Terrain%20Stamps/Stamp%20011%20-%20Plateaus.png",
+      "bytes": 4492169,
+      "sha256": "49d5b4476197fecfc7179de7f7beed531adf024611ec7d807a779a8ac499e352"
+    },
+    {
+      "path": "Stamp 012 - Plateaus.png",
+      "url": "https://raw.githubusercontent.com/Roland09/Terrain-Stamps/master/Assets/Terrain%20Stamps/Stamp%20012%20-%20Plateaus.png",
+      "bytes": 5812123,
+      "sha256": "d50d97732a8258dec47e77484587967c62b192cb7c5629426e323f008e2cdf7f"
+    },
+    {
+      "path": "Stamp 013 - Plateaus, Talus.png",
+      "url": "https://raw.githubusercontent.com/Roland09/Terrain-Stamps/master/Assets/Terrain%20Stamps/Stamp%20013%20-%20Plateaus%2C%20Talus.png",
+      "bytes": 5896261,
+      "sha256": "0f767e261972b1b9a4d5219f418b63b65512cbd75ac5155b3c032023bc628628"
+    },
+    {
+      "path": "Stamp 014 - Plateaus, Talus.png",
+      "url": "https://raw.githubusercontent.com/Roland09/Terrain-Stamps/master/Assets/Terrain%20Stamps/Stamp%20014%20-%20Plateaus%2C%20Talus.png",
+      "bytes": 5930530,
+      "sha256": "3aacda851e44fa2324c7f7437e77d2d7c5441fe33c16fdfd61cfb21a0bec23c8"
+    },
+    {
+      "path": "Stamp 015 - Plateaus, Talus.png",
+      "url": "https://raw.githubusercontent.com/Roland09/Terrain-Stamps/master/Assets/Terrain%20Stamps/Stamp%20015%20-%20Plateaus%2C%20Talus.png",
+      "bytes": 5864794,
+      "sha256": "375650e024447db45ae5732ee2c5d5e554920026e6e33c5476ecf0f2405ab1ce"
+    },
+    {
+      "path": "Stamp 016 - Plateaus, Talus.png",
+      "url": "https://raw.githubusercontent.com/Roland09/Terrain-Stamps/master/Assets/Terrain%20Stamps/Stamp%20016%20-%20Plateaus%2C%20Talus.png",
+      "bytes": 6102999,
+      "sha256": "9e9f93c4949b1747be4b87da23dda3f311aa0b7c7c90cdc9444529b36181b82d"
+    },
+    {
+      "path": "Stamp 017 - Terrace Smooth.png",
+      "url": "https://raw.githubusercontent.com/Roland09/Terrain-Stamps/master/Assets/Terrain%20Stamps/Stamp%20017%20-%20Terrace%20Smooth.png",
+      "bytes": 6572643,
+      "sha256": "e7f09aa420ff21825282418f62b4dd083426d9e5c03efb4aaa6d566ccbb3e83e"
+    },
+    {
+      "path": "Stamp 018 - Terrace Smooth.png",
+      "url": "https://raw.githubusercontent.com/Roland09/Terrain-Stamps/master/Assets/Terrain%20Stamps/Stamp%20018%20-%20Terrace%20Smooth.png",
+      "bytes": 6434598,
+      "sha256": "486cc7aa1def12870088b97d596128b03bc0020d9a18c165c3abc217cea32ffa"
+    },
+    {
+      "path": "Stamp 019 - Terrace Smooth.png",
+      "url": "https://raw.githubusercontent.com/Roland09/Terrain-Stamps/master/Assets/Terrain%20Stamps/Stamp%20019%20-%20Terrace%20Smooth.png",
+      "bytes": 6464077,
+      "sha256": "8eb05a371e6d00f750947675535f20958be45a801c22b76b20ddef1428fbe958"
+    },
+    {
+      "path": "Stamp 020 - Terrace Smooth.png",
+      "url": "https://raw.githubusercontent.com/Roland09/Terrain-Stamps/master/Assets/Terrain%20Stamps/Stamp%20020%20-%20Terrace%20Smooth.png",
+      "bytes": 6304854,
+      "sha256": "8521c4f714b887f5cca02ac69352f11cfc466c1f23f5f2ff0170495f65b92783"
+    },
+    {
+      "path": "LICENSE.md",
+      "url": "https://raw.githubusercontent.com/Roland09/Terrain-Stamps/master/LICENSE.md",
+      "bytes": 1052,
+      "sha256": "0040c9187ad682f69d03198ac37f486d9befe7eab1561f691bfc0c2fe5155588"
+    },
+    {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/Roland09/Terrain-Stamps/master/README.md",
+      "bytes": 2223,
+      "sha256": "9273b58366fe356cbb6e5084aea06cb9a552b7c27356885b372d75d3ce451899"
+    }
+  ],
+  "total_bytes": 111874789
+}

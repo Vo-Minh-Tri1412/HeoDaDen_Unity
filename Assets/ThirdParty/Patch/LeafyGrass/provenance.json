@@ -1,0 +1,13 @@
+{
+  "provider": "Patch toolbox",
+  "id": "polyhaven:leafy_grass",
+  "source": "https://polyhaven.com/a/leafy_grass",
+  "license": "CC0-1.0",
+  "author": "Poly Haven",
+  "files": {
+    "leafy_grass_baseColor.jpg": "afbd383de71ac0f6b756f5a9fb7d4b2920df35a77a8c1fbc5c9e614bbae048bd",
+    "leafy_grass_normal.jpg": "f56dceb3b9cc92c2ed8a1219bae54811218212dc9393bfe09131fa4ef1f0cb53",
+    "CREDITS.md": "f344993ff3fd9465e2927ff3abb64af47348b58df937cf21dfa47af3e61598ae",
+    "CC0-1.0.txt": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+  }
+}

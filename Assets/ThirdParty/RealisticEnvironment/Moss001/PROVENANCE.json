@@ -1,0 +1,78 @@
+{
+  "provider": "ambientCG",
+  "asset_id": "Moss001",
+  "display_name": "Moss 001",
+  "attribute": "2K-JPG",
+  "tags": [
+    "1",
+    "ground",
+    "moss",
+    "mossy"
+  ],
+  "categories": [],
+  "source_url": "https://ambientcg.com/a/Moss001",
+  "download_url": "https://ambientcg.com/get?file=Moss001_2K-JPG.zip",
+  "archive_sha256": "647be620484507af3a0b09da5bdea068882a009ff51732c05231feca6a8bd103",
+  "archive_bytes": 37548890,
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:42:40.370187+00:00",
+  "files": [
+    {
+      "path": "Moss001.png",
+      "bytes": 434687,
+      "sha256": "0de0c1711948350202b652841d8ab82c028216d6b22707378f7ad6b5c5b949e4"
+    },
+    {
+      "path": "Moss001_2K-JPG.blend",
+      "bytes": 1109012,
+      "sha256": "d1005684bb4e36f669735ee4718851c1cf1cd75c234e0bbf6498032db35578f1"
+    },
+    {
+      "path": "Moss001_2K-JPG.mtlx",
+      "bytes": 2242,
+      "sha256": "868a1d26a8839e7a0a427f9a41c17a30a58dbda54d888e0a72237a59bd333897"
+    },
+    {
+      "path": "Moss001_2K-JPG.tres",
+      "bytes": 1010,
+      "sha256": "7f1a160dd32595abb9298261eca6dacff4c93408036a4e6070e58db60f0f832b"
+    },
+    {
+      "path": "Moss001_2K-JPG.usdc",
+      "bytes": 2965,
+      "sha256": "d6503d9a84f211cb27039335fa71c3edc2f79e4ec2936748419d1ea8a387ff6c"
+    },
+    {
+      "path": "Moss001_2K-JPG_AmbientOcclusion.jpg",
+      "bytes": 2791317,
+      "sha256": "a4fbc1ef5986bf183c0d06b01d004cc840094de11426a53a5a6b97f92268e1b2"
+    },
+    {
+      "path": "Moss001_2K-JPG_Color.jpg",
+      "bytes": 7111841,
+      "sha256": "c3d196beb06607b456c9e9b7a6c941ffcb10a392c7719ce14743579357d67139"
+    },
+    {
+      "path": "Moss001_2K-JPG_Displacement.jpg",
+      "bytes": 2260018,
+      "sha256": "16bbe6a6a08a0e55ef144894be23e8ccaed053843f092010fc0df13037b6e8a2"
+    },
+    {
+      "path": "Moss001_2K-JPG_NormalDX.jpg",
+      "bytes": 10287809,
+      "sha256": "de1209386eaff334cc6fea86e1a2d60ba1b9559d37495e1dbece58bfdef319ce"
+    },
+    {
+      "path": "Moss001_2K-JPG_NormalGL.jpg",
+      "bytes": 10285392,
+      "sha256": "a2de06ed4f5f00a9ba72950f0dfb3a8ffacab63fcc08865393ce3c78889cb1ce"
+    },
+    {
+      "path": "Moss001_2K-JPG_Roughness.jpg",
+      "bytes": 3260437,
+      "sha256": "7f0358ae44ccb227cccd3721c5c03122584a05a9e02ccc87f59f4baf718076ad"
+    }
+  ],
+  "total_bytes": 37546730
+}

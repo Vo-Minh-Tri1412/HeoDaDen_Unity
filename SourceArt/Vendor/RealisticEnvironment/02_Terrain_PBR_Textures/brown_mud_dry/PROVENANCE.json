@@ -1,0 +1,80 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "brown_mud_dry",
+  "name": "Brown Mud Dry",
+  "type": "textures",
+  "resolution": "2k",
+  "authors": {
+    "Rob Tuytel": "All"
+  },
+  "categories": [
+    "terrain",
+    "natural",
+    "outdoor",
+    "collection: the_shed"
+  ],
+  "tags": [
+    "mud",
+    "dirt",
+    "stones",
+    "dry",
+    "ground"
+  ],
+  "source_url": "https://polyhaven.com/a/brown_mud_dry",
+  "api_url": "https://api.polyhaven.com/info/brown_mud_dry",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:07:41.990646+00:00",
+  "files": [
+    {
+      "path": "brown_mud_dry_diff_2k.jpg",
+      "map": "Diffuse",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brown_mud_dry/brown_mud_dry_diff_2k.jpg",
+      "bytes": 3519711,
+      "sha256": "5f567f61a7e139101441a1209e9c174a4f92dce489b28bb168f6bfd0ca07e411"
+    },
+    {
+      "path": "brown_mud_dry_nor_gl_2k.png",
+      "map": "nor_gl",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/brown_mud_dry/brown_mud_dry_nor_gl_2k.png",
+      "bytes": 9578253,
+      "sha256": "3ad892a618f546cc572eecd1ee28103f8c3a3a2d9d8b9b5667ec32fecdfee0b6"
+    },
+    {
+      "path": "brown_mud_dry_bump_2k.jpg",
+      "map": "Bump",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brown_mud_dry/brown_mud_dry_bump_2k.jpg",
+      "bytes": 2886063,
+      "sha256": "0444743af831703379b16e6d57f8e4ce4e563b53e48b6187356f809339427273"
+    },
+    {
+      "path": "brown_mud_dry_arm_2k.jpg",
+      "map": "arm",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brown_mud_dry/brown_mud_dry_arm_2k.jpg",
+      "bytes": 971719,
+      "sha256": "ad7a0128cb0adb06116802b502f9bb47f6e231efb571cbc9331db76327eabac3"
+    },
+    {
+      "path": "brown_mud_dry_ao_2k.jpg",
+      "map": "AO",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brown_mud_dry/brown_mud_dry_ao_2k.jpg",
+      "bytes": 2084873,
+      "sha256": "288b72bd1b791de9c18470e449daf881804421c9455f761317648cb79aa3e274"
+    },
+    {
+      "path": "brown_mud_dry_disp_2k.png",
+      "map": "Displacement",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/brown_mud_dry/brown_mud_dry_disp_2k.png",
+      "bytes": 8152283,
+      "sha256": "c882cc0da52d76a968158fff376d6685eeeaf1afe38d14a1f3949adb6d01fa56"
+    },
+    {
+      "path": "brown_mud_dry_rough_2k.jpg",
+      "map": "Rough",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brown_mud_dry/brown_mud_dry_rough_2k.jpg",
+      "bytes": 1554454,
+      "sha256": "f4038e84a4b3b9b7efa95d63d66bbdca27edddb2de9b496084cf140b18d75923"
+    }
+  ],
+  "total_bytes": 28747356
+}

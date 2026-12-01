@@ -1,0 +1,64 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "searsia_lucida",
+  "name": "Searsia Lucida",
+  "type": "models",
+  "resolution": "2k",
+  "authors": {
+    "James Ray Cock": "modeling",
+    "Jenelle van Heerden": "Photography"
+  },
+  "categories": [
+    "nature",
+    "plants",
+    "trees",
+    "collection: namaqualand"
+  ],
+  "tags": [
+    "karoo",
+    "bush",
+    "shrub",
+    "dry",
+    "stick",
+    "botany",
+    "south africa"
+  ],
+  "source_url": "https://polyhaven.com/a/searsia_lucida",
+  "api_url": "https://api.polyhaven.com/info/searsia_lucida",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:09:10.393185+00:00",
+  "files": [
+    {
+      "path": "searsia_lucida_2k.gltf",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/searsia_lucida/searsia_lucida_2k.gltf",
+      "bytes": 31443,
+      "sha256": "083eff7f2b9587e5bdb3c4e80a1bb03d10d15b51d29d011c5c988f03ff230b8f"
+    },
+    {
+      "path": "textures/searsia_lucida_diff_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/searsia_lucida/searsia_lucida_diff_2k.jpg",
+      "bytes": 1797791,
+      "sha256": "16eebc961b456192da906aa1385c6ab805ec9797fd600a15b3a2e72db1e3844d"
+    },
+    {
+      "path": "textures/searsia_lucida_nor_gl_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/searsia_lucida/searsia_lucida_nor_gl_2k.jpg",
+      "bytes": 2997220,
+      "sha256": "1352cbc2ede3687d252b082c84b1a19ca820c083ed6385a8353073fce9c43a1f"
+    },
+    {
+      "path": "searsia_lucida.bin",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/searsia_lucida/searsia_lucida.bin",
+      "bytes": 17913396,
+      "sha256": "e0be13cac215725de1f8438d96e1010049d655512a0608c36eabe2ba5abff851"
+    },
+    {
+      "path": "textures/searsia_lucida_arm_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/searsia_lucida/searsia_lucida_arm_2k.jpg",
+      "bytes": 2029933,
+      "sha256": "72223563a8fd63191c55c8a03b8917065756cdb2ae2e80e167ae341c97d62f00"
+    }
+  ],
+  "total_bytes": 24769783
+}

@@ -1,5 +1,3 @@
-using System;
-using MochiGrove.Gameplay.Runtime.Timing;
 using UnityEngine;
 
 namespace MochiGrove.Gameplay.Runtime.Actions
@@ -14,15 +12,10 @@ namespace MochiGrove.Gameplay.Runtime.Actions
         [SerializeField, Min(0)] private float damage = 10;
         [SerializeField, Min(0.01f)] private float reach = 1.7f;
         [SerializeField, Min(0.01f)] private float radius = 0.45f;
+        [SerializeField] private bool dodgeCancelsRecovery;
 
-        public MeleeSettings Snapshot() => new MeleeSettings(ToTicks(activeStartSeconds), ToTicks(activeEndSeconds),
-            ToTicks(motionSeconds), ToTicks(exitBlendSeconds), damage, reach, radius);
-
-        private static int ToTicks(float seconds)
-        {
-            if (!float.IsFinite(seconds) || seconds < 0 || seconds > 60)
-                throw new ArgumentOutOfRangeException(nameof(seconds));
-            return Mathf.RoundToInt(seconds * SimulationClock.TicksPerSecond);
-        }
+        public MeleeSettings Snapshot() => new MeleeSettings(ActionTiming.ToTicks(activeStartSeconds),
+            ActionTiming.ToTicks(activeEndSeconds), ActionTiming.ToTicks(motionSeconds), ActionTiming.ToTicks(exitBlendSeconds),
+            damage, reach, radius, dodgeCancelsRecovery);
     }
 }

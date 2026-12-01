@@ -1,0 +1,65 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "namaqualand_boulders_01",
+  "name": "Namaqualand Boulders 01",
+  "type": "models",
+  "resolution": "2k",
+  "authors": {
+    "Greg Zaal": "Photography",
+    "Jenelle van Heerden": "modeling"
+  },
+  "categories": [
+    "nature",
+    "rocks",
+    "collection: namaqualand"
+  ],
+  "tags": [
+    "south africa",
+    "karoo",
+    "desert",
+    "boulder",
+    "rock",
+    "brown",
+    "geological",
+    "landscaping",
+    "rough"
+  ],
+  "source_url": "https://polyhaven.com/a/namaqualand_boulders_01",
+  "api_url": "https://api.polyhaven.com/info/namaqualand_boulders_01",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:41:34.012049+00:00",
+  "files": [
+    {
+      "path": "namaqualand_boulders_01_2k.gltf",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/namaqualand_boulders_01/namaqualand_boulders_01_2k.gltf",
+      "bytes": 4427,
+      "sha256": "d419fb3aaf5477c475eff7f25c40114d003222d465f30eafebefd3af4dd66168"
+    },
+    {
+      "path": "textures/namaqualand_boulders_01_arm_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/namaqualand_boulders_01/namaqualand_boulders_01_arm_2k.jpg",
+      "bytes": 2568715,
+      "sha256": "681fe95cb8c454230c72fecc204f43e08ae3b6f37499faa67ad1b5540f6810b3"
+    },
+    {
+      "path": "textures/namaqualand_boulders_01_nor_gl_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/namaqualand_boulders_01/namaqualand_boulders_01_nor_gl_2k.jpg",
+      "bytes": 4153995,
+      "sha256": "5e242a15447bb350ef1bb6ca7f62270078ba8ef3ad1b440432c9013dbc5a520d"
+    },
+    {
+      "path": "namaqualand_boulders_01.bin",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/namaqualand_boulders_01/namaqualand_boulders_01.bin",
+      "bytes": 927724,
+      "sha256": "0c37e75570ec72a1e8b76fdfc1fa7d5ae62cc4ff1363f244fe06892d12618b78"
+    },
+    {
+      "path": "textures/namaqualand_boulders_01_diff_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/namaqualand_boulders_01/namaqualand_boulders_01_diff_2k.jpg",
+      "bytes": 2855649,
+      "sha256": "50b0df89cd96e47f22c7723ef822f712c2cb3071ec114bd4fb7981c0be0b74be"
+    }
+  ],
+  "total_bytes": 10510510
+}

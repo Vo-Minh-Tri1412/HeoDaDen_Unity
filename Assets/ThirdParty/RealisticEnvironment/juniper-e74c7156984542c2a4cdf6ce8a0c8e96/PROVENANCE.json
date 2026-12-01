@@ -1,0 +1,23 @@
+{
+  "provider": "Sketchfab",
+  "asset_id": "e74c7156984542c2a4cdf6ce8a0c8e96",
+  "name": "Juniper",
+  "author": "evolveduk",
+  "source_url": "https://sketchfab.com/3d-models/juniper-e74c7156984542c2a4cdf6ce8a0c8e96",
+  "format": "glb",
+  "face_count": 2616,
+  "vertex_count": 1716,
+  "texture_count": 8,
+  "license": "CC-BY-4.0",
+  "license_url": "http://creativecommons.org/licenses/by/4.0/",
+  "attribution": "\"Juniper\" by evolveduk (https://sketchfab.com/3d-models/juniper-e74c7156984542c2a4cdf6ce8a0c8e96) is licensed under CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/).",
+  "downloaded_at_utc": "2026-12-01T14:43:58.252476+00:00",
+  "files": [
+    {
+      "path": "juniper-e74c7156984542c2a4cdf6ce8a0c8e96.glb",
+      "bytes": 7652160,
+      "sha256": "eade5499ba9506c6936d7d663bff9005e698754e37fcaa6578964a74d7deedc7"
+    }
+  ],
+  "total_bytes": 7652160
+}

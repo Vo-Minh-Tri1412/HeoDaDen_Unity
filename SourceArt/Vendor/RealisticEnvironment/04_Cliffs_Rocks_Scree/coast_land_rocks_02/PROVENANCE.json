@@ -1,0 +1,70 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "coast_land_rocks_02",
+  "name": "Coast Land Rocks 02",
+  "type": "models",
+  "resolution": "2k",
+  "authors": {
+    "Rob Tuytel": "Photography, processing",
+    "Rico Cilliers": "cleanup"
+  },
+  "categories": [
+    "nature",
+    "rocks",
+    "collection: smugglers_cove"
+  ],
+  "tags": [
+    "rocks",
+    "coastal",
+    "landscape",
+    "formation",
+    "seaside",
+    "shore",
+    "geology",
+    "pebbles",
+    "weathered",
+    "stones",
+    "rock",
+    "sand",
+    "beach",
+    "shoreline"
+  ],
+  "source_url": "https://polyhaven.com/a/coast_land_rocks_02",
+  "api_url": "https://api.polyhaven.com/info/coast_land_rocks_02",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:09:38.867215+00:00",
+  "files": [
+    {
+      "path": "coast_land_rocks_02_2k.gltf",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/coast_land_rocks_02/coast_land_rocks_02_2k.gltf",
+      "bytes": 2851,
+      "sha256": "976262bd7e645710ae85d94b76f5c84538684a0fede22ccfcdda5c49a6e21c4b"
+    },
+    {
+      "path": "textures/coast_land_rocks_02_diff_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/coast_land_rocks_02/coast_land_rocks_02_diff_2k.jpg",
+      "bytes": 3236496,
+      "sha256": "a8561f7a988646fb76d2d837c11fa76dbc88c52c7d9ed615ac6eb094cf47a666"
+    },
+    {
+      "path": "coast_land_rocks_02.bin",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/coast_land_rocks_02/coast_land_rocks_02.bin",
+      "bytes": 36700376,
+      "sha256": "e981af395c1a546c2244d95954b8d4406bd11e26047975772b88418f3728adc6"
+    },
+    {
+      "path": "textures/coast_land_rocks_02_arm_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/coast_land_rocks_02/coast_land_rocks_02_arm_2k.jpg",
+      "bytes": 2946981,
+      "sha256": "e2271f9b0db4646b5d38586495c7ecba627d880f80706048751e5a61ec7736bd"
+    },
+    {
+      "path": "textures/coast_land_rocks_02_nor_gl_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/coast_land_rocks_02/coast_land_rocks_02_nor_gl_2k.jpg",
+      "bytes": 4651001,
+      "sha256": "cd2090efca0ec0faa94d67bd1c1e188b6452910d67a756244ef91fc19066b56d"
+    }
+  ],
+  "total_bytes": 47537705
+}

@@ -1,0 +1,153 @@
+{
+  "biome": "Plain",
+  "views": [
+    { "id": "meadow-entry-wide", "station": 3425, "lookAlong": 15, "lookAcross": 8 },
+    { "id": "terrace-crossing-flank", "station": 3690, "lookAlong": 12, "lookAcross": 24 },
+    { "id": "shelf-river-reveal", "station": 3595, "lookAlong": 22, "lookAcross": -18 },
+    { "id": "upper-bench-downvalley", "station": 4015, "lookAlong": 16, "lookAcross": 28 },
+    { "id": "open-pasture-to-gate", "station": 4310, "lookAlong": 8, "lookAcross": 0 },
+    { "id": "hillside-gate-sightline", "station": 4515, "lookAlong": 12, "lookAcross": -24 },
+    { "id": "woodline-reverse", "station": 4160, "lookAlong": -18, "lookAcross": 14 },
+    { "id": "gate-approach-reverse", "station": 4765, "lookAlong": -12, "lookAcross": -8 }
+  ],
+  "placements": [
+    { "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Gnarled spreading tree.prefab", "station": 3370, "across": 118, "height": 0, "breadth": 1.1, "yaw": 18 },
+    { "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Broadleaf A.prefab", "station": 3445, "across": 102, "height": 0, "breadth": 1.15, "yaw": 210 },
+    { "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Broadleaf B.prefab", "station": 3515, "across": 138, "height": 0, "breadth": 1.05, "yaw": 72 },
+    { "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Young roundleaf.prefab", "station": 3560, "across": 101, "height": 0, "breadth": 0.82, "yaw": 295 },
+    { "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Gnarled spreading tree.prefab", "station": 3655, "across": 147, "height": 0, "breadth": 1.22, "yaw": 134 },
+    { "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Broadleaf B.prefab", "station": 3715, "across": -123, "height": 0, "breadth": 1.08, "yaw": 40 },
+    { "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Broadleaf A.prefab", "station": 3605, "across": -151, "height": 0, "breadth": 1.16, "yaw": 318 },
+    { "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Young roundleaf.prefab", "station": 3505, "across": -128, "height": 0, "breadth": 0.9, "yaw": 167 },
+    { "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Broadleaf A.prefab", "station": 3890, "across": 124, "height": 0, "breadth": 1.08, "yaw": 236 },
+    { "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Gnarled spreading tree.prefab", "station": 3990, "across": 149, "height": 0, "breadth": 1.2, "yaw": 14 },
+    { "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Broadleaf B.prefab", "station": 4075, "across": 113, "height": 0, "breadth": 0.98, "yaw": 92 },
+    { "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Young roundleaf.prefab", "station": 4130, "across": 158, "height": 0, "breadth": 0.86, "yaw": 281 },
+    { "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Broadleaf A.prefab", "station": 3940, "across": -136, "height": 0, "breadth": 1.12, "yaw": 53 },
+    { "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Broadleaf B.prefab", "station": 4050, "across": -116, "height": 0, "breadth": 0.96, "yaw": 199 },
+    { "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Gnarled spreading tree.prefab", "station": 4185, "across": -154, "height": 0, "breadth": 1.18, "yaw": 324 },
+    { "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Young roundleaf.prefab", "station": 4280, "across": 121, "height": 0, "breadth": 0.84, "yaw": 108 },
+    { "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Broadleaf B.prefab", "station": 4385, "across": -142, "height": 0, "breadth": 1.04, "yaw": 248 },
+    { "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Broadleaf A.prefab", "station": 4460, "across": 148, "height": 0, "breadth": 1.08, "yaw": 16 },
+    { "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Young roundleaf.prefab", "station": 4540, "across": -127, "height": 0, "breadth": 0.88, "yaw": 181 },
+    { "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Broadleaf B.prefab", "station": 4610, "across": 138, "height": 0, "breadth": 1.02, "yaw": 274 },
+    { "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Gnarled spreading tree.prefab", "station": 4690, "across": -153, "height": 0, "breadth": 1.14, "yaw": 102 },
+    { "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Broadleaf A.prefab", "station": 4745, "across": 124, "height": 0, "breadth": 1.05, "yaw": 339 },
+    { "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Broadleaf B.prefab", "station": 4825, "across": -146, "height": 0, "breadth": 1.02, "yaw": 68 },
+    { "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Gnarled spreading tree.prefab", "station": 3335, "across": 158, "height": 0, "breadth": 1.16, "yaw": 24 },
+    { "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Broadleaf B.prefab", "station": 3405, "across": 172, "height": 0, "breadth": 1.0, "yaw": 198 },
+    { "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Young roundleaf.prefab", "station": 3455, "across": 155, "height": 0, "breadth": 0.82, "yaw": 68 },
+    { "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Broadleaf A.prefab", "station": 3540, "across": -174, "height": 0, "breadth": 1.08, "yaw": 321 },
+    { "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Gnarled spreading tree.prefab", "station": 3615, "across": -158, "height": 0, "breadth": 1.14, "yaw": 144 },
+    { "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Broadleaf B.prefab", "station": 3670, "across": -181, "height": 0, "breadth": 1.02, "yaw": 83 },
+    { "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Broadleaf A.prefab", "station": 3725, "across": 143, "height": 0, "breadth": 1.02, "yaw": 203 },
+    { "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Young roundleaf.prefab", "station": 3700, "across": 169, "height": 0, "breadth": 0.88, "yaw": 17 },
+    { "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Gnarled spreading tree.prefab", "station": 3855, "across": -162, "height": 0, "breadth": 1.16, "yaw": 268 },
+    { "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Broadleaf A.prefab", "station": 3895, "across": -186, "height": 0, "breadth": 1.08, "yaw": 148 },
+    { "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Young roundleaf.prefab", "station": 3975, "across": -158, "height": 0, "breadth": 0.84, "yaw": 32 },
+    { "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Broadleaf B.prefab", "station": 4035, "across": 173, "height": 0, "breadth": 1.06, "yaw": 211 },
+    { "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Gnarled spreading tree.prefab", "station": 4100, "across": 159, "height": 0, "breadth": 1.2, "yaw": 78 },
+    { "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Broadleaf A.prefab", "station": 4205, "across": 184, "height": 0, "breadth": 1.08, "yaw": 349 },
+    { "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Young roundleaf.prefab", "station": 4250, "across": -164, "height": 0, "breadth": 0.88, "yaw": 109 },
+    { "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Gnarled spreading tree.prefab", "station": 4345, "across": 166, "height": 0, "breadth": 1.18, "yaw": 238 },
+    { "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Broadleaf B.prefab", "station": 4420, "across": 185, "height": 0, "breadth": 1.0, "yaw": 55 },
+    { "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Broadleaf A.prefab", "station": 4510, "across": 169, "height": 0, "breadth": 1.04, "yaw": 182 },
+    { "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Young roundleaf.prefab", "station": 4570, "across": 177, "height": 0, "breadth": 0.86, "yaw": 27 },
+    { "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Gnarled spreading tree.prefab", "station": 4635, "across": -180, "height": 0, "breadth": 1.16, "yaw": 309 },
+    { "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Broadleaf B.prefab", "station": 4705, "across": -166, "height": 0, "breadth": 1.0, "yaw": 76 },
+    { "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Young roundleaf.prefab", "station": 4770, "across": 171, "height": 0, "breadth": 0.88, "yaw": 225 },
+    { "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Woodland tussock.prefab", "station": 3362, "across": 152, "height": 0, "breadth": 0.95, "yaw": 28 },
+    { "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Starter wildflowers.prefab", "station": 3390, "across": 164, "height": 0, "breadth": 0.75, "yaw": 151 },
+    { "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Visual/Woodland fern.prefab", "station": 3438, "across": 151, "height": 0, "breadth": 0.82, "yaw": 271 },
+    { "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Visual/Layered moss boulder.prefab", "station": 3460, "across": 174, "height": 0, "breadth": 0.82, "yaw": 18 },
+    { "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Visual/Cracked moss boulder.prefab", "station": 3418, "across": 147, "height": 0, "breadth": 0.72, "yaw": 186 },
+    { "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Woodland tussock.prefab", "station": 3568, "across": -165, "height": 0, "breadth": 0.88, "yaw": 34 },
+    { "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Starter wildflowers.prefab", "station": 3600, "across": -172, "height": 0, "breadth": 0.78, "yaw": 234 },
+    { "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Visual/Woodland fern.prefab", "station": 3642, "across": -163, "height": 0, "breadth": 0.84, "yaw": 312 },
+    { "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Visual/Layered moss boulder.prefab", "station": 3692, "across": -174, "height": 0, "breadth": 0.74, "yaw": 127 },
+    { "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Woodland tussock.prefab", "station": 3715, "across": 135, "height": 0, "breadth": 0.92, "yaw": 85 },
+    { "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Starter wildflowers.prefab", "station": 3740, "across": 152, "height": 0, "breadth": 0.8, "yaw": 10 },
+    { "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Visual/Woodland fern.prefab", "station": 3748, "across": -138, "height": 0, "breadth": 0.8, "yaw": 193 },
+    { "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Visual/Cracked moss boulder.prefab", "station": 3860, "across": -177, "height": 0, "breadth": 0.78, "yaw": 81 },
+    { "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Woodland tussock.prefab", "station": 3890, "across": -171, "height": 0, "breadth": 0.92, "yaw": 144 },
+    { "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Starter wildflowers.prefab", "station": 3920, "across": -163, "height": 0, "breadth": 0.78, "yaw": 271 },
+    { "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Visual/Woodland fern.prefab", "station": 3998, "across": 159, "height": 0, "breadth": 0.84, "yaw": 39 },
+    { "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Visual/Layered moss boulder.prefab", "station": 4055, "across": 172, "height": 0, "breadth": 0.82, "yaw": 168 },
+    { "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Woodland tussock.prefab", "station": 4080, "across": 151, "height": 0, "breadth": 0.94, "yaw": 225 },
+    { "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Starter wildflowers.prefab", "station": 4110, "across": 166, "height": 0, "breadth": 0.78, "yaw": 317 },
+    { "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Visual/Cracked moss boulder.prefab", "station": 4180, "across": -173, "height": 0, "breadth": 0.78, "yaw": 281 },
+    { "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Woodland tussock.prefab", "station": 4225, "across": -168, "height": 0, "breadth": 0.9, "yaw": 52 },
+    { "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Starter wildflowers.prefab", "station": 4275, "across": -177, "height": 0, "breadth": 0.76, "yaw": 195 },
+    { "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Visual/Woodland fern.prefab", "station": 4310, "across": 164, "height": 0, "breadth": 0.82, "yaw": 12 },
+    { "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Visual/Layered moss boulder.prefab", "station": 4370, "across": -181, "height": 0, "breadth": 0.78, "yaw": 238 },
+    { "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Woodland tussock.prefab", "station": 4400, "across": 174, "height": 0, "breadth": 0.92, "yaw": 98 },
+    { "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Starter wildflowers.prefab", "station": 4440, "across": 165, "height": 0, "breadth": 0.78, "yaw": 208 },
+    { "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Visual/Woodland fern.prefab", "station": 4530, "across": -169, "height": 0, "breadth": 0.8, "yaw": 305 },
+    { "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Visual/Cracked moss boulder.prefab", "station": 4590, "across": 169, "height": 0, "breadth": 0.78, "yaw": 37 },
+    { "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Woodland tussock.prefab", "station": 4648, "across": -169, "height": 0, "breadth": 0.9, "yaw": 243 },
+    { "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Starter wildflowers.prefab", "station": 4680, "across": 178, "height": 0, "breadth": 0.74, "yaw": 86 }
+  ],
+  "plots": [
+    {
+      "id": "west-bank-upper-terrace",
+      "material": "Assets/MochiGrove/World/BiomeCover/Meadow/Soil and fields.mat",
+      "corners": [
+        { "station": 3505, "across": 42, "lift": 0.2 },
+        { "station": 3660, "across": 38, "lift": 0.2 },
+        { "station": 3680, "across": 59, "lift": 1.35 },
+        { "station": 3525, "across": 64, "lift": 1.35 }
+      ]
+    },
+    {
+      "id": "west-bank-crop-shelf",
+      "material": "Assets/MochiGrove/World/BiomeCover/Meadow/Leaf and crop.mat",
+      "corners": [
+        { "station": 3525, "across": 66, "lift": 1.25 },
+        { "station": 3680, "across": 61, "lift": 1.25 },
+        { "station": 3695, "across": 78, "lift": 2.45 },
+        { "station": 3540, "across": 82, "lift": 2.45 }
+      ]
+    },
+    {
+      "id": "east-bank-meadow-terrace",
+      "material": "Assets/MochiGrove/World/BiomeCover/Meadow/Soil and fields.mat",
+      "corners": [
+        { "station": 3560, "across": -62, "lift": 0.1 },
+        { "station": 3700, "across": -68, "lift": 0.1 },
+        { "station": 3720, "across": -87, "lift": 1.1 },
+        { "station": 3580, "across": -84, "lift": 1.1 }
+      ]
+    },
+    {
+      "id": "lower-river-terrace-shelf",
+      "material": "Assets/MochiGrove/World/BiomeCover/Meadow/Soil and fields.mat",
+      "corners": [
+        { "station": 3910, "across": 43, "lift": 0.15 },
+        { "station": 4075, "across": 38, "lift": 0.15 },
+        { "station": 4095, "across": 56, "lift": 1.0 },
+        { "station": 3925, "across": 62, "lift": 1.0 }
+      ]
+    },
+    {
+      "id": "upper-river-crop-shelf",
+      "material": "Assets/MochiGrove/World/BiomeCover/Meadow/Leaf and crop.mat",
+      "corners": [
+        { "station": 3930, "across": 64, "lift": 0.95 },
+        { "station": 4095, "across": 59, "lift": 0.95 },
+        { "station": 4115, "across": 78, "lift": 1.95 },
+        { "station": 3945, "across": 82, "lift": 1.95 }
+      ]
+    },
+    {
+      "id": "far-bank-open-plot",
+      "material": "Assets/MochiGrove/World/BiomeCover/Meadow/Soil and fields.mat",
+      "corners": [
+        { "station": 3970, "across": -66, "lift": 0.1 },
+        { "station": 4115, "across": -62, "lift": 0.1 },
+        { "station": 4135, "across": -82, "lift": 0.85 },
+        { "station": 3990, "across": -89, "lift": 0.85 }
+      ]
+    }
+  ],
+  "notes": "Hand-authored placement and six stepped field polygons. Keep station 3780-3835 clear for the existing creek, bridge deck, and rails. Plots occupy separate banks well off the crossing; trees are sparse pasture specimens and distant flank silhouettes, with the outer gate/plaza approach kept open. Stations and across offsets follow the existing route spine; positive across is (dz,-dx). Heights/lifts are ground-relative."
+}

@@ -1,0 +1,69 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "coast_rocks_03",
+  "name": "Coast Rocks 03",
+  "type": "models",
+  "resolution": "2k",
+  "authors": {
+    "Rob Tuytel": "Photography, processing",
+    "Rico Cilliers": "cleanup"
+  },
+  "categories": [
+    "nature",
+    "rocks",
+    "collection: smugglers_cove"
+  ],
+  "tags": [
+    "rocks",
+    "seaside",
+    "stones",
+    "formation",
+    "landscape",
+    "shore",
+    "rock",
+    "shoreline",
+    "coastal",
+    "pebbles",
+    "weathered",
+    "beach",
+    "sand"
+  ],
+  "source_url": "https://polyhaven.com/a/coast_rocks_03",
+  "api_url": "https://api.polyhaven.com/info/coast_rocks_03",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:41:11.771866+00:00",
+  "files": [
+    {
+      "path": "coast_rocks_03_2k.gltf",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/coast_rocks_03/coast_rocks_03_2k.gltf",
+      "bytes": 2811,
+      "sha256": "b12da85ca435c27a3aea6c87dc15eca66690e888a3f1b781a97939b111f9d89e"
+    },
+    {
+      "path": "textures/coast_rocks_03_arm_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/coast_rocks_03/coast_rocks_03_arm_2k.jpg",
+      "bytes": 2818453,
+      "sha256": "1bd0c4794e9a7db859057df39c21210a6f1b6123a250fc7e7873afd622f43532"
+    },
+    {
+      "path": "coast_rocks_03.bin",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/coast_rocks_03/coast_rocks_03.bin",
+      "bytes": 23052416,
+      "sha256": "3936cfa8f679c237a1d9479a471c5008a219e7803aba142f2748ce6dbec54ca5"
+    },
+    {
+      "path": "textures/coast_rocks_03_nor_gl_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/coast_rocks_03/coast_rocks_03_nor_gl_2k.jpg",
+      "bytes": 4812731,
+      "sha256": "a9cafd4c0c515f9f08c7067723965ddc488fb0d60e8adc4fe11379062f6609d4"
+    },
+    {
+      "path": "textures/coast_rocks_03_diff_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/coast_rocks_03/coast_rocks_03_diff_2k.jpg",
+      "bytes": 2215049,
+      "sha256": "b64a6afd0abc1dea881f570a0d2843532837731b33fb63119b76ab057a864bc0"
+    }
+  ],
+  "total_bytes": 32901460
+}

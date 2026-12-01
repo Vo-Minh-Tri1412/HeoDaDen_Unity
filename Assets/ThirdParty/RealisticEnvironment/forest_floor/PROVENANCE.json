@@ -1,0 +1,80 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "forest_floor",
+  "name": "Forest Floor",
+  "type": "textures",
+  "resolution": "2k",
+  "authors": {
+    "eye-candy.xyz": "All"
+  },
+  "categories": [
+    "outdoor",
+    "natural",
+    "terrain"
+  ],
+  "tags": [
+    "sand",
+    "leaves",
+    "autumn",
+    "forest",
+    "dirt",
+    "nature",
+    "dry",
+    "mud",
+    "debris",
+    "pathway",
+    "twigs",
+    "yellow",
+    "ground"
+  ],
+  "source_url": "https://polyhaven.com/a/forest_floor",
+  "api_url": "https://api.polyhaven.com/info/forest_floor",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:07:39.983796+00:00",
+  "files": [
+    {
+      "path": "forest_floor_diff_2k.jpg",
+      "map": "Diffuse",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/forest_floor/forest_floor_diff_2k.jpg",
+      "bytes": 5452936,
+      "sha256": "308bc5f916dcc113bf276cbfdc411bed48b6a9ce5e3bc0c228faa3d54acf125d"
+    },
+    {
+      "path": "forest_floor_nor_gl_2k.png",
+      "map": "nor_gl",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/forest_floor/forest_floor_nor_gl_2k.png",
+      "bytes": 23895148,
+      "sha256": "4f9b2fe02a1ac0193dbea0ba9db621764636832e64631ca6c0de40ca662217a6"
+    },
+    {
+      "path": "forest_floor_arm_2k.jpg",
+      "map": "arm",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/forest_floor/forest_floor_arm_2k.jpg",
+      "bytes": 3926636,
+      "sha256": "c5d7ae6d2f6a5b801235b0592e62e67c05f25d41d3f5abd8a68565fdec52fbe9"
+    },
+    {
+      "path": "forest_floor_ao_2k.jpg",
+      "map": "AO",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/forest_floor/forest_floor_ao_2k.jpg",
+      "bytes": 2929991,
+      "sha256": "5cdbe664088d2ad569a7ec02c7daea33bd84935f8abae270a089768dc7e68f1d"
+    },
+    {
+      "path": "forest_floor_disp_2k.png",
+      "map": "Displacement",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/forest_floor/forest_floor_disp_2k.png",
+      "bytes": 9688528,
+      "sha256": "29210ea1d71937d4e7054db9a9e3b7f9606786c9ca37b4645d9715b5ecd88259"
+    },
+    {
+      "path": "forest_floor_rough_2k.jpg",
+      "map": "Rough",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/forest_floor/forest_floor_rough_2k.jpg",
+      "bytes": 3242269,
+      "sha256": "fcc6b3ed06b2b60912c626554f5738417f8ac129ddfae8e0610d47c82a899d7f"
+    }
+  ],
+  "total_bytes": 49135508
+}

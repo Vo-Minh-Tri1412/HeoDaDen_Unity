@@ -1,0 +1,6 @@
+{
+    "name": "MochiGrove.PlayerAvatar.Editor",
+    "rootNamespace": "MochiGrove.PlayerAvatar.Editor",
+    "includePlatforms": ["Editor"],
+    "autoReferenced": true
+}

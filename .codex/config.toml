@@ -1,0 +1,23 @@
+# Asset providers for this trusted Unity project. Credentials stay outside Git.
+[mcp_servers.blendswap]
+url = "https://blendswap.com/api/mcp"
+bearer_token_env_var = "BLENDSWAP_API_KEY"
+startup_timeout_sec = 30
+tool_timeout_sec = 120
+enabled_tools = ["search_assets", "get_asset", "download_asset", "get_balance"]
+
+[mcp_servers.sketchfab]
+command = "C:/Program Files/nodejs/node.exe"
+args = ["D:/Starter Game/My project (1)/Tools/AssetMcp/sketchfab-stdio.mjs"]
+cwd = "D:/Starter Game/My project (1)"
+startup_timeout_sec = 30
+tool_timeout_sec = 360
+enabled_tools = ["sketchfab-search", "sketchfab-model-details", "sketchfab-download"]
+
+# Poly Haven / AmbientCG CC0 search + provenance downloads (same server Antigravity uses).
+[mcp_servers.pbr-assets]
+command = "C:/Users/Tri/AppData/Local/Programs/Python/Python313/python.exe"
+args = ["D:/Starter Game/My project (1)/Tools/AssetMcp/pbr_assets_mcp.py"]
+cwd = "D:/Starter Game/My project (1)"
+startup_timeout_sec = 30
+tool_timeout_sec = 360

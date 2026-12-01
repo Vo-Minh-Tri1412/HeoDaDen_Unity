@@ -1,0 +1,87 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "fir_sapling_medium",
+  "name": "Fir Sapling Medium",
+  "type": "models",
+  "resolution": "2k",
+  "authors": {
+    "Rob Tuytel": "photography",
+    "Rico Cilliers": "modeling"
+  },
+  "categories": [
+    "plants",
+    "nature",
+    "trees",
+    "collection: pine_forest"
+  ],
+  "tags": [
+    "fir",
+    "sapling",
+    "medium",
+    "needles",
+    "woodland",
+    "branches",
+    "environment",
+    "coniferous",
+    "tree",
+    "plants",
+    "foliage",
+    "geometry nodes"
+  ],
+  "source_url": "https://polyhaven.com/a/fir_sapling_medium",
+  "api_url": "https://api.polyhaven.com/info/fir_sapling_medium",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:08:36.740609+00:00",
+  "files": [
+    {
+      "path": "fir_sapling_medium_2k.gltf",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/fir_sapling_medium/fir_sapling_medium_2k.gltf",
+      "bytes": 17059,
+      "sha256": "479fa6c4cdeebb9dac3a7119fafa2d882e71820332f825522e3539f91f89589a"
+    },
+    {
+      "path": "textures/fir_sapling_medium_branches_nor_gl_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/fir_sapling_medium/fir_sapling_medium_branches_nor_gl_2k.jpg",
+      "bytes": 3920997,
+      "sha256": "fc12db22e058f81340a4d4d08c0f2a50bb0a8960c9fc23a760e625bf2d9d1970"
+    },
+    {
+      "path": "textures/fir_sapling_medium_branches_diff_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/fir_sapling_medium/fir_sapling_medium_branches_diff_2k.jpg",
+      "bytes": 2839282,
+      "sha256": "c3dbce0207d9b0e6d1ef3d2e3c3ba394722464c898e6d4eb6b76439ada76e0b3"
+    },
+    {
+      "path": "textures/fir_sapling_medium_branches_arm_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/fir_sapling_medium/fir_sapling_medium_branches_arm_2k.jpg",
+      "bytes": 2783615,
+      "sha256": "774c585e2f92082de4bf2955ade4f405dc73bf62899a71b1876788ce21d54784"
+    },
+    {
+      "path": "textures/fir_sapling_medium_twigs_nor_gl_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/fir_sapling_medium/fir_sapling_medium_twigs_nor_gl_2k.jpg",
+      "bytes": 1611490,
+      "sha256": "874596561e6fa69ae6fc381e77180298441bd469b3918bb493436ea829ccd815"
+    },
+    {
+      "path": "textures/fir_sapling_medium_twigs_diff_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/fir_sapling_medium/fir_sapling_medium_twigs_diff_2k.jpg",
+      "bytes": 908300,
+      "sha256": "6b2abdb5d0bf01d44aea517a1010a41cc63b891ffc7daba3972180e57a8d0b7f"
+    },
+    {
+      "path": "textures/fir_sapling_medium_twigs_arm_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/fir_sapling_medium/fir_sapling_medium_twigs_arm_2k.jpg",
+      "bytes": 1271524,
+      "sha256": "16f785953e0c72931c478801064b8e552675e76c62a2880bedc7e8e90593ca14"
+    },
+    {
+      "path": "fir_sapling_medium.bin",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/fir_sapling_medium/fir_sapling_medium.bin",
+      "bytes": 74159400,
+      "sha256": "e3f3fabcaa1bacfc8b1feca5e6500b13c63a0e45cd812e663d01d31b042d73b1"
+    }
+  ],
+  "total_bytes": 87511667
+}

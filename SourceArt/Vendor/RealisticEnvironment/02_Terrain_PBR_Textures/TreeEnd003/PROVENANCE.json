@@ -1,0 +1,86 @@
+{
+  "provider": "ambientCG",
+  "asset_id": "TreeEnd003",
+  "display_name": "Tree End 003",
+  "attribute": "2K-JPG",
+  "tags": [
+    "3",
+    "cut",
+    "end",
+    "forest",
+    "stump",
+    "tree",
+    "wood"
+  ],
+  "categories": [],
+  "source_url": "https://ambientcg.com/a/TreeEnd003",
+  "download_url": "https://ambientcg.com/get?file=TreeEnd003_2K-JPG.zip",
+  "archive_sha256": "b2cf9b52ea2158df9aa09cd66efca84150b3f0b638d0471fb17a11e0f61baa09",
+  "archive_bytes": 19490434,
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:42:58.932584+00:00",
+  "files": [
+    {
+      "path": "TreeEnd003.png",
+      "bytes": 204972,
+      "sha256": "804a32eb583038e20fee2f2b1ff480feb829ad8d1efb07c5f028eea5a27931f5"
+    },
+    {
+      "path": "TreeEnd003_2K-JPG.blend",
+      "bytes": 1120228,
+      "sha256": "5ede90fa182c1e1177023fa331b11733ff58c741029545e9e2c2e5824e7e979d"
+    },
+    {
+      "path": "TreeEnd003_2K-JPG.mtlx",
+      "bytes": 2626,
+      "sha256": "99480d892bfe6bfc76c9fdde5bc556b835d86197b1f8d5fdd61f44b2b9f13959"
+    },
+    {
+      "path": "TreeEnd003_2K-JPG.tres",
+      "bytes": 1025,
+      "sha256": "a6610b8aa1239ffa2d183d61461e6fcc31d29fa4eb583038f79289a9018073d3"
+    },
+    {
+      "path": "TreeEnd003_2K-JPG.usdc",
+      "bytes": 3099,
+      "sha256": "9dc3831f3db7ca271ee3f294de865c2c046cdda059dff539cf76d764ad7ba944"
+    },
+    {
+      "path": "TreeEnd003_2K-JPG_AmbientOcclusion.jpg",
+      "bytes": 711023,
+      "sha256": "d2953851b83bc66d3f98f6ec9c9e402be09264d39391fba3083be44236a6d789"
+    },
+    {
+      "path": "TreeEnd003_2K-JPG_Color.jpg",
+      "bytes": 3356961,
+      "sha256": "90ebfd4208e34d0e3d5e4c24486e00a6ead148d1381b3f9cc487d83256a6f8a8"
+    },
+    {
+      "path": "TreeEnd003_2K-JPG_Displacement.jpg",
+      "bytes": 423864,
+      "sha256": "648f9e68059380a41801b44f0bce4c94583323bf5be394b59eb12b863420e690"
+    },
+    {
+      "path": "TreeEnd003_2K-JPG_NormalDX.jpg",
+      "bytes": 5962660,
+      "sha256": "2b37784195777714813c99b9e9ace03695e6fd7bcc912dfe6a1799ab8337ef0c"
+    },
+    {
+      "path": "TreeEnd003_2K-JPG_NormalGL.jpg",
+      "bytes": 5979006,
+      "sha256": "79843f962d73cc85d38cfa9b5d8b8f884f397b721738278db411fea1d7d09448"
+    },
+    {
+      "path": "TreeEnd003_2K-JPG_Opacity.jpg",
+      "bytes": 100679,
+      "sha256": "4f77c57c0158d359a63eef6d352c917ee01c792f59eb3fe25d80ab0e85b4287a"
+    },
+    {
+      "path": "TreeEnd003_2K-JPG_Roughness.jpg",
+      "bytes": 1622029,
+      "sha256": "b7bcb03b5fa4bb646c65a86800f340097108827c409e45cb5f98899f8114eb9b"
+    }
+  ],
+  "total_bytes": 19488172
+}

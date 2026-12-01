@@ -1,0 +1,68 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "single_root",
+  "name": "Single Root",
+  "type": "models",
+  "resolution": "2k",
+  "authors": {
+    "Jenelle van Heerden": "All"
+  },
+  "categories": [
+    "nature",
+    "plants",
+    "ground cover",
+    "collection: verdant_trail"
+  ],
+  "tags": [
+    "roots",
+    "tree",
+    "forest",
+    "natural",
+    "nature",
+    "leaf",
+    "plant",
+    "foliage",
+    "bark",
+    "forest floor",
+    "environment",
+    "woodland"
+  ],
+  "source_url": "https://polyhaven.com/a/single_root",
+  "api_url": "https://api.polyhaven.com/info/single_root",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:09:20.138653+00:00",
+  "files": [
+    {
+      "path": "single_root_2k.gltf",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/single_root/single_root_2k.gltf",
+      "bytes": 3023,
+      "sha256": "ab9a9eb543509f1fca3afadb677352c3272a6ba667b4299b0b43d59bc0ead7e9"
+    },
+    {
+      "path": "textures/single_root_nor_gl_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/single_root/single_root_nor_gl_2k.jpg",
+      "bytes": 3172272,
+      "sha256": "66c24b61278fc36f5799264b9c4abce9515875bb332e0c91c7ee13eb4ad931bc"
+    },
+    {
+      "path": "textures/single_root_diff_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/single_root/single_root_diff_2k.jpg",
+      "bytes": 2077245,
+      "sha256": "bb096b6517bb5202a21337c57297850615ab48e879dc3f0f31ee7f96581aed83"
+    },
+    {
+      "path": "single_root.bin",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/single_root/single_root.bin",
+      "bytes": 1911860,
+      "sha256": "6e047b1b10b91b2e6f08fea2daad834e0c34c0f59145a39ce71b029bce11fa69"
+    },
+    {
+      "path": "textures/single_root_arm_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/single_root/single_root_arm_2k.jpg",
+      "bytes": 2098875,
+      "sha256": "73a2af6725af81bdeed83ccfbcce0e45c5aba3f614ff84ac36e6bd91ccbf81e5"
+    }
+  ],
+  "total_bytes": 9263275
+}

@@ -1,0 +1,78 @@
+{
+  "provider": "ambientCG",
+  "asset_id": "TireTracks001",
+  "display_name": "Tire Tracks 001",
+  "attribute": "2K-PNG",
+  "tags": [
+    "1",
+    "sand",
+    "tire",
+    "tracks"
+  ],
+  "categories": [],
+  "source_url": "https://ambientcg.com/a/TireTracks001",
+  "download_url": "https://ambientcg.com/get?file=TireTracks001_2K-PNG.zip",
+  "archive_sha256": "c541e54f00b63b8d69782e6f3ebf53e76c34440030928440daa2bec585aec201",
+  "archive_bytes": 15515993,
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:42:55.371310+00:00",
+  "files": [
+    {
+      "path": "TireTracks001.png",
+      "bytes": 330832,
+      "sha256": "c970b3d8dd060a07231e8a18338d06826d7bc146b82e195a9ab7b7aed8fde63c"
+    },
+    {
+      "path": "TireTracks001_2K-PNG.blend",
+      "bytes": 1109220,
+      "sha256": "9a48a42652cf30e170a87539fcf3587ad2748438dfd2b7e0e4f6511575ca5429"
+    },
+    {
+      "path": "TireTracks001_2K-PNG.mtlx",
+      "bytes": 2332,
+      "sha256": "4617a513509417dfb028ae37d37ed7c89669d36b9acfd33d73a378504f1be108"
+    },
+    {
+      "path": "TireTracks001_2K-PNG.tres",
+      "bytes": 1040,
+      "sha256": "e9ad860143054907533a7c867573dd3f1529441d605850ff8bb621f27ee1c787"
+    },
+    {
+      "path": "TireTracks001_2K-PNG.usdc",
+      "bytes": 2985,
+      "sha256": "16ce3253063aefb026e41d3c8abe9a29a12a984868267ca38d53af96456f3e72"
+    },
+    {
+      "path": "TireTracks001_2K-PNG_AmbientOcclusion.png",
+      "bytes": 551846,
+      "sha256": "521f0f7705a342b035a81d782da7fcc0734852469d9723d841293e1024aebc21"
+    },
+    {
+      "path": "TireTracks001_2K-PNG_Color.png",
+      "bytes": 1543138,
+      "sha256": "bc82ccb6e7f42bcf679d6d3ac022da12e3b646f7485fcddbf313e8900595800f"
+    },
+    {
+      "path": "TireTracks001_2K-PNG_Displacement.png",
+      "bytes": 1563918,
+      "sha256": "9031a6611b906bd824f63c0fa6660f806e55f48d2858b9e8c8bf31a14762ae58"
+    },
+    {
+      "path": "TireTracks001_2K-PNG_NormalDX.png",
+      "bytes": 5059579,
+      "sha256": "f82bfc0af337c3bacaa1fd56f35598a7167f143d4d7bf2285fa03f1d25175532"
+    },
+    {
+      "path": "TireTracks001_2K-PNG_NormalGL.png",
+      "bytes": 5059677,
+      "sha256": "6ed53ca732ee7dbeeb52a38a96cfea3e13ae78ce164373c459f7b2a80fd3f7a6"
+    },
+    {
+      "path": "TireTracks001_2K-PNG_Roughness.png",
+      "bytes": 289174,
+      "sha256": "3aa249de540499ed7d866a83f634e66c44416d2a12356f533cfe4513643a84d0"
+    }
+  ],
+  "total_bytes": 15513741
+}

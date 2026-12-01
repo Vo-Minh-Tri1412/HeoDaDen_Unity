@@ -23,6 +23,7 @@ namespace MochiGrove.Training.Editor
                 game.AddAction("Draw", InputActionType.Button, "<Keyboard>/q");
                 game.AddAction("Jump", InputActionType.Button, "<Keyboard>/space");
                 game.AddAction("Sprint", InputActionType.Button, "<Keyboard>/leftShift");
+                game.AddAction("Dodge", InputActionType.Button, "<Keyboard>/leftAlt");
                 source.AddActionMap("System").AddAction("Pause", InputActionType.Button, "<Keyboard>/escape");
                 var ui = source.AddActionMap("UI");
                 ui.AddAction("Point", InputActionType.PassThrough, "<Pointer>/position", expectedControlLayout: "Vector2");
@@ -39,7 +40,7 @@ namespace MochiGrove.Training.Editor
             {
                 var bindings = ScriptableObject.CreateInstance<GameplayInputBindings>();
                 TrainingAuthoring.Reference(bindings, "actions", actions);
-                foreach (string field in new[] { "move", "look", "attack", "aim", "draw", "jump", "sprint", "pause" })
+                foreach (string field in new[] { "move", "look", "attack", "aim", "draw", "jump", "sprint", "pause", "dodge" })
                 {
                     string action = (field == "pause" ? "System/" : "Gameplay/") + char.ToUpperInvariant(field[0]) + field.Substring(1);
                     var reference = TrainingAssetFiles.CreateOnce(TrainingAssetFiles.Authoring + "/InputRefs/" + field + ".asset",

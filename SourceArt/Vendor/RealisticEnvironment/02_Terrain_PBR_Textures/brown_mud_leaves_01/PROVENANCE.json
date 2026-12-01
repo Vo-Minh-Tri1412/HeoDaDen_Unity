@@ -1,0 +1,73 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "brown_mud_leaves_01",
+  "name": "Brown Mud Leaves 01",
+  "type": "textures",
+  "resolution": "2k",
+  "authors": {
+    "Rob Tuytel": "All"
+  },
+  "categories": [
+    "terrain",
+    "natural",
+    "outdoor"
+  ],
+  "tags": [
+    "grass",
+    "mud",
+    "moss",
+    "stones",
+    "orange",
+    "forest"
+  ],
+  "source_url": "https://polyhaven.com/a/brown_mud_leaves_01",
+  "api_url": "https://api.polyhaven.com/info/brown_mud_leaves_01",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:07:37.891571+00:00",
+  "files": [
+    {
+      "path": "brown_mud_leaves_01_diff_2k.jpg",
+      "map": "Diffuse",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brown_mud_leaves_01/brown_mud_leaves_01_diff_2k.jpg",
+      "bytes": 4539452,
+      "sha256": "29c997d77f56e4ea16d3e998a306be0c17fddb28ab4822657c7cd8249040ffda"
+    },
+    {
+      "path": "brown_mud_leaves_01_nor_gl_2k.png",
+      "map": "nor_gl",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/brown_mud_leaves_01/brown_mud_leaves_01_nor_gl_2k.png",
+      "bytes": 24179463,
+      "sha256": "1737073d6e4af451ed7f818c12644d7eb197bfadec14ba6ea00d17c9e043db49"
+    },
+    {
+      "path": "brown_mud_leaves_01_arm_2k.jpg",
+      "map": "arm",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brown_mud_leaves_01/brown_mud_leaves_01_arm_2k.jpg",
+      "bytes": 3697743,
+      "sha256": "a80135a30b7ea0f29f093269acae10f83d327dcc0a20bc10083da59843988c15"
+    },
+    {
+      "path": "brown_mud_leaves_01_ao_2k.jpg",
+      "map": "AO",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brown_mud_leaves_01/brown_mud_leaves_01_ao_2k.jpg",
+      "bytes": 3813568,
+      "sha256": "76c342dc7b5ee7dc5f2246e24147f16afcaa2c0b31599da4c385404416e16eb8"
+    },
+    {
+      "path": "brown_mud_leaves_01_disp_2k.png",
+      "map": "Displacement",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/brown_mud_leaves_01/brown_mud_leaves_01_disp_2k.png",
+      "bytes": 6888729,
+      "sha256": "a6d41eee4c01717b7b0b71e6fbd9a46b903312ee440c3ada3d3c013cafc65263"
+    },
+    {
+      "path": "brown_mud_leaves_01_rough_2k.jpg",
+      "map": "Rough",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brown_mud_leaves_01/brown_mud_leaves_01_rough_2k.jpg",
+      "bytes": 2421908,
+      "sha256": "9556215f5fef905c37cdf19c77aef7822f124890f8fb7dcce65d57c5eafc0ca5"
+    }
+  ],
+  "total_bytes": 45540863
+}

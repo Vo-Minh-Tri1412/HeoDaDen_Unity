@@ -1,0 +1,79 @@
+{
+  "provider": "ambientCG",
+  "asset_id": "Foliage006",
+  "display_name": "Foliage 006",
+  "attribute": "2K-PNG",
+  "tags": [
+    "6",
+    "atles",
+    "foliage",
+    "grass",
+    "strands"
+  ],
+  "categories": [],
+  "source_url": "https://ambientcg.com/a/Foliage006",
+  "download_url": "https://ambientcg.com/get?file=Foliage006_2K-PNG.zip",
+  "archive_sha256": "1c9682dfcc07c9417745073f3c3641ad2bf02bc1a7b8b27098ddc8652555fd57",
+  "archive_bytes": 22452104,
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:41:57.111579+00:00",
+  "files": [
+    {
+      "path": "Foliage006.png",
+      "bytes": 82284,
+      "sha256": "8c6c832f34677a216b3a53b364baadee295efb0a180c378d4b9c009bf09d1857"
+    },
+    {
+      "path": "Foliage006_2K-PNG.blend",
+      "bytes": 1109380,
+      "sha256": "0ab8e6547f6904adca087ceaf04a6c953b622566b8870a30d51e006accb14795"
+    },
+    {
+      "path": "Foliage006_2K-PNG.mtlx",
+      "bytes": 2626,
+      "sha256": "6d876b782612764a50bf617d38f96b43385de2fb48625f529c6bc5ec4e7bb851"
+    },
+    {
+      "path": "Foliage006_2K-PNG.tres",
+      "bytes": 812,
+      "sha256": "d1c6a2f566c53a24d8f53499399771312e3a2e4234faaec6051f2bc00cd91160"
+    },
+    {
+      "path": "Foliage006_2K-PNG.usdc",
+      "bytes": 2976,
+      "sha256": "be91cb201834f577241b113c5c10c3a0c4d70ece41b60e7cae34583f15c9784d"
+    },
+    {
+      "path": "Foliage006_2K-PNG_Color.png",
+      "bytes": 1139899,
+      "sha256": "c286e21274f28d7d8dc403adfe526d3ad4341d61c015b9ee9715833c749966b2"
+    },
+    {
+      "path": "Foliage006_2K-PNG_Displacement.png",
+      "bytes": 3821549,
+      "sha256": "5d846f462fafc70cecdaead08937a2d668ecf7090b88e99d7654a10254c7b10a"
+    },
+    {
+      "path": "Foliage006_2K-PNG_NormalDX.png",
+      "bytes": 7961614,
+      "sha256": "b69856ef6de16a459407a5bfb1554906be75a083f1fcf5bc8184e21005fdce70"
+    },
+    {
+      "path": "Foliage006_2K-PNG_NormalGL.png",
+      "bytes": 7960536,
+      "sha256": "fa5bf013f5ff24f9492c5c8c979fad4407f4f85b835374de8ee66e0706403a1a"
+    },
+    {
+      "path": "Foliage006_2K-PNG_Opacity.png",
+      "bytes": 92010,
+      "sha256": "2bfa4d21b1989fcd069beacf7c3f9ed627537a59361e0fda37b9967c52a60c86"
+    },
+    {
+      "path": "Foliage006_2K-PNG_Roughness.png",
+      "bytes": 276384,
+      "sha256": "5e6b22df574347b1eff28443ac9616223e300729194061875b10617ece41be98"
+    }
+  ],
+  "total_bytes": 22450070
+}

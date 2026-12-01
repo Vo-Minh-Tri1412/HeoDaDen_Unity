@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a821cb8064d540645af3f23323a7676c, type: 3}
+  m_Name: IslandDefinition
+  m_EditorClassIdentifier: MochiGrove.World.Runtime::MochiGrove.World.Runtime.IslandDefinition
+  islandId: island-v005
+  cellsPerAxis: 8
+  cellResolution: 513
+  sampleSpacing: 3.9682539682539684
+  heightBase: -180
+  heightRange: 3200
+  spawnXZ: {x: 300, y: 500}
+  loadRadius: 1
+  retainRadius: 2
+  maximumConcurrentOperations: 2

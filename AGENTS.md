@@ -1,8 +1,44 @@
-# Project instructions for Codex - Unity Open-world RPG
+# Project instructions for coding agents - Unity Open-world RPG
+
+These instructions apply to every agent working in this repository: Claude Code (the lead session the user talks to), Codex and Antigravity (worker agents started by the lead). Claude Code loads this file through `CLAUDE.md`; Codex and Antigravity load it directly.
 
 This project is an original, extensible open-world RPG built in Unity/C#. The desired scale and long-term evolution may be comparable to large live-service open-world RPGs. Do not assume that this project uses Genshin Impact's internal architecture, features, assets, gameplay or production pipeline. Inspect this repository and the user's explicit requirements first.
 
 Read `.agents/RPG_ENGINEERING_RULES.md` before writing or refactoring gameplay code. Its rules apply to every code-related task in this repository.
+
+## Project facts
+
+- Engine: Unity **6000.6.9f1**, URP **17.6.0**. Verify other package versions in `Packages/manifest.json`.
+- Visual direction (author decision of 01/12/2026, replacing the earlier "anime stylized" direction): **realistic PBR** models, materials and textures, lit with **bright, vivid, clear lighting** (colourful skies and shadows, never murky). VFX stay readable gameplay signals on top of that look.
+- The author's creative decisions (world, mission, map plan, visual targets) live in [`Docs/HeoDaDen/CreativeDirection/README.md`](Docs/HeoDaDen/CreativeDirection/README.md). The latest dated decision wins; proposals stay proposals until the author confirms them.
+- The user sets the current milestone and scope. Do not infer a milestone from old documents or from examples.
+
+## Glossary
+
+| Name | Meaning |
+| --- | --- |
+| **MochiGrove** | The Unity codebase: project folders, assemblies and C# namespaces (`MochiGrove.*`). |
+| **HeoDaDen** | The game and its world (IP, lore, regions). |
+| **The Blue** | The Titan creature and the mission built around it. |
+| **Đảo v004 / v005** | The island map, named by terrain revision (`Assets/MochiGrove/World/...`). Do not call the island "TheBlue". |
+
+## Gameplay from the character's perspective
+
+Áp dụng trước khi thiết kế, code hoặc viết ca kiểm cho một tương tác:
+
+Trước khi thiết kế hoặc code một tương tác, đặt mình vào vai nhân vật ở đúng tình huống trong thế giới. Xác định nhân vật biết gì, muốn làm gì, có công cụ nào và sẽ thử cách nào. Từ đó mô tả lựa chọn thực tế của người chơi và cách họ nhận ra hậu quả.
+
+Chuyển lựa chọn và hậu quả thành quy luật thuộc đúng hệ thống. Ví dụ, Tuxedo tạo lửa ở chỗ phù hợp thì nguồn nhiệt đó vừa sưởi người vừa làm chín thức ăn đặt gần. Lính có thể phản ứng với ánh lửa hoặc khói. Với trường hợp như vậy, vị trí là quyết định của người chơi và luật thế giới xác định kết quả. Các điểm đặt sẵn trong ca kiểm phục vụ việc dựng lại tình huống. Quyền tương tác trong bản chơi đến từ luật thế giới.
+
+Khi tài liệu cho phép nhiều cách giải, người kiểm thử cần tự chọn vài cách đại diện khi chơi tay rồi kiểm hậu quả. Ghi rõ những gì đã thử bằng tay và những gì đã xác minh bằng replay hoặc ca kiểm tự động. Khi có điểm mơ hồ ảnh hưởng đến trải nghiệm hoặc lore, ghi rõ giả định để Lead chốt.
+
+## Multi-agent work
+
+- The user works only with the **Claude Code lead session**. The lead splits work, delegates it to Codex or Antigravity with `Tools/Agents/Invoke-AgentTask.ps1`, verifies results and reports to the user. See [`.agents/DELEGATION.md`](.agents/DELEGATION.md).
+- There are no standing role chats or role briefs. When a task needs a role (for example architect, environment artist, QA), the lead defines it inside that task's brief.
+- A worker agent does exactly the delegated task, stays inside the brief's write scope, does not delegate further, and ends with the report format the brief requests. Decisions that belong to the user go back to the lead.
+- **Before editing**, check `git status` and the current changes. Two agents write in the same checkout in parallel only when their file sets are truly independent and they do not write the same plan files (`.agents/plans/`). Only one agent runs the Unity Editor or Unity batchmode on this project at a time. Shared scenes/prefabs/contracts have one named integrator per task; others deliver separate prefabs or preview scenes.
+- Never commit, push, switch branches or rewrite history unless the user asks the lead to.
 
 ## Existing third-party skills (do not fabricate any)
 
@@ -30,4 +66,11 @@ If `.agents/skills/` is absent or the required skills are missing, do not invent
 11. **Safe deletion and retention:** Delete only artifacts the agent can positively identify as created by this task and no longer required. Never mass-delete with `git clean`, `git reset`, broad wildcards, or indiscriminate folder cleanup. Never delete or silently rewrite pre-existing user files, assets, `.meta` files, scenes, prefabs, project settings, save data, third-party files, or generated Unity caches used by the current workflow. Preserve required plans, test evidence, review packets, source-control state, and other upstream Skill artifacts for as long as the workflow actually needs them. If ownership or retention is uncertain, leave the file intact and report it; ask before deleting user-owned or ambiguous content. For any kept temporary artifact, say why it is still needed and where it lives.
 12. After each implementation, report: affected modules, new extension points, intentional hardcoding, refactors done/deferred with reasons, asset/serialization risks, test evidence, remaining architecture debt, and whether temporary artifacts created by the task have been cleaned or intentionally retained.
 
-For a request to **survey the project architecture**, begin with `$improve-codebase-architecture` or `$arch-audit` as explicitly requested. For a request to **implement a feature**, plan its boundaries, then use `$crossworking` if its dependencies, git workspace gates and validator prerequisites can be satisfied. If they cannot, explain the blocker and use a safe single-agent edit/test/review process without claiming the upstream workflow ran.
+For a request to **survey the project architecture**, begin with `$improve-codebase-architecture` or `$arch-audit` as explicitly requested. For a request to **implement a feature**, plan its boundaries, then use `$crossworking` if its dependencies, git workspace gates and validator prerequisites can be satisfied. If they cannot, explain the blocker and use a safe single-agent edit/test/review process without claiming the upstream workflow ran. A headless worker agent runs such skills only inside its own session (its own subagents, if the skill uses them) and never hands work to Codex, Antigravity or another CLI agent; cross-agent delegation belongs to the lead.
+
+## Assets and Blender
+
+- Before searching for, downloading, or importing external assets, read `.agents/ASSET_MCP.md`.
+- **Search sources side by side; none has priority.** Compare the project's own staged library (`SourceArt/Vendor/`), Patch, Sketchfab, BlendSwap, Poly Haven and AmbientCG on fit, license, quality and Unity/URP compatibility. Patch is one provider among these, not the first stop.
+- **Blender runs locally** for every task in this project. Use Patch cloud Blender only when the user asks for it in that task.
+- Keep API tokens outside the repository. Preserve author, source URL, license, and file hashes with admitted content. Sketchfab MCP 1.0.10 omits license information in its responses, so fetch the original Sketchfab model metadata before choosing or downloading an asset. Downloadable does not mean suitable for this game.

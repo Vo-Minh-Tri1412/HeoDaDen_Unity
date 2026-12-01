@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "chunkMetres": 96,
+  "seed": 57112,
+  "outerGate": true,
+  "fieldCrossing": {
+    "station": 3807,
+    "halfWidth": 4.7,
+    "channel": [[734,1755],[736,1724],[747,1701],[773,1677],[793,1650],[787,1637],[785,1613],[783,1592],[800,1584],[826,1577],[852,1563]]
+  },
+  "innerPace": 4.4,
+  "outerPace": 10,
+  "transitionMetres": 155,
+  "segments": [
+    {
+      "id": "rime",
+      "biome": "Snow",
+      "endsAt": 525,
+      "core": 44,
+      "view": 101,
+      "crownDensity": 0.52,
+      "groundDensity": 0.7
+    },
+    {
+      "id": "alpine-descent",
+      "biome": "Snow",
+      "endsAt": 1160,
+      "core": 50,
+      "view": 132,
+      "crownDensity": 0.55,
+      "groundDensity": 0.83
+    },
+    {
+      "id": "upper-edge",
+      "biome": "Forest",
+      "endsAt": 1960,
+      "core": 52,
+      "view": 115,
+      "crownDensity": 0.8,
+      "groundDensity": 0.93
+    },
+    {
+      "id": "deep-forest",
+      "biome": "Forest",
+      "endsAt": 2800,
+      "core": 55,
+      "view": 113,
+      "crownDensity": 0.98,
+      "groundDensity": 1
+    },
+    {
+      "id": "forest-edge",
+      "biome": "Forest",
+      "endsAt": 3300,
+      "core": 53,
+      "view": 116,
+      "crownDensity": 0.73,
+      "groundDensity": 0.94
+    },
+    {
+      "id": "field-lanes",
+      "biome": "Plain",
+      "endsAt": 4470,
+      "core": 52,
+      "view": 142,
+      "crownDensity": 0.48,
+      "groundDensity": 0.88
+    },
+    {
+      "id": "gate-approach",
+      "biome": "Plain",
+      "endsAt": 5200,
+      "core": 55,
+      "view": 125,
+      "crownDensity": 0.34,
+      "groundDensity": 0.82
+    }
+  ],
+  "keepOut": [
+    {
+      "reason": "Rime Pass",
+      "at": [
+        2091,
+        4871
+      ],
+      "radius": 26
+    },
+    {
+      "reason": "Alder Run",
+      "at": [
+        2099,
+        4810
+      ],
+      "radius": 24
+    },
+    {
+      "reason": "Existing channel",
+      "at": [
+        2080,
+        4786
+      ],
+      "radius": 16
+    },
+    {
+      "reason": "Outer plaza",
+      "at": [
+        255,
+        839
+      ],
+      "radius": 15
+    }
+  ]
+}

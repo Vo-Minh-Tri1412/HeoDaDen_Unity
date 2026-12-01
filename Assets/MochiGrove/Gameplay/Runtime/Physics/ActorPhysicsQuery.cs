@@ -59,12 +59,13 @@ namespace MochiGrove.Gameplay.Runtime.Physics
             return nearest != null;
         }
 
-        public int OverlapCapsule(Vector3 start, Vector3 end, float radius, out Collider[] results)
+        public int OverlapCapsule(Vector3 start, Vector3 end, float radius, out Collider[] results,
+            QueryTriggerInteraction triggers = QueryTriggerInteraction.Ignore)
         {
-            int count = UnityEngine.Physics.OverlapCapsuleNonAlloc(start, end, radius, overlaps, mask, QueryTriggerInteraction.Ignore);
+            int count = UnityEngine.Physics.OverlapCapsuleNonAlloc(start, end, radius, overlaps, mask, triggers);
             results = overlaps;
             if (count != overlaps.Length) return count;
-            results = UnityEngine.Physics.OverlapCapsule(start, end, radius, mask, QueryTriggerInteraction.Ignore);
+            results = UnityEngine.Physics.OverlapCapsule(start, end, radius, mask, triggers);
             return results.Length;
         }
 

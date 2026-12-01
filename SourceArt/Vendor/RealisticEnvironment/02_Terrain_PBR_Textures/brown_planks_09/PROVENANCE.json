@@ -1,0 +1,85 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "brown_planks_09",
+  "name": "Brown Planks 09",
+  "type": "textures",
+  "resolution": "2k",
+  "authors": {
+    "Rob Tuytel": "All"
+  },
+  "categories": [
+    "wood",
+    "outdoor",
+    "indoor",
+    "clean",
+    "wall",
+    "man made"
+  ],
+  "tags": [
+    "brown",
+    "planks",
+    "shed",
+    "deck",
+    "raw wood",
+    "nail holes",
+    "horizontal layout",
+    "weathered wood",
+    "knots",
+    "natural grain",
+    "grain",
+    "natural wood",
+    "natural wood grain",
+    "unsanded wood",
+    "rough wood"
+  ],
+  "source_url": "https://polyhaven.com/a/brown_planks_09",
+  "api_url": "https://api.polyhaven.com/info/brown_planks_09",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:41:02.656417+00:00",
+  "files": [
+    {
+      "path": "brown_planks_09_ao_2k.jpg",
+      "map": "AO",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brown_planks_09/brown_planks_09_ao_2k.jpg",
+      "bytes": 49574,
+      "sha256": "510d2d4550bb2da88e9c7af4a74b8e0c29fcf43d1226f6bf33bdbadd386706fe"
+    },
+    {
+      "path": "brown_planks_09_arm_2k.jpg",
+      "map": "arm",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brown_planks_09/brown_planks_09_arm_2k.jpg",
+      "bytes": 1958811,
+      "sha256": "cf0447689785f7789c41c2318fcc28c666a68fab59e01fed799e0f0ca6d5dd1c"
+    },
+    {
+      "path": "brown_planks_09_diff_2k.jpg",
+      "map": "Diffuse",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brown_planks_09/brown_planks_09_diff_2k.jpg",
+      "bytes": 3025962,
+      "sha256": "903485ed603e60eb7649a13bf18185a65ae3ab1aba6490f1c32808f4afb8aaca"
+    },
+    {
+      "path": "brown_planks_09_disp_2k.png",
+      "map": "Displacement",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/brown_planks_09/brown_planks_09_disp_2k.png",
+      "bytes": 6091728,
+      "sha256": "49a34f42b65f9e0b86f0a888b8f12c88655d6c909f87271ed8e7c8e8adfc7792"
+    },
+    {
+      "path": "brown_planks_09_nor_gl_2k.png",
+      "map": "nor_gl",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/brown_planks_09/brown_planks_09_nor_gl_2k.png",
+      "bytes": 23571743,
+      "sha256": "c217e128611da85db1cea4c3b749a22827388d0fd298e5a827520267e3ff31c6"
+    },
+    {
+      "path": "brown_planks_09_rough_2k.jpg",
+      "map": "Rough",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brown_planks_09/brown_planks_09_rough_2k.jpg",
+      "bytes": 1083890,
+      "sha256": "5e6e873df3041e97c34f8611de4324d73d44cd11d6fd914227a091211ff248d9"
+    }
+  ],
+  "total_bytes": 35781708
+}

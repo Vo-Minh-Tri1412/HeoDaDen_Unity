@@ -1,0 +1,75 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "chinese_cedar_bark",
+  "name": "Chinese Cedar Bark",
+  "type": "textures",
+  "resolution": "2k",
+  "authors": {
+    "Charlotte Baglioni": "All"
+  },
+  "categories": [
+    "natural",
+    "bark"
+  ],
+  "tags": [
+    "rough",
+    "tree",
+    "tree bark",
+    "tree trunk",
+    "nature",
+    "trunk",
+    "bark texture",
+    "cedar bark",
+    "chinese cedar"
+  ],
+  "source_url": "https://polyhaven.com/a/chinese_cedar_bark",
+  "api_url": "https://api.polyhaven.com/info/chinese_cedar_bark",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:07:56.520227+00:00",
+  "files": [
+    {
+      "path": "chinese_cedar_bark_diff_2k.jpg",
+      "map": "Diffuse",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/chinese_cedar_bark/chinese_cedar_bark_diff_2k.jpg",
+      "bytes": 2990448,
+      "sha256": "e72eeda8438d801e57ad5d4551cbda743e0d1e3ec7fea71d4d334df336382a5b"
+    },
+    {
+      "path": "chinese_cedar_bark_nor_gl_2k.png",
+      "map": "nor_gl",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/chinese_cedar_bark/chinese_cedar_bark_nor_gl_2k.png",
+      "bytes": 22489182,
+      "sha256": "8c0ad048b418f4dd86ab26d87148462218302888b0927cd27adce488028b412c"
+    },
+    {
+      "path": "chinese_cedar_bark_arm_2k.jpg",
+      "map": "arm",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/chinese_cedar_bark/chinese_cedar_bark_arm_2k.jpg",
+      "bytes": 2478450,
+      "sha256": "7f7ac5846542d4d085546b7a05cd5e059b5e594bc1904b238a9332aefdec3014"
+    },
+    {
+      "path": "chinese_cedar_bark_ao_2k.jpg",
+      "map": "AO",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/chinese_cedar_bark/chinese_cedar_bark_ao_2k.jpg",
+      "bytes": 2534896,
+      "sha256": "57ae2b56e23b15db5f1bc90ebf4ec8afe03fdce4fb9f85fa04ee004fc342b7c6"
+    },
+    {
+      "path": "chinese_cedar_bark_disp_2k.png",
+      "map": "Displacement",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/chinese_cedar_bark/chinese_cedar_bark_disp_2k.png",
+      "bytes": 6303364,
+      "sha256": "27ca0028ee543e7a0265202f0fbb3dc9ce0bcf31504c08765487863328b93da3"
+    },
+    {
+      "path": "chinese_cedar_bark_rough_2k.jpg",
+      "map": "Rough",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/chinese_cedar_bark/chinese_cedar_bark_rough_2k.jpg",
+      "bytes": 1065303,
+      "sha256": "236874ef78c1d265689211c84a1ed7a361e28457e3e10ba16d6475b2c6c61f1d"
+    }
+  ],
+  "total_bytes": 37861643
+}

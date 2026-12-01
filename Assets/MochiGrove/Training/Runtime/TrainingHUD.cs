@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using MochiGrove.Gameplay.Runtime.Input;
 using MochiGrove.Gameplay.Runtime.Abilities;
 using MochiGrove.Gameplay.Runtime.Trajectory;
+using MochiGrove.Gameplay.Runtime.Actor;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.UI;
@@ -16,6 +17,16 @@ namespace MochiGrove.Training.Runtime
         [SerializeField] private UnityEngine.UI.Text timer;
         [SerializeField] private UnityEngine.UI.Slider targetHealth;
         [SerializeField] private RectTransform drawingCursor;
+        [SerializeField] private UnityEngine.UI.Text drawingFeedback;
+        [SerializeField] private GameObject drawingFeedbackPanel;
+        [SerializeField] private string drawReadyMessage = "Đường hợp lệ — thả Q để phóng phép";
+        [SerializeField] private string castMessage = "Đã phóng phép băng";
+        [SerializeField] private string cancelMessage = "Đã hủy nét vẽ. Giữ chuột phải đến khi thả Q.";
+        [SerializeField] private string drawHint = "Giữ chuột phải → giữ Q → vẽ một nét mềm → thả Q";
+        private GameplayActor feedbackActor;
+        private bool wasDrawing;
+        private string releasedFeedback;
+        private double releasedUntil;
         [SerializeField] private GameObject menu;
         [SerializeField] private GameObject lobby;
         [SerializeField] private GameObject loading;
@@ -108,6 +119,7 @@ namespace MochiGrove.Training.Runtime
             }
             if (session?.Dummy != null) targetHealth.value = session.Dummy.Health.CurrentHealth / session.Dummy.Health.MaximumHealth;
             bool drawing = actor != null && actor.Interaction.IsCapturing;
+            RefreshDrawingFeedback(actor, drawing, stopped || operation);
             drawingCursor.gameObject.SetActive(drawing); timer.gameObject.SetActive(drawing);
             if (drawing)
             {
@@ -116,6 +128,28 @@ namespace MochiGrove.Training.Runtime
                 int tenth = Mathf.CeilToInt(actor.Interaction.RemainingSeconds * 10);
                 if (tenth != lastTimer) { lastTimer = tenth; timer.text = string.Format(timerFormat, tenth * 0.1f); }
             }
+        }
+        private void RefreshDrawingFeedback(GameplayActor actor, bool drawing, bool hidden)
+        {
+            if (drawingFeedback == null) return;
+            if (feedbackActor != actor) { feedbackActor = actor; wasDrawing = false; releasedUntil = 0; }
+            if (wasDrawing && !drawing && actor != null)
+            {
+                var failure = actor.Interaction.LastFailure;
+                releasedFeedback = failure == AbilityFailure.None ? castMessage : failure == AbilityFailure.Cancelled ? cancelMessage : null;
+                releasedUntil = Time.unscaledTimeAsDouble + 2;
+            }
+            wasDrawing = drawing;
+            if (drawingFeedbackPanel != null) drawingFeedbackPanel.SetActive(!hidden && actor != null && !MenuVisible);
+            else drawingFeedback.gameObject.SetActive(!hidden && actor != null && !MenuVisible);
+            if (hidden || actor == null) return;
+            string message = null;
+            if (drawing) message = actor.Interaction.LastTrajectoryError == TrajectoryError.None ? drawReadyMessage : Label(trajectoryFeedback, (int)actor.Interaction.LastTrajectoryError);
+            else if (Time.unscaledTimeAsDouble < releasedUntil) message = releasedFeedback;
+            if (string.IsNullOrEmpty(message) && actor.Interaction.LastFailure != AbilityFailure.None && actor.Interaction.LastFailure != AbilityFailure.Cancelled)
+                message = actor.Interaction.LastFailure == AbilityFailure.InvalidTrajectory ? Label(trajectoryFeedback, (int)actor.Interaction.LastTrajectoryError) : Label(abilityFeedback, (int)actor.Interaction.LastFailure);
+            drawingFeedback.text = string.IsNullOrEmpty(message) ? drawHint : message;
+            drawingFeedback.color = drawing && actor.Interaction.LastTrajectoryError != TrajectoryError.None ? new Color(1, 0.8f, 0.35f) : new Color(0.72f, 0.96f, 1);
         }
         private string Feedback(TrainingSession session)
         {

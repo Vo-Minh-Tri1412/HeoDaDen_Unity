@@ -1,0 +1,74 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "snow_field_aerial",
+  "name": "Snow Field Aerial",
+  "type": "textures",
+  "resolution": "2k",
+  "authors": {
+    "Rob Tuytel": "All"
+  },
+  "categories": [
+    "terrain",
+    "snow",
+    "outdoor",
+    "dirty",
+    "natural",
+    "aerial"
+  ],
+  "tags": [
+    "snow",
+    "mud",
+    "field",
+    "uneven"
+  ],
+  "source_url": "https://polyhaven.com/a/snow_field_aerial",
+  "api_url": "https://api.polyhaven.com/info/snow_field_aerial",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:07:51.964789+00:00",
+  "files": [
+    {
+      "path": "snow_field_aerial_col_2k.jpg",
+      "map": "Diffuse",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/snow_field_aerial/snow_field_aerial_col_2k.jpg",
+      "bytes": 2769596,
+      "sha256": "aa52efea36819ea5bdbefad370cbcd587952f622eb526218bcfa0c72c3fd047a"
+    },
+    {
+      "path": "snow_field_aerial_nor_gl_2k.png",
+      "map": "nor_gl",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/snow_field_aerial/snow_field_aerial_nor_gl_2k.png",
+      "bytes": 6930632,
+      "sha256": "25b5330aab9c470a4ea1bc855b64c056ab3430cae17217fa5853961e2bcd59d1"
+    },
+    {
+      "path": "snow_field_aerial_arm_2k.jpg",
+      "map": "arm",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/snow_field_aerial/snow_field_aerial_arm_2k.jpg",
+      "bytes": 1016772,
+      "sha256": "014703207aeae3c43065f4e38c73e6bf8897953e9a54795d0deee5dedf53492c"
+    },
+    {
+      "path": "snow_field_aerial_ao_2k.jpg",
+      "map": "AO",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/snow_field_aerial/snow_field_aerial_ao_2k.jpg",
+      "bytes": 952012,
+      "sha256": "848e7d701706953f18b6c8336140e12bc5fd4ed51feea7f2ccc025071b8ab3c9"
+    },
+    {
+      "path": "snow_field_aerial_height_2k.png",
+      "map": "Displacement",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/snow_field_aerial/snow_field_aerial_height_2k.png",
+      "bytes": 7738001,
+      "sha256": "fa538f6a684a7f371e393e6b47be3af546d9daa019625ef051a31817bea7e6ab"
+    },
+    {
+      "path": "snow_field_aerial_rough_2k.jpg",
+      "map": "Rough",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/snow_field_aerial/snow_field_aerial_rough_2k.jpg",
+      "bytes": 1818332,
+      "sha256": "e41cf2c3d4af5b0f67665d0f41a3f94e26556b298944d3f19687ac172ea320a8"
+    }
+  ],
+  "total_bytes": 21225345
+}

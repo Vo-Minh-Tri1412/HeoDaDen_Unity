@@ -1,0 +1,77 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "castle_brick_01",
+  "name": "Castle Brick 01",
+  "type": "textures",
+  "resolution": "2k",
+  "authors": {
+    "Rob Tuytel": "All"
+  },
+  "categories": [
+    "brick",
+    "outdoor",
+    "man made",
+    "wall",
+    "dirty"
+  ],
+  "tags": [
+    "rough",
+    "moss",
+    "sewer",
+    "damp",
+    "dark",
+    "wet",
+    "old",
+    "uneven"
+  ],
+  "source_url": "https://polyhaven.com/a/castle_brick_01",
+  "api_url": "https://api.polyhaven.com/info/castle_brick_01",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:08:01.387243+00:00",
+  "files": [
+    {
+      "path": "castle_brick_01_diff_2k.jpg",
+      "map": "Diffuse",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/castle_brick_01/castle_brick_01_diff_2k.jpg",
+      "bytes": 2679995,
+      "sha256": "f7fd9167ba99e0bec13a4f8e0e86357a76bb3fbd154806bc2c0a468e6966a0e6"
+    },
+    {
+      "path": "castle_brick_01_nor_gl_2k.png",
+      "map": "nor_gl",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/castle_brick_01/castle_brick_01_nor_gl_2k.png",
+      "bytes": 25891160,
+      "sha256": "814c05fdf4a632dc2d120d8f23139881fc2db7f4d630a9e2568b7cc10c50bd11"
+    },
+    {
+      "path": "castle_brick_01_arm_2k.jpg",
+      "map": "arm",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/castle_brick_01/castle_brick_01_arm_2k.jpg",
+      "bytes": 767781,
+      "sha256": "47ddf93e1850c77b7c71c8534340ae09cc0d29a349f64f1825c0b577fcc0ff2d"
+    },
+    {
+      "path": "castle_brick_01_ao_2k.jpg",
+      "map": "AO",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/castle_brick_01/castle_brick_01_ao_2k.jpg",
+      "bytes": 1862528,
+      "sha256": "08c63292063703edeee15694bafb9c764711b44264969bd5015099fdaf361774"
+    },
+    {
+      "path": "castle_brick_01_disp_2k.png",
+      "map": "Displacement",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/castle_brick_01/castle_brick_01_disp_2k.png",
+      "bytes": 7469047,
+      "sha256": "ea595ff495c0b3fa56fda6597001fe842760e7e68bc464a53351334e7416fe32"
+    },
+    {
+      "path": "castle_brick_01_rough_2k.jpg",
+      "map": "Rough",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/castle_brick_01/castle_brick_01_rough_2k.jpg",
+      "bytes": 1036467,
+      "sha256": "cf0705d48307209da5c6ee5c038479a9390815c4c1896bbf3a63e7d0593b19da"
+    }
+  ],
+  "total_bytes": 39706978
+}

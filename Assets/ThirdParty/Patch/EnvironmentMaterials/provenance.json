@@ -1,0 +1,85 @@
+{
+  "patchPlan": "pl_f9636d8a9b8a",
+  "assets": [
+    {
+      "id": "polyhaven:fine_grained_wood",
+      "version": "955d8311658fa7b5a5e5d081f3b6c7e73b876087",
+      "source": {
+        "name": "Poly Haven",
+        "url": "https://polyhaven.com/a/fine_grained_wood"
+      },
+      "license": {
+        "spdx": "CC0-1.0",
+        "name": "CC0 1.0 Universal",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "duties": [],
+        "text_url": "https://patch.gg/api/v1/assets/licenses/CC0-1.0"
+      },
+      "credit": "\"Fine Grained Wood\" by Rob Tuytel (Poly Haven, https://polyhaven.com/a/fine_grained_wood), licensed CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). Changed by Patch: 1K JPEG maps selected, credit added to each file.",
+      "file": "fine_grained_wood_baseColor.jpg",
+      "sha256": "f45fb0592dc38812a64f4b23eea52778c2f09e1df497189416297905116ac3b5",
+      "realWidthMetres": 0.6,
+      "conversion": "Original1K baseColor bytes retained; Unity sRGB/mipmaps/Repeat import. Scalar roughness/metallic authored per material; no unverified normal conversion."
+    },
+    {
+      "id": "polyhaven:grass_ground",
+      "version": "0835c92f7cacee85b306c2a35d2c006be11ea3c2",
+      "source": {
+        "name": "Poly Haven",
+        "url": "https://polyhaven.com/a/grass_ground"
+      },
+      "license": {
+        "spdx": "CC0-1.0",
+        "name": "CC0 1.0 Universal",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "duties": [],
+        "text_url": "https://patch.gg/api/v1/assets/licenses/CC0-1.0"
+      },
+      "credit": "\"Grass Ground\" by Charlotte Baglioni (Poly Haven, https://polyhaven.com/a/grass_ground), licensed CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). Changed by Patch: 1K JPEG maps selected, credit added to each file.",
+      "file": "grass_ground_baseColor.jpg",
+      "sha256": "7e27e9a78a8a91616cee69beb15df79fe403ccee38e2f57b7812696ac87593f5",
+      "realWidthMetres": 2.51,
+      "conversion": "Original1K baseColor bytes retained; Unity sRGB/mipmaps/Repeat import. Scalar roughness/metallic authored per material; no unverified normal conversion."
+    },
+    {
+      "id": "polyhaven:metal_plate_02",
+      "version": "9b37fd795ff54dbd956f155a26e8d675490690ea",
+      "source": {
+        "name": "Poly Haven",
+        "url": "https://polyhaven.com/a/metal_plate_02"
+      },
+      "license": {
+        "spdx": "CC0-1.0",
+        "name": "CC0 1.0 Universal",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "duties": [],
+        "text_url": "https://patch.gg/api/v1/assets/licenses/CC0-1.0"
+      },
+      "credit": "\"Metal Plate 02\" by Rob Tuytel (Poly Haven, https://polyhaven.com/a/metal_plate_02), licensed CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). Changed by Patch: 1K JPEG maps selected, credit added to each file.",
+      "file": "metal_plate_02_baseColor.jpg",
+      "sha256": "1a3e5c1a17f7b8e22e7eb0b00ebf5352dfdeeba8a7378c1a83cd22c051713eae",
+      "realWidthMetres": 2,
+      "conversion": "Original1K baseColor bytes retained; Unity sRGB/mipmaps/Repeat import. Scalar roughness/metallic authored per material; no unverified normal conversion."
+    },
+    {
+      "id": "polyhaven:rock_06",
+      "version": "6be527d9eaabf2b64d5695a4a4c355c52f595a36",
+      "source": {
+        "name": "Poly Haven",
+        "url": "https://polyhaven.com/a/rock_06"
+      },
+      "license": {
+        "spdx": "CC0-1.0",
+        "name": "CC0 1.0 Universal",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "duties": [],
+        "text_url": "https://patch.gg/api/v1/assets/licenses/CC0-1.0"
+      },
+      "credit": "\"Rock 06\" by Rob Tuytel (Poly Haven, https://polyhaven.com/a/rock_06), licensed CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). Changed by Patch: 1K JPEG maps selected, credit added to each file.",
+      "file": "rock_06_baseColor.jpg",
+      "sha256": "28b57f01bd255bc571ab7320cdeda6bce23bad0aaaf44c9e2e4690978f9c90c7",
+      "realWidthMetres": 1.5,
+      "conversion": "Original1K baseColor bytes retained; Unity sRGB/mipmaps/Repeat import. Scalar roughness/metallic authored per material; no unverified normal conversion."
+    }
+  ]
+}

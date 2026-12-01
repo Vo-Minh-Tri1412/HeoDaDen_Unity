@@ -1,0 +1,79 @@
+{
+  "provider": "ambientCG",
+  "asset_id": "Rope001",
+  "display_name": "Rope 001",
+  "attribute": "2K-JPG",
+  "tags": [
+    "1",
+    "beige",
+    "light",
+    "rope",
+    "string"
+  ],
+  "categories": [],
+  "source_url": "https://ambientcg.com/a/Rope001",
+  "download_url": "https://ambientcg.com/get?file=Rope001_2K-JPG.zip",
+  "archive_sha256": "598e49d2007e02e3d801050c33617e9359df4a91f94dfd98cb5dee36548ab9db",
+  "archive_bytes": 12187172,
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:42:46.080861+00:00",
+  "files": [
+    {
+      "path": "Rope001.png",
+      "bytes": 386702,
+      "sha256": "0e9a649339ed729d2d9c788d18c95a625fb8c1bcd77396a254a8478fa336d9a3"
+    },
+    {
+      "path": "Rope001_2K-JPG.blend",
+      "bytes": 1109380,
+      "sha256": "1b142a3b07cf733e8397cf47c22baac4a66559fdaef6bc48431f3cb08d237197"
+    },
+    {
+      "path": "Rope001_2K-JPG.mtlx",
+      "bytes": 2577,
+      "sha256": "71c674519c8ac266c6030b31ffb9d2e2ad2ca2033ba475b55ae3575cf9df7d88"
+    },
+    {
+      "path": "Rope001_2K-JPG.tres",
+      "bytes": 998,
+      "sha256": "692ebd2dc1729644d5486ee5f7fbfff3dab1b45692d39bf75e77bb71ff10372c"
+    },
+    {
+      "path": "Rope001_2K-JPG.usdc",
+      "bytes": 2960,
+      "sha256": "6338418fa30864dccb4704625d08a822788dbd1ff89982df4fb57c2a731edc2c"
+    },
+    {
+      "path": "Rope001_2K-JPG_Color.jpg",
+      "bytes": 2109415,
+      "sha256": "b3c6341dd0dbda13747fa4c652eb53a3774900368899b89bb1286475a13a4808"
+    },
+    {
+      "path": "Rope001_2K-JPG_Displacement.jpg",
+      "bytes": 627327,
+      "sha256": "14243258e34bbb32e1db03bc798785543e1bc0f9d1c0f7ff37e7f45a728bd5b8"
+    },
+    {
+      "path": "Rope001_2K-JPG_Metalness.jpg",
+      "bytes": 8353,
+      "sha256": "b2875438bec606de909a3211fb014b5d9f58760e5f08edb5091a1e9f0ec65da6"
+    },
+    {
+      "path": "Rope001_2K-JPG_NormalDX.jpg",
+      "bytes": 3540507,
+      "sha256": "a9c4ceef4ef13321ab2033f6716637cff7cc3e47b111a95cd6d792ba6af4fc3b"
+    },
+    {
+      "path": "Rope001_2K-JPG_NormalGL.jpg",
+      "bytes": 3494870,
+      "sha256": "af23f9a1753b2eba9720df538378b6817e7c32f213872043c1c7f1c629f75827"
+    },
+    {
+      "path": "Rope001_2K-JPG_Roughness.jpg",
+      "bytes": 901933,
+      "sha256": "73bfe960cf7210623b9c11fd8da1a090115dfa075d946d4bb3177de2cfb52cfb"
+    }
+  ],
+  "total_bytes": 12185022
+}

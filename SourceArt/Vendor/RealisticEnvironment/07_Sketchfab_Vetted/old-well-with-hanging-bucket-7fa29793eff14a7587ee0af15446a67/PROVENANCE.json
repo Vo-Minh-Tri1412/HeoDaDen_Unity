@@ -1,0 +1,23 @@
+{
+  "provider": "Sketchfab",
+  "asset_id": "7fa29793eff14a7587ee0af15446a675",
+  "name": "Old Well with Hanging Bucket",
+  "author": "Glowbox 3D",
+  "source_url": "https://sketchfab.com/3d-models/old-well-with-hanging-bucket-7fa29793eff14a7587ee0af15446a675",
+  "format": "glb",
+  "face_count": 7286,
+  "vertex_count": 3931,
+  "texture_count": 3,
+  "license": "CC-BY-4.0",
+  "license_url": "http://creativecommons.org/licenses/by/4.0/",
+  "attribution": "\"Old Well with Hanging Bucket\" by Glowbox 3D (https://sketchfab.com/3d-models/old-well-with-hanging-bucket-7fa29793eff14a7587ee0af15446a675) is licensed under CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/).",
+  "downloaded_at_utc": "2026-12-01T14:44:31.041453+00:00",
+  "files": [
+    {
+      "path": "old-well-with-hanging-bucket-7fa29793eff14a7587ee0af15446a67.glb",
+      "bytes": 2306060,
+      "sha256": "99176ebb4f1a76c491a70738bae626c7936dc57acb95a652d54dba487aba5c49"
+    }
+  ],
+  "total_bytes": 2306060
+}

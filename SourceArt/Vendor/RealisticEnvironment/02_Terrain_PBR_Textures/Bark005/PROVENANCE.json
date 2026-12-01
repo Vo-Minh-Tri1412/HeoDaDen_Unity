@@ -1,0 +1,78 @@
+{
+  "provider": "ambientCG",
+  "asset_id": "Bark005",
+  "display_name": "Bark 005",
+  "attribute": "2K-JPG",
+  "tags": [
+    "5",
+    "bark",
+    "light",
+    "smooth"
+  ],
+  "categories": [],
+  "source_url": "https://ambientcg.com/a/Bark005",
+  "download_url": "https://ambientcg.com/get?file=Bark005_2K-JPG.zip",
+  "archive_sha256": "8d48cc49ed3f1a655455ae2e746a8a1cfdd6447562d8127fd89f82acff527a96",
+  "archive_bytes": 12299180,
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:41:51.753221+00:00",
+  "files": [
+    {
+      "path": "Bark005.png",
+      "bytes": 266580,
+      "sha256": "fd7927c150eb363041a75d124f38504b0fd06d9c0d093c64cb7f68d90ea894a5"
+    },
+    {
+      "path": "Bark005_2K-JPG.blend",
+      "bytes": 1109012,
+      "sha256": "2b3d9337cd7780a2953b74295a89a21ec3aedbbf24d940579f6c111879ba7361"
+    },
+    {
+      "path": "Bark005_2K-JPG.mtlx",
+      "bytes": 2242,
+      "sha256": "5f2baf74ea70c00041765fcc1795e823079b021c1b679a6a450aef476be30c19"
+    },
+    {
+      "path": "Bark005_2K-JPG.tres",
+      "bytes": 1010,
+      "sha256": "974e1e732e8f86c88cafbd8e3f683b7e6838b76905928a43e3b159425981ee70"
+    },
+    {
+      "path": "Bark005_2K-JPG.usdc",
+      "bytes": 2965,
+      "sha256": "786e52eb7b278a86dd49d9e6fc5c5b38695326bac5c4396c3f8f450ac0e6586f"
+    },
+    {
+      "path": "Bark005_2K-JPG_AmbientOcclusion.jpg",
+      "bytes": 746322,
+      "sha256": "91f4bf8d416fee9ebdb73d517c62a1c535bbf10e0aa34d36353a940759597ada"
+    },
+    {
+      "path": "Bark005_2K-JPG_Color.jpg",
+      "bytes": 2157553,
+      "sha256": "22819c715d1fd22cc51516ec5cdc9843cb3940de2b3a63d483cc11139754acef"
+    },
+    {
+      "path": "Bark005_2K-JPG_Displacement.jpg",
+      "bytes": 465365,
+      "sha256": "55070020a6febed8c0f1e1d0fee0e8eb0e6db38b945171c35216ec826ccd86d2"
+    },
+    {
+      "path": "Bark005_2K-JPG_NormalDX.jpg",
+      "bytes": 3126870,
+      "sha256": "9cee61d0581d74b01524c413481bc67b255a7a8fcf4a5c136563bc402d34d7d9"
+    },
+    {
+      "path": "Bark005_2K-JPG_NormalGL.jpg",
+      "bytes": 3122961,
+      "sha256": "12f29d8b6e61e301a0526c282ba78f2a9075081b16478c0410d571daff6ef661"
+    },
+    {
+      "path": "Bark005_2K-JPG_Roughness.jpg",
+      "bytes": 1296018,
+      "sha256": "779d047503511e832cc5447131a63842de09ed0b254102c75fffe43353c9f64b"
+    }
+  ],
+  "total_bytes": 12296898
+}

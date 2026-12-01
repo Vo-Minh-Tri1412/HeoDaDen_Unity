@@ -1,0 +1,66 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "root_cluster_01",
+  "name": "Root Cluster 01",
+  "type": "models",
+  "resolution": "2k",
+  "authors": {
+    "Jenelle van Heerden": "Photography",
+    "Rico Cilliers": "photography, processing"
+  },
+  "categories": [
+    "nature",
+    "collection: verdant_trail",
+    "plants",
+    "ground cover"
+  ],
+  "tags": [
+    "root",
+    "tree",
+    "forest",
+    "foliage",
+    "bark",
+    "nature",
+    "plant",
+    "leaves",
+    "environment"
+  ],
+  "source_url": "https://polyhaven.com/a/root_cluster_01",
+  "api_url": "https://api.polyhaven.com/info/root_cluster_01",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:09:17.778408+00:00",
+  "files": [
+    {
+      "path": "root_cluster_01_2k.gltf",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/root_cluster_01/root_cluster_01_2k.gltf",
+      "bytes": 2827,
+      "sha256": "717260412178f3f6acf35807aee807d9eafc24334dbf50a0bedbaee3edf6c473"
+    },
+    {
+      "path": "textures/root_cluster_01_nor_gl_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/root_cluster_01/root_cluster_01_nor_gl_2k.jpg",
+      "bytes": 5418365,
+      "sha256": "d9727aae2d3a3b5a6823a255635a16a1c332758ddf51da851f237662799bb972"
+    },
+    {
+      "path": "textures/root_cluster_01_arm_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/root_cluster_01/root_cluster_01_arm_2k.jpg",
+      "bytes": 3297801,
+      "sha256": "c3b50240f0bb5c566cfd2979d0ba2500f7b9eb409eb6a4b2fb6d199b4b60cc3e"
+    },
+    {
+      "path": "textures/root_cluster_01_diff_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/root_cluster_01/root_cluster_01_diff_2k.jpg",
+      "bytes": 3014259,
+      "sha256": "c507a97e770a69023cc8f73faada0ca40c69c4be23b96e91f2aca198de79186f"
+    },
+    {
+      "path": "root_cluster_01.bin",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/root_cluster_01/root_cluster_01.bin",
+      "bytes": 6464764,
+      "sha256": "8f91654c0b72edf978082e8edf97bf3f0cde72027a8a4d8d5e6c1b84231b5f93"
+    }
+  ],
+  "total_bytes": 18198016
+}

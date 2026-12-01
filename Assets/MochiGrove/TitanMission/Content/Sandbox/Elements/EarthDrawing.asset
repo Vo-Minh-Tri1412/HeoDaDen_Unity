@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09c31e36a10900a4483e7014b164135e, type: 3}
+  m_Name: EarthDrawing
+  m_EditorClassIdentifier: MochiGrove.Gameplay.Runtime::MochiGrove.Gameplay.Runtime.Abilities.ProjectileAbilityDefinition
+  stableId: element.earth.draw
+  visualPrefab: {fileID: 962997137124874647, guid: 7015f6be0a2431c48bdea6a9789db640, type: 3}
+  damage: 0
+  manaCost: 9
+  cooldownSeconds: 0.75
+  releaseRecoverySeconds: 0.35
+  releaseExitBlendSeconds: 0.1
+  lifetimeSeconds: 2
+  speedMetresPerSecond: 14
+  collisionRadius: 0.1
+  collisionSkin: 0.02
+  worldInfluences:
+  - {fileID: 11400000, guid: 1d49b0a08014408cb9e1392be13d1776, type: 2}
+  suppressDefaultImpactPresentation: 1
+  impactVisualPrefab: {fileID: 6533841618667490376, guid: 134fda32f64cb374abfacc1502fe9b9a, type: 3}
+  allowAimedCast: 0

@@ -1,0 +1,92 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "pine_roots",
+  "name": "Pine Roots",
+  "type": "models",
+  "resolution": "2k",
+  "authors": {
+    "Rob Tuytel": "All"
+  },
+  "categories": [
+    "plants",
+    "nature",
+    "ground cover",
+    "collection: pine_forest"
+  ],
+  "tags": [
+    "pine",
+    "roots",
+    "tree",
+    "forest",
+    "needles",
+    "leaf",
+    "nature",
+    "natural",
+    "plant",
+    "jungle",
+    "foliage",
+    "outdoor",
+    "branches",
+    "dry",
+    "dead",
+    "ground",
+    "dirt",
+    "woodland"
+  ],
+  "source_url": "https://polyhaven.com/a/pine_roots",
+  "api_url": "https://api.polyhaven.com/info/pine_roots",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:09:19.267834+00:00",
+  "files": [
+    {
+      "path": "pine_roots_2k.gltf",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/pine_roots/pine_roots_2k.gltf",
+      "bytes": 5161,
+      "sha256": "b450eb593b34028cc52106b76d679f71780e63d8eb371cbf8aefca95a2eda5db"
+    },
+    {
+      "path": "textures/pine_roots_b_arm_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/pine_roots/pine_roots_b_arm_2k.jpg",
+      "bytes": 3282054,
+      "sha256": "ac532244027ed872f8fc1c88a564a90621365b35c2d30999aa206612307c9272"
+    },
+    {
+      "path": "textures/pine_roots_b_nor_gl_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/pine_roots/pine_roots_b_nor_gl_2k.jpg",
+      "bytes": 5333614,
+      "sha256": "a2d501df14e87033923beea0f5d951fb96f60a33cf9d68099f4531ebfb4bc4b5"
+    },
+    {
+      "path": "pine_roots.bin",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/pine_roots/pine_roots.bin",
+      "bytes": 3753376,
+      "sha256": "d9839cb9e62922c737ba3a564356a1956d17e8f0a673c83685320236a4fdbe98"
+    },
+    {
+      "path": "textures/pine_roots_a_diff_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/pine_roots/pine_roots_a_diff_2k.jpg",
+      "bytes": 2866543,
+      "sha256": "2f0cd24bd95997c5146fe486d98b4ee876d09b03ed3962e8d6ee8efccceb45e8"
+    },
+    {
+      "path": "textures/pine_roots_a_nor_gl_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/pine_roots/pine_roots_a_nor_gl_2k.jpg",
+      "bytes": 5376324,
+      "sha256": "485329a9651b64fe3b2271b0565e01691c36a71f50243529482ab564245c52b8"
+    },
+    {
+      "path": "textures/pine_roots_a_arm_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/pine_roots/pine_roots_a_arm_2k.jpg",
+      "bytes": 3248573,
+      "sha256": "fabbbccf89aba2d5ec89c8537e6ba3e3517a5a4b8bedeadbe43499eac554d593"
+    },
+    {
+      "path": "textures/pine_roots_b_diff_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/pine_roots/pine_roots_b_diff_2k.jpg",
+      "bytes": 2855036,
+      "sha256": "35518eb70b8a7d3d6aa7c4c20a9f305e5bbdaf881a7d662bf86e70a77d9b1636"
+    }
+  ],
+  "total_bytes": 26720681
+}

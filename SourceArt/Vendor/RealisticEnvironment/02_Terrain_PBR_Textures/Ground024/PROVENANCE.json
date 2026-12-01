@@ -1,0 +1,81 @@
+{
+  "provider": "ambientCG",
+  "asset_id": "Ground024",
+  "display_name": "Ground 024",
+  "attribute": "2K-JPG",
+  "tags": [
+    "24",
+    "dirt",
+    "forest",
+    "ground",
+    "moss",
+    "mud",
+    "sticks"
+  ],
+  "categories": [],
+  "source_url": "https://ambientcg.com/a/Ground024",
+  "download_url": "https://ambientcg.com/get?file=Ground024_2K-JPG.zip",
+  "archive_sha256": "f4da7152a8c8cd299010e98b341e27185cdce5eb065febac47d08e41516d4692",
+  "archive_bytes": 34363107,
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:42:04.586559+00:00",
+  "files": [
+    {
+      "path": "Ground024.png",
+      "bytes": 502250,
+      "sha256": "87c0892f36267d04955a3b21d45ce9fc27983020ede0a5d008433bdca74b17b8"
+    },
+    {
+      "path": "Ground024_2K-JPG.blend",
+      "bytes": 1109636,
+      "sha256": "8859d5801bd44795861d85c769c07c52e401d4c3df9a5cacf66a63f9f7efd9ef"
+    },
+    {
+      "path": "Ground024_2K-JPG.mtlx",
+      "bytes": 2272,
+      "sha256": "31ab490fb550281da5ef88da8d9f5e31fb38f0f5a5ec8bfc366d7abb1c3df242"
+    },
+    {
+      "path": "Ground024_2K-JPG.tres",
+      "bytes": 1020,
+      "sha256": "a13698d05399e9ce4d33474462a1a4fa1486df6f9a8fb086aeb4d6fab5423d99"
+    },
+    {
+      "path": "Ground024_2K-JPG.usdc",
+      "bytes": 3009,
+      "sha256": "02371aea19b37c6e86a19c15e12ae16287f3920478a4c23f14d5c0b24c708aae"
+    },
+    {
+      "path": "Ground024_2K-JPG_AmbientOcclusion.jpg",
+      "bytes": 2196960,
+      "sha256": "27538f10f43fddcbc3c29e9a730dfbce9bc7bb8e34b89d523bad13998b48e481"
+    },
+    {
+      "path": "Ground024_2K-JPG_Color.jpg",
+      "bytes": 6187657,
+      "sha256": "4a5ed992854fcff18e611c2790f421b924ae70564955d38af126520ff94d8f51"
+    },
+    {
+      "path": "Ground024_2K-JPG_Displacement.jpg",
+      "bytes": 1398588,
+      "sha256": "194adde6abb664a608912ea9239a9885a0851fd31ffa86422b5994da2891b068"
+    },
+    {
+      "path": "Ground024_2K-JPG_NormalDX.jpg",
+      "bytes": 10091468,
+      "sha256": "85efd5a003ff2edc261c15c9ca184526356dae61ed0ccc0316393591f7556b5b"
+    },
+    {
+      "path": "Ground024_2K-JPG_NormalGL.jpg",
+      "bytes": 10083698,
+      "sha256": "44ecd6d6b2b62b3b3839bf3e41eb08375cb83b71f86c34a2cca88c2d9e70a5f8"
+    },
+    {
+      "path": "Ground024_2K-JPG_Roughness.jpg",
+      "bytes": 2784329,
+      "sha256": "0e4469a8dc0f0f7cd8478ee55ea749ed40a05678e8cb6f26b64b390647cc0725"
+    }
+  ],
+  "total_bytes": 34360887
+}

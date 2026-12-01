@@ -1,0 +1,62 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "wild_rooibos_bush",
+  "name": "Wild Rooibos Bush",
+  "type": "models",
+  "resolution": "2k",
+  "authors": {
+    "James Ray Cock": "modeling",
+    "Jenelle van Heerden": "photography"
+  },
+  "categories": [
+    "nature",
+    "plants",
+    "collection: namaqualand"
+  ],
+  "tags": [
+    "karoo",
+    "south africa",
+    "desert",
+    "dried",
+    "dry",
+    "shrub"
+  ],
+  "source_url": "https://polyhaven.com/a/wild_rooibos_bush",
+  "api_url": "https://api.polyhaven.com/info/wild_rooibos_bush",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:41:41.074869+00:00",
+  "files": [
+    {
+      "path": "wild_rooibos_bush_2k.gltf",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/wild_rooibos_bush/wild_rooibos_bush_2k.gltf",
+      "bytes": 23122,
+      "sha256": "315a5488d96ec69eb374352e35dc1c7be830c3b5ad66f5436520274733df9421"
+    },
+    {
+      "path": "textures/wild_rooibos_bush_diff_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/wild_rooibos_bush/wild_rooibos_bush_diff_2k.jpg",
+      "bytes": 1383104,
+      "sha256": "9c8f32906f59483b576448d4b8815449ee395c49ff020f16af81aac6931c8049"
+    },
+    {
+      "path": "textures/wild_rooibos_bush_arm_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/wild_rooibos_bush/wild_rooibos_bush_arm_2k.jpg",
+      "bytes": 1415231,
+      "sha256": "6ac603cae5f4cd8f85209f8204b7e9acd097fd28a792313757b9d686249e479b"
+    },
+    {
+      "path": "textures/wild_rooibos_bush_nor_gl_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/wild_rooibos_bush/wild_rooibos_bush_nor_gl_2k.jpg",
+      "bytes": 1916171,
+      "sha256": "f04d9e1d566bedd7d5c870b9a713450b4fcf5519aa3f44b14d6c94008f449ba9"
+    },
+    {
+      "path": "wild_rooibos_bush.bin",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/wild_rooibos_bush/wild_rooibos_bush.bin",
+      "bytes": 1236928,
+      "sha256": "7a3471b4d110fe9927f4a200191eae86fa3c0a08f8e8e797d22e94a1703322e1"
+    }
+  ],
+  "total_bytes": 5974556
+}

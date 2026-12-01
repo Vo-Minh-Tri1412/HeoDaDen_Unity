@@ -1,0 +1,23 @@
+{
+  "provider": "Sketchfab",
+  "asset_id": "bb3f6ca7d00a489b9a356fb88f011565",
+  "name": "Daisy",
+  "author": "evolveduk",
+  "source_url": "https://sketchfab.com/3d-models/daisy-bb3f6ca7d00a489b9a356fb88f011565",
+  "format": "glb",
+  "face_count": 578,
+  "vertex_count": 393,
+  "texture_count": 13,
+  "license": "CC-BY-4.0",
+  "license_url": "http://creativecommons.org/licenses/by/4.0/",
+  "attribution": "\"Daisy\" by evolveduk (https://sketchfab.com/3d-models/daisy-bb3f6ca7d00a489b9a356fb88f011565) is licensed under CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/).",
+  "downloaded_at_utc": "2026-12-01T14:42:51.350817+00:00",
+  "files": [
+    {
+      "path": "daisy-bb3f6ca7d00a489b9a356fb88f011565.glb",
+      "bytes": 4750548,
+      "sha256": "63b7dbe52c534d2274e62436cc41ecaab4485224600f7a28ceadedf1c5b63469"
+    }
+  ],
+  "total_bytes": 4750548
+}

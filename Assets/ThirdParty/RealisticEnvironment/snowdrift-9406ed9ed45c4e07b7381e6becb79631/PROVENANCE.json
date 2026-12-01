@@ -1,0 +1,23 @@
+{
+  "provider": "Sketchfab",
+  "asset_id": "9406ed9ed45c4e07b7381e6becb79631",
+  "name": "SnowDrift",
+  "author": "Krauncha",
+  "source_url": "https://sketchfab.com/3d-models/snowdrift-9406ed9ed45c4e07b7381e6becb79631",
+  "format": "glb",
+  "face_count": 312,
+  "vertex_count": 158,
+  "texture_count": 5,
+  "license": "CC-BY-4.0",
+  "license_url": "http://creativecommons.org/licenses/by/4.0/",
+  "attribution": "\"SnowDrift\" by Krauncha (https://sketchfab.com/3d-models/snowdrift-9406ed9ed45c4e07b7381e6becb79631) is licensed under CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/).",
+  "downloaded_at_utc": "2026-12-01T14:44:42.303699+00:00",
+  "files": [
+    {
+      "path": "snowdrift-9406ed9ed45c4e07b7381e6becb79631.glb",
+      "bytes": 421160,
+      "sha256": "023a0e4c95cac7a7fe383076e410725381ce0e12fea85bffe0467a002f9f575a"
+    }
+  ],
+  "total_bytes": 421160
+}

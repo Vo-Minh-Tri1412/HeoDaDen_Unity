@@ -1,0 +1,289 @@
+[
+  {
+    "id": "polyhaven:tree_small_02",
+    "authors": [
+      "Rico Cilliers"
+    ],
+    "source": {
+      "id": "polyhaven",
+      "name": "Poly Haven",
+      "ref": "tree_small_02",
+      "rev": "5fe4637be7454be81ee92fc68a7938b56d20c613",
+      "url": "https://polyhaven.com/a/tree_small_02"
+    },
+    "license": {
+      "spdx": "CC0-1.0",
+      "name": "CC0 1.0 Universal",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "duties": [],
+      "text_url": "https://patch.gg/api/v1/assets/licenses/CC0-1.0",
+      "evidence": {
+        "where": "Poly Haven license page",
+        "url": "https://polyhaven.com/license",
+        "found": "CC0 , which is effectively Public Domain even in jurisdictions",
+        "checked_at": "2026-10-26T10:24:58.799Z"
+      }
+    },
+    "credit": "\"Tree Small 02\" by Rico Cilliers (Poly Haven, https://polyhaven.com/a/tree_small_02), licensed CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). Changed by Patch: packed the 1K glTF into one GLB, pivot moved to the bottom centre, credit added to the file, alpha maps restored, simplified LODs added.",
+    "variant": "web-lod2",
+    "files": [
+      {
+        "role": "model",
+        "name": "tree_small_02_lod2.glb",
+        "sha256": "4f5cd4bef272d7825482ca1ddb2be67d5e4665e5d4cdfbc64fc6d70c9ab0262d",
+        "size": 18653140,
+        "content_type": "model/gltf-binary",
+        "url": "https://assets.patchusercontent.com/sha256/4f5cd4bef272d7825482ca1ddb2be67d5e4665e5d4cdfbc64fc6d70c9ab0262d/tree_small_02_lod2.glb",
+        "localAssetSHA256": "5833bdd641bf37c45c21fa0cce3f3c21bd5b9d43ec0e40d74a66add2a9280b86",
+        "localSize": 9511260,
+        "conversion": "glTF Transform 4.5.1 simplify --ratio .23 --error .009, 246496 to 56544 triangles; source kept in local environment evidence."
+      }
+    ]
+  },
+  {
+    "id": "polyhaven:pine_sapling_small",
+    "authors": [
+      "Rob Tuytel",
+      "Rico Cilliers"
+    ],
+    "source": {
+      "id": "polyhaven",
+      "name": "Poly Haven",
+      "ref": "pine_sapling_small",
+      "rev": "e756e9c95c4bac208f0074fb7768cc1a1ab09783",
+      "url": "https://polyhaven.com/a/pine_sapling_small"
+    },
+    "license": {
+      "spdx": "CC0-1.0",
+      "name": "CC0 1.0 Universal",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "duties": [],
+      "text_url": "https://patch.gg/api/v1/assets/licenses/CC0-1.0",
+      "evidence": {
+        "where": "Poly Haven license page",
+        "url": "https://polyhaven.com/license",
+        "found": "CC0 , which is effectively Public Domain even in jurisdictions",
+        "checked_at": "2026-10-27T03:48:05.068Z"
+      }
+    },
+    "credit": "\"Pine Sapling Small\" by Rob Tuytel and Rico Cilliers (Poly Haven, https://polyhaven.com/a/pine_sapling_small), licensed CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). Changed by Patch: packed the 1K glTF into one GLB, pivot moved to the bottom centre, credit added to the file, alpha maps restored, simplified LODs added.",
+    "variant": "web-lod2",
+    "files": [
+      {
+        "role": "model",
+        "name": "pine_sapling_small_lod2.glb",
+        "sha256": "03c4fff443cc0e539c176fa78758fc41a00f0b32b17094226f1831ae6ac67160",
+        "size": 7757556,
+        "content_type": "model/gltf-binary",
+        "url": "https://assets.patchusercontent.com/sha256/03c4fff443cc0e539c176fa78758fc41a00f0b32b17094226f1831ae6ac67160/pine_sapling_small_lod2.glb"
+      }
+    ]
+  },
+  {
+    "id": "polyhaven:grass_bermuda_01",
+    "authors": [
+      "Rico Cilliers"
+    ],
+    "source": {
+      "id": "polyhaven",
+      "name": "Poly Haven",
+      "ref": "grass_bermuda_01",
+      "rev": "2db18033b751b1c846f98e2797539d39f155a8dc",
+      "url": "https://polyhaven.com/a/grass_bermuda_01"
+    },
+    "license": {
+      "spdx": "CC0-1.0",
+      "name": "CC0 1.0 Universal",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "duties": [],
+      "text_url": "https://patch.gg/api/v1/assets/licenses/CC0-1.0",
+      "evidence": {
+        "where": "Poly Haven license page",
+        "url": "https://polyhaven.com/license",
+        "found": "CC0 , which is effectively Public Domain even in jurisdictions",
+        "checked_at": "2026-10-26T10:24:58.799Z"
+      }
+    },
+    "credit": "\"Grass Bermuda 01\" by Rico Cilliers (Poly Haven, https://polyhaven.com/a/grass_bermuda_01), licensed CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). Changed by Patch: packed the 1K glTF into one GLB, pivot moved to the bottom centre, credit added to the file.",
+    "variant": "web",
+    "files": [
+      {
+        "role": "model",
+        "name": "grass_bermuda_01.glb",
+        "sha256": "354372a9acb15c29f71c1f1b3130cd3dbabc470ad9af14d6dab972603c4f851c",
+        "size": 1435108,
+        "content_type": "model/gltf-binary",
+        "url": "https://assets.patchusercontent.com/sha256/354372a9acb15c29f71c1f1b3130cd3dbabc470ad9af14d6dab972603c4f851c/grass_bermuda_01.glb"
+      }
+    ]
+  },
+  {
+    "id": "polyhaven:fern_02",
+    "authors": [
+      "Rob Tuytel",
+      "Rico Cilliers"
+    ],
+    "source": {
+      "id": "polyhaven",
+      "name": "Poly Haven",
+      "ref": "fern_02",
+      "rev": "36e2a53d7f23f422640ad368c1f27745de2fef82",
+      "url": "https://polyhaven.com/a/fern_02"
+    },
+    "license": {
+      "spdx": "CC0-1.0",
+      "name": "CC0 1.0 Universal",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "duties": [],
+      "text_url": "https://patch.gg/api/v1/assets/licenses/CC0-1.0",
+      "evidence": {
+        "where": "Poly Haven license page",
+        "url": "https://polyhaven.com/license",
+        "found": "CC0 , which is effectively Public Domain even in jurisdictions",
+        "checked_at": "2026-10-26T00:57:56.628Z"
+      }
+    },
+    "credit": "\"Fern 02\" by Rob Tuytel and Rico Cilliers (Poly Haven, https://polyhaven.com/a/fern_02), licensed CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). Changed by Patch: packed the 1K glTF into one GLB, pivot moved to the bottom centre, credit added to the file, alpha maps restored, simplified LODs added.",
+    "variant": "web-lod1",
+    "files": [
+      {
+        "role": "model",
+        "name": "fern_02_lod1.glb",
+        "sha256": "5651409cc6f10c4f652dc34d2902828678c0cb23a1204b91c2f3ffb1a27c6cf3",
+        "size": 1794624,
+        "content_type": "model/gltf-binary",
+        "url": "https://assets.patchusercontent.com/sha256/5651409cc6f10c4f652dc34d2902828678c0cb23a1204b91c2f3ffb1a27c6cf3/fern_02_lod1.glb"
+      }
+    ]
+  },
+  {
+    "id": "polyhaven:rock_moss_set_01",
+    "authors": [
+      "Kless Gyzen"
+    ],
+    "source": {
+      "id": "polyhaven",
+      "name": "Poly Haven",
+      "ref": "rock_moss_set_01",
+      "rev": "3d61828e10ef81512a639c8064c9a51a75165b5a",
+      "url": "https://polyhaven.com/a/rock_moss_set_01"
+    },
+    "license": {
+      "spdx": "CC0-1.0",
+      "name": "CC0 1.0 Universal",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "duties": [],
+      "text_url": "https://patch.gg/api/v1/assets/licenses/CC0-1.0",
+      "evidence": {
+        "where": "Poly Haven license page",
+        "url": "https://polyhaven.com/license",
+        "found": "CC0 , which is effectively Public Domain even in jurisdictions",
+        "checked_at": "2026-10-26T10:24:58.799Z"
+      }
+    },
+    "credit": "\"Rock Moss Set 01\" by Kless Gyzen (Poly Haven, https://polyhaven.com/a/rock_moss_set_01), licensed CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). Changed by Patch: packed the 1K glTF into one GLB, pivot moved to the bottom centre, credit added to the file, simplified LODs added.",
+    "variant": "web-lod2",
+    "files": [
+      {
+        "role": "model",
+        "name": "rock_moss_set_01_lod2.glb",
+        "sha256": "98ce306b0c2ff6c9e6aa6801382cc43be572fa6b7a81f27ddb99786de90641fa",
+        "size": 671848,
+        "content_type": "model/gltf-binary",
+        "url": "https://assets.patchusercontent.com/sha256/98ce306b0c2ff6c9e6aa6801382cc43be572fa6b7a81f27ddb99786de90641fa/rock_moss_set_01_lod2.glb"
+      }
+    ]
+  },
+  {
+    "id": "polyhaven:forest_ground_06",
+    "authors": [
+      "Charlotte Baglioni"
+    ],
+    "source": {
+      "id": "polyhaven",
+      "name": "Poly Haven",
+      "ref": "forest_ground_06",
+      "rev": "2cf0a14d1dc8ade0de0014bfe858942982f490f9",
+      "url": "https://polyhaven.com/a/forest_ground_06"
+    },
+    "license": {
+      "spdx": "CC0-1.0",
+      "name": "CC0 1.0 Universal",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "duties": [],
+      "text_url": "https://patch.gg/api/v1/assets/licenses/CC0-1.0",
+      "evidence": {
+        "where": "Poly Haven license page",
+        "url": "https://polyhaven.com/license",
+        "found": "CC0 , which is effectively Public Domain even in jurisdictions",
+        "checked_at": "2026-10-27T01:17:16.473Z"
+      }
+    },
+    "credit": "\"Forest Ground 06\" by Charlotte Baglioni (Poly Haven, https://polyhaven.com/a/forest_ground_06), licensed CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). Changed by Patch: 1K JPEG maps selected, credit added to each file.",
+    "variant": "web",
+    "files": [
+      {
+        "role": "baseColor",
+        "name": "forest_ground_06_baseColor.jpg",
+        "sha256": "cb39cbccaf2be72764851c8f2404899d78bdbf30e0c3e512e0ea9b90914bc8b6",
+        "size": 851781,
+        "content_type": "image/jpeg",
+        "url": "https://assets.patchusercontent.com/sha256/cb39cbccaf2be72764851c8f2404899d78bdbf30e0c3e512e0ea9b90914bc8b6/forest_ground_06_baseColor.jpg"
+      },
+      {
+        "role": "normal",
+        "name": "forest_ground_06_normal.jpg",
+        "sha256": "b16e59bb6e56d6585fc2188565ccb972b14673a28c9e7516f84029915e15e32f",
+        "size": 1392355,
+        "content_type": "image/jpeg",
+        "url": "https://assets.patchusercontent.com/sha256/b16e59bb6e56d6585fc2188565ccb972b14673a28c9e7516f84029915e15e32f/forest_ground_06_normal.jpg"
+      }
+    ]
+  },
+  {
+    "id": "polyhaven:mossy_rock",
+    "authors": [
+      "Rob Tuytel"
+    ],
+    "source": {
+      "id": "polyhaven",
+      "name": "Poly Haven",
+      "ref": "mossy_rock",
+      "rev": "75980c1e8b690dab1cad640407c18eac16307869",
+      "url": "https://polyhaven.com/a/mossy_rock"
+    },
+    "license": {
+      "spdx": "CC0-1.0",
+      "name": "CC0 1.0 Universal",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "duties": [],
+      "text_url": "https://patch.gg/api/v1/assets/licenses/CC0-1.0",
+      "evidence": {
+        "where": "Poly Haven license page",
+        "url": "https://polyhaven.com/license",
+        "found": "CC0 , which is effectively Public Domain even in jurisdictions",
+        "checked_at": "2026-10-27T01:17:16.473Z"
+      }
+    },
+    "credit": "\"Mossy Rock\" by Rob Tuytel (Poly Haven, https://polyhaven.com/a/mossy_rock), licensed CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). Changed by Patch: 1K JPEG maps selected, credit added to each file.",
+    "variant": "web",
+    "files": [
+      {
+        "role": "baseColor",
+        "name": "mossy_rock_baseColor.jpg",
+        "sha256": "d1dc1b26f14fbded9668b633047b065cd118f514682bc26c06902d56807645c4",
+        "size": 1124667,
+        "content_type": "image/jpeg",
+        "url": "https://assets.patchusercontent.com/sha256/d1dc1b26f14fbded9668b633047b065cd118f514682bc26c06902d56807645c4/mossy_rock_baseColor.jpg"
+      },
+      {
+        "role": "normal",
+        "name": "mossy_rock_normal.jpg",
+        "sha256": "0489a9a4a1e3f408975a3385409c42e9cc5c60fc7164a04d275726f28ee99be3",
+        "size": 995956,
+        "content_type": "image/jpeg",
+        "url": "https://assets.patchusercontent.com/sha256/0489a9a4a1e3f408975a3385409c42e9cc5c60fc7164a04d275726f28ee99be3/mossy_rock_normal.jpg"
+      }
+    ]
+  }
+]

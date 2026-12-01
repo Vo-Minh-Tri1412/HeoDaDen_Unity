@@ -1,0 +1,27 @@
+{
+  "schema": "mochigrove.source.v1",
+  "files": {
+    "ExportChecks.json": "c3e0bb1d6a00d6fda7021fa94aa1875bdab3e236681b89aed0b90736d8f4d7ac",
+    "Heightmap.png": "2ac80b129c4d04bc8b3d63cde5ea521887af4e85df14eefc59c09facf83590d1",
+    "Mask_Arid.png": "30f2940f2976831e93ec8ddf0a25f707f24bd29de64162efd4e25b79b9896dc2",
+    "Mask_Forest.png": "1ef88e24e58c614f76fa2604d3ed282a7565e87b978cb5a621d28ee83a49cc8a",
+    "Mask_Meadow.png": "a1cd6e02d891650747ccdad70675c055bcba1f64b5edc1e7b59e171865c30088",
+    "Mask_Rivers.png": "1e0c69f3e49062aea2e6944f3d8f0ec3e25eff820877c9a186b1508a4b541355",
+    "Mask_Rock.png": "1f96da762e6f80559b9e6ab845d76e314375c0658e9013abd1a0f8a8db4030eb",
+    "Mask_Sand.png": "a60d37fae24eaeb96563874f426db2356d09e8424d65e923994129cb69baae4f",
+    "Mask_Snow.png": "a65507124df5ebb212d5ed4626454d687d77df38262b9bf5fefc682f0e6c3162",
+    "Mask_Tundra.png": "6c399651f3f9e9b8ca25e38be48a583d5a7a9e3967cdb955095dcf080ae2859b",
+    "Nguon/layout.json": "0424bfe6fc094e3f541f180f644e814ed0adb437d0ee127dfa964e2db7d80522",
+    "Review_TopDown.png": "7f69df2358ccf6f3f4221954cdcbe4e07d086b26014b98bb495870a0583a8d25",
+    "terrain.json": "a882d3ec4b3b9b773a1dc8b51923a3ba88b133c32ac7dca896895f9d6c17734e"
+  },
+  "reference": {
+    "worldZip": "Thế giới.zip",
+    "worldZipSha256": "7f6e4ef58c9e565f47edb7e542da3f25d9c9d04b6070d4078419c62b2c0d2986",
+    "coastHeightmapSha256": "fe6062b25072f077e4e7b2fa5a2b8d19f6caedbca5647502155c42fc81baf795",
+    "landscapeConcept": "Thế giới/assets/3c434143-88a2-4552-b6ae-5c3159ecfe7d.png",
+    "capitalConcept": "Thế giới/assets/a95364fe-c281-4cc2-b67f-20489e28cfe0.png",
+    "pinList": "Thế giới/hb4tewe5.html"
+  },
+  "generatorSha256": "e25bc53a7f3111de698c0c196602fa7a171778d377d458ea0010a3ee9136f4b9"
+}

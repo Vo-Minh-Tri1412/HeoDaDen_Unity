@@ -1,0 +1,121 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &8405501240802826139
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 4774995948247321199, guid: 79772b8b4f8b5eb45afb6461d8a62bfc, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4774995948247321199, guid: 79772b8b4f8b5eb45afb6461d8a62bfc, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4774995948247321199, guid: 79772b8b4f8b5eb45afb6461d8a62bfc, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4774995948247321199, guid: 79772b8b4f8b5eb45afb6461d8a62bfc, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4774995948247321199, guid: 79772b8b4f8b5eb45afb6461d8a62bfc, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4774995948247321199, guid: 79772b8b4f8b5eb45afb6461d8a62bfc, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4774995948247321199, guid: 79772b8b4f8b5eb45afb6461d8a62bfc, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4774995948247321199, guid: 79772b8b4f8b5eb45afb6461d8a62bfc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4774995948247321199, guid: 79772b8b4f8b5eb45afb6461d8a62bfc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4774995948247321199, guid: 79772b8b4f8b5eb45afb6461d8a62bfc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6347526521245782410, guid: 79772b8b4f8b5eb45afb6461d8a62bfc, type: 3}
+      propertyPath: leftSole
+      value: 
+      objectReference: {fileID: 440403355104417885}
+    - target: {fileID: 6347526521245782410, guid: 79772b8b4f8b5eb45afb6461d8a62bfc, type: 3}
+      propertyPath: rightSole
+      value: 
+      objectReference: {fileID: 2898484977382451534}
+    - target: {fileID: 6347526521245782410, guid: 79772b8b4f8b5eb45afb6461d8a62bfc, type: 3}
+      propertyPath: footContacts
+      value: 
+      objectReference: {fileID: 11400000, guid: 829e04b08b94ae94ba519faa293c54f6, type: 2}
+    - target: {fileID: 7178907567595714513, guid: 79772b8b4f8b5eb45afb6461d8a62bfc, type: 3}
+      propertyPath: m_Name
+      value: FoundationPlayer
+      objectReference: {fileID: 0}
+    - target: {fileID: 7842214425261839762, guid: 79772b8b4f8b5eb45afb6461d8a62bfc, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.033
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7178907567595714513, guid: 79772b8b4f8b5eb45afb6461d8a62bfc, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6363206203812544321}
+    - targetCorrespondingSourceObject: {fileID: 7178907567595714513, guid: 79772b8b4f8b5eb45afb6461d8a62bfc, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6232630677679582747}
+  m_SourcePrefab: {fileID: 100100000, guid: 79772b8b4f8b5eb45afb6461d8a62bfc, type: 3}
+--- !u!4 &440403355104417885 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8267190943200563142, guid: 79772b8b4f8b5eb45afb6461d8a62bfc, type: 3}
+  m_PrefabInstance: {fileID: 8405501240802826139}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1659238627283017802 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7178907567595714513, guid: 79772b8b4f8b5eb45afb6461d8a62bfc, type: 3}
+  m_PrefabInstance: {fileID: 8405501240802826139}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &6363206203812544321
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1659238627283017802}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66d34c17b7d3b3b4180b75b73a992282, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MochiGrove.PlayerFoundation.Runtime::MochiGrove.PlayerFoundation.Runtime.FoundationHealthReceiver
+--- !u!114 &6232630677679582747
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1659238627283017802}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 364334be188b922498550cd664e64ad5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MochiGrove.Gameplay.Runtime::MochiGrove.Gameplay.Runtime.Damage.Hurtbox
+  receiver: {fileID: 6363206203812544321}
+--- !u!4 &2898484977382451534 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6674099776512310997, guid: 79772b8b4f8b5eb45afb6461d8a62bfc, type: 3}
+  m_PrefabInstance: {fileID: 8405501240802826139}
+  m_PrefabAsset: {fileID: 0}

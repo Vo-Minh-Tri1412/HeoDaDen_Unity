@@ -1,0 +1,81 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "weathered_plank_siding",
+  "name": "Weathered Plank Siding",
+  "type": "textures",
+  "resolution": "2k",
+  "authors": {
+    "Dimitrios Savva": "All"
+  },
+  "categories": [
+    "outdoor",
+    "wall",
+    "wood"
+  ],
+  "tags": [
+    "rough",
+    "wood",
+    "wooden planks",
+    "exterior",
+    "rustic",
+    "plank siding",
+    "weathered",
+    "weatherbeaten",
+    "horizontal planks",
+    "cladding",
+    "lap siding",
+    "lumber",
+    "timber",
+    "plank"
+  ],
+  "source_url": "https://polyhaven.com/a/weathered_plank_siding",
+  "api_url": "https://api.polyhaven.com/info/weathered_plank_siding",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:41:40.074805+00:00",
+  "files": [
+    {
+      "path": "weathered_plank_siding_ao_2k.jpg",
+      "map": "AO",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/weathered_plank_siding/weathered_plank_siding_ao_2k.jpg",
+      "bytes": 1400515,
+      "sha256": "58d5824785d070b7333af2d0867c699f56c7e6c473d89f98256c07a9cdce62d2"
+    },
+    {
+      "path": "weathered_plank_siding_arm_2k.jpg",
+      "map": "arm",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/weathered_plank_siding/weathered_plank_siding_arm_2k.jpg",
+      "bytes": 1863130,
+      "sha256": "6b458ca67d5da38e083e182733dc19d8c2a9bb14a84b35b35fb6f9ccaf9a09a3"
+    },
+    {
+      "path": "weathered_plank_siding_diff_2k.jpg",
+      "map": "Diffuse",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/weathered_plank_siding/weathered_plank_siding_diff_2k.jpg",
+      "bytes": 2362951,
+      "sha256": "e34b0bd8e5f7c5dafd62001074115be28edf8fa88043650dbafef8c7b34b13e7"
+    },
+    {
+      "path": "weathered_plank_siding_disp_2k.png",
+      "map": "Displacement",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/weathered_plank_siding/weathered_plank_siding_disp_2k.png",
+      "bytes": 4886691,
+      "sha256": "4b5dea92fa69a98073b60d6b9489061c0077b5bd579c3d81b8309183fa0fd087"
+    },
+    {
+      "path": "weathered_plank_siding_nor_gl_2k.png",
+      "map": "nor_gl",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/weathered_plank_siding/weathered_plank_siding_nor_gl_2k.png",
+      "bytes": 20725157,
+      "sha256": "02f079396ed3818bc66cc1d8e08a97a9befca134f2c8b0228c8db695c9cc446f"
+    },
+    {
+      "path": "weathered_plank_siding_rough_2k.jpg",
+      "map": "Rough",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/weathered_plank_siding/weathered_plank_siding_rough_2k.jpg",
+      "bytes": 1604928,
+      "sha256": "a8480a4535da2778ec1208805038956bc71229813ee40ed4419be6a4e6c77854"
+    }
+  ],
+  "total_bytes": 32843372
+}

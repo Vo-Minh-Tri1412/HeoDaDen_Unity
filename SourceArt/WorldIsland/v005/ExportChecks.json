@@ -1,0 +1,14 @@
+{
+  "revision": "v005",
+  "seed": 120126,
+  "recipeSha256": "53a414de6b066f32ac3850feef93377dd0f86f934a5f19377615a046e94b89b1",
+  "coastHeightmapSha256": "fe6062b25072f077e4e7b2fa5a2b8d19f6caedbca5647502155c42fc81baf795",
+  "coastMismatchPixels": 0,
+  "landPixels": 9785928,
+  "interiorHeightChangedPixels": 9785260,
+  "landElevationMetres": [
+    0.5061196684837341,
+    1468.6318359375
+  ],
+  "drainage": "pending"
+}

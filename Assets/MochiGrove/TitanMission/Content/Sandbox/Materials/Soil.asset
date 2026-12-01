@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5a9da4468a303bd419b7a3cb0bbd0a7b, type: 3}
+  m_Name: Soil
+  m_EditorClassIdentifier: MochiGrove.Environment.Integration::MochiGrove.Environment.Integration.ReactiveMaterialProfile
+  thermalMaterial: {fileID: 11400000, guid: c8b6d70f1da7f014daadc7f966dda188, type: 2}
+  canBurn: 1
+  ignitionCelsius: 85
+  burnSeconds: 4
+  consumedOnBurn: 0
+  heatWhileBurning: {fileID: 0}
+  canFreeze: 1
+  freezeBelowCelsius: -1
+  thawAboveCelsius: 2
+  canMelt: 0
+  meltAboveCelsius: 0
+  absorbsWater: 1
+  wetDrySeconds: 22
+  visuals: []

@@ -1,0 +1,78 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "lichen_rock",
+  "name": "Lichen Rock",
+  "type": "textures",
+  "resolution": "2k",
+  "authors": {
+    "Rico Cilliers": "All"
+  },
+  "categories": [
+    "collection: verdant_trail",
+    "rock",
+    "terrain",
+    "natural"
+  ],
+  "tags": [
+    "rock",
+    "cliff",
+    "lichen",
+    "moss",
+    "rock face",
+    "boulder",
+    "mossy",
+    "stone",
+    "nature",
+    "rugged"
+  ],
+  "source_url": "https://polyhaven.com/a/lichen_rock",
+  "api_url": "https://api.polyhaven.com/info/lichen_rock",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:07:46.306187+00:00",
+  "files": [
+    {
+      "path": "lichen_rock_diff_2k.jpg",
+      "map": "Diffuse",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/lichen_rock/lichen_rock_diff_2k.jpg",
+      "bytes": 4010129,
+      "sha256": "f2ec7a10c6cb929653278e00dcfb0e7e07aea178136a37eac7478d2b9cdd5e96"
+    },
+    {
+      "path": "lichen_rock_nor_gl_2k.png",
+      "map": "nor_gl",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/lichen_rock/lichen_rock_nor_gl_2k.png",
+      "bytes": 23459775,
+      "sha256": "7b350e313d98cbfd29368959d3aebec4c894dda3ba1324f81c0cf117b8b6de4f"
+    },
+    {
+      "path": "lichen_rock_arm_2k.jpg",
+      "map": "arm",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/lichen_rock/lichen_rock_arm_2k.jpg",
+      "bytes": 2978561,
+      "sha256": "957b2195e9c9addbec23add8b05315d9e9e5b4ab301c2f1f0595db4f6bca982e"
+    },
+    {
+      "path": "lichen_rock_ao_2k.jpg",
+      "map": "AO",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/lichen_rock/lichen_rock_ao_2k.jpg",
+      "bytes": 2565114,
+      "sha256": "51519468a465b7143ba21ab23c772c050b524c47ff07d05fb9318d61116904ed"
+    },
+    {
+      "path": "lichen_rock_disp_2k.png",
+      "map": "Displacement",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/lichen_rock/lichen_rock_disp_2k.png",
+      "bytes": 8270841,
+      "sha256": "b8e46a6c9b2dcb5349df68c1d14e86d8a29b88e3aea6a53370846bd07071e049"
+    },
+    {
+      "path": "lichen_rock_rough_2k.jpg",
+      "map": "Rough",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/lichen_rock/lichen_rock_rough_2k.jpg",
+      "bytes": 2108970,
+      "sha256": "ad8a3ffad3cc15e8781958179db56dbcc9c82b50021076a0068c9e62d494a4c2"
+    }
+  ],
+  "total_bytes": 43393390
+}

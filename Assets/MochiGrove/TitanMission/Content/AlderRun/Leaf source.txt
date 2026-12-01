@@ -1,0 +1,7 @@
+Alder leaf spray.png
+Quaternius, Stylized Nature MegaKit, CC0 1.0
+https://quaternius.itch.io/stylized-nature-megakit
+https://creativecommons.org/publicdomain/zero/1.0/
+Source file: Leaves_NormalTree_C.png, from the project's admitted StylizedNatureMegaKitStandard package.
+SHA-256: 998612bdf0b76a22f5f54d65cd7a457815d2842d89653fa4348a4ebb42933ad3
+The woodland shader samples the alpha channel of the unmodified texture.

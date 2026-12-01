@@ -1,0 +1,63 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "root_cluster_02",
+  "name": "Root Cluster 02",
+  "type": "models",
+  "resolution": "2k",
+  "authors": {
+    "Jenelle van Heerden": "All"
+  },
+  "categories": [
+    "collection: verdant_trail",
+    "nature",
+    "ground cover"
+  ],
+  "tags": [
+    "roots",
+    "dead tree",
+    "forest",
+    "nature",
+    "natural",
+    "plant",
+    "ground",
+    "forest floor"
+  ],
+  "source_url": "https://polyhaven.com/a/root_cluster_02",
+  "api_url": "https://api.polyhaven.com/info/root_cluster_02",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:09:18.265330+00:00",
+  "files": [
+    {
+      "path": "root_cluster_02_2k.gltf",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/root_cluster_02/root_cluster_02_2k.gltf",
+      "bytes": 15712,
+      "sha256": "99ce3f7996b18d3e26c71d5efc4341bd01cd32f0c334b6345d7cfb09cb2f1d32"
+    },
+    {
+      "path": "textures/root_cluster_02_diff_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/root_cluster_02/root_cluster_02_diff_2k.jpg",
+      "bytes": 2016493,
+      "sha256": "8f42112adbebd62f33ef022d6f1deec6bcf93053c62eb3c4cd4fc406a70dd944"
+    },
+    {
+      "path": "textures/root_cluster_02_nor_gl_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/root_cluster_02/root_cluster_02_nor_gl_2k.jpg",
+      "bytes": 3591417,
+      "sha256": "8ffe8816a275c14b34b5c3fbb28fcae76ab89a315ced7a0e3a7f87ac5f25adaa"
+    },
+    {
+      "path": "textures/root_cluster_02_arm_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/root_cluster_02/root_cluster_02_arm_2k.jpg",
+      "bytes": 2671898,
+      "sha256": "0ce21a2d77f62f395d5f54ff4322abfc4d73841195732fd381b3d1d96766741f"
+    },
+    {
+      "path": "root_cluster_02.bin",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/root_cluster_02/root_cluster_02.bin",
+      "bytes": 11790508,
+      "sha256": "9ac37d7b35214bd0ad00ae6bed55fa23de95d93b3dc69d8111346e6dab74d25f"
+    }
+  ],
+  "total_bytes": 20086028
+}

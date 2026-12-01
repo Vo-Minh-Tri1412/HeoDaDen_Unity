@@ -1,0 +1,62 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "rock_07",
+  "name": "Rock 07",
+  "type": "models",
+  "resolution": "2k",
+  "authors": {
+    "Jenelle van Heerden": "All"
+  },
+  "categories": [
+    "rocks",
+    "nature",
+    "collection: verdant_trail"
+  ],
+  "tags": [
+    "rock",
+    "stones",
+    "landscape",
+    "geology",
+    "formation",
+    "weathered",
+    "boulder"
+  ],
+  "source_url": "https://polyhaven.com/a/rock_07",
+  "api_url": "https://api.polyhaven.com/info/rock_07",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:09:32.097957+00:00",
+  "files": [
+    {
+      "path": "rock_07_2k.gltf",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/rock_07/rock_07_2k.gltf",
+      "bytes": 2979,
+      "sha256": "b0ff2386f1225784707df0a07b8bfb0e35e220a42b89a2be5e9e6ac035aa2a85"
+    },
+    {
+      "path": "rock_07.bin",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/rock_07/rock_07.bin",
+      "bytes": 468936,
+      "sha256": "e4a532a6d6cf4a08c288f501b790f32cba0528136a29959ce774c3cd39369e7e"
+    },
+    {
+      "path": "textures/rock_07_arm_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/rock_07/rock_07_arm_2k.jpg",
+      "bytes": 829879,
+      "sha256": "d083f995ad460c53f436b335493e66d08d911df67a3106293a62521f49131fa6"
+    },
+    {
+      "path": "textures/rock_07_diff_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/rock_07/rock_07_diff_2k.jpg",
+      "bytes": 2227207,
+      "sha256": "f83d8439faccbda1c74a37421ef9bada9719eff790db000d87ba34c21bce6f72"
+    },
+    {
+      "path": "textures/rock_07_nor_gl_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/rock_07/rock_07_nor_gl_2k.jpg",
+      "bytes": 2781907,
+      "sha256": "9d5c4dc97891ceb04861ae1194caad64b99b0b486e59572d84537e4e0df4183f"
+    }
+  ],
+  "total_bytes": 6310908
+}

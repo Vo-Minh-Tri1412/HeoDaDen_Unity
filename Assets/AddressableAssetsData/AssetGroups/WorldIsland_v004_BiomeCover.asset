@@ -1,0 +1,188 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: WorldIsland_v004_BiomeCover
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: WorldIsland_v004_BiomeCover
+  m_GUID: e69faaa9c80747c48b34916c3f64c35d
+  m_SerializeEntries:
+  - m_GUID: 00398940abf4daf4492fcec6dbd1d1a8
+    m_Address: world-biome-cover/3_6
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 013408bbb23b8b44da819dbb2940239a
+    m_Address: world-biome-cover/6_2
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0c025951229133d4dad90782bbe36152
+    m_Address: world-biome-cover/7_3
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0e8c98ef05cffe543afc7773b4b7ba28
+    m_Address: world-biome-cover/7_5
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 13762ea7b91853542bd83e254c48fb80
+    m_Address: world-biome-cover/3_7
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 14675053c0a1ed54ea21bc7558a1e052
+    m_Address: world-biome-cover/4_3
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1d58c7cb5ca006440bdf6a4193f6b306
+    m_Address: world-biome-cover/4_2
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1fce6c778395cb0468d0d35ce2d8553a
+    m_Address: world-biome-cover/4_1
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 24979f34967efb044a399d6569c8fb5c
+    m_Address: world-biome-cover/5_0
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3811c440640f42d44aa4390730359526
+    m_Address: world-biome-cover/4_6
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3c34a080d494fc94189902a4276d4589
+    m_Address: world-biome-cover/4_4
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 44df9ae351ae74e4ea029e5b1b7c335a
+    m_Address: world-biome-cover/6_4
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5ad90577f10d5da41a80bb3b1a91efea
+    m_Address: world-biome-cover/5_3
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5b0f319b1454b394fac7ad07615361e1
+    m_Address: world-biome-cover/5_5
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 688d15ced691c7a429ba26e01f2b1a6a
+    m_Address: world-biome-cover/4_7
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7c9096dda82f607489711af0813616da
+    m_Address: world-biome-cover/5_7
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7f383170ff3823a44a2a678d460b1577
+    m_Address: world-biome-cover/2_5
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 88de8a990c7ce104f97a8cdcfdd7ba1a
+    m_Address: world-biome-cover/3_5
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8967ac1b6e052d14d912605f75718140
+    m_Address: world-biome-cover/6_1
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8cba902c859435348a0d28a17929db95
+    m_Address: world-biome-cover/5_6
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8d2a54cf56ee2fc4f8c5c8cdd37f3f1b
+    m_Address: world-biome-cover/4_5
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8e7f9cd40606b54478c9f516cff73c22
+    m_Address: world-biome-cover/3_2
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8f7e3f5873cf51549982b4f648fd561f
+    m_Address: world-biome-cover/2_7
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9f18eddae8a500149ad1996e8290fba6
+    m_Address: world-biome-cover/6_6
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a7fc4ea5eddb5f6488a4e4a2ea783c9c
+    m_Address: world-biome-cover/2_6
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b830c6df14102d7449ec0a03e12a6f9e
+    m_Address: world-biome-cover/5_4
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: bfabbf9cdf524b2409410ef8d68e5c4a
+    m_Address: world-biome-cover/6_5
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c3c1042b8feea26458b088cacafc4875
+    m_Address: world-biome-cover/5_2
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: db744f0f3be951147b5dbb0d8b539895
+    m_Address: world-biome-cover/1_6
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e83315a0384e73e4fbd388e0848590b0
+    m_Address: world-biome-cover/1_5
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f662194016c48e145b145ab9588a9fc4
+    m_Address: world-biome-cover/7_2
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f9a5dfd19b053f043b3e4c3bf055d1df
+    m_Address: world-biome-cover/5_1
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ff6a085f9a6efd1458b4c53b6faec11c
+    m_Address: world-biome-cover/6_3
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: a84918a9f8ef8dc4790b1732b3351cc9, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 3ccefe81caa280b4ba769ffdede68f95, type: 2}
+    - {fileID: 11400000, guid: adc7a64867fac2e41b36767a892c673a, type: 2}

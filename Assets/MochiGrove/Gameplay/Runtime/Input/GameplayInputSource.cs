@@ -7,9 +7,9 @@ namespace MochiGrove.Gameplay.Runtime.Input
     public sealed class GameplayInputSource : IDisposable
     {
         private readonly InputModeRouter router;
-        private readonly InputAction move, look, attack, aim, draw, jump, sprint, pause;
+        private readonly InputAction move, look, attack, aim, draw, jump, sprint, pause, dodge;
         private readonly InputActionMap gameplay;
-        private bool releaseAttack, releaseDraw, releaseJump;
+        private bool releaseAttack, releaseDraw, releaseJump, releaseDodge;
         private bool disposed;
         public InputActionAsset Actions { get; }
 
@@ -20,6 +20,7 @@ namespace MochiGrove.Gameplay.Runtime.Input
             move = Resolve(bindings.Move); look = Resolve(bindings.Look); attack = Resolve(bindings.Attack);
             aim = Resolve(bindings.Aim); draw = Resolve(bindings.Draw); jump = Resolve(bindings.Jump);
             sprint = Resolve(bindings.Sprint); pause = Resolve(bindings.Pause); gameplay = move.actionMap;
+            dodge = bindings.Dodge ? Resolve(bindings.Dodge) : null;
             Actions.Disable(); gameplay.Enable(); pause.actionMap.Enable();
             router.Changed += ChangeMode;
             ChangeMode(router.Mode);
@@ -30,6 +31,7 @@ namespace MochiGrove.Gameplay.Runtime.Input
         private void ChangeMode(InputMode mode)
         {
             releaseAttack |= PhysicalHeld(attack); releaseDraw |= PhysicalHeld(draw); releaseJump |= PhysicalHeld(jump);
+            releaseDodge |= PhysicalHeld(dodge);
             if (mode == InputMode.UI) gameplay.Disable(); else gameplay.Enable();
         }
 
@@ -39,17 +41,20 @@ namespace MochiGrove.Gameplay.Runtime.Input
             if (!PhysicalHeld(attack)) releaseAttack = false;
             if (!PhysicalHeld(draw)) releaseDraw = false;
             if (!PhysicalHeld(jump)) releaseJump = false;
+            if (!PhysicalHeld(dodge)) releaseDodge = false;
             bool enabled = router.Mode != InputMode.UI;
             return new GameplayInputFrame(enabled ? move.ReadValue<Vector2>() : Vector2.zero,
                 enabled ? look.ReadValue<Vector2>() : Vector2.zero,
                 enabled && !releaseAttack && attack.WasPressedThisFrame(), enabled && aim.IsPressed(),
                 enabled && !releaseDraw && draw.WasPressedThisFrame(),
                 enabled && router.Mode == InputMode.Drawing && draw.WasReleasedThisFrame(),
-                enabled && !releaseJump && jump.WasPressedThisFrame(), enabled && sprint.IsPressed(), pause.WasPressedThisFrame());
+                enabled && !releaseJump && jump.WasPressedThisFrame(), enabled && sprint.IsPressed(), pause.WasPressedThisFrame(),
+                enabled && !releaseDodge && dodge?.WasPressedThisFrame() == true);
         }
 
         private static bool PhysicalHeld(InputAction action)
         {
+            if (action == null) return false;
             // Action state is reset by disabling its map. Physical controls retain held-button state.
             foreach (var control in action.controls) if (control is ButtonControl button && button.isPressed) return true;
             return false;

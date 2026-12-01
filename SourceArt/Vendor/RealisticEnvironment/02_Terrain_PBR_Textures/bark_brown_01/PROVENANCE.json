@@ -1,0 +1,82 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "bark_brown_01",
+  "name": "Bark Brown 01",
+  "type": "textures",
+  "resolution": "2k",
+  "authors": {
+    "Rob Tuytel": "All"
+  },
+  "categories": [
+    "wood",
+    "outdoor",
+    "natural",
+    "bark"
+  ],
+  "tags": [
+    "bark",
+    "tree",
+    "forest",
+    "knots",
+    "bark grooves",
+    "tree bark",
+    "tree trunk"
+  ],
+  "source_url": "https://polyhaven.com/a/bark_brown_01",
+  "api_url": "https://api.polyhaven.com/info/bark_brown_01",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:07:58.239301+00:00",
+  "files": [
+    {
+      "path": "bark_brown_01_diff_2k.jpg",
+      "map": "Diffuse",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/bark_brown_01/bark_brown_01_diff_2k.jpg",
+      "bytes": 2667267,
+      "sha256": "0cdd066f34d357fdbf7eb99159e668a6dc346bb7fd093a9e27058eb827d09b9a"
+    },
+    {
+      "path": "bark_brown_01_nor_gl_2k.png",
+      "map": "nor_gl",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/bark_brown_01/bark_brown_01_nor_gl_2k.png",
+      "bytes": 8953179,
+      "sha256": "c5d2c162ee3e30a36dfb717fde6703e0202ab9c49fbfe205da521a48d7a5a595"
+    },
+    {
+      "path": "bark_brown_01_bump_2k.jpg",
+      "map": "Bump",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/bark_brown_01/bark_brown_01_bump_2k.jpg",
+      "bytes": 2022061,
+      "sha256": "867c902591bbf0f14a60c402b89575329844c1c95f6b4f516c84fdc53a455168"
+    },
+    {
+      "path": "bark_brown_01_arm_2k.jpg",
+      "map": "arm",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/bark_brown_01/bark_brown_01_arm_2k.jpg",
+      "bytes": 845786,
+      "sha256": "5051cdadb7e924f3ed82baa79919cb44e50ca63d9c0862edae1c82efacc55af7"
+    },
+    {
+      "path": "bark_brown_01_ao_2k.jpg",
+      "map": "AO",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/bark_brown_01/bark_brown_01_ao_2k.jpg",
+      "bytes": 2087917,
+      "sha256": "981f77a874306cc1a1605163412df0a6e34bb91b4afebd274b3edee9daa32fd7"
+    },
+    {
+      "path": "bark_brown_01_disp_2k.png",
+      "map": "Displacement",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/bark_brown_01/bark_brown_01_disp_2k.png",
+      "bytes": 7074420,
+      "sha256": "7d2c56b93806701c4260e8d353949d01010301a6daa6e465d5e5e1a18d4b1465"
+    },
+    {
+      "path": "bark_brown_01_rough_2k.jpg",
+      "map": "Rough",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/bark_brown_01/bark_brown_01_rough_2k.jpg",
+      "bytes": 812553,
+      "sha256": "8ce13f1be85940fcb9a3dc78afd1529755c6aec6b52e683656bffa92820887d8"
+    }
+  ],
+  "total_bytes": 24463183
+}

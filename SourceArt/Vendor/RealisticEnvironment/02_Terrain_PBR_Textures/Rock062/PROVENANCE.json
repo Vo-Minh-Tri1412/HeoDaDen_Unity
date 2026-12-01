@@ -1,0 +1,87 @@
+{
+  "provider": "ambientCG",
+  "asset_id": "Rock062",
+  "display_name": "Rock 062",
+  "attribute": "2K-JPG",
+  "tags": [
+    "062",
+    "62",
+    "cracked",
+    "eroded",
+    "grey",
+    "natural",
+    "outdoor",
+    "rock",
+    "rough",
+    "rugged",
+    "sand",
+    "stone",
+    "uneven"
+  ],
+  "categories": [],
+  "source_url": "https://ambientcg.com/a/Rock062",
+  "download_url": "https://ambientcg.com/get?file=Rock062_2K-JPG.zip",
+  "archive_sha256": "7f6290a24eb86b681c755046b9c5641775525c624b75e4df1eca172aff982c64",
+  "archive_bytes": 26655656,
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:42:44.504491+00:00",
+  "files": [
+    {
+      "path": "Rock062.png",
+      "bytes": 370450,
+      "sha256": "36550c70a9a77bf198bb1bf642b65956dada8947e31fbe88ff3cc58b15b958c9"
+    },
+    {
+      "path": "Rock062_2K-JPG.blend",
+      "bytes": 1109220,
+      "sha256": "84825d0772203c9564e0ed75076ee6cc1de229ec01ce6939f535153c4a46bfb1"
+    },
+    {
+      "path": "Rock062_2K-JPG.mtlx",
+      "bytes": 2242,
+      "sha256": "8fecdb5af105937dd9c6113748c58a87daf4d26a63f9fcad20f5c300db56ae1e"
+    },
+    {
+      "path": "Rock062_2K-JPG.tres",
+      "bytes": 1010,
+      "sha256": "d5c9cb5448befbe7d377a35567cb919cde57bb927d69ccf3ea86c6fb87dcda37"
+    },
+    {
+      "path": "Rock062_2K-JPG.usdc",
+      "bytes": 2981,
+      "sha256": "cfc4b37baff99542c2fbbb50052b9498b901421af725d00e4283bd3a253a695e"
+    },
+    {
+      "path": "Rock062_2K-JPG_AmbientOcclusion.jpg",
+      "bytes": 2263003,
+      "sha256": "e18eb82c8ab4a8dbe4008defa1ae9442f41424a06ea274f1d73f758db91fae03"
+    },
+    {
+      "path": "Rock062_2K-JPG_Color.jpg",
+      "bytes": 4172877,
+      "sha256": "76027035d7b89ca17858109fe8c381743fe1465e69c157507e9c19071bd0c173"
+    },
+    {
+      "path": "Rock062_2K-JPG_Displacement.jpg",
+      "bytes": 884989,
+      "sha256": "eef750977dd5af54bf77ff867619692da586cda1737a4bbe45984def1ba63c7b"
+    },
+    {
+      "path": "Rock062_2K-JPG_NormalDX.jpg",
+      "bytes": 7449636,
+      "sha256": "daad79abf60cce19e7f2497bb10d1c5e7fcd161f562969772b15c90904a7ae20"
+    },
+    {
+      "path": "Rock062_2K-JPG_NormalGL.jpg",
+      "bytes": 7481601,
+      "sha256": "a582db3ce3a4b3c8ff67a48f7ebe13923bbf5736fb4360e0b84e4ef2de04f512"
+    },
+    {
+      "path": "Rock062_2K-JPG_Roughness.jpg",
+      "bytes": 2915625,
+      "sha256": "3f70e8349400a5907dda309909cb054d4c9bfa2bbbb1306e264822602a968a71"
+    }
+  ],
+  "total_bytes": 26653634
+}

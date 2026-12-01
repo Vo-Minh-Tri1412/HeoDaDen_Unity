@@ -1,0 +1,23 @@
+{
+  "provider": "Sketchfab",
+  "asset_id": "c914e2eb8bab46e0b60b891aa4b125fe",
+  "name": "Daisies",
+  "author": "evolveduk",
+  "source_url": "https://sketchfab.com/3d-models/daisies-c914e2eb8bab46e0b60b891aa4b125fe",
+  "format": "glb",
+  "face_count": 23120,
+  "vertex_count": 15606,
+  "texture_count": 13,
+  "license": "CC-BY-4.0",
+  "license_url": "http://creativecommons.org/licenses/by/4.0/",
+  "attribution": "\"Daisies\" by evolveduk (https://sketchfab.com/3d-models/daisies-c914e2eb8bab46e0b60b891aa4b125fe) is licensed under CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/).",
+  "downloaded_at_utc": "2026-12-01T14:42:43.039782+00:00",
+  "files": [
+    {
+      "path": "daisies-c914e2eb8bab46e0b60b891aa4b125fe.glb",
+      "bytes": 5806060,
+      "sha256": "f7910d6de7c1a58d8282fe9186121a1670ff50dc771ff4ce6b4f0347a2f20a50"
+    }
+  ],
+  "total_bytes": 5806060
+}

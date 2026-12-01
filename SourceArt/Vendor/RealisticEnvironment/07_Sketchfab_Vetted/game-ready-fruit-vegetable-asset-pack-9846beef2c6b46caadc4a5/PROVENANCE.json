@@ -1,0 +1,23 @@
+{
+  "provider": "Sketchfab",
+  "asset_id": "9846beef2c6b46caadc4a547a4dcd144",
+  "name": "Game Ready Fruit & Vegetable Asset Pack",
+  "author": "Meerschaum Digital",
+  "source_url": "https://sketchfab.com/3d-models/game-ready-fruit-vegetable-asset-pack-9846beef2c6b46caadc4a547a4dcd144",
+  "format": "glb",
+  "face_count": 29288,
+  "vertex_count": 14681,
+  "texture_count": 59,
+  "license": "CC-BY-4.0",
+  "license_url": "http://creativecommons.org/licenses/by/4.0/",
+  "attribution": "\"Game Ready Fruit & Vegetable Asset Pack\" by Meerschaum Digital (https://sketchfab.com/3d-models/game-ready-fruit-vegetable-asset-pack-9846beef2c6b46caadc4a547a4dcd144) is licensed under CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/).",
+  "downloaded_at_utc": "2026-12-01T14:43:28.397483+00:00",
+  "files": [
+    {
+      "path": "game-ready-fruit-vegetable-asset-pack-9846beef2c6b46caadc4a5.glb",
+      "bytes": 27013524,
+      "sha256": "1fc7aebb0ea1ca81ed845b6d9895d13b4c19bb759f9ffef907fe3e0f6b7e7206"
+    }
+  ],
+  "total_bytes": 27013524
+}

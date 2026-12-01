@@ -1,0 +1,67 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "wooden_bucket_02",
+  "name": "Wooden Bucket 02",
+  "type": "models",
+  "resolution": "2k",
+  "authors": {
+    "James Ray Cock": "All"
+  },
+  "categories": [
+    "props",
+    "containers",
+    "collection: smugglers_cove"
+  ],
+  "tags": [
+    "old",
+    "wooden",
+    "bucket",
+    "vintage",
+    "wood",
+    "prop",
+    "worn",
+    "antique",
+    "farmhouse",
+    "colonial",
+    "maritime",
+    "container"
+  ],
+  "source_url": "https://polyhaven.com/a/wooden_bucket_02",
+  "api_url": "https://api.polyhaven.com/info/wooden_bucket_02",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:41:42.498479+00:00",
+  "files": [
+    {
+      "path": "wooden_bucket_02_2k.gltf",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/wooden_bucket_02/wooden_bucket_02_2k.gltf",
+      "bytes": 5625,
+      "sha256": "2cd60c2ae8a2af103121780a119cc2eee3b02a5206c13a28035c1eafbbf2761e"
+    },
+    {
+      "path": "textures/wooden_bucket_02_arm_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/wooden_bucket_02/wooden_bucket_02_arm_2k.jpg",
+      "bytes": 3098279,
+      "sha256": "a8daccc76fcaa844f674c5c34a732bae0cb117218201bdd1a56d0a69b51127d8"
+    },
+    {
+      "path": "textures/wooden_bucket_02_diff_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/wooden_bucket_02/wooden_bucket_02_diff_2k.jpg",
+      "bytes": 2392805,
+      "sha256": "e7a30581f76571ee0db6c8a9af0a2445915f7e2328d2006545201063af909649"
+    },
+    {
+      "path": "wooden_bucket_02.bin",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/wooden_bucket_02/wooden_bucket_02.bin",
+      "bytes": 227128,
+      "sha256": "d733864312ab54d3d7908b930e858acde4eabe332ea742e0d1d15097c09aab93"
+    },
+    {
+      "path": "textures/wooden_bucket_02_nor_gl_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/wooden_bucket_02/wooden_bucket_02_nor_gl_2k.jpg",
+      "bytes": 2924878,
+      "sha256": "25f19114f050b6ead19725de0346877a50d38afaf76bcaa369287812bf2fab75"
+    }
+  ],
+  "total_bytes": 8648715
+}

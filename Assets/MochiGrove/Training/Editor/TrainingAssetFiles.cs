@@ -45,7 +45,7 @@ namespace MochiGrove.Training.Editor
 
         public static void WriteEvidence(string name, string json)
         {
-            string root = Environment.GetEnvironmentVariable("MOCHI_EVIDENCE_DIR");
+            string root = System.Environment.GetEnvironmentVariable("MOCHI_EVIDENCE_DIR");
             if (string.IsNullOrEmpty(root) || !Path.IsPathRooted(root)) throw new InvalidOperationException("External MOCHI_EVIDENCE_DIR required.");
             Directory.CreateDirectory(root);
             File.WriteAllText(Path.Combine(root, name), json);

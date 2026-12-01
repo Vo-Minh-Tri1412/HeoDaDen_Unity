@@ -1,0 +1,487 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e99dfe7d550bb3249a22b0f01654f96b, type: 3}
+  m_Name: VegetationPalette
+  m_EditorClassIdentifier: MochiGrove.TitanMission.Editor::MochiGrove.TitanMission.Editor.VegetationPaletteProfile
+  entries:
+  - sourcePrefab: {fileID: 2695931518062975975, guid: 26d920a579299344fb2a8795f666505c, type: 3}
+    materialProfile: {fileID: 11400000, guid: 8a5b53c4b9dc37d4d9a2d6c607e13f04, type: 2}
+    lodCullHeight: 0.002
+    shadowCasting: 1
+    addTrunkCollider: 0
+    addSolidBoxCollider: 0
+    disableInstance: 0
+    flexibleTrigger: 0
+  - sourcePrefab: {fileID: 5393307310382530596, guid: d6229eb632ba8cb45ba4be3fdbcdaa9a, type: 3}
+    materialProfile: {fileID: 11400000, guid: 8a5b53c4b9dc37d4d9a2d6c607e13f04, type: 2}
+    lodCullHeight: 0.002
+    shadowCasting: 1
+    addTrunkCollider: 0
+    addSolidBoxCollider: 0
+    disableInstance: 0
+    flexibleTrigger: 0
+  - sourcePrefab: {fileID: 7960594876979944875, guid: 362fbadb215053f4c9bc374332e571a2, type: 3}
+    materialProfile: {fileID: 11400000, guid: 8a5b53c4b9dc37d4d9a2d6c607e13f04, type: 2}
+    lodCullHeight: 0.002
+    shadowCasting: 1
+    addTrunkCollider: 0
+    addSolidBoxCollider: 0
+    disableInstance: 0
+    flexibleTrigger: 0
+  - sourcePrefab: {fileID: 3585345162417870493, guid: bfe8de405de7cdf4492cadc78c20eb7b, type: 3}
+    materialProfile: {fileID: 11400000, guid: 8a5b53c4b9dc37d4d9a2d6c607e13f04, type: 2}
+    lodCullHeight: 0.002
+    shadowCasting: 1
+    addTrunkCollider: 0
+    addSolidBoxCollider: 0
+    disableInstance: 0
+    flexibleTrigger: 0
+  - sourcePrefab: {fileID: 3725205263602723070, guid: 8919019c01c77be489c206cf200ed95e, type: 3}
+    materialProfile: {fileID: 11400000, guid: 8a5b53c4b9dc37d4d9a2d6c607e13f04, type: 2}
+    lodCullHeight: 0.002
+    shadowCasting: 1
+    addTrunkCollider: 0
+    addSolidBoxCollider: 0
+    disableInstance: 0
+    flexibleTrigger: 0
+  - sourcePrefab: {fileID: 4773569044423964771, guid: df53973608dae9b4f87ce0977d504a37, type: 3}
+    materialProfile: {fileID: 11400000, guid: 8a5b53c4b9dc37d4d9a2d6c607e13f04, type: 2}
+    lodCullHeight: 0.002
+    shadowCasting: 1
+    addTrunkCollider: 0
+    addSolidBoxCollider: 0
+    disableInstance: 0
+    flexibleTrigger: 0
+  - sourcePrefab: {fileID: 8609833860908534360, guid: fd24c98037a77c446a6adec17648188a, type: 3}
+    materialProfile: {fileID: 11400000, guid: 8a5b53c4b9dc37d4d9a2d6c607e13f04, type: 2}
+    lodCullHeight: 0.002
+    shadowCasting: 1
+    addTrunkCollider: 0
+    addSolidBoxCollider: 0
+    disableInstance: 0
+    flexibleTrigger: 0
+  - sourcePrefab: {fileID: 2698535948918242758, guid: aea8354ddef2df4408cf14dc27a63c3c, type: 3}
+    materialProfile: {fileID: 11400000, guid: 8a5b53c4b9dc37d4d9a2d6c607e13f04, type: 2}
+    lodCullHeight: 0.002
+    shadowCasting: 1
+    addTrunkCollider: 0
+    addSolidBoxCollider: 0
+    disableInstance: 0
+    flexibleTrigger: 0
+  - sourcePrefab: {fileID: 1652760624632958055, guid: 3b415eb5268995e49b17612cb183a448, type: 3}
+    materialProfile: {fileID: 11400000, guid: 8a5b53c4b9dc37d4d9a2d6c607e13f04, type: 2}
+    lodCullHeight: 0.004
+    shadowCasting: 0
+    addTrunkCollider: 0
+    addSolidBoxCollider: 0
+    disableInstance: 0
+    flexibleTrigger: 0
+  - sourcePrefab: {fileID: 2741544274522507188, guid: 2d5d4716eee234f46bf21bb1d23f7d9a, type: 3}
+    materialProfile: {fileID: 11400000, guid: e042da4dc18adbd4ab9f1969ba3e6d76, type: 2}
+    lodCullHeight: 0.006
+    shadowCasting: 0
+    addTrunkCollider: 0
+    addSolidBoxCollider: 0
+    disableInstance: 0
+    flexibleTrigger: 0
+  - sourcePrefab: {fileID: 1625305614506255998, guid: 25ee2d8e4db9bea4281264d6f0d80404, type: 3}
+    materialProfile: {fileID: 11400000, guid: 19daaa6e42457cb4b9884c77034268be, type: 2}
+    lodCullHeight: 0.004
+    shadowCasting: 0
+    addTrunkCollider: 0
+    addSolidBoxCollider: 0
+    disableInstance: 0
+    flexibleTrigger: 0
+  - sourcePrefab: {fileID: 818909808015958429, guid: af0d439ff76a9ec47bc638cc1e20f9af, type: 3}
+    materialProfile: {fileID: 11400000, guid: e042da4dc18adbd4ab9f1969ba3e6d76, type: 2}
+    lodCullHeight: 0.006
+    shadowCasting: 0
+    addTrunkCollider: 0
+    addSolidBoxCollider: 0
+    disableInstance: 0
+    flexibleTrigger: 0
+  - sourcePrefab: {fileID: 6611323370904881320, guid: 5a02136453d170847bfab7d73b78ee43, type: 3}
+    materialProfile: {fileID: 11400000, guid: 19daaa6e42457cb4b9884c77034268be, type: 2}
+    lodCullHeight: 0.004
+    shadowCasting: 0
+    addTrunkCollider: 0
+    addSolidBoxCollider: 0
+    disableInstance: 0
+    flexibleTrigger: 0
+  - sourcePrefab: {fileID: 3045227220775110466, guid: 805e6055176202e41808f4e74ebeeaea, type: 3}
+    materialProfile: {fileID: 11400000, guid: 19daaa6e42457cb4b9884c77034268be, type: 2}
+    lodCullHeight: 0.004
+    shadowCasting: 0
+    addTrunkCollider: 0
+    addSolidBoxCollider: 0
+    disableInstance: 0
+    flexibleTrigger: 0
+  - sourcePrefab: {fileID: 8997632008938079289, guid: cbd279ad44be81544b35345ace5d48d7, type: 3}
+    materialProfile: {fileID: 11400000, guid: 19daaa6e42457cb4b9884c77034268be, type: 2}
+    lodCullHeight: 0.004
+    shadowCasting: 0
+    addTrunkCollider: 0
+    addSolidBoxCollider: 0
+    disableInstance: 0
+    flexibleTrigger: 0
+  - sourcePrefab: {fileID: 7417776354443984081, guid: 7dd2969e7df02654d9037190bc62c39b, type: 3}
+    materialProfile: {fileID: 11400000, guid: e042da4dc18adbd4ab9f1969ba3e6d76, type: 2}
+    lodCullHeight: 0.006
+    shadowCasting: 0
+    addTrunkCollider: 0
+    addSolidBoxCollider: 0
+    disableInstance: 0
+    flexibleTrigger: 0
+  - sourcePrefab: {fileID: 6991385819469170718, guid: e9a0df378616fd848940e7ac01096e65, type: 3}
+    materialProfile: {fileID: 11400000, guid: 8a5b53c4b9dc37d4d9a2d6c607e13f04, type: 2}
+    lodCullHeight: 0.004
+    shadowCasting: 0
+    addTrunkCollider: 0
+    addSolidBoxCollider: 0
+    disableInstance: 0
+    flexibleTrigger: 0
+  - sourcePrefab: {fileID: 3254781160203105362, guid: cbb2f4849f0913540b6a9d701923d5d5, type: 3}
+    materialProfile: {fileID: 11400000, guid: 8a5b53c4b9dc37d4d9a2d6c607e13f04, type: 2}
+    lodCullHeight: 0.004
+    shadowCasting: 0
+    addTrunkCollider: 0
+    addSolidBoxCollider: 0
+    disableInstance: 0
+    flexibleTrigger: 0
+  - sourcePrefab: {fileID: 171817749600540872, guid: b81e57e3a7d17dc409fb3936a3c42072, type: 3}
+    materialProfile: {fileID: 11400000, guid: 9d8d6d27d0debba42ba5e68af7580fe0, type: 2}
+    lodCullHeight: 0.003
+    shadowCasting: 0
+    addTrunkCollider: 0
+    addSolidBoxCollider: 0
+    disableInstance: 0
+    flexibleTrigger: 0
+  - sourcePrefab: {fileID: 6459445505760196133, guid: 2cea8925686fc5d48b301c78f19b33b4, type: 3}
+    materialProfile: {fileID: 11400000, guid: 9d8d6d27d0debba42ba5e68af7580fe0, type: 2}
+    lodCullHeight: 0.003
+    shadowCasting: 0
+    addTrunkCollider: 0
+    addSolidBoxCollider: 0
+    disableInstance: 0
+    flexibleTrigger: 0
+  - sourcePrefab: {fileID: 6053126588262783816, guid: 759e0a8313716fb4c992e4a8b7bfc59e, type: 3}
+    materialProfile: {fileID: 11400000, guid: 9d8d6d27d0debba42ba5e68af7580fe0, type: 2}
+    lodCullHeight: 0.003
+    shadowCasting: 0
+    addTrunkCollider: 0
+    addSolidBoxCollider: 0
+    disableInstance: 0
+    flexibleTrigger: 0
+  - sourcePrefab: {fileID: 2243053893716205628, guid: ca4fb938abc90b3499800a3a5f2f4ccf, type: 3}
+    materialProfile: {fileID: 11400000, guid: 9d8d6d27d0debba42ba5e68af7580fe0, type: 2}
+    lodCullHeight: 0.003
+    shadowCasting: 0
+    addTrunkCollider: 0
+    addSolidBoxCollider: 0
+    disableInstance: 0
+    flexibleTrigger: 0
+  - sourcePrefab: {fileID: 138992808912783221, guid: e788a91395469574c9aeaa85b2ddaf74, type: 3}
+    materialProfile: {fileID: 11400000, guid: 9d8d6d27d0debba42ba5e68af7580fe0, type: 2}
+    lodCullHeight: 0.003
+    shadowCasting: 1
+    addTrunkCollider: 0
+    addSolidBoxCollider: 0
+    disableInstance: 0
+    flexibleTrigger: 0
+  - sourcePrefab: {fileID: 4229275779618518335, guid: 4d4a84456cb70eb46b2bf018da6f7984, type: 3}
+    materialProfile: {fileID: 11400000, guid: 9d8d6d27d0debba42ba5e68af7580fe0, type: 2}
+    lodCullHeight: 0.002
+    shadowCasting: 1
+    addTrunkCollider: 0
+    addSolidBoxCollider: 0
+    disableInstance: 0
+    flexibleTrigger: 0
+  - sourcePrefab: {fileID: 6033371093359097705, guid: 1252829c4f6956c4e8eca3b2a2568dc4, type: 3}
+    materialProfile: {fileID: 11400000, guid: 8a5b53c4b9dc37d4d9a2d6c607e13f04, type: 2}
+    lodCullHeight: 0.004
+    shadowCasting: 1
+    addTrunkCollider: 0
+    addSolidBoxCollider: 0
+    disableInstance: 0
+    flexibleTrigger: 0
+  - sourcePrefab: {fileID: 2476472003715454511, guid: 0ad0c2749e93fc3428b5e1f3c4b5c193, type: 3}
+    materialProfile: {fileID: 11400000, guid: 8a5b53c4b9dc37d4d9a2d6c607e13f04, type: 2}
+    lodCullHeight: 0.004
+    shadowCasting: 1
+    addTrunkCollider: 0
+    addSolidBoxCollider: 0
+    disableInstance: 0
+    flexibleTrigger: 0
+  - sourcePrefab: {fileID: 2157157516404243175, guid: d124f503392c226449668411e6e901d0, type: 3}
+    materialProfile: {fileID: 11400000, guid: 9d8d6d27d0debba42ba5e68af7580fe0, type: 2}
+    lodCullHeight: 0.002
+    shadowCasting: 1
+    addTrunkCollider: 0
+    addSolidBoxCollider: 0
+    disableInstance: 0
+    flexibleTrigger: 0
+  - sourcePrefab: {fileID: 6586859680666926870, guid: 7506e85da4775f342975642bc457d58b, type: 3}
+    materialProfile: {fileID: 11400000, guid: 9d8d6d27d0debba42ba5e68af7580fe0, type: 2}
+    lodCullHeight: 0.002
+    shadowCasting: 1
+    addTrunkCollider: 0
+    addSolidBoxCollider: 0
+    disableInstance: 0
+    flexibleTrigger: 0
+  - sourcePrefab: {fileID: 2704581035126488215, guid: 90e5e7a034da49746a7cb69850a9c4cf, type: 3}
+    materialProfile: {fileID: 11400000, guid: 8a5b53c4b9dc37d4d9a2d6c607e13f04, type: 2}
+    lodCullHeight: 0.002
+    shadowCasting: 1
+    addTrunkCollider: 0
+    addSolidBoxCollider: 0
+    disableInstance: 0
+    flexibleTrigger: 0
+  - sourcePrefab: {fileID: 2514074894447934031, guid: 8cf031a77ef64d946bf2ae850f07dec8, type: 3}
+    materialProfile: {fileID: 11400000, guid: 9d8d6d27d0debba42ba5e68af7580fe0, type: 2}
+    lodCullHeight: 0.002
+    shadowCasting: 1
+    addTrunkCollider: 0
+    addSolidBoxCollider: 0
+    disableInstance: 0
+    flexibleTrigger: 0
+  - sourcePrefab: {fileID: 5784229882603695758, guid: a9ee756350ae1a649bfb0d55593d9dce, type: 3}
+    materialProfile: {fileID: 11400000, guid: e042da4dc18adbd4ab9f1969ba3e6d76, type: 2}
+    lodCullHeight: 0.005
+    shadowCasting: 0
+    addTrunkCollider: 0
+    addSolidBoxCollider: 0
+    disableInstance: 0
+    flexibleTrigger: 0
+  - sourcePrefab: {fileID: 4710642784473330288, guid: 45abb4600495e9544a96c44635c5df27, type: 3}
+    materialProfile: {fileID: 11400000, guid: e042da4dc18adbd4ab9f1969ba3e6d76, type: 2}
+    lodCullHeight: 0.006
+    shadowCasting: 0
+    addTrunkCollider: 0
+    addSolidBoxCollider: 0
+    disableInstance: 0
+    flexibleTrigger: 0
+  - sourcePrefab: {fileID: 5761788046815105330, guid: 71b59a9015994d54c83477bb78f44b16, type: 3}
+    materialProfile: {fileID: 11400000, guid: 8a5b53c4b9dc37d4d9a2d6c607e13f04, type: 2}
+    lodCullHeight: 0.008
+    shadowCasting: 0
+    addTrunkCollider: 0
+    addSolidBoxCollider: 0
+    disableInstance: 0
+    flexibleTrigger: 0
+  - sourcePrefab: {fileID: 8810252940972668828, guid: a873501b094b09043879b4f92511f7ca, type: 3}
+    materialProfile: {fileID: 11400000, guid: 8a5b53c4b9dc37d4d9a2d6c607e13f04, type: 2}
+    lodCullHeight: 0.002
+    shadowCasting: 1
+    addTrunkCollider: 1
+    addSolidBoxCollider: 0
+    disableInstance: 0
+    flexibleTrigger: 0
+  - sourcePrefab: {fileID: 4166350982621586735, guid: 16ceeeabcc5c0154dafc4f6b133b02ba, type: 3}
+    materialProfile: {fileID: 11400000, guid: 8a5b53c4b9dc37d4d9a2d6c607e13f04, type: 2}
+    lodCullHeight: 0.002
+    shadowCasting: 1
+    addTrunkCollider: 1
+    addSolidBoxCollider: 0
+    disableInstance: 0
+    flexibleTrigger: 0
+  - sourcePrefab: {fileID: 2810508219097782587, guid: b6ccf8152e89bd74dbc1d8ea73fb354a, type: 3}
+    materialProfile: {fileID: 11400000, guid: 8a5b53c4b9dc37d4d9a2d6c607e13f04, type: 2}
+    lodCullHeight: 0.002
+    shadowCasting: 1
+    addTrunkCollider: 1
+    addSolidBoxCollider: 0
+    disableInstance: 0
+    flexibleTrigger: 0
+  - sourcePrefab: {fileID: 4497223583532828976, guid: 969eb0f731377c54ab70a4896b9f857d, type: 3}
+    materialProfile: {fileID: 11400000, guid: 8a5b53c4b9dc37d4d9a2d6c607e13f04, type: 2}
+    lodCullHeight: 0.002
+    shadowCasting: 1
+    addTrunkCollider: 1
+    addSolidBoxCollider: 0
+    disableInstance: 0
+    flexibleTrigger: 0
+  - sourcePrefab: {fileID: 8261815670128296341, guid: 6b463fcd172ca9247adb7d1c74123fce, type: 3}
+    materialProfile: {fileID: 11400000, guid: 8a5b53c4b9dc37d4d9a2d6c607e13f04, type: 2}
+    lodCullHeight: 0.002
+    shadowCasting: 1
+    addTrunkCollider: 1
+    addSolidBoxCollider: 0
+    disableInstance: 0
+    flexibleTrigger: 0
+  - sourcePrefab: {fileID: 2163466177306337872, guid: 19b8af744c43ee646987f87df7cdd5f0, type: 3}
+    materialProfile: {fileID: 11400000, guid: 8a5b53c4b9dc37d4d9a2d6c607e13f04, type: 2}
+    lodCullHeight: 0.002
+    shadowCasting: 1
+    addTrunkCollider: 1
+    addSolidBoxCollider: 0
+    disableInstance: 0
+    flexibleTrigger: 0
+  - sourcePrefab: {fileID: 1207847555806741387, guid: 37711b6177b03694e8e9d1c2aa67de1b, type: 3}
+    materialProfile: {fileID: 11400000, guid: 8a5b53c4b9dc37d4d9a2d6c607e13f04, type: 2}
+    lodCullHeight: 0.002
+    shadowCasting: 1
+    addTrunkCollider: 1
+    addSolidBoxCollider: 0
+    disableInstance: 0
+    flexibleTrigger: 0
+  - sourcePrefab: {fileID: 4833369414947044556, guid: bbbfa4b489b0dab4db8ebd15d75f340c, type: 3}
+    materialProfile: {fileID: 11400000, guid: 8a5b53c4b9dc37d4d9a2d6c607e13f04, type: 2}
+    lodCullHeight: 0.002
+    shadowCasting: 1
+    addTrunkCollider: 1
+    addSolidBoxCollider: 0
+    disableInstance: 0
+    flexibleTrigger: 0
+  - sourcePrefab: {fileID: 8719448368987460375, guid: 7a337c022f6652948807789e795230ab, type: 3}
+    materialProfile: {fileID: 11400000, guid: 8a5b53c4b9dc37d4d9a2d6c607e13f04, type: 2}
+    lodCullHeight: 0.002
+    shadowCasting: 1
+    addTrunkCollider: 1
+    addSolidBoxCollider: 0
+    disableInstance: 0
+    flexibleTrigger: 0
+  - sourcePrefab: {fileID: -1926332729738089495, guid: 506b1ce76c9e7cb41928b5bf95b45adc, type: 3}
+    materialProfile: {fileID: 11400000, guid: 8a5b53c4b9dc37d4d9a2d6c607e13f04, type: 2}
+    lodCullHeight: 0.002
+    shadowCasting: 1
+    addTrunkCollider: 1
+    addSolidBoxCollider: 0
+    disableInstance: 0
+    flexibleTrigger: 0
+  - sourcePrefab: {fileID: -2092309761824664388, guid: bc302ea9311041549bf1506ae48882ac, type: 3}
+    materialProfile: {fileID: 11400000, guid: 8a5b53c4b9dc37d4d9a2d6c607e13f04, type: 2}
+    lodCullHeight: 0.002
+    shadowCasting: 1
+    addTrunkCollider: 1
+    addSolidBoxCollider: 0
+    disableInstance: 0
+    flexibleTrigger: 0
+  - sourcePrefab: {fileID: -2739951423595891867, guid: c40fcc7a7acae9d488e0c6d060385a57, type: 3}
+    materialProfile: {fileID: 11400000, guid: 8a5b53c4b9dc37d4d9a2d6c607e13f04, type: 2}
+    lodCullHeight: 0.002
+    shadowCasting: 1
+    addTrunkCollider: 1
+    addSolidBoxCollider: 0
+    disableInstance: 0
+    flexibleTrigger: 0
+  - sourcePrefab: {fileID: 2033403968786541915, guid: 7c5cd240e54f5da4a94a2e7f3e5db21d, type: 3}
+    materialProfile: {fileID: 11400000, guid: 19daaa6e42457cb4b9884c77034268be, type: 2}
+    lodCullHeight: 0.004
+    shadowCasting: 0
+    addTrunkCollider: 0
+    addSolidBoxCollider: 0
+    disableInstance: 0
+    flexibleTrigger: 0
+  - sourcePrefab: {fileID: 6388075796716683020, guid: 8c05089de9df9c6429089d743b2c8c63, type: 3}
+    materialProfile: {fileID: 11400000, guid: e042da4dc18adbd4ab9f1969ba3e6d76, type: 2}
+    lodCullHeight: 0.006
+    shadowCasting: 0
+    addTrunkCollider: 0
+    addSolidBoxCollider: 0
+    disableInstance: 0
+    flexibleTrigger: 0
+  - sourcePrefab: {fileID: 4498066202029667622, guid: 9d75ad0f6a876dd4898c573945da1049, type: 3}
+    materialProfile: {fileID: 11400000, guid: e042da4dc18adbd4ab9f1969ba3e6d76, type: 2}
+    lodCullHeight: 0.006
+    shadowCasting: 0
+    addTrunkCollider: 0
+    addSolidBoxCollider: 0
+    disableInstance: 0
+    flexibleTrigger: 0
+  - sourcePrefab: {fileID: 5689975354997478945, guid: d226838c474a8de4690d6641bb6ceb4c, type: 3}
+    materialProfile: {fileID: 11400000, guid: 8a5b53c4b9dc37d4d9a2d6c607e13f04, type: 2}
+    lodCullHeight: 0.004
+    shadowCasting: 0
+    addTrunkCollider: 0
+    addSolidBoxCollider: 0
+    disableInstance: 0
+    flexibleTrigger: 0
+  - sourcePrefab: {fileID: 1199651264711674461, guid: e69695f262651f740a3f7c6ebe490eca, type: 3}
+    materialProfile: {fileID: 11400000, guid: 8a5b53c4b9dc37d4d9a2d6c607e13f04, type: 2}
+    lodCullHeight: 0.004
+    shadowCasting: 0
+    addTrunkCollider: 0
+    addSolidBoxCollider: 0
+    disableInstance: 0
+    flexibleTrigger: 0
+  - sourcePrefab: {fileID: 4620513968635488586, guid: 228f497d2abc88c4eb6f09d44a93b23c, type: 3}
+    materialProfile: {fileID: 11400000, guid: 8a5b53c4b9dc37d4d9a2d6c607e13f04, type: 2}
+    lodCullHeight: 0.004
+    shadowCasting: 0
+    addTrunkCollider: 0
+    addSolidBoxCollider: 0
+    disableInstance: 0
+    flexibleTrigger: 0
+  - sourcePrefab: {fileID: 8845593157855050157, guid: 91fc3c722f3b674429ea3ede3ff8a8a3, type: 3}
+    materialProfile: {fileID: 11400000, guid: e042da4dc18adbd4ab9f1969ba3e6d76, type: 2}
+    lodCullHeight: 0.006
+    shadowCasting: 0
+    addTrunkCollider: 0
+    addSolidBoxCollider: 0
+    disableInstance: 0
+    flexibleTrigger: 0
+  - sourcePrefab: {fileID: 2774573169334985525, guid: 6da9305714d59b54697f925c91c8bae9, type: 3}
+    materialProfile: {fileID: 11400000, guid: e042da4dc18adbd4ab9f1969ba3e6d76, type: 2}
+    lodCullHeight: 0.006
+    shadowCasting: 0
+    addTrunkCollider: 0
+    addSolidBoxCollider: 0
+    disableInstance: 0
+    flexibleTrigger: 0
+  - sourcePrefab: {fileID: 7944674556115900691, guid: b32f631172a7cee47a5a473ab0f4a052, type: 3}
+    materialProfile: {fileID: 11400000, guid: 9d8d6d27d0debba42ba5e68af7580fe0, type: 2}
+    lodCullHeight: 0.003
+    shadowCasting: 0
+    addTrunkCollider: 0
+    addSolidBoxCollider: 1
+    disableInstance: 0
+    flexibleTrigger: 0
+  - sourcePrefab: {fileID: 7994998505855470279, guid: 863a66e3d976bb94f92eccf23c9d72ca, type: 3}
+    materialProfile: {fileID: 11400000, guid: 9d8d6d27d0debba42ba5e68af7580fe0, type: 2}
+    lodCullHeight: 0.003
+    shadowCasting: 0
+    addTrunkCollider: 0
+    addSolidBoxCollider: 1
+    disableInstance: 0
+    flexibleTrigger: 0
+  - sourcePrefab: {fileID: 4735592498925945446, guid: 53bf36c4f4c9b9f4cb597c5d74868520, type: 3}
+    materialProfile: {fileID: 11400000, guid: e042da4dc18adbd4ab9f1969ba3e6d76, type: 2}
+    lodCullHeight: 0.006
+    shadowCasting: 0
+    addTrunkCollider: 0
+    addSolidBoxCollider: 0
+    disableInstance: 0
+    flexibleTrigger: 0
+  - sourcePrefab: {fileID: -8807326755751043272, guid: 095d6820895ba3b44b21f13a4921d28b, type: 3}
+    materialProfile: {fileID: 11400000, guid: e042da4dc18adbd4ab9f1969ba3e6d76, type: 2}
+    lodCullHeight: 0.006
+    shadowCasting: 0
+    addTrunkCollider: 0
+    addSolidBoxCollider: 0
+    disableInstance: 0
+    flexibleTrigger: 0
+  - sourcePrefab: {fileID: 8982808552040106207, guid: 2b77c5d168ad2e6478f137564e2be638, type: 3}
+    materialProfile: {fileID: 11400000, guid: e042da4dc18adbd4ab9f1969ba3e6d76, type: 2}
+    lodCullHeight: 0.006
+    shadowCasting: 0
+    addTrunkCollider: 0
+    addSolidBoxCollider: 0
+    disableInstance: 1
+    flexibleTrigger: 0
+  cardMaterialsToDisable:
+  - {fileID: 2100000, guid: ca92e637d5589514cae72ed5ace4e096, type: 2}
+  - {fileID: 2100000, guid: 9f163025a64a882428f45b90c9826d27, type: 2}
+  - {fileID: 2100000, guid: 21170a9a9d97ece438e6cd9acbc93165, type: 2}
+  corridorWoodMaterial: {fileID: 2100000, guid: d76b831efabd07a4c98a68ebb04f9415, type: 2}
+  woodProfile: {fileID: 11400000, guid: 8a5b53c4b9dc37d4d9a2d6c607e13f04, type: 2}
+  corridorRockMaterial: {fileID: 2100000, guid: e16b7cc66300d0f48a0b7d98d1a80182, type: 2}
+  stoneProfile: {fileID: 11400000, guid: 9d8d6d27d0debba42ba5e68af7580fe0, type: 2}

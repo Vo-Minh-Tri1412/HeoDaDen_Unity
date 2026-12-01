@@ -1,0 +1,63 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "leipoldtia_schultzei",
+  "name": "Leipoldtia Schultzei",
+  "type": "models",
+  "resolution": "2k",
+  "authors": {
+    "Jenelle van Heerden": "All"
+  },
+  "categories": [
+    "plants",
+    "collection: namaqualand"
+  ],
+  "tags": [
+    "succulent",
+    "wildflower",
+    "flower",
+    "floral",
+    "african",
+    "purple",
+    "plant",
+    "flora",
+    "nature"
+  ],
+  "source_url": "https://polyhaven.com/a/leipoldtia_schultzei",
+  "api_url": "https://api.polyhaven.com/info/leipoldtia_schultzei",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:41:29.496747+00:00",
+  "files": [
+    {
+      "path": "leipoldtia_schultzei_2k.gltf",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/leipoldtia_schultzei/leipoldtia_schultzei_2k.gltf",
+      "bytes": 6120,
+      "sha256": "0e74bad6eb7f476e42402c3dd82150ba6a3f261abb1dc5e2da50440d1407bea5"
+    },
+    {
+      "path": "textures/leipoldtia_schultzei_nor_gl_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/leipoldtia_schultzei/leipoldtia_schultzei_nor_gl_2k.jpg",
+      "bytes": 569115,
+      "sha256": "b4bdde8f8f301f1faabac7a11ec8abba89c1ff58a881d92c5eec7401924b4cdb"
+    },
+    {
+      "path": "textures/leipoldtia_schultzei_diff_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/leipoldtia_schultzei/leipoldtia_schultzei_diff_2k.jpg",
+      "bytes": 1413380,
+      "sha256": "bdf91ee3f11311f7f6b6396273e4221f73da8731dde71c64318eca4f49fddf2b"
+    },
+    {
+      "path": "textures/leipoldtia_schultzei_arm_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/leipoldtia_schultzei/leipoldtia_schultzei_arm_2k.jpg",
+      "bytes": 623526,
+      "sha256": "4c06fc935a8b8c0e2535874f7ce6ab3eba47b15da7071f26b8686b2d1b4596f5"
+    },
+    {
+      "path": "leipoldtia_schultzei.bin",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/leipoldtia_schultzei/leipoldtia_schultzei.bin",
+      "bytes": 12127008,
+      "sha256": "89cc47a548a7bcdcedd5d7e418f62e4d7ec94fc91c929212c4a9016867732622"
+    }
+  ],
+  "total_bytes": 14739149
+}

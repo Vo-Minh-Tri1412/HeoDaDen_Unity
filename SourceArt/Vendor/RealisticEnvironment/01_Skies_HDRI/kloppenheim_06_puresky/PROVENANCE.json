@@ -1,0 +1,38 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "kloppenheim_06_puresky",
+  "name": "Kloppenheim 06 (Pure Sky)",
+  "type": "hdris",
+  "resolution": "2k",
+  "authors": {
+    "Greg Zaal": "Original",
+    "Jarod Guest": "Sky edits"
+  },
+  "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "partly cloudy",
+    "low contrast",
+    "natural light",
+    "pure skies"
+  ],
+  "tags": [
+    "pure skies"
+  ],
+  "source_url": "https://polyhaven.com/a/kloppenheim_06_puresky",
+  "api_url": "https://api.polyhaven.com/info/kloppenheim_06_puresky",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:41:26.569513+00:00",
+  "files": [
+    {
+      "path": "kloppenheim_06_puresky_2k.hdr",
+      "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/kloppenheim_06_puresky_2k.hdr",
+      "bytes": 4434394,
+      "sha256": "99451201586489ef3288c97bfac2a2ac232a5491c51a1faf0ec8ea39f3ccd533"
+    }
+  ],
+  "total_bytes": 4434394
+}

@@ -1,0 +1,6 @@
+{
+  "name": "MochiGrove.Environment.Runtime",
+  "rootNamespace": "MochiGrove.Environment.Runtime",
+  "references": [],
+  "autoReferenced": true
+}

@@ -8,7 +8,9 @@ namespace MochiGrove.Gameplay.Runtime.Presentation
         public ActionKind Action { get; }
         public float MotionProgress { get; }
         public float ExitBlend { get; }
-        public CharacterPose(float movement, bool grounded, ActionKind action, float motionProgress, float exitBlend)
-        { Movement = movement; Grounded = grounded; Action = action; MotionProgress = motionProgress; ExitBlend = exitBlend; }
+        public float HorizontalSpeed { get; }
+        public CharacterPose(float movement, bool grounded, ActionKind action, float motionProgress, float exitBlend,
+            float horizontalSpeed = 0)
+        { Movement = movement; Grounded = grounded; Action = action; MotionProgress = motionProgress; ExitBlend = exitBlend; HorizontalSpeed = horizontalSpeed; }
     }
 }

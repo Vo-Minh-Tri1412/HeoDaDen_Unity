@@ -1,0 +1,42 @@
+using System;
+using MochiGrove.TitanMission.Runtime;
+using UnityEngine;
+
+namespace MochiGrove.TitanMission.Integration
+{
+    internal static class FieldStimulus
+    {
+        internal static MissionSignal Strongest(MissionSession session, TitanV004Field field, Vector3 listener,
+            LayerMask blockers, Predicate<MissionSignal> accepts)
+        {
+            MissionSignal selected = null;
+            float best = 0;
+            double now = session.Data.clock;
+            foreach (var signal in session.Data.clues)
+            {
+                if (signal.expires <= now || !accepts(signal)) continue;
+                bool scent = signal.kind == MissionClue.Scent;
+                bool sound = signal.kind == MissionClue.Sound;
+                float nominal = signal.range;
+                if (!scent && !sound)
+                    nominal *= session.LocalVisibility(signal.position) * (field ? field.VisibilityAt(signal.position) : 1);
+                if (session.Expedition == null && signal.covered) nominal *= .18f;
+                if (nominal <= 0) continue;
+
+                Vector3 source = signal.position + Vector3.up * .35f;
+                float distance = Vector3.Distance(source, listener);
+                if (distance > nominal) continue;
+                if (!scent && Physics.Linecast(listener, source, blockers, QueryTriggerInteraction.Ignore))
+                {
+                    if (!sound) continue;
+                    nominal *= .45f;
+                }
+                float strength = 1 - distance / nominal;
+                if (strength <= best) continue;
+                best = strength;
+                selected = signal;
+            }
+            return selected;
+        }
+    }
+}

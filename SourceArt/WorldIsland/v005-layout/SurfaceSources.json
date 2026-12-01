@@ -1,0 +1,9 @@
+[
+  {"surface":"Snow","sourceId":"Snow014","albedo":"Snow014_2K-JPG_Color.jpg","normal":"Snow014_2K-JPG_NormalGL.jpg","tileMetres":8},
+  {"surface":"Rock","sourceId":"dark_rock_02","albedo":"dark_rock_02_diff_2k.jpg","normal":"dark_rock_02_nor_gl_2k.png","tileMetres":8},
+  {"surface":"Arid","sourceId":"burned_ground_01","albedo":"burned_ground_01_diff_2k.jpg","normal":"burned_ground_01_nor_gl_2k.png","tileMetres":7},
+  {"surface":"Forest","sourceId":"forrest_ground_03","albedo":"forrest_ground_03_diff_2k.jpg","normal":"forrest_ground_03_nor_gl_2k.png","tileMetres":6},
+  {"surface":"Meadow","sourceId":"Grass005","albedo":"Grass005_2K-JPG_Color.jpg","normal":"Grass005_2K-JPG_NormalGL.jpg","tileMetres":5},
+  {"surface":"Sand","sourceId":"coast_sand_02","albedo":"coast_sand_02_diff_2k.jpg","normal":"coast_sand_02_nor_gl_2k.png","tileMetres":6},
+  {"surface":"Tundra","sourceId":"Ground068","albedo":"Ground068_2K-JPG_Color.jpg","normal":"Ground068_2K-JPG_NormalGL.jpg","tileMetres":6}
+]

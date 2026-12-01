@@ -1,0 +1,75 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "aerial_rocks_02",
+  "name": "Aerial Rocks 02",
+  "type": "textures",
+  "resolution": "2k",
+  "authors": {
+    "Rob Tuytel": "All"
+  },
+  "categories": [
+    "terrain",
+    "outdoor",
+    "natural",
+    "rock",
+    "aerial"
+  ],
+  "tags": [
+    "rocks",
+    "rough",
+    "moss",
+    "cliff",
+    "rock face",
+    "cave"
+  ],
+  "source_url": "https://polyhaven.com/a/aerial_rocks_02",
+  "api_url": "https://api.polyhaven.com/info/aerial_rocks_02",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:07:47.782252+00:00",
+  "files": [
+    {
+      "path": "aerial_rocks_02_diff_2k.jpg",
+      "map": "Diffuse",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/aerial_rocks_02/aerial_rocks_02_diff_2k.jpg",
+      "bytes": 2914545,
+      "sha256": "f759d2471cb6a4b3b37d0a5a249adbad1d4d48d67825f37622a603dac8d9bb22"
+    },
+    {
+      "path": "aerial_rocks_02_nor_gl_2k.png",
+      "map": "nor_gl",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/aerial_rocks_02/aerial_rocks_02_nor_gl_2k.png",
+      "bytes": 8796036,
+      "sha256": "53d4c2cac90801132a99054bd7d6132b230ddf9b12cc20c515caa7da0da6f01a"
+    },
+    {
+      "path": "aerial_rocks_02_arm_2k.jpg",
+      "map": "arm",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/aerial_rocks_02/aerial_rocks_02_arm_2k.jpg",
+      "bytes": 818655,
+      "sha256": "14f3b479a298061f846ce59bb4c0bf856499f8e3303070c1ea632a15a6d5da6d"
+    },
+    {
+      "path": "aerial_rocks_02_ao_2k.jpg",
+      "map": "AO",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/aerial_rocks_02/aerial_rocks_02_ao_2k.jpg",
+      "bytes": 1342810,
+      "sha256": "c5c2f5f4158e2f49e8b751361f9e868417c6ac27700297970ab5a9b628bec7f2"
+    },
+    {
+      "path": "aerial_rocks_02_disp_2k.png",
+      "map": "Displacement",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/aerial_rocks_02/aerial_rocks_02_disp_2k.png",
+      "bytes": 6549767,
+      "sha256": "3f080f5bec4b092ad4a7a6324c727010905c0f10b900a36bdeab4b2ef741147c"
+    },
+    {
+      "path": "aerial_rocks_02_rough_2k.jpg",
+      "map": "Rough",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/aerial_rocks_02/aerial_rocks_02_rough_2k.jpg",
+      "bytes": 1475961,
+      "sha256": "f1808dec1ad6dd77881baa41813d9718bb93e9aa1dabdcd9d6dc9b7f45dd90da"
+    }
+  ],
+  "total_bytes": 21897774
+}

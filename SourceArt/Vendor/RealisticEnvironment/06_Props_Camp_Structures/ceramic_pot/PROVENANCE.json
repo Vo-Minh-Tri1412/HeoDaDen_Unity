@@ -1,0 +1,62 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "ceramic_pot",
+  "name": "Ceramic Pot",
+  "type": "models",
+  "resolution": "2k",
+  "authors": {
+    "Aron Łyczek": "All"
+  },
+  "categories": [
+    "containers",
+    "props",
+    "decorative",
+    "dishes",
+    "collection: project_lighthouse"
+  ],
+  "tags": [
+    "earthenware",
+    "glazed",
+    "aged",
+    "weathered",
+    "ceramic"
+  ],
+  "source_url": "https://polyhaven.com/a/ceramic_pot",
+  "api_url": "https://api.polyhaven.com/info/ceramic_pot",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:41:03.201593+00:00",
+  "files": [
+    {
+      "path": "ceramic_pot_2k.gltf",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/ceramic_pot/ceramic_pot_2k.gltf",
+      "bytes": 2990,
+      "sha256": "356cf9f56d688682c2d26f4884a6d68981191346675ff09da143636f958809f7"
+    },
+    {
+      "path": "textures/ceramic_pot_nor_gl_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/ceramic_pot/ceramic_pot_nor_gl_2k.jpg",
+      "bytes": 855903,
+      "sha256": "178a5e54ecfa50a68bc9d4bf7480fc75ae8f7642fbe17ce808364de6a5e1062f"
+    },
+    {
+      "path": "textures/ceramic_pot_diff_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/ceramic_pot/ceramic_pot_diff_2k.jpg",
+      "bytes": 2424934,
+      "sha256": "2b1cd6e6b9dd5b7b1c3f0afaabcb89d7098b760530d24cf4632848dd06ce1188"
+    },
+    {
+      "path": "textures/ceramic_pot_arm_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/ceramic_pot/ceramic_pot_arm_2k.jpg",
+      "bytes": 2256658,
+      "sha256": "c693e203ad5474d58a098227422bd63a7822d071eae2cc5e2015eefa1d4c2562"
+    },
+    {
+      "path": "ceramic_pot.bin",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/ceramic_pot/ceramic_pot.bin",
+      "bytes": 87952,
+      "sha256": "f47636aa57f9a258c0ae6874763b9fe5dc87943ea932367e9d5526cdf914ff04"
+    }
+  ],
+  "total_bytes": 5628437
+}

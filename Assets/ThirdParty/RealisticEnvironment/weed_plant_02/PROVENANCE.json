@@ -1,0 +1,73 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "weed_plant_02",
+  "name": "Weed Plant 02",
+  "type": "models",
+  "resolution": "2k",
+  "authors": {
+    "Rob Tuytel": "Photography",
+    "Rico Cilliers": "Modeling"
+  },
+  "categories": [
+    "nature",
+    "plants",
+    "ground cover",
+    "collection: the_shed"
+  ],
+  "tags": [
+    "nature",
+    "natural",
+    "bush",
+    "shrub",
+    "green",
+    "plant",
+    "outdoor",
+    "leaf",
+    "botany",
+    "leaves",
+    "forest",
+    "jungle",
+    "foliage",
+    "small",
+    "field",
+    "meadow"
+  ],
+  "source_url": "https://polyhaven.com/a/weed_plant_02",
+  "api_url": "https://api.polyhaven.com/info/weed_plant_02",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:09:52.316425+00:00",
+  "files": [
+    {
+      "path": "weed_plant_02_2k.gltf",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/weed_plant_02/weed_plant_02_2k.gltf",
+      "bytes": 9128,
+      "sha256": "9e36ab0b1c3b9e5f80a59d86010e7e17452b2d62952f196860e5631745700bdb"
+    },
+    {
+      "path": "textures/weed_plant_02_nor_gl_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/weed_plant_02/weed_plant_02_nor_gl_2k.jpg",
+      "bytes": 2569183,
+      "sha256": "ff3d8b27e6c5a342c7f6d78175f8a6b664493229ba3f92cdbcec8a6a51c176f9"
+    },
+    {
+      "path": "textures/weed_plant_02_arm_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/weed_plant_02/weed_plant_02_arm_2k.jpg",
+      "bytes": 2042103,
+      "sha256": "ad6ce396e06b38c646e7da988767786d73e0228ddf0e6292fcb7544b0e6e3947"
+    },
+    {
+      "path": "textures/weed_plant_02_diff_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/weed_plant_02/weed_plant_02_diff_2k.jpg",
+      "bytes": 1566453,
+      "sha256": "25e4190cddce367d0e161b24de44873425c2179862faf7878aea49cbdc72c0e7"
+    },
+    {
+      "path": "weed_plant_02.bin",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/weed_plant_02/weed_plant_02.bin",
+      "bytes": 330884,
+      "sha256": "2b77b91a881055365a56156e8a131277187f72b82c1d55806bb5b0a5053e5e9d"
+    }
+  ],
+  "total_bytes": 6517751
+}

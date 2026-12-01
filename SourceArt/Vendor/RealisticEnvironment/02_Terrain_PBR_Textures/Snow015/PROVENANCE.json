@@ -1,0 +1,92 @@
+{
+  "provider": "ambientCG",
+  "asset_id": "Snow015",
+  "display_name": "Snow 015",
+  "attribute": "2K-JPG",
+  "tags": [
+    "015",
+    "15",
+    "brown",
+    "cold",
+    "dirty",
+    "frozen",
+    "grass",
+    "green",
+    "ground",
+    "icy",
+    "melting",
+    "natural",
+    "outdoor",
+    "rough",
+    "snow",
+    "wet",
+    "white",
+    "winter"
+  ],
+  "categories": [],
+  "source_url": "https://ambientcg.com/a/Snow015",
+  "download_url": "https://ambientcg.com/get?file=Snow015_2K-JPG.zip",
+  "archive_sha256": "6848331836c95df134e38e4e47fac9b5f2e1f2c739aea841cdaf87e8a5de386e",
+  "archive_bytes": 34446340,
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:08:06.638148+00:00",
+  "files": [
+    {
+      "path": "Snow015.png",
+      "bytes": 531817,
+      "sha256": "e6a391753a743bcf07417655fb72084741fbb284eeb537928ec9fd40519ddb10"
+    },
+    {
+      "path": "Snow015_2K-JPG.blend",
+      "bytes": 1111924,
+      "sha256": "b3fe0cdd0474bf6f350137825ae63e83f6c539a8b8a0543d0b7808d00d6b0900"
+    },
+    {
+      "path": "Snow015_2K-JPG.mtlx",
+      "bytes": 2242,
+      "sha256": "7a794f13e692aee614b2e8cf403bbd414af0036af96f7f40a42b587aa4c921bb"
+    },
+    {
+      "path": "Snow015_2K-JPG.tres",
+      "bytes": 1010,
+      "sha256": "44de93785ff25cbedb897d55b9030f828b4a231fde77f617c411c8a82170f89c"
+    },
+    {
+      "path": "Snow015_2K-JPG.usdc",
+      "bytes": 3169,
+      "sha256": "b831beb3e895f74486cd29a3e1f4bb6171515b98a39680e552c0b93ef21a5be7"
+    },
+    {
+      "path": "Snow015_2K-JPG_AmbientOcclusion.jpg",
+      "bytes": 3700739,
+      "sha256": "0f2f3576804b67835b953e21e6988e6144bad579bb0454920b63b8b5211ee559"
+    },
+    {
+      "path": "Snow015_2K-JPG_Color.jpg",
+      "bytes": 6171887,
+      "sha256": "9b750ea76bc7bd095918dfa38e0f30ac4f802c9bc7f71356f4728139c4eba5d3"
+    },
+    {
+      "path": "Snow015_2K-JPG_Displacement.jpg",
+      "bytes": 1993206,
+      "sha256": "4488855b3e2281dd53d69a0de01614fe0d929e56aeed538ac70d6539994e84bd"
+    },
+    {
+      "path": "Snow015_2K-JPG_NormalDX.jpg",
+      "bytes": 8911999,
+      "sha256": "6b014e6162e0b5ef26661ec003781c63a6a4483f6d10f78fadb39e357a68871b"
+    },
+    {
+      "path": "Snow015_2K-JPG_NormalGL.jpg",
+      "bytes": 8915509,
+      "sha256": "c550518bbe773dc66e359cc62c89eabfd1b9b44ac6bad6b33d349e06ad42afdc"
+    },
+    {
+      "path": "Snow015_2K-JPG_Roughness.jpg",
+      "bytes": 3101062,
+      "sha256": "1eb1bcdf4ba097d55fb089c902171de3e29c415c4762cf73954d5a6d6881629e"
+    }
+  ],
+  "total_bytes": 34444564
+}

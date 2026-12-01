@@ -1,0 +1,79 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "clay_plaster",
+  "name": "Clay Plaster",
+  "type": "textures",
+  "resolution": "2k",
+  "authors": {
+    "Amal Kumar": "All"
+  },
+  "categories": [
+    "wall",
+    "man made",
+    "plaster-concrete",
+    "outdoor"
+  ],
+  "tags": [
+    "rough",
+    "wall",
+    "plaster",
+    "plastered",
+    "cracked",
+    "exterior",
+    "cracks",
+    "scratched",
+    "uneven",
+    "clay",
+    "coarse"
+  ],
+  "source_url": "https://polyhaven.com/a/clay_plaster",
+  "api_url": "https://api.polyhaven.com/info/clay_plaster",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:41:06.550727+00:00",
+  "files": [
+    {
+      "path": "clay_plaster_diff_2k.jpg",
+      "map": "Diffuse",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/clay_plaster/clay_plaster_diff_2k.jpg",
+      "bytes": 1621557,
+      "sha256": "e7ed1892b319d8a1ddb8b95242cc8b9d627bd2a558ec107da174a463f3dbc561"
+    },
+    {
+      "path": "clay_plaster_nor_gl_2k.png",
+      "map": "nor_gl",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/clay_plaster/clay_plaster_nor_gl_2k.png",
+      "bytes": 24372779,
+      "sha256": "a5d0867135a793e1813283bfae8e587f004495e9d6b31e7c0d9d2ec92d6f972d"
+    },
+    {
+      "path": "clay_plaster_arm_2k.jpg",
+      "map": "arm",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/clay_plaster/clay_plaster_arm_2k.jpg",
+      "bytes": 1449174,
+      "sha256": "bd9e6161c2ec8af153a9102587da07bd034d34a16ea30c105d809d1876f8e487"
+    },
+    {
+      "path": "clay_plaster_ao_2k.jpg",
+      "map": "AO",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/clay_plaster/clay_plaster_ao_2k.jpg",
+      "bytes": 1378188,
+      "sha256": "374987244b6599abc3ed1a672e9ac43254186ffa661a9d2f1a6dcf309082ef8f"
+    },
+    {
+      "path": "clay_plaster_disp_2k.png",
+      "map": "Displacement",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/clay_plaster/clay_plaster_disp_2k.png",
+      "bytes": 6551420,
+      "sha256": "638dbe2949aa0e7f9ccc240182c31724865a405eb78ec1fe8d3f5c702d355471"
+    },
+    {
+      "path": "clay_plaster_rough_2k.jpg",
+      "map": "Rough",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/clay_plaster/clay_plaster_rough_2k.jpg",
+      "bytes": 1238299,
+      "sha256": "56bb3e5a38f5d58227d53bde1b7423a72169511d491f2c057b5d6be153bef51a"
+    }
+  ],
+  "total_bytes": 36611417
+}

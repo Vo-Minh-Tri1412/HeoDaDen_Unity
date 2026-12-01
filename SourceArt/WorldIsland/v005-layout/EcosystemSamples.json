@@ -1,0 +1,251 @@
+{
+    "upstreamRevision": "53033dd55c7191cbc436be6ffbb63c026935a509",
+    "layoutRevision": "v005",
+    "seed": 120126,
+    "samples": [
+        {
+            "region": "eastern-forest",
+            "centerXZ": [
+                4000,
+                800
+            ],
+            "halfWidthMetres": 180,
+            "layers": [
+                {
+                    "name": "canopy",
+                    "habitat": {
+                        "Forest": 0.5
+                    },
+                    "density": 0.019,
+                    "spacing": 7,
+                    "maximumSlope": 30,
+                    "noiseScale": 0.023,
+                    "threshold": 0.51,
+                    "assets": [
+                        "oak-tree-6468dd4d3eb240ef902b9057d9913606",
+                        "birch-tree-aa842dffd9654d33b8b91170ce83c172",
+                        "elm-tree-f36443d3e59946bfa38b3f5cb90ea5fa"
+                    ],
+                    "previewHeightMetres": 13
+                },
+                {
+                    "name": "understory",
+                    "habitat": {
+                        "Forest": 0.46
+                    },
+                    "density": 0.027,
+                    "spacing": 3,
+                    "maximumSlope": 36,
+                    "noiseScale": 0.048,
+                    "threshold": 0.48,
+                    "nearLayer": "canopy",
+                    "distanceMetres": [
+                        2.5,
+                        10
+                    ],
+                    "assets": [
+                        "fern_02",
+                        "shrub_01",
+                        "shrub_02",
+                        "shrub_03",
+                        "periwinkle_plant"
+                    ],
+                    "previewHeightMetres": 0.7
+                },
+                {
+                    "name": "deadwood",
+                    "habitat": {
+                        "Forest": 0.48
+                    },
+                    "density": 0.0035,
+                    "spacing": 9,
+                    "maximumSlope": 33,
+                    "noiseScale": 0.037,
+                    "threshold": 0.49,
+                    "nearLayer": "canopy",
+                    "distanceMetres": [
+                        3,
+                        13
+                    ],
+                    "assets": [
+                        "tree_stump_01",
+                        "dry_branches_medium_01",
+                        "dead_tree_trunk_02"
+                    ],
+                    "previewHeightMetres": 0.55
+                },
+                {
+                    "name": "mossy-rocks",
+                    "habitat": {
+                        "Forest": 0.38
+                    },
+                    "density": 0.003,
+                    "spacing": 8,
+                    "maximumSlope": 43,
+                    "noiseScale": 0.036,
+                    "threshold": 0.53,
+                    "assets": [
+                        "rock_moss_set_01",
+                        "rock_moss_set_02",
+                        "boulder_01"
+                    ],
+                    "previewHeightMetres": 1.5
+                }
+            ]
+        },
+        {
+            "region": "central-plain",
+            "centerXZ": [
+                950,
+                900
+            ],
+            "halfWidthMetres": 180,
+            "layers": [
+                {
+                    "name": "tree-islands",
+                    "habitat": {
+                        "Meadow": 0.56
+                    },
+                    "density": 0.0032,
+                    "spacing": 14,
+                    "maximumSlope": 23,
+                    "noiseScale": 0.018,
+                    "threshold": 0.64,
+                    "assets": [
+                        "oak-tree-6468dd4d3eb240ef902b9057d9913606",
+                        "elm-tree-f36443d3e59946bfa38b3f5cb90ea5fa",
+                        "tree_small_02"
+                    ],
+                    "previewHeightMetres": 11
+                },
+                {
+                    "name": "meadow-grass",
+                    "habitat": {
+                        "Meadow": 0.61
+                    },
+                    "density": 0.1,
+                    "spacing": 2.1,
+                    "maximumSlope": 29,
+                    "noiseScale": 0.034,
+                    "threshold": 0.46,
+                    "assets": [
+                        "grass_medium_01",
+                        "grass_medium_02",
+                        "grass_bermuda_01"
+                    ],
+                    "previewHeightMetres": 0.36
+                },
+                {
+                    "name": "flower-drifts",
+                    "habitat": {
+                        "Meadow": 0.68
+                    },
+                    "density": 0.041,
+                    "spacing": 2.6,
+                    "maximumSlope": 26,
+                    "noiseScale": 0.052,
+                    "threshold": 0.57,
+                    "assets": [
+                        "daisies-c914e2eb8bab46e0b60b891aa4b125fe",
+                        "dandelion_01",
+                        "celandine_01"
+                    ],
+                    "previewHeightMetres": 0.38
+                },
+                {
+                    "name": "stones",
+                    "habitat": {
+                        "Meadow": 0.55
+                    },
+                    "density": 0.0025,
+                    "spacing": 10,
+                    "maximumSlope": 33,
+                    "noiseScale": 0.034,
+                    "threshold": 0.46,
+                    "assets": [
+                        "namaqualand_stones_01",
+                        "stone_01",
+                        "rock_07"
+                    ],
+                    "previewHeightMetres": 0.55
+                }
+            ]
+        },
+        {
+            "region": "northern-plateau",
+            "centerXZ": [
+                120,
+                3400
+            ],
+            "halfWidthMetres": 310,
+            "layers": [
+                {
+                    "name": "treeline",
+                    "habitat": {
+                        "Tundra": 0.055
+                    },
+                    "density": 0.006,
+                    "spacing": 10,
+                    "maximumSlope": 30,
+                    "noiseScale": 0.022,
+                    "threshold": 0.51,
+                    "assets": [
+                        "spruce-a50a5df3164246a5af97992cec33a143",
+                        "fir_sapling_medium",
+                        "pine_sapling_small"
+                    ],
+                    "previewHeightMetres": 4
+                },
+                {
+                    "name": "exposed-rock",
+                    "habitat": {
+                        "Rock": 0.17
+                    },
+                    "density": 0.008,
+                    "spacing": 8,
+                    "maximumSlope": 60,
+                    "noiseScale": 0.036,
+                    "threshold": 0.48,
+                    "assets": [
+                        "namaqualand_boulder_02",
+                        "namaqualand_boulder_03",
+                        "rock_face_02"
+                    ],
+                    "previewHeightMetres": 2.8
+                },
+                {
+                    "name": "snow-and-ice",
+                    "habitat": {
+                        "Snow": 0.32
+                    },
+                    "density": 0.006,
+                    "spacing": 8,
+                    "maximumSlope": 42,
+                    "noiseScale": 0.04,
+                    "threshold": 0.55,
+                    "assets": [
+                        "snowdrift-9406ed9ed45c4e07b7381e6becb79631",
+                        "ice-cluster-free-4d2271f8bf7f400e9a5c8f10812a32de",
+                        "ice-cluster2-free-eb83bbed188e47bf9910b08e41e2956b"
+                    ],
+                    "previewHeightMetres": 1.4
+                },
+                {
+                    "name": "low-scrub",
+                    "habitat": {
+                        "Tundra": 0.08
+                    },
+                    "density": 0.02,
+                    "spacing": 3.5,
+                    "maximumSlope": 32,
+                    "noiseScale": 0.055,
+                    "threshold": 0.5,
+                    "assets": [
+                        "juniper-e74c7156984542c2a4cdf6ce8a0c8e96"
+                    ],
+                    "previewHeightMetres": 0.62
+                }
+            ]
+        }
+    ]
+}

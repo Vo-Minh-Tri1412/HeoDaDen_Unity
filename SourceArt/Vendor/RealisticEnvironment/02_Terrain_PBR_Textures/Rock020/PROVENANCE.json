@@ -1,0 +1,80 @@
+{
+  "provider": "ambientCG",
+  "asset_id": "Rock020",
+  "display_name": "Rock 020",
+  "attribute": "2K-JPG",
+  "tags": [
+    "20",
+    "flat",
+    "grey",
+    "rock",
+    "smooth",
+    "wet"
+  ],
+  "categories": [],
+  "source_url": "https://ambientcg.com/a/Rock020",
+  "download_url": "https://ambientcg.com/get?file=Rock020_2K-JPG.zip",
+  "archive_sha256": "e769d6563a137b3d437c7c538fefeea8198f8de41d3b58913a5f4480c0ea27d2",
+  "archive_bytes": 27420393,
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:42:40.298745+00:00",
+  "files": [
+    {
+      "path": "Rock020.png",
+      "bytes": 356974,
+      "sha256": "e6704a8e306d5a419ebc248c322656c94ec1752af0c2ea8bdce5ef219140d4e9"
+    },
+    {
+      "path": "Rock020_2K-JPG.blend",
+      "bytes": 1109428,
+      "sha256": "b4aeb668fd3be03a670060be168161d8d5e39c0c7821757cecb77016b73a653f"
+    },
+    {
+      "path": "Rock020_2K-JPG.mtlx",
+      "bytes": 2242,
+      "sha256": "f4ad266c0d4400b6a7b882bd621f54b98bb622dadbedd8398e88136195674ac1"
+    },
+    {
+      "path": "Rock020_2K-JPG.tres",
+      "bytes": 1010,
+      "sha256": "2dbfc817933491ac199282a973282669da1f7937c542f93c9e29ed839ad5be43"
+    },
+    {
+      "path": "Rock020_2K-JPG.usdc",
+      "bytes": 2992,
+      "sha256": "82e73a2c3299a4f48d05d26b448a01796754e46f5e8252945f23a6beb19f9f18"
+    },
+    {
+      "path": "Rock020_2K-JPG_AmbientOcclusion.jpg",
+      "bytes": 1329803,
+      "sha256": "44e505a8bed34646c4cadcc652a38be8e4923c32afe23c95ff2854f6e022168d"
+    },
+    {
+      "path": "Rock020_2K-JPG_Color.jpg",
+      "bytes": 5533024,
+      "sha256": "ee15cc074f433b482657bbd2333d31da2f4a10650d67a72f8999c6edd3174bac"
+    },
+    {
+      "path": "Rock020_2K-JPG_Displacement.jpg",
+      "bytes": 830129,
+      "sha256": "e4fbb7446fd27b18038c16be73d86341bd92276ef79df2bccadcc2e4574b6844"
+    },
+    {
+      "path": "Rock020_2K-JPG_NormalDX.jpg",
+      "bytes": 8016932,
+      "sha256": "b526393f597d7c9d25d2aa3312ed3350127cd9b2044e57588f305ee62a774a15"
+    },
+    {
+      "path": "Rock020_2K-JPG_NormalGL.jpg",
+      "bytes": 7988493,
+      "sha256": "957d89e181eaf07de8ac2b86cf142dd7d0af7be7325b65b13f203e9faabcba05"
+    },
+    {
+      "path": "Rock020_2K-JPG_Roughness.jpg",
+      "bytes": 2247270,
+      "sha256": "b70970d40ae4913498a3aecb3361cff444f88d2325f8da4d06b96c2019b574d5"
+    }
+  ],
+  "total_bytes": 27418297
+}

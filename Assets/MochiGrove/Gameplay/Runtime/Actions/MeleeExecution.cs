@@ -2,38 +2,26 @@ namespace MochiGrove.Gameplay.Runtime.Actions
 {
     public sealed class MeleeExecution
     {
-        private readonly ActionCoordinator actions;
-        private ActionToken token;
-        private bool running;
+        private readonly TimedAction timeline;
         public MeleeSettings Settings { get; private set; }
-        public int ElapsedTicks { get; private set; }
-        public bool IsRunning => running && actions.Owns(token);
-        public bool HitWindowOpen => IsRunning && ElapsedTicks >= Settings.ActiveStartTick && ElapsedTicks < Settings.ActiveEndTick;
-        public long ExecutionId => token.Value;
+        public int ElapsedTicks => timeline.ElapsedTicks;
+        public bool IsRunning => timeline.IsRunning;
+        public bool HitWindowOpen => Phase == ActionPhase.Active;
+        public long ExecutionId => timeline.ExecutionId;
+        public ActionPhase Phase => timeline.Phase;
+        public float MotionProgress => timeline.MotionProgress;
+        public float ExitBlend => timeline.ExitBlend;
 
-        public MeleeExecution(ActionCoordinator owner) { actions = owner; }
+        public MeleeExecution(ActionCoordinator owner) => timeline = new TimedAction(owner, ActionKind.Melee);
 
         public bool TryBegin(MeleeSettings settings)
         {
-            // Reject default(struct) as well as an already occupied action channel.
-            if (settings.MotionTicks < 1 || !actions.TryAcquire(ActionKind.Melee, out var acquired)) return false;
-            token = acquired; Settings = settings; ElapsedTicks = 0; running = true;
+            if (!timeline.TryBegin(settings.Timing)) return false;
+            Settings = settings;
             return true;
         }
 
-        public void Step()
-        {
-            if (!IsRunning) { running = false; return; }
-            ++ElapsedTicks;
-            if (ElapsedTicks < Settings.TotalTicks) return;
-            actions.Release(token);
-            running = false;
-        }
-
-        public void Cancel()
-        {
-            actions.Release(token);
-            running = false;
-        }
+        public void Step() => timeline.Step();
+        public void Cancel() => timeline.Cancel();
     }
 }

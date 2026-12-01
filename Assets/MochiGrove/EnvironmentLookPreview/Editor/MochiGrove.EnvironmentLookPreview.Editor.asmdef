@@ -1,0 +1,6 @@
+{
+  "name": "MochiGrove.EnvironmentLookPreview.Editor",
+  "rootNamespace": "MochiGrove.EnvironmentLookPreview.Editor",
+  "includePlatforms": ["Editor"],
+  "references": ["Unity.RenderPipelines.Core.Runtime", "Unity.RenderPipelines.Universal.Runtime"]
+}

@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9f6c662cd0c2224dbeaed03ed022379, type: 3}
+  m_Name: RouteExpedition
+  m_EditorClassIdentifier: MochiGrove.TitanMission.Runtime::MochiGrove.TitanMission.Runtime.ExpeditionTuning
+  wildlife:
+  - id: forager-snow-01
+    origin: {x: 2125.962, y: 778.3869, z: 4813.577}
+    species: {fileID: 11400000, guid: b12b7a555fc53a947b10556dd0545d44, type: 2}
+  - id: forager-plain-01
+    origin: {x: 2096.263, y: 779.01776, z: 4853.175}
+    species: {fileID: 11400000, guid: b12b7a555fc53a947b10556dd0545d44, type: 2}
+  - id: forager-plain-02
+    origin: {x: 2010.704, y: 776.00476, z: 4766.201}
+    species: {fileID: 11400000, guid: b12b7a555fc53a947b10556dd0545d44, type: 2}
+  mountOrigin: {x: 2096.263, y: 774.87823, z: 4823.477}
+  mountUnits: 8
+  mountSpeed: 1.65
+  mountAlarmRange: 16
+  mountAlarmSeconds: 2
+  staminaDrain: 15
+  staminaRecovery: 10
+  ambientEggC: 18
+  coldEggC: -4
+  eggTemperatureRate: 0.3
+  warmSpoilSeconds: 150
+  chilledScent: 0.36
+  chilledSpoil: 0.25
+  titanRestSeconds: 4
+  titanMealSatiety: 22
+  titanHungerRate: 1.25
+  titanMoveFatigue: 2.2
+  titanRestThreshold: 75
+  darkSeconds: 14
+  darkVisionRangeFactor: 0.55

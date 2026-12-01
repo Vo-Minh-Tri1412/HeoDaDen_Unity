@@ -1,0 +1,81 @@
+{
+  "provider": "ambientCG",
+  "asset_id": "Footsteps003",
+  "display_name": "Footsteps 003",
+  "attribute": "2K-PNG",
+  "tags": [
+    "3",
+    "footprint",
+    "footprints",
+    "footsteps",
+    "sand",
+    "snow",
+    "trails"
+  ],
+  "categories": [],
+  "source_url": "https://ambientcg.com/a/Footsteps003",
+  "download_url": "https://ambientcg.com/get?file=Footsteps003_2K-PNG.zip",
+  "archive_sha256": "145575258cbf7c1475953ee82c4196961d75ecfef95ecc7b491f8789a49ec949",
+  "archive_bytes": 9272223,
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:42:03.552963+00:00",
+  "files": [
+    {
+      "path": "Footsteps003.png",
+      "bytes": 167110,
+      "sha256": "b19afcce0c8eda25a20d31ebd2b9cf0cbf83b20cb8e51fcf76be69fdd449587d"
+    },
+    {
+      "path": "Footsteps003_2K-PNG.blend",
+      "bytes": 1109636,
+      "sha256": "d5ea6933c839228559ea35594f4126f54e581bc1a3516e0b45063ae8950d1d0d"
+    },
+    {
+      "path": "Footsteps003_2K-PNG.mtlx",
+      "bytes": 2317,
+      "sha256": "048e2592ea64f38d6fd743f177db6b878c2db12de7d25364fd91a7058daad74e"
+    },
+    {
+      "path": "Footsteps003_2K-PNG.tres",
+      "bytes": 1035,
+      "sha256": "52c758c13266db9c17c19600d04418469e09665366f289f95b201e7c5f9b1433"
+    },
+    {
+      "path": "Footsteps003_2K-PNG.usdc",
+      "bytes": 3013,
+      "sha256": "4f7de0a48fb6c488f43d86f584da8ce3b0f4946f3c9e1e41849ee01c0ea7f7af"
+    },
+    {
+      "path": "Footsteps003_2K-PNG_AmbientOcclusion.png",
+      "bytes": 172168,
+      "sha256": "908719cfe360000753ac27a978601fde41e09dcc3ef2c17cd8122c1f7c91a7f4"
+    },
+    {
+      "path": "Footsteps003_2K-PNG_Color.png",
+      "bytes": 48948,
+      "sha256": "94d46bdf19ffab06b256bb51499e8681966eb60dcd0be2103fa0895c06db453f"
+    },
+    {
+      "path": "Footsteps003_2K-PNG_Displacement.png",
+      "bytes": 922172,
+      "sha256": "6b22b5d8fc9df01cd68736196c27348372d7b6e71642edaabb30672f84a49698"
+    },
+    {
+      "path": "Footsteps003_2K-PNG_NormalDX.png",
+      "bytes": 3395080,
+      "sha256": "4960f4c262837af3d149cc57e5e8f5a807b141ac2b61e98f31f0e87375ad4daa"
+    },
+    {
+      "path": "Footsteps003_2K-PNG_NormalGL.png",
+      "bytes": 3395264,
+      "sha256": "e70941763cedd6d0f553d0332efe218a72f954daa9a954226e7fb81da42aebc0"
+    },
+    {
+      "path": "Footsteps003_2K-PNG_Roughness.png",
+      "bytes": 53196,
+      "sha256": "1b7b68ef95c31cd46c7b9f83e84c4afde77bbe83afe992b4222bd67d1dd3da03"
+    }
+  ],
+  "total_bytes": 9269939
+}

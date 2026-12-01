@@ -1,5 +1,6 @@
 using System;
 using MochiGrove.Gameplay.Runtime.Timing;
+using MochiGrove.Gameplay.Runtime.WorldObjects;
 using UnityEngine;
 
 namespace MochiGrove.Gameplay.Runtime.Abilities
@@ -18,14 +19,23 @@ namespace MochiGrove.Gameplay.Runtime.Abilities
         [SerializeField, Min(0.01f)] private float speedMetresPerSecond = 18;
         [SerializeField, Min(0.01f)] private float collisionRadius = 0.12f;
         [SerializeField, Min(0)] private float collisionSkin = 0.02f;
+        [SerializeField] private WorldInfluenceProfile[] worldInfluences = Array.Empty<WorldInfluenceProfile>();
+        [SerializeField] private bool suppressDefaultImpactPresentation;
+        [SerializeField] private GameObject impactVisualPrefab;
+        [SerializeField] private bool allowAimedCast;
 
-        public ProjectileSettings Snapshot()
+        public bool AllowsAimedCast => allowAimedCast;
+
+        public ProjectileSettings Snapshot() => Snapshot(null);
+
+        public ProjectileSettings Snapshot(WorldInfluenceProfile[] influences)
         {
             if (visualPrefab == null) throw new InvalidOperationException("A replaceable projectile visual prefab is required.");
             foreach (var collider in visualPrefab.GetComponentsInChildren<Collider>(true))
                 if (collider.enabled) throw new InvalidOperationException("Projectile visuals must not have enabled physical colliders; sweeps own collision.");
             return new ProjectileSettings(stableId, damage, manaCost, Ticks(cooldownSeconds), Ticks(releaseRecoverySeconds),
-                Ticks(lifetimeSeconds), speedMetresPerSecond, collisionRadius, collisionSkin, visualPrefab, Ticks(releaseExitBlendSeconds));
+                Ticks(lifetimeSeconds), speedMetresPerSecond, collisionRadius, collisionSkin, visualPrefab, Ticks(releaseExitBlendSeconds),
+                influences ?? worldInfluences, suppressDefaultImpactPresentation, impactVisualPrefab);
         }
 
         private static int Ticks(float seconds)

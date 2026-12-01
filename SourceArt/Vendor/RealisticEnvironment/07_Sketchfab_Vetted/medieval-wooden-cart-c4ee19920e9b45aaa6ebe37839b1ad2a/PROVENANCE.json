@@ -1,0 +1,23 @@
+{
+  "provider": "Sketchfab",
+  "asset_id": "c4ee19920e9b45aaa6ebe37839b1ad2a",
+  "name": "Medieval wooden cart",
+  "author": "rakutin",
+  "source_url": "https://sketchfab.com/3d-models/medieval-wooden-cart-c4ee19920e9b45aaa6ebe37839b1ad2a",
+  "format": "glb",
+  "face_count": 11388,
+  "vertex_count": 6571,
+  "texture_count": 6,
+  "license": "CC-BY-4.0",
+  "license_url": "http://creativecommons.org/licenses/by/4.0/",
+  "attribution": "\"Medieval wooden cart\" by rakutin (https://sketchfab.com/3d-models/medieval-wooden-cart-c4ee19920e9b45aaa6ebe37839b1ad2a) is licensed under CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/).",
+  "downloaded_at_utc": "2026-12-01T14:44:07.570057+00:00",
+  "files": [
+    {
+      "path": "medieval-wooden-cart-c4ee19920e9b45aaa6ebe37839b1ad2a.glb",
+      "bytes": 5165528,
+      "sha256": "2dd94ee5e0800d83f0406eb869fa00cd12302b8aebcf7f1570f1da98437ebfee"
+    }
+  ],
+  "total_bytes": 5165528
+}

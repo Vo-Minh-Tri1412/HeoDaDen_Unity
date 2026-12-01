@@ -26,6 +26,8 @@ namespace MochiGrove.Gameplay.Runtime.Damage
             // Damage callbacks may end/reset the scope or begin another execution synchronously.
             // Already applied health stays with its receiver; the old scope cannot publish afterward.
             if (operation != generation) return false;
+            // An evasion resolves the contact for this execution just like a landed hit.
+            if (result.Evaded) return false;
             if (!result.Applied) { visited.Remove(receiver); return false; }
             Accepted?.Invoke(request, result);
             return true;

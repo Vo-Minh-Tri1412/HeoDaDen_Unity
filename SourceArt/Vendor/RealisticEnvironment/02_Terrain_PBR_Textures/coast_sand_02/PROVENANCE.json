@@ -1,0 +1,80 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "coast_sand_02",
+  "name": "Coast Sand 02",
+  "type": "textures",
+  "resolution": "2k",
+  "authors": {
+    "Rob Tuytel": "All"
+  },
+  "categories": [
+    "outdoor",
+    "terrain",
+    "sand",
+    "natural",
+    "collection: smugglers_cove",
+    "aerial"
+  ],
+  "tags": [
+    "beach",
+    "sand",
+    "seaside",
+    "rough",
+    "coastal",
+    "ocean",
+    "uneven",
+    "stones",
+    "brown",
+    "dirt"
+  ],
+  "source_url": "https://polyhaven.com/a/coast_sand_02",
+  "api_url": "https://api.polyhaven.com/info/coast_sand_02",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:07:51.932075+00:00",
+  "files": [
+    {
+      "path": "coast_sand_02_diff_2k.jpg",
+      "map": "Diffuse",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/coast_sand_02/coast_sand_02_diff_2k.jpg",
+      "bytes": 3381179,
+      "sha256": "3dba77f23cecaa8ab16889fe9b30f2018a24f2afb002d1c046143b9a5e097946"
+    },
+    {
+      "path": "coast_sand_02_ao_2k.jpg",
+      "map": "AO",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/coast_sand_02/coast_sand_02_ao_2k.jpg",
+      "bytes": 2627482,
+      "sha256": "9d288e609142122a3d0fd41e7fdef765c46e9facdb549a505c15a4094abe45d5"
+    },
+    {
+      "path": "coast_sand_02_disp_2k.png",
+      "map": "Displacement",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/coast_sand_02/coast_sand_02_disp_2k.png",
+      "bytes": 8861480,
+      "sha256": "0671a4c810f85127feaf9436c736fddb3a8dbccf96751cf7f822077bfa8d9701"
+    },
+    {
+      "path": "coast_sand_02_rough_2k.jpg",
+      "map": "Rough",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/coast_sand_02/coast_sand_02_rough_2k.jpg",
+      "bytes": 1749937,
+      "sha256": "66203bbaec57fe19248d039dc5e58573509bde9eff74c80125fbee13528112a2"
+    },
+    {
+      "path": "coast_sand_02_nor_gl_2k.png",
+      "map": "nor_gl",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/coast_sand_02/coast_sand_02_nor_gl_2k.png",
+      "bytes": 8957450,
+      "sha256": "1e4653e888e039e7764a47d73508c92c283f73d856aaab58d01b978d7858d37d"
+    },
+    {
+      "path": "coast_sand_02_arm_2k.jpg",
+      "map": "arm",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/coast_sand_02/coast_sand_02_arm_2k.jpg",
+      "bytes": 2701132,
+      "sha256": "60c3f0eacf014277e039fc66f42beacaf58f6ed9ba421ffcd7884171b6167fb3"
+    }
+  ],
+  "total_bytes": 28278660
+}

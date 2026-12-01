@@ -1,0 +1,23 @@
+{
+  "provider": "Sketchfab",
+  "asset_id": "2c97667ba1bd41058424b43a5b0d38bc",
+  "name": "Farm set (part 3)",
+  "author": "NoodlePoodle",
+  "source_url": "https://sketchfab.com/3d-models/farm-set-part-3-2c97667ba1bd41058424b43a5b0d38bc",
+  "format": "glb",
+  "face_count": 27079,
+  "vertex_count": 13671,
+  "texture_count": 4,
+  "license": "CC-BY-4.0",
+  "license_url": "http://creativecommons.org/licenses/by/4.0/",
+  "attribution": "\"Farm set (part 3)\" by NoodlePoodle (https://sketchfab.com/3d-models/farm-set-part-3-2c97667ba1bd41058424b43a5b0d38bc) is licensed under CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/).",
+  "downloaded_at_utc": "2026-12-01T14:43:19.927415+00:00",
+  "files": [
+    {
+      "path": "farm-set-part-3-2c97667ba1bd41058424b43a5b0d38bc.glb",
+      "bytes": 4265532,
+      "sha256": "b8465f1b53d6a827547f8c1b3bfd85d60dd73100901bfc80de29b8cf361d1f0e"
+    }
+  ],
+  "total_bytes": 4265532
+}

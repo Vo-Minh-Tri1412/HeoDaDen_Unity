@@ -1,0 +1,67 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "periwinkle_plant",
+  "name": "Periwinkle Plant",
+  "type": "models",
+  "resolution": "2k",
+  "authors": {
+    "Amal Kumar": "All"
+  },
+  "categories": [
+    "nature",
+    "ground cover",
+    "plants",
+    "flowers"
+  ],
+  "tags": [
+    "small flowers",
+    "shrub",
+    "bush",
+    "spring",
+    "botanical",
+    "garden plant",
+    "foliage",
+    "leaf",
+    "leaves",
+    "meadow",
+    "wildflower"
+  ],
+  "source_url": "https://polyhaven.com/a/periwinkle_plant",
+  "api_url": "https://api.polyhaven.com/info/periwinkle_plant",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:09:52.072712+00:00",
+  "files": [
+    {
+      "path": "periwinkle_plant_2k.gltf",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/periwinkle_plant/periwinkle_plant_2k.gltf",
+      "bytes": 15189,
+      "sha256": "cda329e19910e9db4ba9917fbd011747932e56c200caa6a857ceccceeaa0ffc2"
+    },
+    {
+      "path": "textures/periwinkle_plant_nor_gl_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/periwinkle_plant/periwinkle_plant_nor_gl_2k.jpg",
+      "bytes": 1321652,
+      "sha256": "79de7d76a4c25fc2676fb831abe850420c10834539557da895fa9299a237df05"
+    },
+    {
+      "path": "textures/periwinkle_plant_diff_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/periwinkle_plant/periwinkle_plant_diff_2k.jpg",
+      "bytes": 1025276,
+      "sha256": "015ae7b001fa72a2be9a4297590e30d9e29ec4d686ca1f19d8a313671ac3d137"
+    },
+    {
+      "path": "textures/periwinkle_plant_arm_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/periwinkle_plant/periwinkle_plant_arm_2k.jpg",
+      "bytes": 923660,
+      "sha256": "af1d10211821e872a98f4496c40311bdd84793b96ca7b5b09ec782d0bf057f22"
+    },
+    {
+      "path": "periwinkle_plant.bin",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/periwinkle_plant/periwinkle_plant.bin",
+      "bytes": 1859752,
+      "sha256": "f039855d84d59f764838285c2b041a5cf255d103afc856e219a62482826d9655"
+    }
+  ],
+  "total_bytes": 5145529
+}

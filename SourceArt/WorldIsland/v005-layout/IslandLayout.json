@@ -1,0 +1,97 @@
+{
+  "schema": "mochigrove.island-rebuild-layout.v1",
+  "revision": "v005",
+  "seed": 120126,
+  "sizeMetres": 16000,
+  "seaLevelMetres": 0,
+  "coastBlendMetres": 780,
+  "oceanDepthMetres": 140,
+  "sources": {
+    "worldZip": "Thế giới.zip",
+    "worldZipSha256": "7f6e4ef58c9e565f47edb7e542da3f25d9c9d04b6070d4078419c62b2c0d2986",
+    "coastHeightmapSha256": "fe6062b25072f077e4e7b2fa5a2b8d19f6caedbca5647502155c42fc81baf795",
+    "landscapeConcept": "Thế giới/assets/3c434143-88a2-4552-b6ae-5c3159ecfe7d.png",
+    "capitalConcept": "Thế giới/assets/a95364fe-c281-4cc2-b67f-20489e28cfe0.png",
+    "pinList": "Thế giới/hb4tewe5.html"
+  },
+  "terrainRegions": [
+    {
+      "id": "central-plain",
+      "name": "Đồng Bằng Trung Tâm",
+      "conceptPage": "wqspklk9.html",
+      "centerXZ": [250, 200],
+      "radiiXZ": [2700, 2450],
+      "heightMetres": 205,
+      "reliefMetres": 82,
+      "habitat": "Meadow"
+    },
+    {
+      "id": "eastern-forest",
+      "name": "Rừng Đông",
+      "conceptPage": "rcoyn6bb.html",
+      "centerXZ": [4200, 900],
+      "radiiXZ": [1875, 3150],
+      "heightMetres": 490,
+      "reliefMetres": 290,
+      "habitat": "Forest"
+    },
+    {
+      "id": "western-forest",
+      "name": "Rừng Tây",
+      "conceptPage": "jvyhokjw.html",
+      "centerXZ": [-3300, 1350],
+      "radiiXZ": [1750, 2600],
+      "heightMetres": 455,
+      "reliefMetres": 220,
+      "habitat": "Forest"
+    },
+    {
+      "id": "northern-plateau",
+      "name": "Cao Nguyên Tuyết",
+      "conceptPage": "wm8ok8o9.html",
+      "centerXZ": [-80, 4870],
+      "radiiXZ": [4675, 1620],
+      "heightMetres": 1390,
+      "reliefMetres": 568,
+      "habitat": "Snow"
+    },
+    {
+      "id": "western-volcanic-spine",
+      "name": "Dải núi lửa phía tây",
+      "centerXZ": [-5050, -1430],
+      "radiiXZ": [1300, 2550],
+      "heightMetres": 1120,
+      "reliefMetres": 955,
+      "habitat": "Arid"
+    },
+    {
+      "id": "southern-volcanic-spine",
+      "name": "Dải núi lửa phía nam",
+      "centerXZ": [-250, -4520],
+      "radiiXZ": [4480, 1490],
+      "heightMetres": 1100,
+      "reliefMetres": 920,
+      "habitat": "Arid"
+    }
+  ],
+  "reservedAreas": [
+    {
+      "id": "light-kingdom-capital",
+      "name": "Kinh Đô Vương Quốc Ánh Sáng",
+      "conceptPage": "yhx5zrlh_o1s4iw24.html",
+      "region": "central-plain",
+      "centerXZ": [400, -1190],
+      "radiiXZ": [1000, 860],
+      "targetElevationMetres": 250,
+      "status": "provisional"
+    }
+  ],
+  "relativeLocations": {
+    "northern-plateau": ["Làng Phép Thuật"],
+    "eastern-forest": ["Rừng Nguyên Sinh", "Hợp Chủng Liên Minh Rừng Đông"],
+    "light-kingdom-capital": ["Thành trong", "Thành giữa", "Thành ngoài", "Viện nghiên cứu cao cấp", "Nông Trại Phía Bắc", "Nông Trại Phía Nam"],
+    "volcanic-terrain-unassigned": ["Công xưởng lục địa", "Xưởng Thép Ở Lòng Núi Lửa", "Thung Lũng Magma", "Đường Thép"],
+    "needs-location": ["Rừng Long Cốt", "Vùng Đất Của Rồng", "Long Thành", "Cổng Tây", "Cổng Bắc", "Doanh Trại Phòng Thủ Phía Nam", "Doanh Trại Phòng Thủ Phía Bắc", "Trạm trú ẩn", "Tiến về phía Nam"],
+    "outside-island-candidate": ["Phía Bên Kia Lục Địa", "Vùng Đất Chết"]
+  }
+}

@@ -1,0 +1,122 @@
+﻿[
+    {
+        "id":  "polyfork:arched-foot-bridge-0da34f",
+        "file":  "Assets/ThirdParty/Patch/BiomeKit/arched-foot-bridge-0da34f.glb",
+        "author":  "Polyfork",
+        "sourceUrl":  "https://polyfork.dev/asset/arched-foot-bridge-0da34f",
+        "license":  "CC-BY-4.0",
+        "retrievedAt":  "2026-12-01T05:47:37Z",
+        "bytes":  75544,
+        "sha256":  "5052c5e9460448d443a0aaa0133fe9ee7aec6e8ae41276fa3f0c206c6f43d53b"
+    },
+    {
+        "id":  "polyfork:azalea-bush-7bb14d",
+        "file":  "Assets/ThirdParty/Patch/BiomeKit/azalea-bush-7bb14d.glb",
+        "author":  "Polyfork",
+        "sourceUrl":  "https://polyfork.dev/asset/azalea-bush-7bb14d",
+        "license":  "CC-BY-4.0",
+        "retrievedAt":  "2026-12-01T05:47:37Z",
+        "bytes":  122360,
+        "sha256":  "b0c6c3753605f5b34e237317a1e9a95d89c257f95bfa6cc7772ef7ee0a4ebe02"
+    },
+    {
+        "id":  "polyfork:berry-bush-ee4812",
+        "file":  "Assets/ThirdParty/Patch/BiomeKit/berry-bush-ee4812.glb",
+        "author":  "Polyfork",
+        "sourceUrl":  "https://polyfork.dev/asset/berry-bush-ee4812",
+        "license":  "CC-BY-4.0",
+        "retrievedAt":  "2026-12-01T05:47:37Z",
+        "bytes":  92124,
+        "sha256":  "07743fd2ecd8cbbad35e11e01bf243b3a53d83c104e1f7e2b23531679a7ef055"
+    },
+    {
+        "id":  "polyfork:boulder-field-cluster-08e364",
+        "file":  "Assets/ThirdParty/Patch/BiomeKit/boulder-field-cluster-08e364.glb",
+        "author":  "Polyfork",
+        "sourceUrl":  "https://polyfork.dev/asset/boulder-field-cluster-08e364",
+        "license":  "CC-BY-4.0",
+        "retrievedAt":  "2026-12-01T05:47:37Z",
+        "bytes":  115828,
+        "sha256":  "e98f36e80193bc85e8a045f094a0e5c034b7f6cd06c01182cc2f7ac15abaeb3c"
+    },
+    {
+        "id":  "polyfork:broken-stone-column-c91287",
+        "file":  "Assets/ThirdParty/Patch/BiomeKit/broken-stone-column-c91287.glb",
+        "author":  "Polyfork",
+        "sourceUrl":  "https://polyfork.dev/asset/broken-stone-column-c91287",
+        "license":  "CC-BY-4.0",
+        "retrievedAt":  "2026-12-01T05:47:37Z",
+        "bytes":  81508,
+        "sha256":  "214ee8817a7769f3f59b96f0a3939787fa7e093b1f5009b798d8e001280bf1a1"
+    },
+    {
+        "id":  "polyfork:campground-rail-fence-run-524013",
+        "file":  "Assets/ThirdParty/Patch/BiomeKit/campground-rail-fence-run-524013.glb",
+        "author":  "Polyfork",
+        "sourceUrl":  "https://polyfork.dev/asset/campground-rail-fence-run-524013",
+        "license":  "CC-BY-4.0",
+        "retrievedAt":  "2026-12-01T05:47:37Z",
+        "bytes":  57308,
+        "sha256":  "103341e9738f209f5bc6ddba6a7356c36c818b622a3067f921700961cc6b97da"
+    },
+    {
+        "id":  "polyfork:fern-covered-boulder-2e0375",
+        "file":  "Assets/ThirdParty/Patch/BiomeKit/fern-covered-boulder-2e0375.glb",
+        "author":  "Polyfork",
+        "sourceUrl":  "https://polyfork.dev/asset/fern-covered-boulder-2e0375",
+        "license":  "CC-BY-4.0",
+        "retrievedAt":  "2026-12-01T05:47:37Z",
+        "bytes":  167428,
+        "sha256":  "664e08c273c8198cdc11f05c91f3fa863db9682f55d063f9c5f5d27d413873d8"
+    },
+    {
+        "id":  "polyfork:hand-painted-arrow-sign-883df2",
+        "file":  "Assets/ThirdParty/Patch/BiomeKit/hand-painted-arrow-sign-883df2.glb",
+        "author":  "Polyfork",
+        "sourceUrl":  "https://polyfork.dev/asset/hand-painted-arrow-sign-883df2",
+        "license":  "CC-BY-4.0",
+        "retrievedAt":  "2026-12-01T05:47:37Z",
+        "bytes":  72008,
+        "sha256":  "4e85b49e058273f8ead3c06b675e4d35ec174928d15648b73cc99d09836600af"
+    },
+    {
+        "id":  "polyfork:large-coastal-boulder-a2cab1",
+        "file":  "Assets/ThirdParty/Patch/BiomeKit/large-coastal-boulder-a2cab1.glb",
+        "author":  "Polyfork",
+        "sourceUrl":  "https://polyfork.dev/asset/large-coastal-boulder-a2cab1",
+        "license":  "CC-BY-4.0",
+        "retrievedAt":  "2026-12-01T05:47:37Z",
+        "bytes":  23432,
+        "sha256":  "7265e8c616b8db1b66c538d82b959e7f0690d027b4c08bcb0655c7fb3be6b495"
+    },
+    {
+        "id":  "polyfork:mushroom-679e55",
+        "file":  "Assets/ThirdParty/Patch/BiomeKit/mushroom-679e55.glb",
+        "author":  "Polyfork",
+        "sourceUrl":  "https://polyfork.dev/asset/mushroom-679e55",
+        "license":  "CC-BY-4.0",
+        "retrievedAt":  "2026-12-01T05:47:37Z",
+        "bytes":  14408,
+        "sha256":  "eaf16c0f362e3ed2e9ac633d86ea37276659f03d3a9f018e7dd409856e9bdc15"
+    },
+    {
+        "id":  "polyfork:ruined-gable-end-834895",
+        "file":  "Assets/ThirdParty/Patch/BiomeKit/ruined-gable-end-834895.glb",
+        "author":  "Polyfork",
+        "sourceUrl":  "https://polyfork.dev/asset/ruined-gable-end-834895",
+        "license":  "CC-BY-4.0",
+        "retrievedAt":  "2026-12-01T05:47:37Z",
+        "bytes":  118492,
+        "sha256":  "bdb1c830b96a13b9a8ef44111057d31b47cc855c2c34086b7230ea032c5b9b41"
+    },
+    {
+        "id":  "polyfork:ruined-lair-wall-176561",
+        "file":  "Assets/ThirdParty/Patch/BiomeKit/ruined-lair-wall-176561.glb",
+        "author":  "Polyfork",
+        "sourceUrl":  "https://polyfork.dev/asset/ruined-lair-wall-176561",
+        "license":  "CC-BY-4.0",
+        "retrievedAt":  "2026-12-01T05:47:37Z",
+        "bytes":  67268,
+        "sha256":  "559ce5cb8b5cbb6c1c818d376adab5dc5daea505f87302f35270a43ee027c485"
+    }
+]

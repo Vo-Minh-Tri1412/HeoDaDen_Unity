@@ -1,0 +1,22 @@
+{
+  "_comment": "Allow-rules for headless Antigravity CLI runs started by Invoke-AgentTask.ps1. {WORKDIR} is replaced by the task's working directory (forward slashes). Rule syntax: command(<binary [subcommand]>), read_file(<abs path>), write_file(<abs path>). Access 'full' ignores this file and passes --dangerously-skip-permissions.",
+  "read": [
+    "read_file({WORKDIR})",
+    "command(git status)",
+    "command(git diff)",
+    "command(git log)",
+    "command(git show)",
+    "command(git ls-files)",
+    "command(git branch)",
+    "command(git blame)",
+    "command(rg)"
+  ],
+  "edit": [
+    "write_file({WORKDIR})",
+    "command(python)",
+    "command(py)",
+    "command(node)",
+    "command(dotnet build)",
+    "command(dotnet test)"
+  ]
+}

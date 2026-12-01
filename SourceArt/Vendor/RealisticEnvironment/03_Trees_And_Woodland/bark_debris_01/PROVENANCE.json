@@ -1,0 +1,62 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "bark_debris_01",
+  "name": "Bark Debris 01",
+  "type": "models",
+  "resolution": "2k",
+  "authors": {
+    "Greg Zaal": "photography",
+    "Jenelle van Heerden": "modeling"
+  },
+  "categories": [
+    "nature",
+    "ground cover",
+    "plants",
+    "collection: namaqualand"
+  ],
+  "tags": [
+    "karoo",
+    "desert",
+    "dry",
+    "dead tree",
+    "stick"
+  ],
+  "source_url": "https://polyhaven.com/a/bark_debris_01",
+  "api_url": "https://api.polyhaven.com/info/bark_debris_01",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:09:21.867901+00:00",
+  "files": [
+    {
+      "path": "bark_debris_01_2k.gltf",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/bark_debris_01/bark_debris_01_2k.gltf",
+      "bytes": 7646,
+      "sha256": "c2c414e9e7753f27cefae9b7c4836ff5ffd1d878cd0230fc6555175d11945ac5"
+    },
+    {
+      "path": "textures/bark_debris_01_nor_gl_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/bark_debris_01/bark_debris_01_nor_gl_2k.jpg",
+      "bytes": 4595313,
+      "sha256": "548cdd16ab944d31c35e3c1e83c4a5f4ae5acf44cb3a4064267dee0766e5f53f"
+    },
+    {
+      "path": "textures/bark_debris_01_diff_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/bark_debris_01/bark_debris_01_diff_2k.jpg",
+      "bytes": 3606750,
+      "sha256": "3b76826f9e544bdbeab91512d8342973e344e42e15cc5a8d4e33accaf02ef3f6"
+    },
+    {
+      "path": "textures/bark_debris_01_arm_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/bark_debris_01/bark_debris_01_arm_2k.jpg",
+      "bytes": 3592125,
+      "sha256": "8e95b2e46ddd4cb86db2a780fe52d469f257d1300e65a9679feb3513c8fe29c8"
+    },
+    {
+      "path": "bark_debris_01.bin",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/bark_debris_01/bark_debris_01.bin",
+      "bytes": 4869268,
+      "sha256": "c22b98d6c42741cf9002b237c386d62e10fb90ce11210d974ae179bba9490a17"
+    }
+  ],
+  "total_bytes": 16671102
+}

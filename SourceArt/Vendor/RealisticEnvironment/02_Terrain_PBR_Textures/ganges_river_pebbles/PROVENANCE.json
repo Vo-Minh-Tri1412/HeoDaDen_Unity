@@ -1,0 +1,79 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "ganges_river_pebbles",
+  "name": "Ganges River Pebbles",
+  "type": "textures",
+  "resolution": "2k",
+  "authors": {
+    "Amal Kumar": "All"
+  },
+  "categories": [
+    "natural",
+    "rock",
+    "outdoor",
+    "terrain"
+  ],
+  "tags": [
+    "rough",
+    "uneven",
+    "rock",
+    "pebbles",
+    "pebble",
+    "scattered pebbles",
+    "scattered",
+    "river",
+    "pebbly",
+    "rocky",
+    "bumpy"
+  ],
+  "source_url": "https://polyhaven.com/a/ganges_river_pebbles",
+  "api_url": "https://api.polyhaven.com/info/ganges_river_pebbles",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:07:53.449436+00:00",
+  "files": [
+    {
+      "path": "ganges_river_pebbles_diff_2k.jpg",
+      "map": "Diffuse",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/ganges_river_pebbles/ganges_river_pebbles_diff_2k.jpg",
+      "bytes": 3264787,
+      "sha256": "4284c19b6a546c8536a2d5383e5dcdbbae83ab6c2c337c7a0fb25284b0bea419"
+    },
+    {
+      "path": "ganges_river_pebbles_nor_gl_2k.png",
+      "map": "nor_gl",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/ganges_river_pebbles/ganges_river_pebbles_nor_gl_2k.png",
+      "bytes": 26934132,
+      "sha256": "00e14f0fc3d02927a6c3dd8f670f321bdca57474953799e0608ec4f928f33b7b"
+    },
+    {
+      "path": "ganges_river_pebbles_arm_2k.jpg",
+      "map": "arm",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/ganges_river_pebbles/ganges_river_pebbles_arm_2k.jpg",
+      "bytes": 2802994,
+      "sha256": "0eff7b74b212195259a5b84daaa06bf57f8d4cb22ff9c568dd89bccc1b0a55dc"
+    },
+    {
+      "path": "ganges_river_pebbles_ao_2k.jpg",
+      "map": "AO",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/ganges_river_pebbles/ganges_river_pebbles_ao_2k.jpg",
+      "bytes": 2705612,
+      "sha256": "83d3385fb4aa00d85c9b3a91e45d9ce52cce659b2c2d3036c78e17b232a6913a"
+    },
+    {
+      "path": "ganges_river_pebbles_disp_2k.png",
+      "map": "Displacement",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/ganges_river_pebbles/ganges_river_pebbles_disp_2k.png",
+      "bytes": 6458113,
+      "sha256": "fdbb9d22cf6eaa573598c28b08a90d25a43cf23d363192a29a5fa91fd7a3fe1e"
+    },
+    {
+      "path": "ganges_river_pebbles_rough_2k.jpg",
+      "map": "Rough",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/ganges_river_pebbles/ganges_river_pebbles_rough_2k.jpg",
+      "bytes": 1857478,
+      "sha256": "b8ba7e5c7ed6f9c52d537a945d044b0d9e547459087c62829cef56d7fac11fce"
+    }
+  ],
+  "total_bytes": 44023116
+}

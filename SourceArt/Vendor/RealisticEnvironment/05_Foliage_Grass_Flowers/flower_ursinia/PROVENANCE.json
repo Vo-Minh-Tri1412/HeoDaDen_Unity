@@ -1,0 +1,64 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "flower_ursinia",
+  "name": "Flower Ursinia",
+  "type": "models",
+  "resolution": "2k",
+  "authors": {
+    "Jenelle van Heerden": "photography",
+    "Rico Cilliers": "modeling"
+  },
+  "categories": [
+    "nature",
+    "plants",
+    "flowers",
+    "collection: namaqualand",
+    "ground cover"
+  ],
+  "tags": [
+    "karoo",
+    "south africa",
+    "desert",
+    "wildflower",
+    "botanical",
+    "orange"
+  ],
+  "source_url": "https://polyhaven.com/a/flower_ursinia",
+  "api_url": "https://api.polyhaven.com/info/flower_ursinia",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:09:50.182286+00:00",
+  "files": [
+    {
+      "path": "flower_ursinia_2k.gltf",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/flower_ursinia/flower_ursinia_2k.gltf",
+      "bytes": 8902,
+      "sha256": "0bca33893025bf18adcf6b813b714f1d6d6e3497bd34af637189824efca7fe1a"
+    },
+    {
+      "path": "textures/flower_ursinia_nor_gl_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/flower_ursinia/flower_ursinia_nor_gl_2k.jpg",
+      "bytes": 2064581,
+      "sha256": "7257dbfdfadd05bb72e75f9faa43d1fc7e7be394ded622071825dc2d1adf6393"
+    },
+    {
+      "path": "flower_ursinia.bin",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/flower_ursinia/flower_ursinia.bin",
+      "bytes": 768644,
+      "sha256": "40ff08d800264713ef4895c01fbb1cdf1979d8d27a80e392e8669623da2c2ab8"
+    },
+    {
+      "path": "textures/flower_ursinia_diff_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/flower_ursinia/flower_ursinia_diff_2k.jpg",
+      "bytes": 1090834,
+      "sha256": "ff00510db3d794f1cdf36e547a673a740404ea2e8733345d2db4c340893bafa5"
+    },
+    {
+      "path": "textures/flower_ursinia_arm_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/flower_ursinia/flower_ursinia_arm_2k.jpg",
+      "bytes": 1075329,
+      "sha256": "55b18452d3d204467dee85cf0fff7ba533d55f06f0edc0cbdf681534a7a3bc41"
+    }
+  ],
+  "total_bytes": 5008290
+}

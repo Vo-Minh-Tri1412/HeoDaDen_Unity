@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0bfac283fc8dcb44b875f33f6605f6ac, type: 3}
+  m_Name: WaterSpell
+  m_EditorClassIdentifier: MochiGrove.PlayerFoundation.Runtime::MochiGrove.PlayerFoundation.Runtime.FoundationSpell
+  id: element.water.draw
+  displayName: Water
+  description: Pours water that forms freezable pools and quenches fire.
+  icon: {fileID: 21300000, guid: 4787d5ee32830fd43a5f6f53d95bad4d, type: 3}
+  ability: {fileID: 11400000, guid: b75fbd2f94a66a04caac5ba07bab3f9f, type: 2}
+  utility: 0
+  utilityMana: 0
+  utilityCooldownSeconds: 0
+  unlockCost: 0
+  prerequisiteId: 

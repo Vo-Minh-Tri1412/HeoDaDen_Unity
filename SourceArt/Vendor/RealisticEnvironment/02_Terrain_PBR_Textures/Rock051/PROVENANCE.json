@@ -1,0 +1,85 @@
+{
+  "provider": "ambientCG",
+  "asset_id": "Rock051",
+  "display_name": "Rock 051",
+  "attribute": "2K-JPG",
+  "tags": [
+    "51",
+    "cliff",
+    "mountain",
+    "rock",
+    "stone",
+    "wall"
+  ],
+  "categories": [],
+  "source_url": "https://ambientcg.com/a/Rock051",
+  "download_url": "https://ambientcg.com/get?file=Rock051_2K-JPG.zip",
+  "archive_sha256": "3494755ee283b120a62e1adf1c46b00aad1436ed21c48882dffb9654e7830d64",
+  "archive_bytes": 30358532,
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:08:14.022198+00:00",
+  "files": [
+    {
+      "path": "Rock051.png",
+      "bytes": 462708,
+      "sha256": "c13daf0cf6ed8d91a415738637d6867013258539c610295051efb29276377dc0"
+    },
+    {
+      "path": "Rock051_2K-JPG.blend",
+      "bytes": 1119812,
+      "sha256": "d7789611a3efc0436541c3614b945808c9963806b074aae335a9e61975a9f5ee"
+    },
+    {
+      "path": "Rock051_2K-JPG.mtlx",
+      "bytes": 2577,
+      "sha256": "2daee04be8aff6209a951eedaa3c7cc608616a85a580ce353a44827fa039814a"
+    },
+    {
+      "path": "Rock051_2K-JPG.tres",
+      "bytes": 1208,
+      "sha256": "e56b5c23357121238094b652c15841955f9ff0491bf654aeaa8b279848f099b2"
+    },
+    {
+      "path": "Rock051_2K-JPG.usdc",
+      "bytes": 3093,
+      "sha256": "36067ea0da3e37f3ea71103c04e1819688b7c193176f72e55286694b1455e228"
+    },
+    {
+      "path": "Rock051_2K-JPG_AmbientOcclusion.jpg",
+      "bytes": 2526746,
+      "sha256": "d066fe2cb00f3e316a7c1e7c559c0f86379e45fa741b13c860ce25258bc468e0"
+    },
+    {
+      "path": "Rock051_2K-JPG_Color.jpg",
+      "bytes": 6219341,
+      "sha256": "62f0e799649b03a29e627021fc4023dbe86415af98bb89887eba0bd13dd6a431"
+    },
+    {
+      "path": "Rock051_2K-JPG_Displacement.jpg",
+      "bytes": 1072255,
+      "sha256": "3ce3359274418f814d6cc01782389fbf499f0ab1faab7bcf48bb8411b5f3bb71"
+    },
+    {
+      "path": "Rock051_2K-JPG_Metalness.jpg",
+      "bytes": 17515,
+      "sha256": "8e7903d8a7e8ab8a09cb0f1b5c32730680238dc1d6053dc51b5c89347817234b"
+    },
+    {
+      "path": "Rock051_2K-JPG_NormalDX.jpg",
+      "bytes": 8367309,
+      "sha256": "28caa3ca70ce8dd1657c9a12abef777eb9e125d53cc5c5473fa8cc28ff34ca34"
+    },
+    {
+      "path": "Rock051_2K-JPG_NormalGL.jpg",
+      "bytes": 8365941,
+      "sha256": "3ce30cda8bf3f8652de9df97f61e74cab3d5e23d3e3537cb2faf02e281b118e5"
+    },
+    {
+      "path": "Rock051_2K-JPG_Roughness.jpg",
+      "bytes": 2197649,
+      "sha256": "aa23e66b4f7a354151a6d728a4ed83842fb1d5e034462ea55ead8ecaa48dad91"
+    }
+  ],
+  "total_bytes": 30356154
+}

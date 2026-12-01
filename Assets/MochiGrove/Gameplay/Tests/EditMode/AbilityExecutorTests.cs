@@ -73,6 +73,26 @@ namespace MochiGrove.Gameplay.Tests.EditMode
             Assert.That(executor.Commit(handle, Path()), Is.EqualTo(AbilityFailure.StaleHandle));
         }
 
+        [TestCase(true)]
+        [TestCase(false)]
+        public void UtilityReservationTransfersOnlyAfterPayment(bool cancel)
+        {
+            AbilityFailure Prepare(out TimeOverrideLease lease)
+            {
+                Assert.That(actions.IsBusy, Is.True);
+                lease = time.Acquire(.5f);
+                if (cancel) executor.CancelAll();
+                return AbilityFailure.None;
+            }
+            var result = executor.TryExecuteUtility("utility", 11, 30, Prepare, out TimeOverrideLease effect);
+            Assert.That(actions.IsBusy, Is.False);
+            Assert.That(result, Is.EqualTo(cancel ? AbilityFailure.Cancelled : AbilityFailure.None));
+            Assert.That(budget.Mana, Is.EqualTo(cancel ? 100 : 89));
+            Assert.That(time.ActiveLeaseCount, Is.EqualTo(cancel ? 0 : 1));
+            effect?.Dispose();
+            Assert.That(time.ActiveLeaseCount, Is.Zero);
+        }
+
         private static TrajectorySnapshot Path()
         {
             var builder = new TrajectoryProcessor();

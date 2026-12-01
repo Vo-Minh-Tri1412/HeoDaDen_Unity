@@ -1,0 +1,166 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 26766e446119253448402f1cd1b9e04a, type: 3}
+  m_Name: MissionTuning
+  m_EditorClassIdentifier: MochiGrove.TitanMission.Runtime::MochiGrove.TitanMission.Runtime.MissionTuning
+  requiredGroups: 4
+  minimumGroupSize: 25
+  maximumGroupSize: 50
+  groupWindow: 180
+  toleratedGuardDeaths: 2
+  titanSpeed: 2.5
+  lureRange: 42
+  safeDistance: 9
+  interactRadius: 4
+  scoutRange: 44
+  scoutMana: 12
+  coverMana: 14
+  freezeMana: 16
+  clueLifetime: 25
+  flameLifetime: 28
+  duelHp: 65
+  titanHp: 160
+  meleeThreat: 14
+  attackInterval: 1.35
+  restDuration: 6
+  kingdomSupportDamage: 8
+  kingdomSupportInterval: 2.2
+  searchSightMultiplier: 1.35
+  eggSlots:
+  - {x: 2, y: 0, z: 26}
+  - {x: -2, y: 0, z: 47}
+  - {x: 2, y: 0, z: 70}
+  - {x: -2, y: 0, z: 94}
+  - {x: 2, y: 0, z: 114}
+  - {x: 0, y: 0, z: 130}
+  witnesses:
+  - id: guard-a
+    label: "L\xEDnh tu\u1EA7n tra"
+    role: 2
+    people: 1
+    departure: 0
+    fieldDuration: 125
+    recurrence: 145
+    transit: 6
+    reactionDelay: 25
+    health: 10
+    post: {x: 3, y: 0.86, z: 33}
+    home: {x: 16, y: 0.86, z: 144}
+  - id: guard-b
+    label: "L\xEDnh g\xE1c b\u1EDD s\xF4ng"
+    role: 2
+    people: 1
+    departure: 8
+    fieldDuration: 125
+    recurrence: 145
+    transit: 6
+    reactionDelay: 19
+    health: 10
+    post: {x: -5, y: 0.86, z: 78}
+    home: {x: -16, y: 0.86, z: 144}
+  - id: guard-c
+    label: "L\xEDnh ti\u1EC1n ti\xEAu"
+    role: 2
+    people: 1
+    departure: 25
+    fieldDuration: 125
+    recurrence: 145
+    transit: 6
+    reactionDelay: 18
+    health: 10
+    post: {x: 6, y: 0.86, z: 114}
+    home: {x: 16, y: 0.86, z: 144}
+  - id: officer
+    label: "L\xEDnh ch\u1EC9 huy"
+    role: 3
+    people: 1
+    departure: 27
+    fieldDuration: 125
+    recurrence: 145
+    transit: 6
+    reactionDelay: 18
+    health: 10
+    post: {x: 13, y: 0.86, z: 115}
+    home: {x: 16, y: 0.86, z: 144}
+  - id: group-a
+    label: "Nh\xF3m ven s\xF4ng"
+    role: 0
+    people: 30
+    departure: 13
+    fieldDuration: 125
+    recurrence: 145
+    transit: 6
+    reactionDelay: 6
+    health: 10
+    post: {x: -6, y: 0.86, z: 98}
+    home: {x: -16, y: 0.86, z: 144}
+  - id: group-b
+    label: "Nh\xF3m \u0111\u1ED3ng b\u1EB1ng"
+    role: 0
+    people: 25
+    departure: 17
+    fieldDuration: 125
+    recurrence: 145
+    transit: 6
+    reactionDelay: 6
+    health: 10
+    post: {x: 7, y: 0.86, z: 102}
+    home: {x: 16, y: 0.86, z: 144}
+  - id: group-c
+    label: "Nh\xF3m b\u1EDD d\u1ED1c"
+    role: 0
+    people: 36
+    departure: 20
+    fieldDuration: 125
+    recurrence: 145
+    transit: 6
+    reactionDelay: 6
+    health: 10
+    post: {x: -10, y: 0.86, z: 106}
+    home: {x: -16, y: 0.86, z: 144}
+  - id: group-d
+    label: "Nh\xF3m ngo\xE0i th\xE0nh"
+    role: 0
+    people: 42
+    departure: 24
+    fieldDuration: 125
+    recurrence: 145
+    transit: 6
+    reactionDelay: 6
+    health: 10
+    post: {x: 10, y: 0.86, z: 109}
+    home: {x: 16, y: 0.86, z: 144}
+  - id: trusted
+    label: "Ng\u01B0\u1EDDi \u0111\u01B0a tin uy t\xEDn"
+    role: 1
+    people: 1
+    departure: 26
+    fieldDuration: 125
+    recurrence: 145
+    transit: 6
+    reactionDelay: 9
+    health: 10
+    post: {x: 16, y: 0.86, z: 109}
+    home: {x: 16, y: 0.86, z: 144}
+  - id: wall
+    label: "D\xE2n tr\xEAn t\u01B0\u1EDDng"
+    role: 4
+    people: 1
+    departure: 0
+    fieldDuration: 125
+    recurrence: 145
+    transit: 6
+    reactionDelay: 0
+    health: 10
+    post: {x: 0, y: 0.86, z: 136}
+    home: {x: 16, y: 0.86, z: 144}
+  expedition: {fileID: 11400000, guid: a53bef7b7e289d34297bd4c57328e959, type: 2}

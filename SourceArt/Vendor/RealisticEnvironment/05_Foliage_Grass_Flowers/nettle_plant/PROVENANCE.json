@@ -1,0 +1,74 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "nettle_plant",
+  "name": "Nettle Plant",
+  "type": "models",
+  "resolution": "2k",
+  "authors": {
+    "Rob Tuytel": "Photography",
+    "Rico Cilliers": "modeling"
+  },
+  "categories": [
+    "nature",
+    "plants",
+    "ground cover",
+    "collection: the_shed"
+  ],
+  "tags": [
+    "nettle",
+    "plant",
+    "green",
+    "nature",
+    "shrub",
+    "outdoor",
+    "leaf",
+    "bush",
+    "botany",
+    "leaves",
+    "forest",
+    "jungle",
+    "foliage",
+    "field",
+    "meadow",
+    "natural",
+    "floral"
+  ],
+  "source_url": "https://polyhaven.com/a/nettle_plant",
+  "api_url": "https://api.polyhaven.com/info/nettle_plant",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:09:51.473245+00:00",
+  "files": [
+    {
+      "path": "nettle_plant_2k.gltf",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/nettle_plant/nettle_plant_2k.gltf",
+      "bytes": 10450,
+      "sha256": "75e1debf2fce510fb119847ec4a427d6dea4de33a1aac3e6484d880845e4047b"
+    },
+    {
+      "path": "textures/nettle_plant_nor_gl_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/nettle_plant/nettle_plant_nor_gl_2k.jpg",
+      "bytes": 2356297,
+      "sha256": "90d75c7ac70df26d6abb938e14676b0ecc08e35a596034a47f54865a5ab283a2"
+    },
+    {
+      "path": "nettle_plant.bin",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/nettle_plant/nettle_plant.bin",
+      "bytes": 956560,
+      "sha256": "24810f9d80b5fafdd71e1599b0cc81afa3eb9b744cfa8bf388c5e9f30271ba46"
+    },
+    {
+      "path": "textures/nettle_plant_diff_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/nettle_plant/nettle_plant_diff_2k.jpg",
+      "bytes": 1197929,
+      "sha256": "7baf0c5bf0695ddbba590baba686e284803244703959092526eb2bc226724351"
+    },
+    {
+      "path": "textures/nettle_plant_arm_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/nettle_plant/nettle_plant_arm_2k.jpg",
+      "bytes": 1566589,
+      "sha256": "94a5bcfdb6c00f3f44105e06eef9cc759e6826bf30bd3ef56c4991b18691d230"
+    }
+  ],
+  "total_bytes": 6087825
+}

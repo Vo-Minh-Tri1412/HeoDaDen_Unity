@@ -1,0 +1,37 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "kloofendal_misty_morning_puresky",
+  "name": "Kloofendal Misty Morning (Pure Sky)",
+  "type": "hdris",
+  "resolution": "2k",
+  "authors": {
+    "Greg Zaal": "All"
+  },
+  "categories": [
+    "outdoor",
+    "skies",
+    "natural light",
+    "nature",
+    "overcast",
+    "low contrast",
+    "morning-afternoon",
+    "pure skies"
+  ],
+  "tags": [
+    "pure skies"
+  ],
+  "source_url": "https://polyhaven.com/a/kloofendal_misty_morning_puresky",
+  "api_url": "https://api.polyhaven.com/info/kloofendal_misty_morning_puresky",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:41:25.654625+00:00",
+  "files": [
+    {
+      "path": "kloofendal_misty_morning_puresky_2k.hdr",
+      "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/kloofendal_misty_morning_puresky_2k.hdr",
+      "bytes": 2958072,
+      "sha256": "a59683cd08861fb18d69ee8f3938f50ec81c6feda5381e8b8576f340d5a25bb1"
+    }
+  ],
+  "total_bytes": 2958072
+}

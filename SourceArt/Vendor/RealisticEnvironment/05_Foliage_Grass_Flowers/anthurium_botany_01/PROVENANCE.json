@@ -1,0 +1,68 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "anthurium_botany_01",
+  "name": "Anthurium Botany 01",
+  "type": "models",
+  "resolution": "2k",
+  "authors": {
+    "Rob Tuytel": "scanning",
+    "Rico Cilliers": "modeling"
+  },
+  "categories": [
+    "plants",
+    "nature",
+    "collection: the_shed",
+    "collection: smugglers_cove"
+  ],
+  "tags": [
+    "nature",
+    "bush",
+    "leaf",
+    "shrub",
+    "leaves",
+    "forest",
+    "plant",
+    "green",
+    "jungle",
+    "outdoor",
+    "botany"
+  ],
+  "source_url": "https://polyhaven.com/a/anthurium_botany_01",
+  "api_url": "https://api.polyhaven.com/info/anthurium_botany_01",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:41:01.453825+00:00",
+  "files": [
+    {
+      "path": "anthurium_botany_01_2k.gltf",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/anthurium_botany_01/anthurium_botany_01_2k.gltf",
+      "bytes": 10675,
+      "sha256": "ecee0d5cdf4b80b001ba59388ea9cd8b2d1e5d9c89ec070f000605747518aa95"
+    },
+    {
+      "path": "textures/anthurium_botany_01_nor_gl_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/anthurium_botany_01/anthurium_botany_01_nor_gl_2k.jpg",
+      "bytes": 1900025,
+      "sha256": "515f9168577d727bd208d8f8e521c8c6ac318fc9d5c65f29510a5b861608c639"
+    },
+    {
+      "path": "anthurium_botany_01.bin",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/anthurium_botany_01/anthurium_botany_01.bin",
+      "bytes": 1744256,
+      "sha256": "6a23daf128e297ad99e984bec11bdea3c6eab64e52d07cbdc948ace5a05b2e25"
+    },
+    {
+      "path": "textures/anthurium_botany_01_diff_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/anthurium_botany_01/anthurium_botany_01_diff_2k.jpg",
+      "bytes": 1565878,
+      "sha256": "7ef41c8fb14951c8fb74e9924a60ce6b2fc8c150b8f0c21e59af29b88df36762"
+    },
+    {
+      "path": "textures/anthurium_botany_01_arm_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/anthurium_botany_01/anthurium_botany_01_arm_2k.jpg",
+      "bytes": 1833646,
+      "sha256": "81bcc96fa59e09169df48cf2eb930361c4df157a8114e7f3149c97934d47aadc"
+    }
+  ],
+  "total_bytes": 7054480
+}

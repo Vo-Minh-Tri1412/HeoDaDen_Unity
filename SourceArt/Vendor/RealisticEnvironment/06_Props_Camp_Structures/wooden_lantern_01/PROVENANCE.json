@@ -1,0 +1,85 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "wooden_lantern_01",
+  "name": "Wooden Lantern 01",
+  "type": "models",
+  "resolution": "2k",
+  "authors": {
+    "James Ray Cock": "All"
+  },
+  "categories": [
+    "props",
+    "lighting",
+    "collection: smugglers_cove"
+  ],
+  "tags": [
+    "lantern",
+    "wooden",
+    "wood",
+    "old",
+    "worn",
+    "farmhouse",
+    "maritime",
+    "colonial",
+    "cove",
+    "prop",
+    "vintage",
+    "candle"
+  ],
+  "source_url": "https://polyhaven.com/a/wooden_lantern_01",
+  "api_url": "https://api.polyhaven.com/info/wooden_lantern_01",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:09:57.469210+00:00",
+  "files": [
+    {
+      "path": "wooden_lantern_01_2k.gltf",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/wooden_lantern_01/wooden_lantern_01_2k.gltf",
+      "bytes": 9540,
+      "sha256": "6f92eae1fa0286ab2efa7a9ac39966fc7ae8ca71e27fdb01260c07bf9055656f"
+    },
+    {
+      "path": "textures/wooden_lantern_01_glass_arm_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/wooden_lantern_01/wooden_lantern_01_glass_arm_2k.jpg",
+      "bytes": 2150139,
+      "sha256": "be21ec21910483063763eb67ac5d64e9648297887c6ce65234f9f48afb1bb62c"
+    },
+    {
+      "path": "textures/wooden_lantern_01_diff_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/wooden_lantern_01/wooden_lantern_01_diff_2k.jpg",
+      "bytes": 2755465,
+      "sha256": "52273b03dda90f3e703e2a524817cf7c46b726e7a2011c84e1c02cb94ef8f777"
+    },
+    {
+      "path": "textures/wooden_lantern_01_nor_gl_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/wooden_lantern_01/wooden_lantern_01_nor_gl_2k.jpg",
+      "bytes": 3047934,
+      "sha256": "375040c774f89483879b5790923c843749d30955be219109243bc031fa96cf65"
+    },
+    {
+      "path": "textures/wooden_lantern_01_arm_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/wooden_lantern_01/wooden_lantern_01_arm_2k.jpg",
+      "bytes": 3113676,
+      "sha256": "91f36a21a9322d40aeb13b75d0d3e015f8c44b842b528369562c2dc1f7ddef68"
+    },
+    {
+      "path": "textures/wooden_lantern_01_glass_nor_gl_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/wooden_lantern_01/wooden_lantern_01_glass_nor_gl_2k.jpg",
+      "bytes": 1029036,
+      "sha256": "6940dcd22bc21d0410838e432e4f66430bdb90a79576a61d2385850fab928efa"
+    },
+    {
+      "path": "textures/wooden_lantern_01_glass_diff_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/wooden_lantern_01/wooden_lantern_01_glass_diff_2k.jpg",
+      "bytes": 1620643,
+      "sha256": "989446236405daa5251dca8126d68bbadb8d9aa17abf1dd3731e0abcccddd94a"
+    },
+    {
+      "path": "wooden_lantern_01.bin",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/wooden_lantern_01/wooden_lantern_01.bin",
+      "bytes": 268136,
+      "sha256": "65c6b1a776c66d4170dab3657f0809b1a8a88219507589d6c9aad70ffbe687a3"
+    }
+  ],
+  "total_bytes": 13994569
+}

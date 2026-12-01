@@ -1,0 +1,68 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "flower_heliophila",
+  "name": "Flower Heliophila",
+  "type": "models",
+  "resolution": "2k",
+  "authors": {
+    "Jenelle van Heerden": "All"
+  },
+  "categories": [
+    "nature",
+    "plants",
+    "ground cover",
+    "grass",
+    "collection: namaqualand"
+  ],
+  "tags": [
+    "plant",
+    "natural",
+    "botany",
+    "tiny",
+    "small",
+    "karoo",
+    "desert",
+    "south africa",
+    "white",
+    "wildflower",
+    "floral"
+  ],
+  "source_url": "https://polyhaven.com/a/flower_heliophila",
+  "api_url": "https://api.polyhaven.com/info/flower_heliophila",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:09:49.945038+00:00",
+  "files": [
+    {
+      "path": "flower_heliophila_2k.gltf",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/flower_heliophila/flower_heliophila_2k.gltf",
+      "bytes": 5983,
+      "sha256": "56273c2d26e71bd065bebe9940b038af23221e9ab533454707233e83cd6fc59e"
+    },
+    {
+      "path": "textures/flower_heliophila_diff_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/flower_heliophila/flower_heliophila_diff_2k.jpg",
+      "bytes": 1054550,
+      "sha256": "f05085bc8559fd44624b36d111c5a6961229a179614c8753ceedada258dae120"
+    },
+    {
+      "path": "textures/flower_heliophila_nor_gl_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/flower_heliophila/flower_heliophila_nor_gl_2k.jpg",
+      "bytes": 1779614,
+      "sha256": "c81eb7f890c12cdccdfcfff39da4dbba4fa1681779ad1aebdc859e13202d6b57"
+    },
+    {
+      "path": "textures/flower_heliophila_arm_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/flower_heliophila/flower_heliophila_arm_2k.jpg",
+      "bytes": 1365768,
+      "sha256": "80af69d85d79635b360ed00e080ca2ad7cd9f7d2921bf7f156eaf4d3ce2807f4"
+    },
+    {
+      "path": "flower_heliophila.bin",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/flower_heliophila/flower_heliophila.bin",
+      "bytes": 2519780,
+      "sha256": "dd5cba0ea1890ed9dc2e13e109551cefd069fe47bb34f8deb2b302af76b2bab1"
+    }
+  ],
+  "total_bytes": 6725695
+}

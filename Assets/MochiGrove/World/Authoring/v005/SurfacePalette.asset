@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b3fa260184e968741be28430b1f9d4fd, type: 3}
+  m_Name: SurfacePalette
+  m_EditorClassIdentifier: MochiGrove.World.Runtime::MochiGrove.World.Runtime.TerrainSurfacePalette
+  terrainMaterial: {fileID: 2100000, guid: e88ed40cacdb40e47af35d3ae5cd8b24, type: 2}
+  surfaces:
+  - id: Snow
+    template: {fileID: 8574412962073106934, guid: f1fbe824e2685694eb90347e3c86ba02, type: 2}
+  - id: Rock
+    template: {fileID: 8574412962073106934, guid: e3c210b45857b4e4086b6cf7e39dc722, type: 2}
+  - id: Arid
+    template: {fileID: 8574412962073106934, guid: 44fa8db7622b70f45a877eaa1a09ea82, type: 2}
+  - id: Forest
+    template: {fileID: 8574412962073106934, guid: 7085fb248b032f3498e4399a40f1fdc4, type: 2}
+  - id: Meadow
+    template: {fileID: 8574412962073106934, guid: 450cddc7052e7dc4c88aa91866e8179c, type: 2}
+  - id: Sand
+    template: {fileID: 8574412962073106934, guid: 7901aafb1f3baf545acda93ece704ec4, type: 2}
+  - id: Tundra
+    template: {fileID: 8574412962073106934, guid: 2660d78c0db5833448f546d20836c93f, type: 2}

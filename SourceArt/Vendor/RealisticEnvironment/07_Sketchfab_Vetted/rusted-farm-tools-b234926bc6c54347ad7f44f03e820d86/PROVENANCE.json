@@ -1,0 +1,23 @@
+{
+  "provider": "Sketchfab",
+  "asset_id": "b234926bc6c54347ad7f44f03e820d86",
+  "name": "Rusted Farm Tools",
+  "author": "FrodoUndead",
+  "source_url": "https://sketchfab.com/3d-models/rusted-farm-tools-b234926bc6c54347ad7f44f03e820d86",
+  "format": "glb",
+  "face_count": 1748,
+  "vertex_count": 900,
+  "texture_count": 3,
+  "license": "CC-BY-4.0",
+  "license_url": "http://creativecommons.org/licenses/by/4.0/",
+  "attribution": "\"Rusted Farm Tools\" by FrodoUndead (https://sketchfab.com/3d-models/rusted-farm-tools-b234926bc6c54347ad7f44f03e820d86) is licensed under CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/).",
+  "downloaded_at_utc": "2026-12-01T14:44:52.298939+00:00",
+  "files": [
+    {
+      "path": "rusted-farm-tools-b234926bc6c54347ad7f44f03e820d86.glb",
+      "bytes": 4101376,
+      "sha256": "396a144cf5a21b1d782b38aca8bd9c897cd26df3df3214fe8fe25527f9394e93"
+    }
+  ],
+  "total_bytes": 4101376
+}

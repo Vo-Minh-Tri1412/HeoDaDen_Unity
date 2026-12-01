@@ -1,0 +1,87 @@
+{
+  "provider": "ambientCG",
+  "asset_id": "Ground037",
+  "display_name": "Ground 037",
+  "attribute": "2K-JPG",
+  "tags": [
+    "037",
+    "37",
+    "damp",
+    "earth",
+    "forest",
+    "grass",
+    "green",
+    "ground",
+    "moss",
+    "natural",
+    "overgrown",
+    "rough",
+    "woodland"
+  ],
+  "categories": [],
+  "source_url": "https://ambientcg.com/a/Ground037",
+  "download_url": "https://ambientcg.com/get?file=Ground037_2K-JPG.zip",
+  "archive_sha256": "defa9f880ec692eb3ef5435fd7bc7b8721c0d577f7824ea18ac68537f01ab65b",
+  "archive_bytes": 37874033,
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:42:05.364773+00:00",
+  "files": [
+    {
+      "path": "Ground037.png",
+      "bytes": 513329,
+      "sha256": "c84e7babaa1a8375d3f80669deda8e2df06b4ab6d548fb087503cc7925976c8f"
+    },
+    {
+      "path": "Ground037_2K-JPG.blend",
+      "bytes": 1109220,
+      "sha256": "3fc61d48bb4f99d6d7ed55d2e429655f0a9ec3acbd8b6b0b947a198b8873fa88"
+    },
+    {
+      "path": "Ground037_2K-JPG.mtlx",
+      "bytes": 2272,
+      "sha256": "c3376f925071e5adc024505fb6a6d33f5bd765d2973d1eed8a03b3f12089c1c2"
+    },
+    {
+      "path": "Ground037_2K-JPG.tres",
+      "bytes": 1020,
+      "sha256": "062a0cadad560b29980dc5f622dbe2d3ae8324c301559af8fcd77ad478474e56"
+    },
+    {
+      "path": "Ground037_2K-JPG.usdc",
+      "bytes": 2982,
+      "sha256": "bb69c0da69c3c79ddec436dceaab7a5a146a5943a0e6d66e0b086d8e26103acc"
+    },
+    {
+      "path": "Ground037_2K-JPG_AmbientOcclusion.jpg",
+      "bytes": 2102448,
+      "sha256": "f8529644aff137ccc4566b7304b3e55b97bc4a8a1ada3aa92d4f5f42dac6e687"
+    },
+    {
+      "path": "Ground037_2K-JPG_Color.jpg",
+      "bytes": 8674228,
+      "sha256": "86af35a54593548543a291a54bddfd3568fd90268f8f65d0f8e743b37d714782"
+    },
+    {
+      "path": "Ground037_2K-JPG_Displacement.jpg",
+      "bytes": 1721182,
+      "sha256": "265716730968d421d685209f8155d65f3d4502e98ecd07d87ac514e5baa3762d"
+    },
+    {
+      "path": "Ground037_2K-JPG_NormalDX.jpg",
+      "bytes": 10344770,
+      "sha256": "0876e5e70deb91a8bb1db1e44df1e82016d8e360f3406a53b8a4e25e378b006d"
+    },
+    {
+      "path": "Ground037_2K-JPG_NormalGL.jpg",
+      "bytes": 10341826,
+      "sha256": "99743f03f5f818d4a0ee3dca289d5c6f125b1e05f1e624a541455e2f7fb29eec"
+    },
+    {
+      "path": "Ground037_2K-JPG_Roughness.jpg",
+      "bytes": 3058522,
+      "sha256": "5484c117706e5937afa103c82795cbacb6c3b76d1a056b47942ca91d00efbbb9"
+    }
+  ],
+  "total_bytes": 37871799
+}

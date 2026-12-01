@@ -1,0 +1,23 @@
+{
+  "provider": "Sketchfab",
+  "asset_id": "654306fc3ae344c7b9e7a9a40faca45b",
+  "name": "Cabbage",
+  "author": "Meerschaum Digital",
+  "source_url": "https://sketchfab.com/3d-models/cabbage-654306fc3ae344c7b9e7a9a40faca45b",
+  "format": "glb",
+  "face_count": 3072,
+  "vertex_count": 1538,
+  "texture_count": 4,
+  "license": "CC-BY-4.0",
+  "license_url": "http://creativecommons.org/licenses/by/4.0/",
+  "attribution": "\"Cabbage\" by Meerschaum Digital (https://sketchfab.com/3d-models/cabbage-654306fc3ae344c7b9e7a9a40faca45b) is licensed under CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/).",
+  "downloaded_at_utc": "2026-12-01T14:42:35.606278+00:00",
+  "files": [
+    {
+      "path": "cabbage-654306fc3ae344c7b9e7a9a40faca45b.glb",
+      "bytes": 2612860,
+      "sha256": "301f6090db79aaf6e25d471c48f1c04d974a65a81d36b10d63921d3c76b6d7e9"
+    }
+  ],
+  "total_bytes": 2612860
+}

@@ -99,6 +99,55 @@ namespace MochiGrove.Training.Tests.PlayMode
         }
 
         [UnityTest]
+        public IEnumerator GroundDodgeAndBufferedMeleeUseTheSharedActorInMeadow()
+        {
+            var actor = entry.Session.Actor;
+            entry.Controls.Actions.devices = new InputDevice[] { keyboard, mouse };
+            yield return Wait(() => actor.Motor.Grounded, 4);
+            Vector3 origin = actor.transform.position;
+            InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.D, Key.LeftAlt));
+            yield return Wait(() => actor.CurrentAction == ActionKind.Dodge && actor.EvadesHits, 3);
+            InputSystem.QueueStateEvent(keyboard, new KeyboardState());
+            yield return Wait(() => actor.CurrentActionPhase == ActionPhase.Recovery, 3);
+            long recoveryTick = entry.Clock.Tick;
+            yield return Wait(() => entry.Clock.Tick - recoveryTick >= 8, 3);
+            Assert.That(actor.CurrentAction, Is.EqualTo(ActionKind.Dodge));
+            Assert.That(actor.EvadesHits, Is.False);
+            InputSystem.QueueStateEvent(mouse, new MouseState().WithButton(MouseButton.Left));
+            yield return null;
+            InputSystem.QueueStateEvent(mouse, new MouseState());
+            yield return Wait(() => actor.CurrentAction == ActionKind.Melee, 3);
+            Vector3 displacement = actor.transform.position - origin;
+            displacement.y = 0;
+            Assert.That(displacement.magnitude, Is.InRange(.8f, 2.7f));
+            yield return Wait(() => actor.CurrentAction == ActionKind.None, 3);
+#if UNITY_EDITOR
+            var alternate = UnityEditor.AssetDatabase.LoadAssetAtPath<TrainingDefinition>(
+                "Assets/MochiGrove/Training/Authoring/MeadowTrainingAlternate.asset");
+            Assert.That(alternate, Is.Not.Null);
+            entry.RequestExit();
+            yield return Wait(() => !entry.OperationActive && entry.Session.Phase == TrainingPhase.Stopped, 10);
+            var configuration = new UnityEditor.SerializedObject(entry);
+            configuration.FindProperty("definition").objectReferenceValue = alternate;
+            configuration.ApplyModifiedPropertiesWithoutUndo();
+            entry.RequestStart();
+            yield return Wait(() => !entry.OperationActive && entry.Session.Phase == TrainingPhase.Active && entry.Session.Actor.Motor.Grounded, 30);
+
+            var otherActor = entry.Session.Actor;
+            Vector3 alternateOrigin = otherActor.transform.position;
+            InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.D, Key.LeftAlt));
+            yield return Wait(() => otherActor.CurrentAction == ActionKind.Dodge && otherActor.EvadesHits, 3);
+            InputSystem.QueueStateEvent(keyboard, new KeyboardState());
+            yield return Wait(() => otherActor.CurrentAction == ActionKind.None, 3);
+            Vector3 shortDisplacement = otherActor.transform.position - alternateOrigin;
+            shortDisplacement.y = 0;
+            Assert.That(shortDisplacement.magnitude, Is.EqualTo(1.65f).Within(.22f));
+            Assert.That(displacement.magnitude, Is.GreaterThan(shortDisplacement.magnitude + .45f),
+                "Changing the actor's profile changes the evasion distance through the same input and execution.");
+#endif
+        }
+
+        [UnityTest]
         public IEnumerator RealActionsDrawAndFireThenMeleeWhileTheSpellIsCoolingDown()
         {
             var actor = entry.Session.Actor; var dummy = entry.Session.Dummy;

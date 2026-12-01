@@ -1,0 +1,23 @@
+{
+  "provider": "Sketchfab",
+  "asset_id": "6468dd4d3eb240ef902b9057d9913606",
+  "name": "Oak tree",
+  "author": "evolveduk",
+  "source_url": "https://sketchfab.com/3d-models/oak-tree-6468dd4d3eb240ef902b9057d9913606",
+  "format": "glb",
+  "face_count": 8364,
+  "vertex_count": 5440,
+  "texture_count": 8,
+  "license": "CC-BY-4.0",
+  "license_url": "http://creativecommons.org/licenses/by/4.0/",
+  "attribution": "\"Oak tree\" by evolveduk (https://sketchfab.com/3d-models/oak-tree-6468dd4d3eb240ef902b9057d9913606) is licensed under CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/).",
+  "downloaded_at_utc": "2026-12-01T14:44:18.518818+00:00",
+  "files": [
+    {
+      "path": "oak-tree-6468dd4d3eb240ef902b9057d9913606.glb",
+      "bytes": 7327152,
+      "sha256": "cc0253e0048c2c12e544e928d4aa8380ada588a83c8aa315fe41ae8be3b90531"
+    }
+  ],
+  "total_bytes": 7327152
+}

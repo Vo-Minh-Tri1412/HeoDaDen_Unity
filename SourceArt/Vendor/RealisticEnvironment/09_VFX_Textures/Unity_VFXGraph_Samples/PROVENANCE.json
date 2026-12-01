@@ -1,0 +1,55 @@
+{
+  "provider": "GitHub (Unity Technologies)",
+  "asset_id": "Unity_VFXGraph_Samples",
+  "name": "VisualEffectGraph-Samples VFX Textures",
+  "author": "Unity Technologies",
+  "source_url": "https://github.com/Unity-Technologies/VisualEffectGraph-Samples",
+  "license": "Unity Companion License",
+  "license_url": "https://unity.com/legal/licenses/unity-companion-license",
+  "downloaded_at_utc": "2026-12-01T14:41:45.475140+00:00",
+  "files": [
+    {
+      "path": "PerlinNoiseRGB.png",
+      "url": "https://raw.githubusercontent.com/Unity-Technologies/VisualEffectGraph-Samples/master/Assets/Samples/BonFire/VFX/Textures/PerlinNoiseRGB.png",
+      "bytes": 75511,
+      "sha256": "48dd219d300f24a5ee9f46a531e3c77702ed764590d4f24556b5e0513a756717"
+    },
+    {
+      "path": "smoke-flowmap.png",
+      "url": "https://raw.githubusercontent.com/Unity-Technologies/VisualEffectGraph-Samples/master/Assets/Samples/BonFire/VFX/Textures/smoke-flowmap.png",
+      "bytes": 12170,
+      "sha256": "b209c4d4cbc6030e26dc7920bcec73619e112c8f774c77285bc413d36c7c847e"
+    },
+    {
+      "path": "LightDot.png",
+      "url": "https://raw.githubusercontent.com/Unity-Technologies/VisualEffectGraph-Samples/master/Assets/Samples/Common/Textures/LightDot.png",
+      "bytes": 6957,
+      "sha256": "0f792a7c1c21cadd758ed7815e55aa61773dc024d5cba6b8d173657927d626bd"
+    },
+    {
+      "path": "Wispy03b_Thicker_N.tga",
+      "url": "https://raw.githubusercontent.com/Unity-Technologies/VisualEffectGraph-Samples/master/Assets/Samples/Common/Textures/Wispy03b_Thicker_N.tga",
+      "bytes": 3145746,
+      "sha256": "54985d2a270086d92a9b33b41c072e9411ba680fab2161213d897a83f9e5da7c"
+    },
+    {
+      "path": "WispySmoke01_8x8.tga",
+      "url": "https://raw.githubusercontent.com/Unity-Technologies/VisualEffectGraph-Samples/master/Assets/Samples/Common/Textures/WispySmoke01_8x8.tga",
+      "bytes": 4194322,
+      "sha256": "c3f5d3be66882f05bad5b22d300fa0c9bfbac0340ed5dc48977f91d95f842143"
+    },
+    {
+      "path": "LICENSE.md",
+      "url": "https://raw.githubusercontent.com/Unity-Technologies/VisualEffectGraph-Samples/master/LICENSE.md",
+      "bytes": 464,
+      "sha256": "844556ccdedf5383d1c45f4bc9981c22e8faa010917652a67d178b5c9db3e54d"
+    },
+    {
+      "path": "LICENSE-3rdParty.md",
+      "url": "https://raw.githubusercontent.com/Unity-Technologies/VisualEffectGraph-Samples/master/LICENSE-3rdParty.md",
+      "bytes": 2693,
+      "sha256": "cfb7e05bc1c6294bded0e0fed78d9e83618d605ab4d6e7cbfa03ed327a03a6dd"
+    }
+  ],
+  "total_bytes": 7437863
+}

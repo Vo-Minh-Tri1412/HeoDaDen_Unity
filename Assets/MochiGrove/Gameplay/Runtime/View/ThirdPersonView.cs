@@ -24,6 +24,7 @@ namespace MochiGrove.Gameplay.Runtime.View
         public Transform Target => target;
         public Camera Camera => view;
         public bool IsFrozen => frozen;
+        public bool IsAiming => aimCamera.isActiveAndEnabled;
         public Vector3 Forward => view.transform.forward;
         public Vector3 Right => view.transform.right;
 
@@ -55,6 +56,13 @@ namespace MochiGrove.Gameplay.Runtime.View
             if (frozen) return;
             yaw = Mathf.Repeat(yaw + delta.x * mouseDegreesPerUnit, 360);
             pitch = Mathf.Clamp(pitch - delta.y * mouseDegreesPerUnit, minimumPitch, maximumPitch);
+        }
+
+        public void AlignHeading(Vector3 direction)
+        {
+            if (frozen || !float.IsFinite(direction.x) || !float.IsFinite(direction.z) ||
+                direction.x * direction.x + direction.z * direction.z < .000001f) return;
+            yaw = Mathf.Atan2(direction.x, direction.z) * Mathf.Rad2Deg;
         }
 
         public void SetAiming(bool aiming)

@@ -4,6 +4,8 @@
   "references": [
     "MochiGrove.Gameplay.Runtime",
     "MochiGrove.World.Runtime",
+    "MochiGrove.Environment.Runtime",
+    "MochiGrove.Environment.Integration",
     "Unity.InputSystem",
     "Unity.ugui"
   ],

@@ -1,0 +1,75 @@
+[
+  {
+    "id": "patch:fire",
+    "version": "1.2.1",
+    "commit": "4d6ee79b7bce072bc0515cfa1e787536e8b0eaf2",
+    "authors": ["Patch"],
+    "sourceUrl": "https://git.patch.gg/patch/fire.git",
+    "codeLicense": "MIT",
+    "artLicense": "CC0-1.0",
+    "retrievedAt": "2026-11-30T06:09:39Z",
+    "portedFiles": [
+      "Assets/ThirdParty/Patch/PatchEffects/Shaders/PatchFire3D.shader"
+    ],
+    "notes": "Ported procedural 3D raymarched FBM tongues, blackbody HDR ramp, and wind bend from src/fire/shader.js to Unity 6 URP HLSL."
+  },
+  {
+    "id": "patch:soil-and-grass",
+    "version": "1.0.3",
+    "commit": "a644e99d1848444d75568b48b33234d957afbdbe",
+    "authors": ["mohamedachrefelouafi", "Patch"],
+    "sourceUrl": "https://git.patch.gg/patch/soil-and-grass.git",
+    "codeLicense": "MIT",
+    "artLicense": "CC0-1.0",
+    "retrievedAt": "2026-11-30T06:09:39Z",
+    "portedFiles": [
+      "Assets/ThirdParty/Patch/PatchEffects/Shaders/PatchGrassBlades.shader",
+      "Assets/ThirdParty/Patch/PatchEffects/Shaders/UnsInstancedMeadow.shader",
+      "Assets/ThirdParty/Patch/PatchEffects/Shaders/PatchDynamicMatter.shader",
+      "Assets/MochiGrove/TitanMission/Integration/PatchMeadowGrassRenderer.cs"
+    ],
+    "notes": "Ported Soil Studio GPU-instanced curved tapered blade math, seeded placement, meadow colour patches, dynamic soil/water materials, and backlight translucency to Unity URP with _MochiSurfaceState reaction."
+  },
+  {
+    "id": "patch:elements",
+    "version": "1.0.8",
+    "commit": "46c41423a0bc5afadb766b3ffa14b0e286cca64a",
+    "authors": ["Humpalumps", "Patch"],
+    "sourceUrl": "https://git.patch.gg/patch/elements.git",
+    "codeLicense": "MIT",
+    "artLicense": "MIT",
+    "retrievedAt": "2026-11-30T06:09:39Z",
+    "portedFiles": [
+      "Assets/ThirdParty/Patch/PatchEffects/Shaders/PatchElementalSpell.shader",
+      "Assets/ThirdParty/Patch/PatchEffects/Shaders/PatchArcaneRing.shader",
+      "Assets/ThirdParty/Patch/PatchEffects/Shaders/PatchEnergyBeam.shader",
+      "Assets/ThirdParty/Patch/PatchEffects/Shaders/PatchFireball3D.shader",
+      "Assets/ThirdParty/Patch/PatchEffects/Shaders/PatchIceCrystal.shader",
+      "Assets/ThirdParty/Patch/PatchEffects/Shaders/PatchEarthRock.shader",
+      "Assets/ThirdParty/Patch/PatchEffects/Shaders/PatchWaterFluid.shader",
+      "Assets/ThirdParty/Patch/PatchEffects/Shaders/PatchWindFunnel.shader",
+      "Assets/ThirdParty/Patch/PatchEffects/Shaders/PatchLightJudgment.shader",
+      "Assets/ThirdParty/Patch/PatchEffects/Shaders/PatchVoidSingularity.shader",
+      "Assets/MochiGrove/TitanMission/Editor/PatchElementMeshFactory.cs"
+    ],
+    "notes": "Ported procedural elemental plasma/blackbody shader and orbiting rune ring techniques to Unity URP."
+  },
+  {
+    "id": "patch:abilities",
+    "version": "1.0.5",
+    "commit": "cf546c57a1df5f32c92e2da93b1347cc299aa8f2",
+    "authors": ["mohamedachrefelouafi", "Patch"],
+    "sourceUrl": "https://git.patch.gg/patch/abilities.git",
+    "codeLicense": "MIT",
+    "artLicense": "CC0-1.0",
+    "retrievedAt": "2026-11-30T06:09:39Z",
+    "portedFiles": [
+      "Assets/ThirdParty/Patch/PatchEffects/Shaders/PatchGroundDecal.shader",
+      "Assets/ThirdParty/Patch/PatchEffects/Shaders/PatchElementalSpell.shader",
+      "Assets/ThirdParty/Patch/PatchEffects/Shaders/PatchArcaneRing.shader",
+      "Assets/ThirdParty/Patch/PatchEffects/Shaders/PatchEnergyBeam.shader",
+      "Assets/ThirdParty/Patch/PatchEffects/Shaders/PatchDynamicMatter.shader"
+    ],
+    "notes": "Ported only MIT procedural GLSL shader math (CinderFieldMaterial, EmberOrbMaterial); Mixamo/unlicensed characters were excluded."
+  }
+]

@@ -1,0 +1,61 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "rock_moss_set_02",
+  "name": "Rock Moss Set 02",
+  "type": "models",
+  "resolution": "2k",
+  "authors": {
+    "Kless Gyzen": "All"
+  },
+  "categories": [
+    "rocks",
+    "nature",
+    "collection: pine_forest"
+  ],
+  "tags": [
+    "rocks",
+    "outdoor",
+    "stones",
+    "pebbles",
+    "rock",
+    "dirt"
+  ],
+  "source_url": "https://polyhaven.com/a/rock_moss_set_02",
+  "api_url": "https://api.polyhaven.com/info/rock_moss_set_02",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:09:34.527694+00:00",
+  "files": [
+    {
+      "path": "rock_moss_set_02_2k.gltf",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/rock_moss_set_02/rock_moss_set_02_2k.gltf",
+      "bytes": 11608,
+      "sha256": "d17cf3d4ea94bdc5007b249cdc2f42c8525cf312043a90c6762361ef5c03fd4a"
+    },
+    {
+      "path": "textures/rock_moss_set_02_diff_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/rock_moss_set_02/rock_moss_set_02_diff_2k.jpg",
+      "bytes": 750955,
+      "sha256": "796cbab6ee2708f443f5a57e9081ac8747c703ab035e9cf3a438147bcde187f0"
+    },
+    {
+      "path": "rock_moss_set_02.bin",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/rock_moss_set_02/rock_moss_set_02.bin",
+      "bytes": 1316572,
+      "sha256": "2df9d8eaaca4207529b0f613d4886d3962d0b9ffc0cdfd2bc4bf35dbcd391cb5"
+    },
+    {
+      "path": "textures/rock_moss_set_02_nor_gl_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/rock_moss_set_02/rock_moss_set_02_nor_gl_2k.jpg",
+      "bytes": 1000512,
+      "sha256": "5d2d7095a4ad459b40d3da2c5d9083e0735484a7df6033ac696e4379fb2e86f3"
+    },
+    {
+      "path": "textures/rock_moss_set_02_rough_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/rock_moss_set_02/rock_moss_set_02_rough_2k.jpg",
+      "bytes": 501755,
+      "sha256": "89a178fc23de0c3df2f316a869bcd74a3c17bc646405a3ba66e4c6c51230a9e6"
+    }
+  ],
+  "total_bytes": 3581402
+}

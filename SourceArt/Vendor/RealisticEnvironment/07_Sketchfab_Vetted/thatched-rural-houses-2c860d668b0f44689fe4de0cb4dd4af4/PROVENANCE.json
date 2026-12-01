@@ -1,0 +1,23 @@
+{
+  "provider": "Sketchfab",
+  "asset_id": "2c860d668b0f44689fe4de0cb4dd4af4",
+  "name": "Thatched rural houses",
+  "author": "massive-graphisme",
+  "source_url": "https://sketchfab.com/3d-models/thatched-rural-houses-2c860d668b0f44689fe4de0cb4dd4af4",
+  "format": "glb",
+  "face_count": 17109,
+  "vertex_count": 9965,
+  "texture_count": 15,
+  "license": "CC-BY-4.0",
+  "license_url": "http://creativecommons.org/licenses/by/4.0/",
+  "attribution": "\"Thatched rural houses\" by massive-graphisme (https://sketchfab.com/3d-models/thatched-rural-houses-2c860d668b0f44689fe4de0cb4dd4af4) is licensed under CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/).",
+  "downloaded_at_utc": "2026-12-01T14:45:05.381523+00:00",
+  "files": [
+    {
+      "path": "thatched-rural-houses-2c860d668b0f44689fe4de0cb4dd4af4.glb",
+      "bytes": 10538324,
+      "sha256": "63e2978d19d93e6993812449183697e622e50a9a4de36a33469cca4734c74387"
+    }
+  ],
+  "total_bytes": 10538324
+}

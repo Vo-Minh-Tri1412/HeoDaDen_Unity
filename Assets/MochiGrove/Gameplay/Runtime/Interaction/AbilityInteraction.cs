@@ -13,6 +13,7 @@ namespace MochiGrove.Gameplay.Runtime.Interaction
         public abstract TrajectoryError LastTrajectoryError { get; }
         public abstract void Bind(AbilityInteractionContext context);
         public abstract void Begin(ProjectileSettings settings, double realtime);
+        public virtual AbilityFailure CastAimed(ProjectileSettings settings) => AbilityFailure.InvalidRequest;
         public abstract void Pointer(Vector2 delta);
         public abstract void Release();
         public abstract void Cancel(AbilityFailure reason = AbilityFailure.Cancelled);

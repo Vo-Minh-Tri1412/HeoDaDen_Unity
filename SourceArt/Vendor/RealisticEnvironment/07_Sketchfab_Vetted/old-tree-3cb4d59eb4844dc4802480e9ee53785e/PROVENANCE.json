@@ -1,0 +1,23 @@
+{
+  "provider": "Sketchfab",
+  "asset_id": "3cb4d59eb4844dc4802480e9ee53785e",
+  "name": "Old tree",
+  "author": "evolveduk",
+  "source_url": "https://sketchfab.com/3d-models/old-tree-3cb4d59eb4844dc4802480e9ee53785e",
+  "format": "glb",
+  "face_count": 8107,
+  "vertex_count": 4476,
+  "texture_count": 10,
+  "license": "CC-BY-4.0",
+  "license_url": "http://creativecommons.org/licenses/by/4.0/",
+  "attribution": "\"Old tree\" by evolveduk (https://sketchfab.com/3d-models/old-tree-3cb4d59eb4844dc4802480e9ee53785e) is licensed under CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/).",
+  "downloaded_at_utc": "2026-12-01T14:44:18.022676+00:00",
+  "files": [
+    {
+      "path": "old-tree-3cb4d59eb4844dc4802480e9ee53785e.glb",
+      "bytes": 7832744,
+      "sha256": "56388f47008facd4efd780f41e04afe8ba14406ead4f30f07ae9b7f9b6174bb0"
+    }
+  ],
+  "total_bytes": 7832744
+}

@@ -1,0 +1,85 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "forrest_ground_03",
+  "name": "Forest Ground 03",
+  "type": "textures",
+  "resolution": "2k",
+  "authors": {
+    "Rob Tuytel": "All"
+  },
+  "categories": [
+    "terrain",
+    "outdoor",
+    "natural"
+  ],
+  "tags": [
+    "pine",
+    "needles",
+    "forest",
+    "plant debris",
+    "dirt soil",
+    "leaf litter",
+    "twigs",
+    "fallen leaves",
+    "ground cover",
+    "fallen pine needles",
+    "dry grass"
+  ],
+  "source_url": "https://polyhaven.com/a/forrest_ground_03",
+  "api_url": "https://api.polyhaven.com/info/forrest_ground_03",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:41:25.311256+00:00",
+  "files": [
+    {
+      "path": "forrest_ground_03_diff_2k.jpg",
+      "map": "Diffuse",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/forrest_ground_03/forrest_ground_03_diff_2k.jpg",
+      "bytes": 3522953,
+      "sha256": "187a8e33773473939c0e85b5e10ae94eb9e8d91463ab8b74e122d833d2d84dc6"
+    },
+    {
+      "path": "forrest_ground_03_nor_gl_2k.png",
+      "map": "nor_gl",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/forrest_ground_03/forrest_ground_03_nor_gl_2k.png",
+      "bytes": 11122971,
+      "sha256": "f4dd375de8676c981a24056e213149b8464cf38e6228eaa09749d9bd4e4fd8c4"
+    },
+    {
+      "path": "forrest_ground_03_bump_2k.jpg",
+      "map": "Bump",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/forrest_ground_03/forrest_ground_03_bump_2k.jpg",
+      "bytes": 3064182,
+      "sha256": "8ab783cb6644bba8766713465d2f29c623a5b1fcef068e53da9025d46ef54b78"
+    },
+    {
+      "path": "forrest_ground_03_arm_2k.jpg",
+      "map": "arm",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/forrest_ground_03/forrest_ground_03_arm_2k.jpg",
+      "bytes": 1249511,
+      "sha256": "1833458cb36e03ab3a4024b6c330f9e1ef6191d9fd841e1b59634267516a7a3c"
+    },
+    {
+      "path": "forrest_ground_03_ao_2k.jpg",
+      "map": "AO",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/forrest_ground_03/forrest_ground_03_ao_2k.jpg",
+      "bytes": 2768278,
+      "sha256": "6902aceca68f5e7207d55b1661c9f015473300f52563e1cd48a462c3cbd3ed9c"
+    },
+    {
+      "path": "forrest_ground_03_disp_2k.png",
+      "map": "Displacement",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/forrest_ground_03/forrest_ground_03_disp_2k.png",
+      "bytes": 8622008,
+      "sha256": "dff902d1c80bca611720f579ad2701971a3cf41b223295e641d8d603889e299e"
+    },
+    {
+      "path": "forrest_ground_03_rough_2k.jpg",
+      "map": "Rough",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/forrest_ground_03/forrest_ground_03_rough_2k.jpg",
+      "bytes": 1877319,
+      "sha256": "b3b04dddd8ed6f441dc0271c3e6e4ac4d6ba882ab9c1028d13b08ddd39f091fa"
+    }
+  ],
+  "total_bytes": 32227222
+}

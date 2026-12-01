@@ -1,0 +1,81 @@
+{
+  "provider": "ambientCG",
+  "asset_id": "Leaking001",
+  "display_name": "Leaking 001",
+  "attribute": "2K-PNG",
+  "tags": [
+    "1",
+    "leaking",
+    "moisture",
+    "smear",
+    "smudge",
+    "streaks",
+    "wet"
+  ],
+  "categories": [],
+  "source_url": "https://ambientcg.com/a/Leaking001",
+  "download_url": "https://ambientcg.com/get?file=Leaking001_2K-PNG.zip",
+  "archive_sha256": "846e198c6693732fd30a036626363f11cdbf6b9cad856da13bb2f086de9b7ddb",
+  "archive_bytes": 23998672,
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:42:29.011691+00:00",
+  "files": [
+    {
+      "path": "Leaking001.png",
+      "bytes": 276264,
+      "sha256": "e2f75cb1ccbe533300576f55b1b3aae17e9698ff856b6352d505ed947252024c"
+    },
+    {
+      "path": "Leaking001_2K-PNG.blend",
+      "bytes": 1109796,
+      "sha256": "55c98a79b08f45fdbdb6a6e741645b4f5ab5c85b464e4f86ddca384f3fd8d46b"
+    },
+    {
+      "path": "Leaking001_2K-PNG.mtlx",
+      "bytes": 2626,
+      "sha256": "875b484d4d4dca6c9ef8c64eedddd21529c23176ab1b8e6af10767214a378408"
+    },
+    {
+      "path": "Leaking001_2K-PNG.tres",
+      "bytes": 812,
+      "sha256": "5804049d6327cd6a113cd07b81ff8bc5b452ea51df429a23e30857b8348f386f"
+    },
+    {
+      "path": "Leaking001_2K-PNG.usdc",
+      "bytes": 3001,
+      "sha256": "c0730a182f7c0ff53632f0b12d99c2dcb577422b84f1bc3a2390a06c8a75f9cc"
+    },
+    {
+      "path": "Leaking001_2K-PNG_Color.png",
+      "bytes": 1683632,
+      "sha256": "d0c92429f5b2702b47c2346ba9c5b9c11a7aeef5265ebc423c7e6425f85eab85"
+    },
+    {
+      "path": "Leaking001_2K-PNG_Displacement.png",
+      "bytes": 2605119,
+      "sha256": "3d62703ec7b26f3ce49471a5b9a5354603a26305f1ab757454fb8fc2403df8d5"
+    },
+    {
+      "path": "Leaking001_2K-PNG_NormalDX.png",
+      "bytes": 8259526,
+      "sha256": "d7770fd5ad49bb2c31a83bdef84445e90469cfacc89dc07249336a60cc21666d"
+    },
+    {
+      "path": "Leaking001_2K-PNG_NormalGL.png",
+      "bytes": 8258882,
+      "sha256": "b652b098eabc22c7b29dfd680d0e88ed62cb2a02d85bad95b559f129f6d58a77"
+    },
+    {
+      "path": "Leaking001_2K-PNG_Opacity.png",
+      "bytes": 933004,
+      "sha256": "ada5c46d2efcc631b9822d186bc366c5085596568ed099baeb9a349ea2b91b4d"
+    },
+    {
+      "path": "Leaking001_2K-PNG_Roughness.png",
+      "bytes": 863824,
+      "sha256": "88c5ed90a0048e566fbd307354a7e404e90470257914ad7669045aec03c9be21"
+    }
+  ],
+  "total_bytes": 23996486
+}

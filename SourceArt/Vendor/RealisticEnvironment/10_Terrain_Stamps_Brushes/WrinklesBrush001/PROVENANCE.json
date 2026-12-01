@@ -1,0 +1,35 @@
+{
+  "provider": "ambientCG",
+  "asset_id": "WrinklesBrush001",
+  "display_name": "Wrinkles Brush 001",
+  "attribute": "2K-JPG",
+  "tags": [
+    "1",
+    "brush",
+    "fabric",
+    "folds",
+    "sculpting",
+    "wrinkles"
+  ],
+  "categories": [],
+  "source_url": "https://ambientcg.com/a/WrinklesBrush001",
+  "download_url": "https://ambientcg.com/get?file=WrinklesBrush001_2K-JPG.zip",
+  "archive_sha256": "0ca03ac71a287b9e143f47e98de2a0c2bb16f601b4507b04f2a57480358708a1",
+  "archive_bytes": 9097329,
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:42:59.308687+00:00",
+  "files": [
+    {
+      "path": "WrinklesBrush001_2K_masked.tiff",
+      "bytes": 3517776,
+      "sha256": "0968e15f9d9dca87817c3818c945b04f2e875713c5978a98fc40159d638cfb22"
+    },
+    {
+      "path": "WrinklesBrush001_2K_raw.tiff",
+      "bytes": 5751888,
+      "sha256": "cbac35f8539f5689be2bdade31e9e6656bca232fe8dd66565e463816d21137cd"
+    }
+  ],
+  "total_bytes": 9269664
+}

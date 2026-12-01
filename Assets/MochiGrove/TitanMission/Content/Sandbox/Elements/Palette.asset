@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f952a58372540046b4d7f8afe1fdfae, type: 3}
+  m_Name: Palette
+  m_EditorClassIdentifier: MochiGrove.PlayerFoundation.Runtime::MochiGrove.PlayerFoundation.Runtime.ElementPalette
+  slots:
+  - {fileID: 11400000, guid: 2d7322a51726ad6418334248d18512d7, type: 2}
+  - {fileID: 11400000, guid: d10cadd0768ff6e4bb4f8c70f0ad434b, type: 2}
+  - {fileID: 11400000, guid: a84a8179632791c418337e6a878e82fe, type: 2}
+  - {fileID: 11400000, guid: 36fda7b3bd3d02c4480700da09272d47, type: 2}
+  - {fileID: 11400000, guid: 53e2111245697df4f9c96f0f486d9e7c, type: 2}
+  - {fileID: 11400000, guid: e9076ec81941fae4f93c072c230be6d3, type: 2}
+  - {fileID: 11400000, guid: 57d3a603b5fa9444ba6627838c67f7f0, type: 2}

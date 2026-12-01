@@ -1,0 +1,1 @@
+{"name":"MochiGrove.Rpg.Editor","includePlatforms":["Editor"],"references":["MochiGrove.Rpg.Runtime","MochiGrove.Rpg.Unity","MochiGrove.Training.Runtime","MochiGrove.Gameplay.Runtime","MochiGrove.World.Runtime","MochiGrove.World.Editor","Unity.InputSystem","Unity.ugui"]}

@@ -1,0 +1,6 @@
+{
+  "name": "patch",
+  "displayName": "Patch (patch.gg)",
+  "description": "Connects the agent to Patch (patch.gg) MCP for searching assets, toolbox resources, and project workflows.",
+  "homepage": "https://docs.patch.gg/mcp-server"
+}

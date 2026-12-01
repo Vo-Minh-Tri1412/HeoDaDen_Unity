@@ -1,0 +1,79 @@
+{
+  "provider": "ambientCG",
+  "asset_id": "Ground048",
+  "display_name": "Ground 048",
+  "attribute": "2K-JPG",
+  "tags": [
+    "48",
+    "brown",
+    "dirt",
+    "ground",
+    "soil"
+  ],
+  "categories": [],
+  "source_url": "https://ambientcg.com/a/Ground048",
+  "download_url": "https://ambientcg.com/get?file=Ground048_2K-JPG.zip",
+  "archive_sha256": "8219d18b030f1b930002b35e719432997ac6356f7e100d9d5c3474d3a2965272",
+  "archive_bytes": 38873290,
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:42:11.684868+00:00",
+  "files": [
+    {
+      "path": "Ground048.png",
+      "bytes": 503146,
+      "sha256": "3013501d9c6605f0c129dfb9800fe969ada7f2947425d5f9782e74003958634f"
+    },
+    {
+      "path": "Ground048_2K-JPG.blend",
+      "bytes": 1109220,
+      "sha256": "1b64412ab301ab0528b10f948f8ef9fe05723f14d8b2366e0f43d248e2d2b7b8"
+    },
+    {
+      "path": "Ground048_2K-JPG.mtlx",
+      "bytes": 2272,
+      "sha256": "5ab65c71d183f8aefcac3e670dfd44004fd16415dc08c9c0c556be5cf40f2146"
+    },
+    {
+      "path": "Ground048_2K-JPG.tres",
+      "bytes": 1020,
+      "sha256": "52af4451b96f37c5cedfbd71cc87c0d7899b923cc339519bf89c4fb89d136897"
+    },
+    {
+      "path": "Ground048_2K-JPG.usdc",
+      "bytes": 2979,
+      "sha256": "3ca98e4fa2e3f12f12c1efea92870bb4fe7aed1f472fcea849fabe49446d3e79"
+    },
+    {
+      "path": "Ground048_2K-JPG_AmbientOcclusion.jpg",
+      "bytes": 3482177,
+      "sha256": "d98b5639dbfa583ec17c4572a22d7a01d606c8219749bab85c77fd11defd8bee"
+    },
+    {
+      "path": "Ground048_2K-JPG_Color.jpg",
+      "bytes": 8557668,
+      "sha256": "318d8a406a954234f9e8715d74913fcab39d5f736f0a85c18d25b6d437c1a0d1"
+    },
+    {
+      "path": "Ground048_2K-JPG_Displacement.jpg",
+      "bytes": 2270498,
+      "sha256": "49a6f9a05074963f579c2045c2c755468a2bc3c7af818fdd841add8acb3a20bc"
+    },
+    {
+      "path": "Ground048_2K-JPG_NormalDX.jpg",
+      "bytes": 10148551,
+      "sha256": "1e75c6344f51fcc42b7c8e6949cd5cd7db867bb9f9a76f592f45851add6f1f5a"
+    },
+    {
+      "path": "Ground048_2K-JPG_NormalGL.jpg",
+      "bytes": 10144107,
+      "sha256": "55ecc35cd86e1d6ee484de4aa4999fcc5bc36308ade0863ff08b6cd12d190f7d"
+    },
+    {
+      "path": "Ground048_2K-JPG_Roughness.jpg",
+      "bytes": 2649482,
+      "sha256": "f4703745b49ca4f6561a38f4fbd64b546c773e3e381f6465827359a7dc486030"
+    }
+  ],
+  "total_bytes": 38871120
+}

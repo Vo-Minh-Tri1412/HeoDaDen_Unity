@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f44b536efc0b7cf48953910776ff9f5c, type: 3}
+  m_Name: FoundationSfx
+  m_EditorClassIdentifier: MochiGrove.PlayerFoundation.Runtime::MochiGrove.PlayerFoundation.Runtime.FoundationAudioProfile
+  sfxGroup: {fileID: 6909678579744334498, guid: d5aa36500235cec41a32583fb5bcbcc4, type: 2}
+  footstep: {fileID: 8300000, guid: f42e803aba8e9a24fb4b36e7fe928a1a, type: 3}
+  iceCast: {fileID: 8300000, guid: 76cbb60ac2bd57c409db6ad0b32e1629, type: 3}
+  iceImpact: {fileID: 8300000, guid: 8639cc5a7cc76394f96083001779647e, type: 3}
+  eat: {fileID: 8300000, guid: 402f359f10aa00548b7166db20b1954c, type: 3}
+  drink: {fileID: 8300000, guid: 368a36f5173767f44a9941adacbf9393, type: 3}
+  equip: {fileID: 8300000, guid: d59e2f7e167a3f643948bb893877a7b6, type: 3}
+  menuOpen: {fileID: 8300000, guid: 8390527700fe32841a7564b7c763df5f, type: 3}
+  menuClose: {fileID: 8300000, guid: b6ea99249d2573245bc2dfee56af98f2, type: 3}
+  confirm: {fileID: 8300000, guid: 42059c519e465274e9c2ffd7e1cbfdf0, type: 3}
+  worldVolume: 1
+  uiVolume: 1
+  footstepGain: 0.42
+  iceCastGain: 0.55
+  iceImpactGain: 0.55
+  eatGain: 0.6
+  drinkGain: 0.45
+  equipGain: 0.7
+  menuOpenGain: 0.29
+  menuCloseGain: 0.27
+  confirmGain: 0.23

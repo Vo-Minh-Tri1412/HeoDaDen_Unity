@@ -1,0 +1,38 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "qwantani_noon_puresky",
+  "name": "Qwantani Noon (Pure Sky)",
+  "type": "hdris",
+  "resolution": "2k",
+  "authors": {
+    "Greg Zaal": "Photography",
+    "Jarod Guest": "Processing"
+  },
+  "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "high contrast",
+    "midday",
+    "clear",
+    "pure skies"
+  ],
+  "tags": [
+    "pure skies"
+  ],
+  "source_url": "https://polyhaven.com/a/qwantani_noon_puresky",
+  "api_url": "https://api.polyhaven.com/info/qwantani_noon_puresky",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:07:28.401241+00:00",
+  "files": [
+    {
+      "path": "qwantani_noon_puresky_2k.hdr",
+      "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/qwantani_noon_puresky_2k.hdr",
+      "bytes": 4184949,
+      "sha256": "d070d48c8e802c92027b0f7b1965b5bd820b0d25afca225503abfec67e00ad07"
+    }
+  ],
+  "total_bytes": 4184949
+}

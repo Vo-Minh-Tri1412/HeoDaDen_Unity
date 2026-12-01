@@ -1,0 +1,66 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "dead_quiver_branch_02",
+  "name": "Dead Quiver Branch 02",
+  "type": "models",
+  "resolution": "2k",
+  "authors": {
+    "Greg Zaal": "Photography",
+    "Jenelle van Heerden": "modeling"
+  },
+  "categories": [
+    "nature",
+    "collection: namaqualand",
+    "plants",
+    "ground cover"
+  ],
+  "tags": [
+    "south africa",
+    "karoo",
+    "dry",
+    "debris",
+    "log",
+    "decayed",
+    "dried",
+    "stick",
+    "desert"
+  ],
+  "source_url": "https://polyhaven.com/a/dead_quiver_branch_02",
+  "api_url": "https://api.polyhaven.com/info/dead_quiver_branch_02",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:41:14.230876+00:00",
+  "files": [
+    {
+      "path": "dead_quiver_branch_02_2k.gltf",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/dead_quiver_branch_02/dead_quiver_branch_02_2k.gltf",
+      "bytes": 2863,
+      "sha256": "238479d6f7f7098a1e53813ada14e8a344e1ea52da274f65c67b3461311d6024"
+    },
+    {
+      "path": "textures/dead_quiver_branch_02_nor_gl_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/dead_quiver_branch_02/dead_quiver_branch_02_nor_gl_2k.jpg",
+      "bytes": 2422656,
+      "sha256": "385a78c682ad0f1c6f2c34d5f21f77866a570295f451c255444f30998881016a"
+    },
+    {
+      "path": "dead_quiver_branch_02.bin",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/dead_quiver_branch_02/dead_quiver_branch_02.bin",
+      "bytes": 350572,
+      "sha256": "1b09ca9a905361347d1f8ed8260bcb4e581fed3d4c8bfdf76cfee034501957ac"
+    },
+    {
+      "path": "textures/dead_quiver_branch_02_arm_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/dead_quiver_branch_02/dead_quiver_branch_02_arm_2k.jpg",
+      "bytes": 1675505,
+      "sha256": "9b6ede0f777139d9d71e122a77ebe15e92561e9eba6460d22f2b1df52c4797f8"
+    },
+    {
+      "path": "textures/dead_quiver_branch_02_diff_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/dead_quiver_branch_02/dead_quiver_branch_02_diff_2k.jpg",
+      "bytes": 1997727,
+      "sha256": "66c6a003ea45572f3cd738c5ef4d927d29b4a3f1e8312185df0b55e0efb73b11"
+    }
+  ],
+  "total_bytes": 6449323
+}

@@ -1,0 +1,77 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "large_sandstone_blocks",
+  "name": "Large Sandstone Blocks",
+  "type": "textures",
+  "resolution": "2k",
+  "authors": {
+    "Rob Tuytel": "All"
+  },
+  "categories": [
+    "wall",
+    "outdoor",
+    "sandstone",
+    "man made",
+    "dirty"
+  ],
+  "tags": [
+    "grey",
+    "discolored",
+    "blocks",
+    "sandstone",
+    "wall",
+    "trimsheet",
+    "urban",
+    "stained"
+  ],
+  "source_url": "https://polyhaven.com/a/large_sandstone_blocks",
+  "api_url": "https://api.polyhaven.com/info/large_sandstone_blocks",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:41:31.138902+00:00",
+  "files": [
+    {
+      "path": "large_sandstone_blocks_diff_2k.jpg",
+      "map": "Diffuse",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/large_sandstone_blocks/large_sandstone_blocks_diff_2k.jpg",
+      "bytes": 2700600,
+      "sha256": "0555a72f01754bb90d6ee8f5dffb92557cdf2dc13c4271e813e86114ce95cd87"
+    },
+    {
+      "path": "large_sandstone_blocks_rough_2k.jpg",
+      "map": "Rough",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/large_sandstone_blocks/large_sandstone_blocks_rough_2k.jpg",
+      "bytes": 2070646,
+      "sha256": "2f419a43d4600d83fdb4016477473107e1098f215e14ace9fc533500c6d36b67"
+    },
+    {
+      "path": "large_sandstone_blocks_disp_2k.png",
+      "map": "Displacement",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/large_sandstone_blocks/large_sandstone_blocks_disp_2k.png",
+      "bytes": 6700835,
+      "sha256": "24c3e07639a7e230e193ac0fb10932b097f0f8635ff0ef13c2e135070324fde5"
+    },
+    {
+      "path": "large_sandstone_blocks_ao_2k.jpg",
+      "map": "AO",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/large_sandstone_blocks/large_sandstone_blocks_ao_2k.jpg",
+      "bytes": 1252998,
+      "sha256": "43ec67c5d4cf16f32d30040e37ff18459b58a309319e78ec9ad842e220856479"
+    },
+    {
+      "path": "large_sandstone_blocks_nor_gl_2k.png",
+      "map": "nor_gl",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/large_sandstone_blocks/large_sandstone_blocks_nor_gl_2k.png",
+      "bytes": 20288627,
+      "sha256": "dcd346e81d7c0ccd52e5b75a1f06aea3cdd310df3809c6483bc0c0bcfa383f04"
+    },
+    {
+      "path": "large_sandstone_blocks_arm_2k.jpg",
+      "map": "arm",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/large_sandstone_blocks/large_sandstone_blocks_arm_2k.jpg",
+      "bytes": 2581346,
+      "sha256": "a66a309322f96558f58f9eb3162d8c025c4cc950ab643b11253a5c81017ed921"
+    }
+  ],
+  "total_bytes": 35595052
+}

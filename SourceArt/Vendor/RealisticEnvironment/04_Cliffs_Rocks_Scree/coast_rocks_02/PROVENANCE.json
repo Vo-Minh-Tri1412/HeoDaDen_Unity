@@ -1,0 +1,67 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "coast_rocks_02",
+  "name": "Coast Rocks 02",
+  "type": "models",
+  "resolution": "2k",
+  "authors": {
+    "Rob Tuytel": "Photography, processing",
+    "Rico Cilliers": "cleanup"
+  },
+  "categories": [
+    "nature",
+    "rocks",
+    "collection: smugglers_cove"
+  ],
+  "tags": [
+    "seaside",
+    "rocks",
+    "formation",
+    "landscape",
+    "shore",
+    "geology",
+    "coastal",
+    "shoreline",
+    "stones",
+    "rock",
+    "weathered"
+  ],
+  "source_url": "https://polyhaven.com/a/coast_rocks_02",
+  "api_url": "https://api.polyhaven.com/info/coast_rocks_02",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:09:40.335582+00:00",
+  "files": [
+    {
+      "path": "coast_rocks_02_2k.gltf",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/coast_rocks_02/coast_rocks_02_2k.gltf",
+      "bytes": 2810,
+      "sha256": "e88d65fbdd495c60078b8e61362e2d02d51916a13f19f37fa861907fde33195e"
+    },
+    {
+      "path": "textures/coast_rocks_02_arm_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/coast_rocks_02/coast_rocks_02_arm_2k.jpg",
+      "bytes": 2907204,
+      "sha256": "9843167f68c1944285384d19c2ab48813cb05da0adc370c08f541382e61152d0"
+    },
+    {
+      "path": "textures/coast_rocks_02_nor_gl_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/coast_rocks_02/coast_rocks_02_nor_gl_2k.jpg",
+      "bytes": 4117409,
+      "sha256": "8fcab773d0b4e36c26b7ec3d7e3af9944252462e6896e0246fd4483b244b4a38"
+    },
+    {
+      "path": "textures/coast_rocks_02_diff_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/coast_rocks_02/coast_rocks_02_diff_2k.jpg",
+      "bytes": 3237390,
+      "sha256": "b8a1766dc3c665d2d4de3180d8ee616e4276be538fc7ab804e2b85d8ab2c5c04"
+    },
+    {
+      "path": "coast_rocks_02.bin",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/coast_rocks_02/coast_rocks_02.bin",
+      "bytes": 35867060,
+      "sha256": "ed06872c8d06f415cde38f6093dc555b175e73b54838f8f16c163c9bdfca05be"
+    }
+  ],
+  "total_bytes": 46131873
+}

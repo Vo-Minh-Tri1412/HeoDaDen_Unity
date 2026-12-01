@@ -1,0 +1,89 @@
+{
+  "provider": "ambientCG",
+  "asset_id": "Grass004",
+  "display_name": "Grass 004",
+  "attribute": "2K-JPG",
+  "tags": [
+    "004",
+    "4",
+    "dense",
+    "garden",
+    "grass",
+    "grass004",
+    "green",
+    "ground",
+    "lawn",
+    "lush",
+    "natural",
+    "park",
+    "short",
+    "soft",
+    "suburban"
+  ],
+  "categories": [],
+  "source_url": "https://ambientcg.com/a/Grass004",
+  "download_url": "https://ambientcg.com/get?file=Grass004_2K-JPG.zip",
+  "archive_sha256": "d7d3f08e8bb1e59aed0c3dbb85ea0b46d5308481f89b6a3fd62c0ec9e862245b",
+  "archive_bytes": 39900302,
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:08:08.597329+00:00",
+  "files": [
+    {
+      "path": "Grass004.png",
+      "bytes": 546989,
+      "sha256": "14f62961dadd53dc3f6fce716c4aed1ce4c2c7e63a9d3d0117f38d2bd5e74762"
+    },
+    {
+      "path": "Grass004_2K-JPG.blend",
+      "bytes": 1109012,
+      "sha256": "d8cbb65c8a9949b50efadc237bba88c3af16d9549a43c7a7e2fbd26962f9afcb"
+    },
+    {
+      "path": "Grass004_2K-JPG.mtlx",
+      "bytes": 2257,
+      "sha256": "2cde288cf2966f6fc27994e017728fa472f0707ad732388ec97db9cfc397b0ba"
+    },
+    {
+      "path": "Grass004_2K-JPG.tres",
+      "bytes": 1015,
+      "sha256": "39b9d9cb5fcd5972f2442d94ffd17e1c292cd737a423c3cd9717f73aded124ac"
+    },
+    {
+      "path": "Grass004_2K-JPG.usdc",
+      "bytes": 2969,
+      "sha256": "665e52e00a4bad2580d23f4f27395d70f6ea2b918b6e3bf5283147064c941ff4"
+    },
+    {
+      "path": "Grass004_2K-JPG_AmbientOcclusion.jpg",
+      "bytes": 3659925,
+      "sha256": "0f9180993db4c7b9479ad2a4b65763d90e8668fb7e800baff68cac1883a9dff5"
+    },
+    {
+      "path": "Grass004_2K-JPG_Color.jpg",
+      "bytes": 7644307,
+      "sha256": "735b141c8f1972e70a45879424f1238fea9f887324173097785f4ac36e67e9a3"
+    },
+    {
+      "path": "Grass004_2K-JPG_Displacement.jpg",
+      "bytes": 3491166,
+      "sha256": "7b3f8f545fad85bd980330dc29bb59fc5c76ea3099fb1ef2a29fb1d916f602c9"
+    },
+    {
+      "path": "Grass004_2K-JPG_NormalDX.jpg",
+      "bytes": 10011482,
+      "sha256": "8681bb16df1050d50053b38a5a24aa1d235ce35e1888fcbff8a97a1dd11bf034"
+    },
+    {
+      "path": "Grass004_2K-JPG_NormalGL.jpg",
+      "bytes": 10015079,
+      "sha256": "15ccad231764049d6581a52076d02bb6b627df77895cb0508e4017d8a4877fef"
+    },
+    {
+      "path": "Grass004_2K-JPG_Roughness.jpg",
+      "bytes": 3413801,
+      "sha256": "c449fdf1e779eb7be5a19c1d58ee28cc155ed0523a141b151f3cbc843c4ae2e3"
+    }
+  ],
+  "total_bytes": 39898002
+}

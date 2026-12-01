@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0036d1ab65bf90b438fec67610c056df, type: 3}
+  m_Name: BoilWater
+  m_EditorClassIdentifier: MochiGrove.TitanMission.Integration::MochiGrove.TitanMission.Integration.SandboxThermalRecipe
+  id: boil-water
+  ingredient: {fileID: 11400000, guid: 83ddfab34879e904aa46b6bb7b60a8db, type: 2}
+  product: {fileID: 11400000, guid: 52fccd3951f142dbb40ebd7e97399c15, type: 2}
+  prefab: {fileID: 9065562324169017922, guid: cacd547ea74c45a49aaba04a655eb307, type: 3}
+  rawName: water flask
+  readyName: boiled water
+  placementHeight: 0.14
+  minimumCelsius: 92
+  seconds: 1.4
+  scentRange: 0
+  readyColor: {r: 0.48, g: 0.88, b: 0.95, a: 1}

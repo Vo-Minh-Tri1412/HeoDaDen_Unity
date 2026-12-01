@@ -1,0 +1,64 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "namaqualand_stones_01",
+  "name": "Namaqualand Stones 01",
+  "type": "models",
+  "resolution": "2k",
+  "authors": {
+    "Greg Zaal": "Photography",
+    "Jenelle van Heerden": "modeling"
+  },
+  "categories": [
+    "nature",
+    "rocks",
+    "collection: namaqualand"
+  ],
+  "tags": [
+    "karoo",
+    "south africa",
+    "quartz",
+    "desert",
+    "geological",
+    "mineral",
+    "stones",
+    "rocks"
+  ],
+  "source_url": "https://polyhaven.com/a/namaqualand_stones_01",
+  "api_url": "https://api.polyhaven.com/info/namaqualand_stones_01",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:09:41.435691+00:00",
+  "files": [
+    {
+      "path": "namaqualand_stones_01_2k.gltf",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/namaqualand_stones_01/namaqualand_stones_01_2k.gltf",
+      "bytes": 8681,
+      "sha256": "74bd016ee7d3ba395ba620be16fe460e655e66d2c9bc5972d87bc99ccc6f4e47"
+    },
+    {
+      "path": "textures/namaqualand_stones_01_nor_gl_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/namaqualand_stones_01/namaqualand_stones_01_nor_gl_2k.jpg",
+      "bytes": 3967288,
+      "sha256": "6fcc17f19174bee3ab01ce80b7dea9d978ec7f8f655ee45410a94ec412420827"
+    },
+    {
+      "path": "textures/namaqualand_stones_01_arm_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/namaqualand_stones_01/namaqualand_stones_01_arm_2k.jpg",
+      "bytes": 2462431,
+      "sha256": "26f1fe7d179d52e1f0f35dbf0a2bf9aad6ae6b2f9fbdb08403912cfac7e9f1d0"
+    },
+    {
+      "path": "textures/namaqualand_stones_01_diff_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/namaqualand_stones_01/namaqualand_stones_01_diff_2k.jpg",
+      "bytes": 2667129,
+      "sha256": "4eda0d22b0e6595e13697a03ae19c75ec965028c16e1468e36ac4994ec9a4471"
+    },
+    {
+      "path": "namaqualand_stones_01.bin",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/namaqualand_stones_01/namaqualand_stones_01.bin",
+      "bytes": 1599304,
+      "sha256": "435e06e2dbe6f9d1a7eceffb2f95abd24f330714bcc9cc7502519ac592881e77"
+    }
+  ],
+  "total_bytes": 10704833
+}

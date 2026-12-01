@@ -12,7 +12,7 @@ namespace MochiGrove.World.Editor
 {
     public static class TerrainUvValidation
     {
-        public static JObject Validate(double size)
+        public static JObject Validate(double size, string imageName = "pilot-uv-probe.png")
         {
             var objects = new List<UnityEngine.Object>();
             Scene previous = SceneManager.GetActiveScene();
@@ -83,11 +83,11 @@ namespace MochiGrove.World.Editor
                     maximum = Mathf.Max(maximum, image.GetPixel(240, y).r);
                 }
                 Directory.CreateDirectory("Docs/WorldIsland/Verification");
-                File.WriteAllBytes("Docs/WorldIsland/Verification/pilot-uv-probe.png", image.EncodeToPNG());
+                File.WriteAllBytes(Path.Combine("Docs/WorldIsland/Verification", imageName), image.EncodeToPNG());
                 if (maximum - minimum < 0.01f || difference > 0.04f)
                     throw new InvalidOperationException($"GPU UV phase probe failed: seam={difference}, visibleGradient={maximum - minimum}");
                 return new JObject { ["passed"] = true, ["maximumSeamColourDelta"] = difference,
-                    ["visibleGradient"] = maximum - minimum, ["image"] = "pilot-uv-probe.png" };
+                    ["visibleGradient"] = maximum - minimum, ["image"] = imageName };
             }
             finally
             {

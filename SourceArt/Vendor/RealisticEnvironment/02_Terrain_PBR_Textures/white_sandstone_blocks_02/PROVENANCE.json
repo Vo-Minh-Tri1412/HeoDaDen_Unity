@@ -1,0 +1,80 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "white_sandstone_blocks_02",
+  "name": "White Sandstone Blocks 02",
+  "type": "textures",
+  "resolution": "2k",
+  "authors": {
+    "Rob Tuytel": "All"
+  },
+  "categories": [
+    "brick",
+    "man made",
+    "outdoor",
+    "wall",
+    "collection: the_shed"
+  ],
+  "tags": [
+    "blocks",
+    "sandstone",
+    "uneven",
+    "damaged"
+  ],
+  "source_url": "https://polyhaven.com/a/white_sandstone_blocks_02",
+  "api_url": "https://api.polyhaven.com/info/white_sandstone_blocks_02",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:41:41.777100+00:00",
+  "files": [
+    {
+      "path": "white_sandstone_blocks_02_diff_2k.jpg",
+      "map": "Diffuse",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/white_sandstone_blocks_02/white_sandstone_blocks_02_diff_2k.jpg",
+      "bytes": 3780151,
+      "sha256": "a6bf9a91fcd5221dfa6ea458740916b03cdc9ce56796779471c8f400c6937dd3"
+    },
+    {
+      "path": "white_sandstone_blocks_02_nor_gl_2k.png",
+      "map": "nor_gl",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/white_sandstone_blocks_02/white_sandstone_blocks_02_nor_gl_2k.png",
+      "bytes": 7133722,
+      "sha256": "fc7f5ca4376265237b9f6f21a643bd8140f89b5a1336e1bc55dc81861b89ac23"
+    },
+    {
+      "path": "white_sandstone_blocks_02_bump_2k.jpg",
+      "map": "Bump",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/white_sandstone_blocks_02/white_sandstone_blocks_02_bump_2k.jpg",
+      "bytes": 4750172,
+      "sha256": "26ac531cabf81b2a48f3bbfd10541b8c77fa622da8ad63add33709388b676f0a"
+    },
+    {
+      "path": "white_sandstone_blocks_02_arm_2k.jpg",
+      "map": "arm",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/white_sandstone_blocks_02/white_sandstone_blocks_02_arm_2k.jpg",
+      "bytes": 2856173,
+      "sha256": "f068fd8176fbe8979a4b49da324cdeafa5fd5d5107f8bff36335cd5295346d68"
+    },
+    {
+      "path": "white_sandstone_blocks_02_ao_2k.jpg",
+      "map": "AO",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/white_sandstone_blocks_02/white_sandstone_blocks_02_ao_2k.jpg",
+      "bytes": 1394265,
+      "sha256": "595e35d8531a00422a891a181f3a74a0ce03e13af8c8e56d474030567fd6e5e5"
+    },
+    {
+      "path": "white_sandstone_blocks_02_disp_2k.png",
+      "map": "Displacement",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/white_sandstone_blocks_02/white_sandstone_blocks_02_disp_2k.png",
+      "bytes": 5765680,
+      "sha256": "2b8a069fda119e040b5fe92bd8f66b16fbb5157e5cf4d4cccba50a03df467347"
+    },
+    {
+      "path": "white_sandstone_blocks_02_rough_2k.jpg",
+      "map": "Rough",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/white_sandstone_blocks_02/white_sandstone_blocks_02_rough_2k.jpg",
+      "bytes": 2545799,
+      "sha256": "cc26076e4dcf108c3d74d5926866341eed44ac15c8f42ab94fd4de98792c0e95"
+    }
+  ],
+  "total_bytes": 28225962
+}

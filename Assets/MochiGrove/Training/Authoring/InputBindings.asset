@@ -21,3 +21,4 @@ MonoBehaviour:
   jump: {fileID: 11400000, guid: 7999971cfcb89ee4f8db0bb877828d4e, type: 2}
   sprint: {fileID: 11400000, guid: aeb474d78d380644d8a31e68ae0fdada, type: 2}
   pause: {fileID: 11400000, guid: 89d5decbe2c68684eaf75a13b3899e53, type: 2}
+  dodge: {fileID: 11400000, guid: 117a149814a841f4b7533241afa0a28c, type: 2}

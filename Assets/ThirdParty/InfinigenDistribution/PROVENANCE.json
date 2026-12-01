@@ -1,0 +1,37 @@
+{
+  "sourceRepository": "https://github.com/princeton-vl/infinigen",
+  "license": "BSD-3-Clause",
+  "copyright": "Copyright (c) 2023, Princeton University",
+  "portedUpstreamFiles": [
+    "src/infinigen/core/placement/density.py",
+    "src/infinigen/core/placement/instance_scatter.py",
+    "src/infinigen_examples/generate_nature.py",
+    "src/infinigen_examples/configs_nature/base_nature.gin",
+    "src/infinigen_examples/configs_nature/scene_types/forest.gin",
+    "src/infinigen_examples/configs_nature/scene_types/plain.gin",
+    "src/infinigen_examples/configs_nature/scene_types/mountain.gin",
+    "src/infinigen_examples/configs_nature/scene_types/snowy_mountain.gin",
+    "src/infinigen_examples/configs_nature/scene_types/river.gin",
+    "src/infinigen/assets/scatters/grass.py",
+    "src/infinigen/assets/scatters/fern.py",
+    "src/infinigen/assets/scatters/flowerplant.py",
+    "src/infinigen/assets/scatters/monocots.py",
+    "src/infinigen/assets/scatters/pebbles.py",
+    "src/infinigen/assets/scatters/ground_leaves.py",
+    "src/infinigen/assets/scatters/ground_twigs.py",
+    "src/infinigen/assets/scatters/chopped_trees.py",
+    "src/infinigen/assets/scatters/pine_needle.py",
+    "src/infinigen/assets/scatters/pinecone.py",
+    "src/infinigen/assets/scatters/ground_mushroom.py"
+  ],
+  "localImplementation": [
+    "Assets/MochiGrove/TitanMission/Runtime/InfinigenMaskParams.cs",
+    "Assets/MochiGrove/TitanMission/Runtime/InfinigenPlacementMask.cs",
+    "Assets/MochiGrove/TitanMission/Integration/InfinigenGroundScatterRenderer.cs",
+    "Assets/MochiGrove/TitanMission/Integration/PatchMeadowGrassRenderer.cs",
+    "Assets/MochiGrove/TitanMission/Editor/InfinigenBiomeDistributor.cs",
+    "Assets/MochiGrove/TitanMission/Editor/InfinigenPlaceholderFactory.cs",
+    "Assets/ThirdParty/InfinigenDistribution/Shaders/InfinigenProxyInstanced.shader"
+  ],
+  "notes": "Original 3D meshes are color-coded procedural geometric placeholders authored locally under MIT/project ownership; distribution rules and masks faithfully port Infinigen's BSD-3 logic."
+}

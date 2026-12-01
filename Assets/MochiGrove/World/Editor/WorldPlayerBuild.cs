@@ -36,13 +36,15 @@ namespace MochiGrove.World.Editor
                 if (dependency.EndsWith(".sentis", StringComparison.OrdinalIgnoreCase) || dependency.EndsWith(".onnx", StringComparison.OrdinalIgnoreCase) ||
                     AssetDatabase.GetMainAssetTypeAtPath(dependency)?.FullName == "Unity.InferenceEngine.ModelAsset")
                     throw new InvalidOperationException("This world-only build excludes unused inference kernels; a referenced AI model requires a reviewed build policy.");
+            bool release = string.Equals(System.Environment.GetEnvironmentVariable("MOCHI_BUILD_RELEASE"), "1",
+                StringComparison.Ordinal);
             bool frameTiming = PlayerSettings.enableFrameTimingStats;
             try
             {
                 ExcludedInferenceKernels = 0;
                 SessionState.SetBool(BuildSessionKey, true);
-                PlayerSettings.enableFrameTimingStats = true;
-                ProjectConfigData.GenerateBuildLayout = true;
+                PlayerSettings.enableFrameTimingStats = !release;
+                ProjectConfigData.GenerateBuildLayout = !release;
                 AddressableAssetSettings.BuildPlayerContent(out AddressablesPlayerBuildResult content);
                 if (!string.IsNullOrEmpty(content.Error)) throw new InvalidOperationException("Addressables build failed: " + content.Error);
                 var options = new BuildPlayerOptions
@@ -50,12 +52,13 @@ namespace MochiGrove.World.Editor
                     scenes = new[] { bootstrapScene },
                     locationPathName = Path.Combine(outputDirectory, executableName),
                     target = BuildTarget.StandaloneWindows64,
-                    options = BuildOptions.Development
+                    options = release ? BuildOptions.None : BuildOptions.Development
                 };
                 var report = BuildPipeline.BuildPlayer(options);
                 File.WriteAllText(Path.Combine(outputDirectory, "build-summary.json"),
                     "{\"result\":\"" + report.summary.result + "\",\"totalBytes\":" + report.summary.totalSize +
                     ",\"errors\":" + report.summary.totalErrors + ",\"warnings\":" + report.summary.totalWarnings +
+                    ",\"release\":" + (release ? "true" : "false") +
                     ",\"excludedUnusedInferenceKernels\":" + ExcludedInferenceKernels + "}");
                 if (report.summary.result != BuildResult.Succeeded || report.summary.totalErrors != 0)
                     throw new InvalidOperationException("Windows Player build did not finish without errors.");

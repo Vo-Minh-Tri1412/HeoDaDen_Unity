@@ -1,0 +1,93 @@
+{
+  "provider": "ambientCG",
+  "asset_id": "PavingStones150",
+  "display_name": "Paving Stones 150",
+  "attribute": "2K-JPG",
+  "tags": [
+    "150",
+    "arches",
+    "beige",
+    "cobble",
+    "cobblestone",
+    "floor",
+    "gray",
+    "historic",
+    "natural",
+    "old",
+    "outdoor",
+    "patterned",
+    "pavement",
+    "paving",
+    "rough",
+    "rustic",
+    "stone",
+    "stones",
+    "urban"
+  ],
+  "categories": [],
+  "source_url": "https://ambientcg.com/a/PavingStones150",
+  "download_url": "https://ambientcg.com/get?file=PavingStones150_2K-JPG.zip",
+  "archive_sha256": "6709691c7aff3a1c52b9d2df5d2eaf98dd560cf4587504a14b978907d3a8ce8a",
+  "archive_bytes": 16082871,
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:08:17.080411+00:00",
+  "files": [
+    {
+      "path": "PavingStones150.png",
+      "bytes": 457073,
+      "sha256": "b3d7a5cab8d416f496e9b49ef8343a4c36a3ac6a27c04d499cff7b17abbd41c6"
+    },
+    {
+      "path": "PavingStones150_2K-JPG.blend",
+      "bytes": 1112340,
+      "sha256": "d916293d2cd903456d71d1b6e8856f2efe61b42b8976ce01eeeb5fb718889a26"
+    },
+    {
+      "path": "PavingStones150_2K-JPG.mtlx",
+      "bytes": 2362,
+      "sha256": "91dadfe09a7f81e3bee3df0ce98393c2bc0f7bb24e80699f2dcd4d702fc7408b"
+    },
+    {
+      "path": "PavingStones150_2K-JPG.tres",
+      "bytes": 1050,
+      "sha256": "626bd301f4550a26223231f017d5c5e1910fc983ea907e1a690bc2b695738a73"
+    },
+    {
+      "path": "PavingStones150_2K-JPG.usdc",
+      "bytes": 3213,
+      "sha256": "d2980316a96e2da3385a14386411571aef2c91fb1fb5137110ae3e97daae0508"
+    },
+    {
+      "path": "PavingStones150_2K-JPG_AmbientOcclusion.jpg",
+      "bytes": 1433206,
+      "sha256": "45bbdff0c473ddb8676875a21934605570996bc62f4ae928e300bedfe7a18ce3"
+    },
+    {
+      "path": "PavingStones150_2K-JPG_Color.jpg",
+      "bytes": 2875997,
+      "sha256": "663b8cca5b5e1e0b8d86cfc213947f47cb811dfbe672746b4a0e6dd72053a7ee"
+    },
+    {
+      "path": "PavingStones150_2K-JPG_Displacement.jpg",
+      "bytes": 887857,
+      "sha256": "1d4282f0f2fa81678d3e06b058093a1695cff8795e09a2335d727a731da44328"
+    },
+    {
+      "path": "PavingStones150_2K-JPG_NormalDX.jpg",
+      "bytes": 3951720,
+      "sha256": "0c2dc2290ac22a840cb909ed5e9a24cd64ec87bd184ef06d48d409e3d11216c5"
+    },
+    {
+      "path": "PavingStones150_2K-JPG_NormalGL.jpg",
+      "bytes": 3950672,
+      "sha256": "71291459e68b45fb4a555a3a9ddc588efd059885d632c6e3b93cd114e595f058"
+    },
+    {
+      "path": "PavingStones150_2K-JPG_Roughness.jpg",
+      "bytes": 1405135,
+      "sha256": "fa6153becb55fd16e81cc648284ec95cd3a69e2b77033140cf0da1a4f6dde63e"
+    }
+  ],
+  "total_bytes": 16080625
+}

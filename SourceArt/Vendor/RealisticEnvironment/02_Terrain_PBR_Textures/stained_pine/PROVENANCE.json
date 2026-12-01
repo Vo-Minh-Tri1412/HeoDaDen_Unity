@@ -1,0 +1,80 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "stained_pine",
+  "name": "Stained Pine",
+  "type": "textures",
+  "resolution": "2k",
+  "authors": {
+    "Dario Barresi": "Processing",
+    "Jenelle van Heerden": "Scanning"
+  },
+  "categories": [
+    "wood"
+  ],
+  "tags": [
+    "rough",
+    "pine",
+    "pine wood",
+    "coated finish",
+    "coated wood",
+    "varnished wood",
+    "varnished",
+    "tabletop",
+    "wooden planks",
+    "planks",
+    "wood planks",
+    "knots",
+    "wooden knots",
+    "semi-gloss"
+  ],
+  "source_url": "https://polyhaven.com/a/stained_pine",
+  "api_url": "https://api.polyhaven.com/info/stained_pine",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:41:38.517628+00:00",
+  "files": [
+    {
+      "path": "stained_pine_ao_2k.jpg",
+      "map": "AO",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/stained_pine/stained_pine_ao_2k.jpg",
+      "bytes": 49574,
+      "sha256": "510d2d4550bb2da88e9c7af4a74b8e0c29fcf43d1226f6bf33bdbadd386706fe"
+    },
+    {
+      "path": "stained_pine_arm_2k.jpg",
+      "map": "arm",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/stained_pine/stained_pine_arm_2k.jpg",
+      "bytes": 4651747,
+      "sha256": "c8320cf83bff25e489c8f47364f9dfddf4b1e4b260e0c039c9b79ced3a15a723"
+    },
+    {
+      "path": "stained_pine_diff_2k.jpg",
+      "map": "Diffuse",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/stained_pine/stained_pine_diff_2k.jpg",
+      "bytes": 2760485,
+      "sha256": "461c48044a54d13621ab8ba726397099ffd33343e1cf29ef092c1007fad06b29"
+    },
+    {
+      "path": "stained_pine_disp_2k.png",
+      "map": "Displacement",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/stained_pine/stained_pine_disp_2k.png",
+      "bytes": 6176709,
+      "sha256": "67e2134904a836bd8cfad5d1223a58a22d69d7889b6bdc4a1d79edf894488221"
+    },
+    {
+      "path": "stained_pine_nor_gl_2k.png",
+      "map": "nor_gl",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/stained_pine/stained_pine_nor_gl_2k.png",
+      "bytes": 20176776,
+      "sha256": "244e4946d03b64c8dee6c2d2dbee8e555f9ce7d016ff855729fe5e3a2e207f45"
+    },
+    {
+      "path": "stained_pine_rough_2k.jpg",
+      "map": "Rough",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/stained_pine/stained_pine_rough_2k.jpg",
+      "bytes": 49574,
+      "sha256": "510d2d4550bb2da88e9c7af4a74b8e0c29fcf43d1226f6bf33bdbadd386706fe"
+    }
+  ],
+  "total_bytes": 33864865
+}

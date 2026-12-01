@@ -1,0 +1,91 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "burned_ground_01",
+  "name": "Burned Ground 01",
+  "type": "textures",
+  "resolution": "2k",
+  "authors": {
+    "Rob Tuytel": "All"
+  },
+  "categories": [
+    "terrain",
+    "outdoor",
+    "natural"
+  ],
+  "tags": [
+    "mud",
+    "burned",
+    "fire",
+    "dirt",
+    "ash",
+    "plant debris",
+    "plant litter",
+    "leaves",
+    "dry leaves",
+    "dry grass",
+    "gravel",
+    "gravelly",
+    "fallen leaves",
+    "organic debris",
+    "loose stones",
+    "charred soil",
+    "scorched earth"
+  ],
+  "source_url": "https://polyhaven.com/a/burned_ground_01",
+  "api_url": "https://api.polyhaven.com/info/burned_ground_01",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:07:40.390878+00:00",
+  "files": [
+    {
+      "path": "burned_ground_01_diff_2k.jpg",
+      "map": "Diffuse",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/burned_ground_01/burned_ground_01_diff_2k.jpg",
+      "bytes": 4127752,
+      "sha256": "3d7f67558e6ec57a50b56e196c37665ea4a1b3d7f8dc4049618f9002e08c109d"
+    },
+    {
+      "path": "burned_ground_01_bump_2k.jpg",
+      "map": "Bump",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/burned_ground_01/burned_ground_01_bump_2k.jpg",
+      "bytes": 2951560,
+      "sha256": "2db3bc230cff31d78ed29313717705e899f2b0781a78760d06e14824e0db9488"
+    },
+    {
+      "path": "burned_ground_01_arm_2k.jpg",
+      "map": "arm",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/burned_ground_01/burned_ground_01_arm_2k.jpg",
+      "bytes": 934751,
+      "sha256": "74b8f7e351ed268c009457f9f2586632eb9339e08fe48a677c29a90783b19878"
+    },
+    {
+      "path": "burned_ground_01_ao_2k.jpg",
+      "map": "AO",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/burned_ground_01/burned_ground_01_ao_2k.jpg",
+      "bytes": 2184988,
+      "sha256": "660f2a3c8f38d21a06c279309e57ac7f5a00677374391f06d5009cdf909b6970"
+    },
+    {
+      "path": "burned_ground_01_disp_2k.png",
+      "map": "Displacement",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/burned_ground_01/burned_ground_01_disp_2k.png",
+      "bytes": 8178257,
+      "sha256": "1a0e420fd56ca085acab328e70ad768fe7abf6405bf31cccfedf178057335b32"
+    },
+    {
+      "path": "burned_ground_01_rough_2k.jpg",
+      "map": "Rough",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/burned_ground_01/burned_ground_01_rough_2k.jpg",
+      "bytes": 1358903,
+      "sha256": "7ab3d961e8d6bf8ae56e993dc32df3b5466d257f4c7547e8739b91615f45d1a9"
+    },
+    {
+      "path": "burned_ground_01_nor_gl_2k.png",
+      "map": "nor_gl",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/burned_ground_01/burned_ground_01_nor_gl_2k.png",
+      "bytes": 23001544,
+      "sha256": "44357fab512a80a1796740c73bffc06607d08b56877a519faa131caeb326cf16"
+    }
+  ],
+  "total_bytes": 42737755
+}

@@ -1,0 +1,88 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 26766e446119253448402f1cd1b9e04a, type: 3}
+  m_Name: Tuning
+  m_EditorClassIdentifier: MochiGrove.TitanMission.Runtime::MochiGrove.TitanMission.Runtime.MissionTuning
+  requiredGroups: 4
+  minimumGroupSize: 25
+  maximumGroupSize: 50
+  groupWindow: 180
+  toleratedGuardDeaths: 2
+  titanSpeed: 2.5
+  lureRange: 70
+  safeDistance: 7
+  interactRadius: 4
+  scoutRange: 105
+  scoutMana: 12
+  coverMana: 14
+  freezeMana: 16
+  clueLifetime: 25
+  flameLifetime: 28
+  duelHp: 65
+  titanHp: 160
+  meleeThreat: 14
+  attackInterval: 1.35
+  restDuration: 8
+  kingdomSupportDamage: 8
+  kingdomSupportInterval: 2.2
+  searchSightMultiplier: 1.35
+  eggSlots: []
+  sandbox: 1
+  sandboxNest: {x: 2130, y: 781.1055, z: 4840}
+  sandboxSearchSeconds: 11
+  sandboxPursuitRange: 32
+  sandboxStrikeRange: 4.35
+  sandboxStrikeWindup: 0.55
+  witnesses:
+  - id: guard-route
+    label: Scout Guard
+    role: 2
+    people: 1
+    departure: 4
+    fieldDuration: 180
+    recurrence: 210
+    transit: 27
+    reactionDelay: 4
+    health: 10
+    post: {x: 2070.101, y: 771.89966, z: 4742.159}
+    home: {x: 2077.172, y: 770.2343, z: 4706.804}
+    useReturnWaypoint: 1
+    returnWaypoint: {x: 2080.707, y: 769.726, z: 4728.724}
+  - id: trusted-route
+    label: Route Guide
+    role: 1
+    people: 1
+    departure: 14
+    fieldDuration: 180
+    recurrence: 210
+    transit: 44
+    reactionDelay: 3
+    health: 10
+    post: {x: 1978.884, y: 782.4878, z: 4806.506}
+    home: {x: 1942.821, y: 778.31555, z: 4811.456}
+    useReturnWaypoint: 1
+    returnWaypoint: {x: 1959.085, y: 780.6479, z: 4816.406}
+  - id: guard-companion
+    label: Companion Guard
+    role: 2
+    people: 1
+    departure: 4
+    fieldDuration: 180
+    recurrence: 210
+    transit: 27
+    reactionDelay: 4
+    health: 10
+    post: {x: 2078.101, y: 771.1613, z: 4739.159}
+    home: {x: 2077.172, y: 770.2343, z: 4706.804}
+    useReturnWaypoint: 1
+    returnWaypoint: {x: 2080.707, y: 769.726, z: 4728.724}
+  expedition: {fileID: 11400000, guid: 72c04b559c415f044bd6d5a0321e2f79, type: 2}

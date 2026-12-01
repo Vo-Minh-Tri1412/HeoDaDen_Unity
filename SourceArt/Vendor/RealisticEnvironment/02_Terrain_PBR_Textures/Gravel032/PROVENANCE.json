@@ -1,0 +1,79 @@
+{
+  "provider": "ambientCG",
+  "asset_id": "Gravel032",
+  "display_name": "Gravel 032",
+  "attribute": "2K-JPG",
+  "tags": [
+    "32",
+    "dirt",
+    "gravel",
+    "ground",
+    "sand"
+  ],
+  "categories": [],
+  "source_url": "https://ambientcg.com/a/Gravel032",
+  "download_url": "https://ambientcg.com/get?file=Gravel032_2K-JPG.zip",
+  "archive_sha256": "33269dd161902ab851db10664164ad88743729543bd07072ba4a1128ab017348",
+  "archive_bytes": 37735130,
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:42:04.889633+00:00",
+  "files": [
+    {
+      "path": "Gravel032.png",
+      "bytes": 511549,
+      "sha256": "1bc770c4664bf1c91000f716fa47bc0db22cd0b0a656eaf25fb3081e021f4f3b"
+    },
+    {
+      "path": "Gravel032_2K-JPG.blend",
+      "bytes": 1109220,
+      "sha256": "edec0d714eedcb9dd96b4e23c718b1b5c971575b8a437abaaab9f6da72496906"
+    },
+    {
+      "path": "Gravel032_2K-JPG.mtlx",
+      "bytes": 2272,
+      "sha256": "b579ee6ee490aed9df3400ea0a0531b4220a364989093d1b4ef9318e68c0c502"
+    },
+    {
+      "path": "Gravel032_2K-JPG.tres",
+      "bytes": 1020,
+      "sha256": "20680f8f579d9c0baa2c7aaa3748b3d7e06ed9945bcdf465d53f0d7c6fde8585"
+    },
+    {
+      "path": "Gravel032_2K-JPG.usdc",
+      "bytes": 2982,
+      "sha256": "c21c8f93f762da7f7a89acf00bd473fb4e0a4df91e525f7e3864bcfea5b40628"
+    },
+    {
+      "path": "Gravel032_2K-JPG_AmbientOcclusion.jpg",
+      "bytes": 3466073,
+      "sha256": "cd3e016a6e3f71dca7c412fa2a4bb4bd3513b1654fdf1791c2d967d07e66d842"
+    },
+    {
+      "path": "Gravel032_2K-JPG_Color.jpg",
+      "bytes": 7073795,
+      "sha256": "55f272b552521e23809bda8fb57bf15eae7d4f98d981464c8c6bfe9e7c5e2819"
+    },
+    {
+      "path": "Gravel032_2K-JPG_Displacement.jpg",
+      "bytes": 2250343,
+      "sha256": "1e45d9ea0c0f78cdf4b8d87b1586af7920f0fd5a9f28dbc8deaf411b88758d6e"
+    },
+    {
+      "path": "Gravel032_2K-JPG_NormalDX.jpg",
+      "bytes": 10281906,
+      "sha256": "933939ca8ec1cc00a996831e65ecbfcfbf02dc0ee82403b4d3c0619045ee5d10"
+    },
+    {
+      "path": "Gravel032_2K-JPG_NormalGL.jpg",
+      "bytes": 10282545,
+      "sha256": "9942bd797e08042bf494ffea981ab5122e88b26b5e492c848668b488256b07f1"
+    },
+    {
+      "path": "Gravel032_2K-JPG_Roughness.jpg",
+      "bytes": 2751261,
+      "sha256": "16199039f1b804d8a9458db7b994df90d544a034f6522c89b8d0ebf569069a1d"
+    }
+  ],
+  "total_bytes": 37732966
+}

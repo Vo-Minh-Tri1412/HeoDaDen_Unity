@@ -1,0 +1,212 @@
+{
+  "schema": "mochigrove.generated.v1",
+  "sourceDigest": "7b2c16dd480376850f533a1d3f32315f7c5b19c9b7cf4fb9c2adf83cccd84ba6",
+  "phase": "pilot-built-unvalidated",
+  "editor": "6000.6.9f1",
+  "files": [
+    {
+      "path": "Assets/MochiGrove/World/Generated/v005/Cells.meta",
+      "sha256": "b6711c8fe72db5c1700b9f9a9f38247b25a1ba5c0843bd6a9c10265628e15d39"
+    },
+    {
+      "path": "Assets/MochiGrove/World/Generated/v005/Cells/Cell_03_03.unity",
+      "sha256": "c638d6c8f217c9ce102c9f60a077dfc04374f485e2b8ccfdd09268db33377fe6"
+    },
+    {
+      "path": "Assets/MochiGrove/World/Generated/v005/Cells/Cell_03_03.unity.meta",
+      "sha256": "2785c16f99645498425589dbe5002c7bf4ce511be1def6d7ea9edf53fd6cb675"
+    },
+    {
+      "path": "Assets/MochiGrove/World/Generated/v005/Cells/Cell_03_04.unity",
+      "sha256": "f6194b114dadbe62b400f5f0b731ef7a162f2d7adedb04659c6dab83b1e16d14"
+    },
+    {
+      "path": "Assets/MochiGrove/World/Generated/v005/Cells/Cell_03_04.unity.meta",
+      "sha256": "1dbdb700d0b1e7e171bab00a58b574a2acf3a4d17c423ba2ebefa01f03344789"
+    },
+    {
+      "path": "Assets/MochiGrove/World/Generated/v005/Cells/Cell_04_03.unity",
+      "sha256": "4a6429195967a5b2aa575dec8b8b0682a084d4bf3d6d8da74987c1e49f8e18b6"
+    },
+    {
+      "path": "Assets/MochiGrove/World/Generated/v005/Cells/Cell_04_03.unity.meta",
+      "sha256": "5854a6b3f448d2ab9e7e24379c0f4813d1154f346cc1e079b1960521a9a8628c"
+    },
+    {
+      "path": "Assets/MochiGrove/World/Generated/v005/Cells/Cell_04_04.unity",
+      "sha256": "7c61b69622e5d450d1ab16bc39f2c8fc43278e20b2624bad09b20476dcf3cf5e"
+    },
+    {
+      "path": "Assets/MochiGrove/World/Generated/v005/Cells/Cell_04_04.unity.meta",
+      "sha256": "eb86334981dc7e568b58d67773ddd442b7a9ba7af2d5938612f93643ef9b89ff"
+    },
+    {
+      "path": "Assets/MochiGrove/World/Generated/v005/Layers.meta",
+      "sha256": "b3883b2fe88b492069fc630c88297fdd0f94cd2e40cd6e2fad7c2051f1f5f3f4"
+    },
+    {
+      "path": "Assets/MochiGrove/World/Generated/v005/Layers/Cell_03_03.meta",
+      "sha256": "58c86c311f515fc3873f08a8f7433876650f836af693b37c93cab81b6c3043ad"
+    },
+    {
+      "path": "Assets/MochiGrove/World/Generated/v005/Layers/Cell_03_03/Arid.terrainlayer",
+      "sha256": "fbcbacd4fca1ed7f1845e76a7e42f8cb453ba16816875a99f06321146403b9b6"
+    },
+    {
+      "path": "Assets/MochiGrove/World/Generated/v005/Layers/Cell_03_03/Arid.terrainlayer.meta",
+      "sha256": "70dd64398913e11e492cc27ad7a6af423684e20dcc50210bbd47da3463917c83"
+    },
+    {
+      "path": "Assets/MochiGrove/World/Generated/v005/Layers/Cell_03_03/Forest.terrainlayer",
+      "sha256": "24a1222b5b080dd6019efb35075e2ec8de505e6a40f3c063d07c5d3331707d2f"
+    },
+    {
+      "path": "Assets/MochiGrove/World/Generated/v005/Layers/Cell_03_03/Forest.terrainlayer.meta",
+      "sha256": "e6f4beb38c609466ec3dc13b4361162d56939721ab57ad96df418a512ca4e241"
+    },
+    {
+      "path": "Assets/MochiGrove/World/Generated/v005/Layers/Cell_03_03/Meadow.terrainlayer",
+      "sha256": "4d7ca5524fdf98c867ea0cf094a6b8a6765bca23372bb89b62a737b12b8f32c3"
+    },
+    {
+      "path": "Assets/MochiGrove/World/Generated/v005/Layers/Cell_03_03/Meadow.terrainlayer.meta",
+      "sha256": "4494a11f67b14f84c13aae70c8dae487a6288f44bb59b2aa760e8ce0b090cea1"
+    },
+    {
+      "path": "Assets/MochiGrove/World/Generated/v005/Layers/Cell_03_04.meta",
+      "sha256": "6c519fe3febb48717d64d5d45f0689b32dbc136656d4eb315345cfe73548bdf4"
+    },
+    {
+      "path": "Assets/MochiGrove/World/Generated/v005/Layers/Cell_03_04/Forest.terrainlayer",
+      "sha256": "9b984e7142512b80f00717b0779af258cc48a40a15d19d16ffe7c0b1503055d3"
+    },
+    {
+      "path": "Assets/MochiGrove/World/Generated/v005/Layers/Cell_03_04/Forest.terrainlayer.meta",
+      "sha256": "8edf89aa4afbe32f6f83f2e75caa6d941e29710a1160146a7ed00a49d31cd39e"
+    },
+    {
+      "path": "Assets/MochiGrove/World/Generated/v005/Layers/Cell_03_04/Meadow.terrainlayer",
+      "sha256": "c29e6084be8c7180ffb2d3869c94ef1e20d13ef377633e826acbdbafd13c06d7"
+    },
+    {
+      "path": "Assets/MochiGrove/World/Generated/v005/Layers/Cell_03_04/Meadow.terrainlayer.meta",
+      "sha256": "0ae8f96a0fd8b890a2b4e6f048d1b7813f8edd8c73cd5e108767733965a1352f"
+    },
+    {
+      "path": "Assets/MochiGrove/World/Generated/v005/Layers/Cell_03_04/Rock.terrainlayer",
+      "sha256": "a5b0dbccc2133c485836c8bc7ca645b8c7645ffe2defa5f36aa3c44afe557c2a"
+    },
+    {
+      "path": "Assets/MochiGrove/World/Generated/v005/Layers/Cell_03_04/Rock.terrainlayer.meta",
+      "sha256": "c372a4e2f26b4deaa5a546853e1d0c877d5dce04cced32a5de5802a00a6d1860"
+    },
+    {
+      "path": "Assets/MochiGrove/World/Generated/v005/Layers/Cell_03_04/Tundra.terrainlayer",
+      "sha256": "952596d4b9b0c2f49007410af07373a7e8de78294f2ae594e26c2ab89d957688"
+    },
+    {
+      "path": "Assets/MochiGrove/World/Generated/v005/Layers/Cell_03_04/Tundra.terrainlayer.meta",
+      "sha256": "1773eb009f12b5b599ebe31a10d66dd74bd4ac8dff0a3f129920da4f76765140"
+    },
+    {
+      "path": "Assets/MochiGrove/World/Generated/v005/Layers/Cell_04_03.meta",
+      "sha256": "53b4ff3a8526595601774a98090515ee6281d494974238f109cac8d5823192de"
+    },
+    {
+      "path": "Assets/MochiGrove/World/Generated/v005/Layers/Cell_04_03/Arid.terrainlayer",
+      "sha256": "b7b7f504008a6ffe99fa7c13fdefe90d392d66dfb77b08de75d6e46548625ca3"
+    },
+    {
+      "path": "Assets/MochiGrove/World/Generated/v005/Layers/Cell_04_03/Arid.terrainlayer.meta",
+      "sha256": "b4bf97d5094aea42a5b78b63743fce340e94213d7f0c4835a8e6abd129e54109"
+    },
+    {
+      "path": "Assets/MochiGrove/World/Generated/v005/Layers/Cell_04_03/Forest.terrainlayer",
+      "sha256": "ec594dabf91fdc2f036c6a5a941d4b6c4a54887b8e827869d353b2f17c197765"
+    },
+    {
+      "path": "Assets/MochiGrove/World/Generated/v005/Layers/Cell_04_03/Forest.terrainlayer.meta",
+      "sha256": "775af664c22e92620eb5f58a7b26162860da44956cb9c73c67f5e59761fed049"
+    },
+    {
+      "path": "Assets/MochiGrove/World/Generated/v005/Layers/Cell_04_03/Meadow.terrainlayer",
+      "sha256": "058e827e5d5284af2f3d7e7616f384dfac217bbedced25b28266785f0309b149"
+    },
+    {
+      "path": "Assets/MochiGrove/World/Generated/v005/Layers/Cell_04_03/Meadow.terrainlayer.meta",
+      "sha256": "d3a403063a5ded7b4c990acca393c0f53e2de4d515e31cea5d501de1780ba4cd"
+    },
+    {
+      "path": "Assets/MochiGrove/World/Generated/v005/Layers/Cell_04_04.meta",
+      "sha256": "17df9f8ea12ccf4cc13f33ea4ae310777f25a9b58a00460e75d37997d4125f2c"
+    },
+    {
+      "path": "Assets/MochiGrove/World/Generated/v005/Layers/Cell_04_04/Forest.terrainlayer",
+      "sha256": "22d970e96dbf2187f9497adb0a7b218b99fe4b68b425afa4d5a88796e0921118"
+    },
+    {
+      "path": "Assets/MochiGrove/World/Generated/v005/Layers/Cell_04_04/Forest.terrainlayer.meta",
+      "sha256": "1b8723cd0f87ea1b2bbc9a2e508fe4842af6bd3107497cd03c072294d91d8392"
+    },
+    {
+      "path": "Assets/MochiGrove/World/Generated/v005/Layers/Cell_04_04/Meadow.terrainlayer",
+      "sha256": "410245402ce29e450246b364df7ad77065b47f1e446762a224a957c596364438"
+    },
+    {
+      "path": "Assets/MochiGrove/World/Generated/v005/Layers/Cell_04_04/Meadow.terrainlayer.meta",
+      "sha256": "d99e77e46a7f7ce068d6e2803654aea5dbd8052da65b06ef3050a8f99c3db51b"
+    },
+    {
+      "path": "Assets/MochiGrove/World/Generated/v005/Layers/Cell_04_04/Rock.terrainlayer",
+      "sha256": "9d35ee87dc2daa925bc72aad8a26855eaf25b96ab3ccf8c02dcadc5ed23492e8"
+    },
+    {
+      "path": "Assets/MochiGrove/World/Generated/v005/Layers/Cell_04_04/Rock.terrainlayer.meta",
+      "sha256": "7d3f73fd52d252b3fc4689c889a0eab0181598a2386667a5e9b5e854b8f2087e"
+    },
+    {
+      "path": "Assets/MochiGrove/World/Generated/v005/Layers/Cell_04_04/Tundra.terrainlayer",
+      "sha256": "f59bb6754a140169ee3d89b2e749a0009b546aeb7572bc950d8a6cb6031c9a16"
+    },
+    {
+      "path": "Assets/MochiGrove/World/Generated/v005/Layers/Cell_04_04/Tundra.terrainlayer.meta",
+      "sha256": "9fab2ceca990b7eaef3da794ea65dbc79dc5dcbf915aba3dd5d1240a7198ecd8"
+    },
+    {
+      "path": "Assets/MochiGrove/World/Generated/v005/Terrain.meta",
+      "sha256": "1f30553fdf343f0534417c84fc3cd89eb563b9e3b06801fb2ccefda11fc1c7c7"
+    },
+    {
+      "path": "Assets/MochiGrove/World/Generated/v005/Terrain/Cell_03_03.asset",
+      "sha256": "2866149fb5a3f6d0fceb6561b203986a3756841c05560494296fe2be98f7e648"
+    },
+    {
+      "path": "Assets/MochiGrove/World/Generated/v005/Terrain/Cell_03_03.asset.meta",
+      "sha256": "abb49bcef8851ff1743e2a8b2d3844e9f573e9baf3e2a6b67b5f7285ead522a2"
+    },
+    {
+      "path": "Assets/MochiGrove/World/Generated/v005/Terrain/Cell_03_04.asset",
+      "sha256": "8b769cc035c2fb3f618c21e08b0a12d5a31b8fdb0429c5775c956da890440444"
+    },
+    {
+      "path": "Assets/MochiGrove/World/Generated/v005/Terrain/Cell_03_04.asset.meta",
+      "sha256": "e88b826118ad2bfa03b143f943434401f9f2c3d3c8ace7c9f20d03f10c06fb32"
+    },
+    {
+      "path": "Assets/MochiGrove/World/Generated/v005/Terrain/Cell_04_03.asset",
+      "sha256": "0ab3fbcf1bec4ae1fe80b69a0a4886e16524a39af0176f754f81ba6549706320"
+    },
+    {
+      "path": "Assets/MochiGrove/World/Generated/v005/Terrain/Cell_04_03.asset.meta",
+      "sha256": "b27645fbaebf4bf687199e811863117872678a07301fd341386722f7a2435b19"
+    },
+    {
+      "path": "Assets/MochiGrove/World/Generated/v005/Terrain/Cell_04_04.asset",
+      "sha256": "970b83b1456222b78972da8c3c0da4f14853d37af2d32071280f950b2a51c2c6"
+    },
+    {
+      "path": "Assets/MochiGrove/World/Generated/v005/Terrain/Cell_04_04.asset.meta",
+      "sha256": "6b542681ace037a3aa0b4b1facfc98846348b031be559c9914c6f109416f369c"
+    }
+  ]
+}

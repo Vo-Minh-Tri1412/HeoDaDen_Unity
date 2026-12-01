@@ -58,5 +58,33 @@ namespace MochiGrove.Gameplay.Tests.EditMode
             Assert.That(clock.TryStep(), Is.False);
             Assert.Throws<ArgumentOutOfRangeException>(() => clock.Accumulate(double.NaN));
         }
+
+        [Test]
+        public void TwoTimedActionsUseTheSameSlotAndExposeTheirOwnWindows()
+        {
+            var owner = new ActionCoordinator();
+            var strike = new TimedAction(owner, ActionKind.Melee);
+            var dodge = new TimedAction(owner, ActionKind.Dodge);
+            var strikeTiming = new ActionTiming(3, 4, 6, 2);
+            var dodgeTiming = new ActionTiming(1, 4, 5, 2);
+            Assert.That(strike.TryBegin(strikeTiming), Is.True);
+            Assert.That(strike.Phase, Is.EqualTo(ActionPhase.Windup));
+            Assert.That(dodge.TryBegin(dodgeTiming), Is.False);
+            for (int i = 0; i < 3; ++i) strike.Step();
+            Assert.That(strike.Phase, Is.EqualTo(ActionPhase.Active));
+            strike.Step();
+            Assert.That(strike.Phase, Is.EqualTo(ActionPhase.Recovery));
+            long oldId = strike.ExecutionId;
+            strike.Cancel();
+            Assert.That(dodge.TryBegin(dodgeTiming), Is.True);
+            strike.Cancel();
+            Assert.That(dodge.ExecutionId, Is.GreaterThan(oldId));
+            dodge.Step();
+            Assert.That(dodge.Phase, Is.EqualTo(ActionPhase.Active));
+            for (int i = 0; i < 3; ++i) dodge.Step();
+            Assert.That(dodge.Phase, Is.EqualTo(ActionPhase.Recovery));
+            for (int i = 0; i < 3; ++i) dodge.Step();
+            Assert.That(owner.IsBusy, Is.False);
+        }
     }
 }

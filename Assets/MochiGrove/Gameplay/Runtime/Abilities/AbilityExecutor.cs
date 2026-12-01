@@ -35,6 +35,37 @@ namespace MochiGrove.Gameplay.Runtime.Abilities
             projectiles = factory ?? throw new ArgumentNullException(nameof(factory));
         }
 
+        public AbilityFailure TryExecuteUtility<T>(string id, float cost, int cooldownTicks,
+            PrepareAbilityEffect<T> prepare, out T effect) where T : class, IDisposable
+        {
+            effect = null;
+            if (disposed) return AbilityFailure.Cancelled;
+            if (prepare == null || cooldownTicks < 0) return AbilityFailure.InvalidRequest;
+            if (Phase != AbilityPhase.None || actions.IsBusy) return AbilityFailure.Busy;
+            var check = budget.Check(id, cost, clock.Tick);
+            if (check != AbilityFailure.None) return check;
+            if (!actions.TryAcquire(ActionKind.Ability, out var acquired)) return AbilityFailure.Busy;
+            token = acquired;
+            T reserved = null;
+            try
+            {
+                var result = prepare(out reserved);
+                if (result != AbilityFailure.None) return result;
+                if (reserved == null) throw new InvalidOperationException("Accepted utility execution requires an owned effect.");
+                if (disposed || !actions.Owns(acquired)) return AbilityFailure.Cancelled;
+                result = budget.TryCommit(id, cost, cooldownTicks, clock.Tick);
+                if (result != AbilityFailure.None) return result;
+                effect = reserved;
+                reserved = null;
+                return AbilityFailure.None;
+            }
+            finally
+            {
+                actions.Release(acquired);
+                reserved?.Dispose();
+            }
+        }
+
         public AbilityFailure TryBegin(AbilityRequest request, out AbilityHandle handle)
         {
             handle = default;

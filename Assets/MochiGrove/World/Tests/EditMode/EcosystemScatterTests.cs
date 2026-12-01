@@ -1,0 +1,130 @@
+using System.Collections.Generic;
+using System.Linq;
+using MochiGrove.World.Runtime.Ecosystem;
+using NUnit.Framework;
+using UnityEngine;
+
+namespace MochiGrove.World.Tests.EditMode
+{
+    public sealed class EcosystemScatterTests
+    {
+        private sealed class FlatField : IEcosystemField
+        {
+            public float forest = 0.5f;
+            public Vector3 normal = Vector3.up;
+            public float trailX = float.NaN;
+            public float Height(float x, float z) => 10f;
+            public Vector3 Normal(float x, float z) => normal;
+            public float ForestBiome(float x, float z) => forest;
+            public float TrailDistance(float x, float z) => float.IsNaN(trailX) ? float.PositiveInfinity : Mathf.Abs(x - trailX);
+            public float Moisture(float x, float z) => 0.5f;
+        }
+
+        private GameObject model;
+
+        [SetUp] public void SetUp() => model = new GameObject("model");
+        [TearDown] public void TearDown() => Object.DestroyImmediate(model);
+
+        private EcosystemProfile Profile(params EcosystemLayer[] layers)
+        {
+            var profile = ScriptableObject.CreateInstance<EcosystemProfile>();
+            profile.Configure("Forest", "Meadow", new EcosystemStandSettings { forestBias = 0 }, layers);
+            return profile;
+        }
+
+        private EcosystemLayer Layer(string id, float density, float spacing, float footprint = 0, float slopeMax = 30) => new EcosystemLayer
+        {
+            id = id, densityPer100m2 = density, minSpacing = spacing, footprintRadius = footprint,
+            slopeDegrees = new Vector2(0, slopeMax), trailClearanceMetres = 1.5f,
+            species = new List<EcosystemSpecies> { new EcosystemSpecies { model = model } }
+        };
+
+        private static readonly Rect Area = new Rect(0, 0, 80, 80);
+
+        [Test]
+        public void SameSeedProducesIdenticalPlacements()
+        {
+            var profile = Profile(Layer("a", 4, 2, 0.5f), Layer("b", 20, 0.6f));
+            var first = new EcosystemScatter(profile, new FlatField(), 7).Generate(Area, Area);
+            var second = new EcosystemScatter(profile, new FlatField(), 7).Generate(Area, Area);
+            Assert.That(first.Count, Is.GreaterThan(50));
+            Assert.That(second.Select(p => p.Position), Is.EqualTo(first.Select(p => p.Position)));
+        }
+
+        [Test]
+        public void EditingLaterLayerDoesNotMoveEarlierLayer()
+        {
+            var baseline = new EcosystemScatter(Profile(Layer("a", 4, 2, 0.5f), Layer("b", 20, 0.6f)), new FlatField(), 3)
+                .Generate(Area, Area).Where(p => p.Layer == 0).Select(p => p.Position).ToList();
+            var edited = new EcosystemScatter(Profile(Layer("a", 4, 2, 0.5f), Layer("b", 5, 1.2f)), new FlatField(), 3)
+                .Generate(Area, Area).Where(p => p.Layer == 0).Select(p => p.Position).ToList();
+            Assert.That(edited, Is.EqualTo(baseline));
+        }
+
+        [Test]
+        public void RespectsMinimumSpacingAndFootprints()
+        {
+            var placements = new EcosystemScatter(Profile(Layer("trees", 10, 3, 1f), Layer("grass", 40, 0.5f)), new FlatField(), 11)
+                .Generate(Area, Area);
+            var trees = placements.Where(p => p.Layer == 0).ToList();
+            var grass = placements.Where(p => p.Layer == 1).ToList();
+            Assert.That(trees.Count, Is.GreaterThan(10));
+            for (int i = 0; i < trees.Count; i++)
+                for (int j = i + 1; j < trees.Count; j++)
+                    Assert.That(Flat(trees[i].Position - trees[j].Position), Is.GreaterThanOrEqualTo(3f - 1e-3f));
+            foreach (var g in grass)
+                foreach (var t in trees)
+                    Assert.That(Flat(g.Position - t.Position), Is.GreaterThanOrEqualTo(t.Scale * 1f - 1e-3f));
+        }
+
+        [Test]
+        public void RejectsSteepSlopesAndTrails()
+        {
+            var steep = new FlatField { normal = Quaternion.Euler(0, 0, 40) * Vector3.up };
+            Assert.That(new EcosystemScatter(Profile(Layer("a", 20, 1)), steep, 1).Generate(Area, Area), Is.Empty);
+
+            var trail = new FlatField { trailX = 40 };
+            var placements = new EcosystemScatter(Profile(Layer("a", 20, 1)), trail, 1).Generate(Area, Area);
+            Assert.That(placements, Is.Not.Empty);
+            Assert.That(placements.All(p => Mathf.Abs(p.Position.x - 40) >= 1.5f));
+        }
+
+        [Test]
+        public void ForestBiomeShiftsBalanceTowardForest()
+        {
+            var profile = Profile(Layer("a", 1, 1));
+            var open = new EcosystemScatter(profile, new FlatField { forest = 0f }, 5);
+            var forest = new EcosystemScatter(profile, new FlatField { forest = 1f }, 5);
+            float openMean = 0, forestMean = 0;
+            for (int x = 0; x < 600; x += 10)
+                for (int z = 0; z < 600; z += 10) { openMean += open.Forestness(x, z); forestMean += forest.Forestness(x, z); }
+            Assert.That(forestMean, Is.GreaterThan(openMean * 3f));
+        }
+
+        [Test]
+        public void AssociatedLayerStaysNearItsParentAndFacesAway()
+        {
+            var trees = Layer("trees", 2, 6, 0.8f);
+            var roots = Layer("roots", 30, 0.6f);
+            roots.nearLayer = "trees";
+            roots.nearDistance = new Vector2(0.5f, 2f);
+            roots.nearStrength = 1f;
+            roots.ignoreFootprints = true;
+            roots.faceAwayFromNear = true;
+            var placements = new EcosystemScatter(Profile(trees, roots), new FlatField(), 9).Generate(Area, Area);
+            var parents = placements.Where(p => p.Layer == 0).ToList();
+            var children = placements.Where(p => p.Layer == 1).ToList();
+            Assert.That(children.Count, Is.GreaterThan(5));
+            foreach (var child in children)
+            {
+                var parent = parents.OrderBy(p => Flat(p.Position - child.Position)).First();
+                float distance = Flat(parent.Position - child.Position);
+                Assert.That(distance, Is.InRange(0.5f - 1e-3f, 2f + 1e-3f));
+                var outward = new Vector3(child.Position.x - parent.Position.x, 0, child.Position.z - parent.Position.z).normalized;
+                Assert.That(Vector3.Dot(child.Rotation * Vector3.forward, outward), Is.GreaterThan(0.5f));
+            }
+        }
+
+        private static float Flat(Vector3 v) => new Vector2(v.x, v.z).magnitude;
+    }
+}

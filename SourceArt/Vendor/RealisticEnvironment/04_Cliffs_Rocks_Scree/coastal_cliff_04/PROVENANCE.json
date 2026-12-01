@@ -1,0 +1,69 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "coastal_cliff_04",
+  "name": "Coastal Cliff 04",
+  "type": "models",
+  "resolution": "2k",
+  "authors": {
+    "Rob Tuytel": "Photography, processing",
+    "Rico Cilliers": "cleanup"
+  },
+  "categories": [
+    "nature",
+    "rocks",
+    "collection: smugglers_cove",
+    "collection: verdant_trail"
+  ],
+  "tags": [
+    "cliff",
+    "landscape",
+    "seaside",
+    "formation",
+    "geology",
+    "shoreline",
+    "coastal",
+    "rock",
+    "weathered",
+    "rock face",
+    "coastal formations",
+    "shore"
+  ],
+  "source_url": "https://polyhaven.com/a/coastal_cliff_04",
+  "api_url": "https://api.polyhaven.com/info/coastal_cliff_04",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:09:27.555639+00:00",
+  "files": [
+    {
+      "path": "coastal_cliff_04_2k.gltf",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/coastal_cliff_04/coastal_cliff_04_2k.gltf",
+      "bytes": 2828,
+      "sha256": "b0b1298ae7399404a8be7e894ae68c120ebe55835b6ea6bba6c29bbc211b2919"
+    },
+    {
+      "path": "textures/coastal_cliff_04_diff_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/coastal_cliff_04/coastal_cliff_04_diff_2k.jpg",
+      "bytes": 2900951,
+      "sha256": "ffb03e9b43a4c5c44b5894bb79db473acd1b9119a3243c60ccee2a3d834bec75"
+    },
+    {
+      "path": "coastal_cliff_04.bin",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/coastal_cliff_04/coastal_cliff_04.bin",
+      "bytes": 43704136,
+      "sha256": "f7c3a18acc848552b91b0de931ba8439d5f2a8849bd0d4ac718878aa4a90abcf"
+    },
+    {
+      "path": "textures/coastal_cliff_04_nor_gl_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/coastal_cliff_04/coastal_cliff_04_nor_gl_2k.jpg",
+      "bytes": 4733530,
+      "sha256": "66c0d6e808c9f4d5ce36608b253e54eea3bfff913f80902d64fe52ff2f5ee571"
+    },
+    {
+      "path": "textures/coastal_cliff_04_arm_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/coastal_cliff_04/coastal_cliff_04_arm_2k.jpg",
+      "bytes": 2753906,
+      "sha256": "d341cd1cbb32d3d5e06d4f17bc500fe50d330cef5546fd3559f2a8aa08714446"
+    }
+  ],
+  "total_bytes": 54095351
+}

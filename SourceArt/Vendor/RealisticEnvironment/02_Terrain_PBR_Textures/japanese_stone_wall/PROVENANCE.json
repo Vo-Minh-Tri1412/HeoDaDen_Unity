@@ -1,0 +1,75 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "japanese_stone_wall",
+  "name": "Japanese Stone Wall",
+  "type": "textures",
+  "resolution": "2k",
+  "authors": {
+    "Rico Cilliers": "Tiling",
+    "Charlotte Baglioni": "Photography",
+    "Dario Barresi": "Processing"
+  },
+  "categories": [
+    "outdoor",
+    "man made",
+    "rock"
+  ],
+  "tags": [
+    "uneven",
+    "stones",
+    "wall",
+    "rocks",
+    "stone",
+    "rock"
+  ],
+  "source_url": "https://polyhaven.com/a/japanese_stone_wall",
+  "api_url": "https://api.polyhaven.com/info/japanese_stone_wall",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:41:26.630698+00:00",
+  "files": [
+    {
+      "path": "japanese_stone_wall_diff_2k.jpg",
+      "map": "Diffuse",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/japanese_stone_wall/japanese_stone_wall_diff_2k.jpg",
+      "bytes": 4623186,
+      "sha256": "a411d298f552c62f9cce4aab216f1cff06391955c5e0e187c6cfae446523a583"
+    },
+    {
+      "path": "japanese_stone_wall_nor_gl_2k.png",
+      "map": "nor_gl",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/japanese_stone_wall/japanese_stone_wall_nor_gl_2k.png",
+      "bytes": 26005940,
+      "sha256": "c43f175a648b38cda0fe532df4dc4c20fdd30a153e3a5d8e82c2763972e874ab"
+    },
+    {
+      "path": "japanese_stone_wall_arm_2k.jpg",
+      "map": "arm",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/japanese_stone_wall/japanese_stone_wall_arm_2k.jpg",
+      "bytes": 3112816,
+      "sha256": "4b39741e972e46393ec8e18687a25309e51461a83f2fc754fe896f02881046f5"
+    },
+    {
+      "path": "japanese_stone_wall_ao_2k.jpg",
+      "map": "AO",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/japanese_stone_wall/japanese_stone_wall_ao_2k.jpg",
+      "bytes": 2185746,
+      "sha256": "46965e9a86143041fad0af93793f61b4e7c70b9e0b07fd44e112a2674c717a47"
+    },
+    {
+      "path": "japanese_stone_wall_rough_2k.jpg",
+      "map": "Rough",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/japanese_stone_wall/japanese_stone_wall_rough_2k.jpg",
+      "bytes": 2607278,
+      "sha256": "49f68275dc40174e115039d2fab9a317ccdcdca9033e77adfb7d6b113a133754"
+    },
+    {
+      "path": "japanese_stone_wall_disp_2k.png",
+      "map": "Displacement",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/japanese_stone_wall/japanese_stone_wall_disp_2k.png",
+      "bytes": 6092902,
+      "sha256": "e2ec410281ef1f96e320f16946f5bd5a3bce8e45ee7a2c66a4350f04a87b0cf1"
+    }
+  ],
+  "total_bytes": 44627868
+}

@@ -1,0 +1,75 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "shrub_01",
+  "name": "Shrub 01",
+  "type": "models",
+  "resolution": "2k",
+  "authors": {
+    "Rico Cilliers": "All"
+  },
+  "categories": [
+    "nature",
+    "plants",
+    "ground cover",
+    "flowers",
+    "collection: verdant_trail"
+  ],
+  "tags": [
+    "plant",
+    "foliage",
+    "nature",
+    "forest",
+    "leaf",
+    "botany",
+    "green",
+    "leaves",
+    "bush",
+    "shrub",
+    "small",
+    "meadow",
+    "flower",
+    "floral",
+    "ground cover",
+    "garden",
+    "environment",
+    "ageratina adenophora"
+  ],
+  "source_url": "https://polyhaven.com/a/shrub_01",
+  "api_url": "https://api.polyhaven.com/info/shrub_01",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:09:42.751272+00:00",
+  "files": [
+    {
+      "path": "shrub_01_2k.gltf",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/shrub_01/shrub_01_2k.gltf",
+      "bytes": 2895,
+      "sha256": "21f6db42b2e8948b44f635cfc26bdd8c00b91f11c6a3bd46c7c27d789168009b"
+    },
+    {
+      "path": "textures/shrub_01_nor_gl_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/shrub_01/shrub_01_nor_gl_2k.jpg",
+      "bytes": 2628947,
+      "sha256": "1b2f8631a66ef35c876238d6269f2cd2d1603102b7422f2cc57e3ec9ab209b62"
+    },
+    {
+      "path": "textures/shrub_01_arm_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/shrub_01/shrub_01_arm_2k.jpg",
+      "bytes": 1232008,
+      "sha256": "0c984bae6f587aba20eadc44e5a4de8c950c8246d1c0da234a4d6043d5a688e4"
+    },
+    {
+      "path": "shrub_01.bin",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/shrub_01/shrub_01.bin",
+      "bytes": 5239664,
+      "sha256": "a8646f51386c84b12a6be8324dd0c2357c393c9108aac911847a203cf490b426"
+    },
+    {
+      "path": "textures/shrub_01_diff_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/shrub_01/shrub_01_diff_2k.jpg",
+      "bytes": 1651989,
+      "sha256": "d464a823982b28832a92d3edacc62461adfb3f99117829127e79eb253051e940"
+    }
+  ],
+  "total_bytes": 10755503
+}

@@ -1,0 +1,512 @@
+{
+  "biome": "Snow",
+  "views": [
+    {
+      "id": "snow-entry-sheltered-spruce",
+      "station": 155,
+      "lookAlong": 18,
+      "lookAcross": 0
+    },
+    {
+      "id": "snow-boulder-bench",
+      "station": 270,
+      "lookAlong": 12,
+      "lookAcross": -6
+    },
+    {
+      "id": "snow-open-saddle",
+      "station": 390,
+      "lookAlong": 28,
+      "lookAcross": 4
+    },
+    {
+      "id": "snow-blue-grove",
+      "station": 515,
+      "lookAlong": 12,
+      "lookAcross": 0
+    },
+    {
+      "id": "snow-ridge-window",
+      "station": 635,
+      "lookAlong": 25,
+      "lookAcross": 8
+    },
+    {
+      "id": "snow-drift-pocket",
+      "station": 755,
+      "lookAlong": 12,
+      "lookAcross": -4
+    },
+    {
+      "id": "snow-pine-gate",
+      "station": 875,
+      "lookAlong": 22,
+      "lookAcross": 0
+    },
+    {
+      "id": "snow-transition-reveal",
+      "station": 970,
+      "lookAlong": 18,
+      "lookAcross": 4
+    }
+  ],
+  "placements": [
+    {
+      "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Snow pine A.prefab",
+      "station": 128,
+      "across": -28,
+      "height": 12.8,
+      "breadth": 1.25,
+      "yaw": 18
+    },
+    {
+      "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Snow pine B.prefab",
+      "station": 137,
+      "across": 34,
+      "height": 10.7,
+      "breadth": 0.92,
+      "yaw": 292
+    },
+    {
+      "asset": "Assets/MochiGrove/TitanMission/Content/Sandbox/WorldObjects/Boulder.prefab",
+      "station": 143,
+      "across": -14,
+      "height": 2.5,
+      "breadth": 1.15,
+      "yaw": 40
+    },
+    {
+      "asset": "Assets/MochiGrove/World/BiomeCover/Baked/Grass/Frosted grass.prefab",
+      "station": 151,
+      "across": -9,
+      "height": 0.9,
+      "breadth": 1.25,
+      "yaw": 280
+    },
+    {
+      "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Snow pine B.prefab",
+      "station": 163,
+      "across": -42,
+      "height": 13.2,
+      "breadth": 1.14,
+      "yaw": 75
+    },
+    {
+      "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Snow pine A.prefab",
+      "station": 169,
+      "across": 25,
+      "height": 8.5,
+      "breadth": 0.83,
+      "yaw": 145
+    },
+    {
+      "asset": "Assets/MochiGrove/TitanMission/Content/Sandbox/WorldObjects/Boulder.prefab",
+      "station": 176,
+      "across": 18,
+      "height": 2.3,
+      "breadth": 1.05,
+      "yaw": 11
+    },
+    {
+      "asset": "Assets/MochiGrove/World/BiomeCover/Baked/Grass/Frosted grass.prefab",
+      "station": 181,
+      "across": 12,
+      "height": 0.7,
+      "breadth": 1.0,
+      "yaw": 65
+    },
+    {
+      "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Snow pine B.prefab",
+      "station": 232,
+      "across": 39,
+      "height": 13.9,
+      "breadth": 1.2,
+      "yaw": 324
+    },
+    {
+      "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Snow pine A.prefab",
+      "station": 245,
+      "across": -31,
+      "height": 11.0,
+      "breadth": 1.08,
+      "yaw": 28
+    },
+    {
+      "asset": "Assets/MochiGrove/TitanMission/Content/Sandbox/WorldObjects/Boulder.prefab",
+      "station": 251,
+      "across": 19,
+      "height": 2.9,
+      "breadth": 1.32,
+      "yaw": 2
+    },
+    {
+      "asset": "Assets/MochiGrove/TitanMission/Content/Sandbox/WorldObjects/Boulder.prefab",
+      "station": 259,
+      "across": -17,
+      "height": 1.9,
+      "breadth": 0.87,
+      "yaw": 95
+    },
+    {
+      "asset": "Assets/MochiGrove/World/BiomeCover/Baked/Grass/Frosted grass.prefab",
+      "station": 263,
+      "across": 11,
+      "height": 0.6,
+      "breadth": 0.9,
+      "yaw": 193
+    },
+    {
+      "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Snow pine A.prefab",
+      "station": 276,
+      "across": 51,
+      "height": 13.1,
+      "breadth": 1.28,
+      "yaw": 220
+    },
+    {
+      "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Snow pine B.prefab",
+      "station": 282,
+      "across": -47,
+      "height": 10.9,
+      "breadth": 0.94,
+      "yaw": 337
+    },
+    {
+      "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Snow pine A.prefab",
+      "station": 294,
+      "across": 30,
+      "height": 10.7,
+      "breadth": 1.05,
+      "yaw": 91
+    },
+    {
+      "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Snow pine A.prefab",
+      "station": 347,
+      "across": -44,
+      "height": 11.8,
+      "breadth": 1.16,
+      "yaw": 51
+    },
+    {
+      "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Snow pine B.prefab",
+      "station": 359,
+      "across": 43,
+      "height": 14.7,
+      "breadth": 1.27,
+      "yaw": 237
+    },
+    {
+      "asset": "Assets/MochiGrove/TitanMission/Content/Sandbox/WorldObjects/Boulder.prefab",
+      "station": 368,
+      "across": -21,
+      "height": 2.7,
+      "breadth": 1.24,
+      "yaw": 327
+    },
+    {
+      "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Snow pine B.prefab",
+      "station": 378,
+      "across": 30,
+      "height": 10.4,
+      "breadth": 0.9,
+      "yaw": 158
+    },
+    {
+      "asset": "Assets/MochiGrove/World/BiomeCover/Baked/Grass/Frosted grass.prefab",
+      "station": 383,
+      "across": -10,
+      "height": 0.8,
+      "breadth": 1.1,
+      "yaw": 11
+    },
+    {
+      "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Snow pine A.prefab",
+      "station": 401,
+      "across": -55,
+      "height": 13.3,
+      "breadth": 1.3,
+      "yaw": 280
+    },
+    {
+      "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Snow pine B.prefab",
+      "station": 413,
+      "across": 49,
+      "height": 13.0,
+      "breadth": 1.12,
+      "yaw": 27
+    },
+    {
+      "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Snow pine B.prefab",
+      "station": 479,
+      "across": 42,
+      "height": 12.1,
+      "breadth": 1.04,
+      "yaw": 68
+    },
+    {
+      "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Snow pine A.prefab",
+      "station": 491,
+      "across": -39,
+      "height": 12.4,
+      "breadth": 1.22,
+      "yaw": 204
+    },
+    {
+      "asset": "Assets/MochiGrove/TitanMission/Content/Sandbox/WorldObjects/Boulder.prefab",
+      "station": 501,
+      "across": -18,
+      "height": 2.1,
+      "breadth": 0.96,
+      "yaw": 159
+    },
+    {
+      "asset": "Assets/MochiGrove/World/BiomeCover/Baked/Grass/Frosted grass.prefab",
+      "station": 507,
+      "across": 9,
+      "height": 0.8,
+      "breadth": 1.2,
+      "yaw": 230
+    },
+    {
+      "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Snow pine A.prefab",
+      "station": 522,
+      "across": 54,
+      "height": 11.2,
+      "breadth": 1.1,
+      "yaw": 331
+    },
+    {
+      "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Snow pine B.prefab",
+      "station": 532,
+      "across": -51,
+      "height": 15.2,
+      "breadth": 1.31,
+      "yaw": 107
+    },
+    {
+      "asset": "Assets/MochiGrove/TitanMission/Content/Sandbox/WorldObjects/Boulder.prefab",
+      "station": 541,
+      "across": 23,
+      "height": 2.4,
+      "breadth": 1.1,
+      "yaw": 73
+    },
+    {
+      "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Snow pine B.prefab",
+      "station": 548,
+      "across": 37,
+      "height": 10.4,
+      "breadth": 0.9,
+      "yaw": 183
+    },
+    {
+      "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Snow pine A.prefab",
+      "station": 608,
+      "across": -48,
+      "height": 13.1,
+      "breadth": 1.28,
+      "yaw": 305
+    },
+    {
+      "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Snow pine B.prefab",
+      "station": 619,
+      "across": 45,
+      "height": 11.3,
+      "breadth": 0.97,
+      "yaw": 15
+    },
+    {
+      "asset": "Assets/MochiGrove/TitanMission/Content/Sandbox/WorldObjects/Boulder.prefab",
+      "station": 627,
+      "across": 17,
+      "height": 2.6,
+      "breadth": 1.18,
+      "yaw": 242
+    },
+    {
+      "asset": "Assets/MochiGrove/World/BiomeCover/Baked/Grass/Frosted grass.prefab",
+      "station": 632,
+      "across": -11,
+      "height": 0.6,
+      "breadth": 0.84,
+      "yaw": 40
+    },
+    {
+      "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Snow pine A.prefab",
+      "station": 648,
+      "across": 62,
+      "height": 11.8,
+      "breadth": 1.16,
+      "yaw": 77
+    },
+    {
+      "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Snow pine B.prefab",
+      "station": 657,
+      "across": -58,
+      "height": 12.5,
+      "breadth": 1.08,
+      "yaw": 261
+    },
+    {
+      "asset": "Assets/MochiGrove/TitanMission/Content/Sandbox/WorldObjects/Boulder.prefab",
+      "station": 668,
+      "across": -19,
+      "height": 2.9,
+      "breadth": 1.32,
+      "yaw": 109
+    },
+    {
+      "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Snow pine B.prefab",
+      "station": 722,
+      "across": -36,
+      "height": 14.0,
+      "breadth": 1.21,
+      "yaw": 130
+    },
+    {
+      "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Snow pine A.prefab",
+      "station": 734,
+      "across": 45,
+      "height": 10.8,
+      "breadth": 1.06,
+      "yaw": 345
+    },
+    {
+      "asset": "Assets/MochiGrove/TitanMission/Content/Sandbox/WorldObjects/Boulder.prefab",
+      "station": 745,
+      "across": 19,
+      "height": 2.4,
+      "breadth": 1.07,
+      "yaw": 47
+    },
+    {
+      "asset": "Assets/MochiGrove/World/BiomeCover/Baked/Grass/Frosted grass.prefab",
+      "station": 751,
+      "across": -8,
+      "height": 0.8,
+      "breadth": 1.16,
+      "yaw": 302
+    },
+    {
+      "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Snow pine A.prefab",
+      "station": 769,
+      "across": 57,
+      "height": 12.1,
+      "breadth": 1.19,
+      "yaw": 214
+    },
+    {
+      "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Snow pine B.prefab",
+      "station": 782,
+      "across": -49,
+      "height": 10.7,
+      "breadth": 0.92,
+      "yaw": 36
+    },
+    {
+      "asset": "Assets/MochiGrove/TitanMission/Content/Sandbox/WorldObjects/Boulder.prefab",
+      "station": 795,
+      "across": -23,
+      "height": 2.8,
+      "breadth": 1.25,
+      "yaw": 175
+    },
+    {
+      "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Snow pine A.prefab",
+      "station": 844,
+      "across": 52,
+      "height": 12.8,
+      "breadth": 1.25,
+      "yaw": 292
+    },
+    {
+      "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Snow pine B.prefab",
+      "station": 856,
+      "across": -45,
+      "height": 13.1,
+      "breadth": 1.13,
+      "yaw": 20
+    },
+    {
+      "asset": "Assets/MochiGrove/TitanMission/Content/Sandbox/WorldObjects/Boulder.prefab",
+      "station": 865,
+      "across": 22,
+      "height": 2.0,
+      "breadth": 0.93,
+      "yaw": 215
+    },
+    {
+      "asset": "Assets/MochiGrove/World/BiomeCover/Baked/Grass/Frosted grass.prefab",
+      "station": 872,
+      "across": 10,
+      "height": 0.9,
+      "breadth": 1.24,
+      "yaw": 130
+    },
+    {
+      "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Snow pine B.prefab",
+      "station": 888,
+      "across": 61,
+      "height": 12.3,
+      "breadth": 1.06,
+      "yaw": 80
+    },
+    {
+      "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Snow pine A.prefab",
+      "station": 899,
+      "across": -56,
+      "height": 13.4,
+      "breadth": 1.31,
+      "yaw": 235
+    },
+    {
+      "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Snow pine B.prefab",
+      "station": 946,
+      "across": 48,
+      "height": 10.2,
+      "breadth": 0.88,
+      "yaw": 152
+    },
+    {
+      "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Snow pine A.prefab",
+      "station": 957,
+      "across": -41,
+      "height": 11.8,
+      "breadth": 1.16,
+      "yaw": 289
+    },
+    {
+      "asset": "Assets/MochiGrove/TitanMission/Content/Sandbox/WorldObjects/Boulder.prefab",
+      "station": 965,
+      "across": -17,
+      "height": 2.6,
+      "breadth": 1.2,
+      "yaw": 32
+    },
+    {
+      "asset": "Assets/MochiGrove/World/BiomeCover/Baked/Grass/Frosted grass.prefab",
+      "station": 971,
+      "across": 9,
+      "height": 0.7,
+      "breadth": 0.94,
+      "yaw": 188
+    },
+    {
+      "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Snow pine A.prefab",
+      "station": 984,
+      "across": 59,
+      "height": 12.8,
+      "breadth": 1.25,
+      "yaw": 102
+    },
+    {
+      "asset": "Assets/MochiGrove/TitanMission/Content/ForestPilot/Baked/Snow pine B.prefab",
+      "station": 992,
+      "across": -52,
+      "height": 12.4,
+      "breadth": 1.07,
+      "yaw": 326
+    }
+  ],
+  "notes": "Hand-composed snow sequence from station 115 to 1005, preserving Rime Pass and the Timberline transition. Eight deliberately different views alternate sheltered paired spruce walls, broken boulder benches, an open saddle, blue grove pockets, exposed ridge windows, drift openings, a darker pine gate, and a final tree-framed reveal toward Timberline. Each pocket has a few near rocks or frosted grass accents, a middle-distance pine frame, and sparse high-side pines for a continuous flank silhouette. The path stays visually open; every placement is explicitly authored and outside the immediate trail edge. Ground elevation is expected to be sampled from the existing terrain by the importer; height records the intended model height; base placement snaps to the terrain surface. No terrain shaping or random distribution is intended. Render review remains pending."
+}

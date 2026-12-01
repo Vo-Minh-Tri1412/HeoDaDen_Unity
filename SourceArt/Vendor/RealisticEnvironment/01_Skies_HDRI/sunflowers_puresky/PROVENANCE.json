@@ -1,0 +1,38 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "sunflowers_puresky",
+  "name": "Sunflowers (Pure Sky)",
+  "type": "hdris",
+  "resolution": "2k",
+  "authors": {
+    "Jarod Guest": "Sky Edits",
+    "Sergej Majboroda": "Original"
+  },
+  "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "midday",
+    "partly cloudy",
+    "high contrast",
+    "natural light",
+    "pure skies"
+  ],
+  "tags": [
+    "pure skies"
+  ],
+  "source_url": "https://polyhaven.com/a/sunflowers_puresky",
+  "api_url": "https://api.polyhaven.com/info/sunflowers_puresky",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:07:28.433483+00:00",
+  "files": [
+    {
+      "path": "sunflowers_puresky_2k.hdr",
+      "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/sunflowers_puresky_2k.hdr",
+      "bytes": 5658712,
+      "sha256": "430861cb722951c1eeff3b3c5762e7e73a610fcffc4186b5d828c5e7557fe1b4"
+    }
+  ],
+  "total_bytes": 5658712
+}

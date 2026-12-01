@@ -1,0 +1,81 @@
+{
+  "provider": "ambientCG",
+  "asset_id": "ThatchedRoof001A",
+  "display_name": "Thatched Roof 001 A",
+  "attribute": "2K-JPG",
+  "tags": [
+    "1",
+    "brown",
+    "medieval",
+    "roof",
+    "roofing",
+    "straw",
+    "thatched"
+  ],
+  "categories": [],
+  "source_url": "https://ambientcg.com/a/ThatchedRoof001A",
+  "download_url": "https://ambientcg.com/get?file=ThatchedRoof001A_2K-JPG.zip",
+  "archive_sha256": "05631e8dcf50fc6969638ac2c2ba9a5066ea0ed26ae05c15b3f7950857b382eb",
+  "archive_bytes": 32480215,
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:42:50.275090+00:00",
+  "files": [
+    {
+      "path": "ThatchedRoof001A.png",
+      "bytes": 383294,
+      "sha256": "6495345a16ed70c60cbb1c1e1fad58085d30dc024791c06e580d1e1d3f15ff91"
+    },
+    {
+      "path": "ThatchedRoof001A_2K-JPG.blend",
+      "bytes": 1110052,
+      "sha256": "6b1f7f1be82b516517845987ebd4993fbc58ae1fab7c6c2b97883657f6a26c59"
+    },
+    {
+      "path": "ThatchedRoof001A_2K-JPG.mtlx",
+      "bytes": 2377,
+      "sha256": "c6a95675b0c67567191ed5b6692ded676c2b860c22e5d447396029cb14bfab59"
+    },
+    {
+      "path": "ThatchedRoof001A_2K-JPG.tres",
+      "bytes": 1055,
+      "sha256": "06ac70356d73b8add2f956059b1cd1cca56de66cd41260626c5b20d5c3501282"
+    },
+    {
+      "path": "ThatchedRoof001A_2K-JPG.usdc",
+      "bytes": 3020,
+      "sha256": "1bdb9b04c2047febe903d3e70c35b8d3ce031de438751186e4b496097793ef54"
+    },
+    {
+      "path": "ThatchedRoof001A_2K-JPG_AmbientOcclusion.jpg",
+      "bytes": 3364077,
+      "sha256": "6effb969625d111808342b96401f0cce35e25d7472fc71f452222126ae1a2509"
+    },
+    {
+      "path": "ThatchedRoof001A_2K-JPG_Color.jpg",
+      "bytes": 4616359,
+      "sha256": "267ae86a8fb25cbe0ada4eaecf535949dc300d6a4ca8ed3601847bad14539884"
+    },
+    {
+      "path": "ThatchedRoof001A_2K-JPG_Displacement.jpg",
+      "bytes": 2585229,
+      "sha256": "d5bd92c40251047605a85a73889a53f30a60e91de53bdd46c8f6d6deac7223d3"
+    },
+    {
+      "path": "ThatchedRoof001A_2K-JPG_NormalDX.jpg",
+      "bytes": 9151558,
+      "sha256": "b453592b2db1dfc0997cfa94359df91cd299f1dc45013fb0ce2cb23c35203f45"
+    },
+    {
+      "path": "ThatchedRoof001A_2K-JPG_NormalGL.jpg",
+      "bytes": 9141428,
+      "sha256": "4125f3a96595fdc0f092531a97d2b094110ff21127a4ce2bb057a513ef960a9a"
+    },
+    {
+      "path": "ThatchedRoof001A_2K-JPG_Roughness.jpg",
+      "bytes": 2119482,
+      "sha256": "84d1e2739bca3be8aa75821883ff6039bf8ea7d542d4c59b3e51fa9a69b92254"
+    }
+  ],
+  "total_bytes": 32477931
+}

@@ -51,5 +51,21 @@ namespace MochiGrove.Gameplay.Tests.EditMode
             }
             finally { Object.DestroyImmediate(target); }
         }
+
+        [Test]
+        public void AnEvadedContactDoesNotHitTheSameReceiverLaterInTheSameAttack()
+        {
+            var receiver = new CountingDamageReceiver { Evading = true };
+            var resolver = new HitResolver();
+            resolver.Begin(3, 1);
+            var contact = new HitRequest(3, 1, "swing", 10, Vector3.zero, Vector3.forward);
+            Assert.That(resolver.TryApply(receiver, contact), Is.False);
+            receiver.Evading = false;
+            Assert.That(resolver.TryApply(receiver, contact), Is.False);
+            Assert.That(receiver.Health, Is.EqualTo(100));
+            resolver.Begin(3, 2);
+            Assert.That(resolver.TryApply(receiver, new HitRequest(3, 2, "swing", 10, Vector3.zero, Vector3.forward)), Is.True);
+            Assert.That(receiver.Health, Is.EqualTo(90));
+        }
     }
 }

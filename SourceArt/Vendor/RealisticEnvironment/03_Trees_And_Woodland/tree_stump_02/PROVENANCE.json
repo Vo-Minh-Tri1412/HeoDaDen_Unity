@@ -1,0 +1,76 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "tree_stump_02",
+  "name": "Tree Stump 02",
+  "type": "models",
+  "resolution": "2k",
+  "authors": {
+    "Rob Tuytel": "All"
+  },
+  "categories": [
+    "nature",
+    "plants",
+    "ground cover",
+    "trees",
+    "collection: pine_forest"
+  ],
+  "tags": [
+    "woodland",
+    "tree",
+    "stump",
+    "dead",
+    "environment",
+    "trunk",
+    "bark",
+    "forest",
+    "natural",
+    "forest floor",
+    "dry",
+    "dead tree",
+    "decayed",
+    "mossy",
+    "moss",
+    "rough texture",
+    "roots",
+    "leaf",
+    "leaves"
+  ],
+  "source_url": "https://polyhaven.com/a/tree_stump_02",
+  "api_url": "https://api.polyhaven.com/info/tree_stump_02",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:09:15.340269+00:00",
+  "files": [
+    {
+      "path": "tree_stump_02_2k.gltf",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/tree_stump_02/tree_stump_02_2k.gltf",
+      "bytes": 2802,
+      "sha256": "8f4bcbde5650e357b231e68ca2dfa7e7f353d0705ce5c80fd916bfbd58eecc7e"
+    },
+    {
+      "path": "textures/tree_stump_02_diff_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/tree_stump_02/tree_stump_02_diff_2k.jpg",
+      "bytes": 3435356,
+      "sha256": "8078862e35578a8f7ea1e82072cb7e6f5d7f137290c2d0da6c783b3080a782b0"
+    },
+    {
+      "path": "textures/tree_stump_02_arm_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/tree_stump_02/tree_stump_02_arm_2k.jpg",
+      "bytes": 2924552,
+      "sha256": "d34610d4d6133c28688eb68208c9be223580f6c7b43e98c5d35dea48266512d3"
+    },
+    {
+      "path": "tree_stump_02.bin",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/tree_stump_02/tree_stump_02.bin",
+      "bytes": 1433880,
+      "sha256": "db5e85d08beb889f0cc5be3b9bdfbcb1ae6df47e8e242af3c355766422f49d1d"
+    },
+    {
+      "path": "textures/tree_stump_02_nor_gl_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/tree_stump_02/tree_stump_02_nor_gl_2k.jpg",
+      "bytes": 5232690,
+      "sha256": "e59283307ef698f9a43e95db5493d98b2b03b5b90682d9bb6158c4187f6154ab"
+    }
+  ],
+  "total_bytes": 13029280
+}

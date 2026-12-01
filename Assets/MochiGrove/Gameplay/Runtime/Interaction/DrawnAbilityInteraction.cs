@@ -1,6 +1,8 @@
 using System;
+using System.Collections.Generic;
 using MochiGrove.Gameplay.Runtime.Abilities;
 using MochiGrove.Gameplay.Runtime.Input;
+using MochiGrove.Gameplay.Runtime.Timing;
 using MochiGrove.Gameplay.Runtime.Trajectory;
 using MochiGrove.Gameplay.Runtime.View;
 using UnityEngine;
@@ -30,6 +32,10 @@ namespace MochiGrove.Gameplay.Runtime.Interaction
         public override float RemainingSeconds => capturing ? (float)Math.Max(0, deadline - currentRealtime) : 0;
         public override AbilityFailure LastFailure => failure;
         public override TrajectoryError LastTrajectoryError => trajectoryError;
+        public IReadOnlyList<Vector2> Stroke => sampler;
+        public float RemainingFraction => capturing ? Mathf.Clamp01(RemainingSeconds / settings.Seconds) : 0;
+        public bool PreviewHasContact => capturing && blockedLine.enabled;
+        public uint FeedbackVersion { get; private set; }
 
         public override void Bind(AbilityInteractionContext next)
         {
@@ -44,6 +50,8 @@ namespace MochiGrove.Gameplay.Runtime.Interaction
         public override void Begin(ProjectileSettings shot, double realtime)
         {
             if (!bound || capturing) return;
+            FeedbackVersion++;
+            trajectoryError = TrajectoryError.None;
             settings = profile.Snapshot(); projectile = shot;
             failure = context.Executor.TryBegin(new AbilityRequest(shot, settings.SlowFactor), out handle);
             if (failure != AbilityFailure.None) return;
@@ -57,6 +65,41 @@ namespace MochiGrove.Gameplay.Runtime.Interaction
                 capturing = true; trajectoryError = TrajectoryError.StrokeTooShort; Hide();
             }
             catch { context.Executor.Cancel(handle); ReleaseScopes(); throw; }
+        }
+
+        public override AbilityFailure CastAimed(ProjectileSettings shot)
+        {
+            if (!bound || capturing) return AbilityFailure.Busy;
+            FeedbackVersion++;
+            trajectoryError = TrajectoryError.None;
+            Vector3 start = context.Muzzle.position;
+            var ray = context.View.Camera.ViewportPointToRay(new Vector3(.5f, .5f));
+            float range = shot.Speed * shot.LifetimeTicks * (float)SimulationClock.StepSeconds;
+            float sightRange = range + Vector3.Distance(ray.origin, start);
+            Vector3 aim = context.Query.Raycast(ray, sightRange, out var hit) ? hit.point : ray.GetPoint(sightRange);
+            var travel = Vector3.ClampMagnitude(aim - start, range);
+            if (travel.sqrMagnitude < .0001f)
+            {
+                trajectoryError = TrajectoryError.StrokeTooShort;
+                return failure = AbilityFailure.InvalidTrajectory;
+            }
+
+            failure = context.Executor.TryBegin(new AbilityRequest(shot, 1), out var aimed);
+            if (failure != AbilityFailure.None) return failure;
+            bool committed = false;
+            try
+            {
+                // Give a surface hit a small continuation so the flight's sphere sweep owns contact.
+                var end = start + Vector3.ClampMagnitude(travel + travel.normalized * shot.Radius, range);
+                var path = new TrajectorySnapshot(new[] { start, end }, 2, Vector3.Distance(start, end));
+                failure = context.Executor.Commit(aimed, path);
+                committed = failure == AbilityFailure.None;
+                return failure;
+            }
+            finally
+            {
+                if (!committed) context.Executor.Cancel(aimed);
+            }
         }
 
         public override void Pointer(Vector2 delta)
@@ -73,7 +116,7 @@ namespace MochiGrove.Gameplay.Runtime.Interaction
         {
             currentRealtime = realtime;
             if (!capturing) return;
-            if (!context.Executor.IsCollectingInput) { ReleaseScopes(); return; }
+            if (!context.Executor.IsCollectingInput) { Cancel(AbilityFailure.Cancelled); return; }
             if (realtime >= deadline) { Cancel(AbilityFailure.TimedOut); return; }
             if (context.View.Camera.pixelWidth != cameraLease.Width || context.View.Camera.pixelHeight != cameraLease.Height)
             { Cancel(AbilityFailure.InvalidRequest); return; }
@@ -83,6 +126,7 @@ namespace MochiGrove.Gameplay.Runtime.Interaction
         public override void Release()
         {
             if (!capturing) return;
+            FeedbackVersion++;
             BuildPreview();
             if (trajectoryError != TrajectoryError.None || Vector3.Distance(origin, context.Muzzle.position) > 0.05f)
                 failure = AbilityFailure.InvalidTrajectory;
@@ -93,7 +137,11 @@ namespace MochiGrove.Gameplay.Runtime.Interaction
 
         public override void Cancel(AbilityFailure reason)
         {
-            if (capturing && bound) context.Executor.Cancel(handle);
+            if (capturing)
+            {
+                FeedbackVersion++;
+                if (bound) context.Executor.Cancel(handle);
+            }
             failure = reason; ReleaseScopes();
         }
 

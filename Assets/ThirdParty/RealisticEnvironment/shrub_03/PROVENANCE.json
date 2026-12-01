@@ -1,0 +1,73 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "shrub_03",
+  "name": "Shrub 03",
+  "type": "models",
+  "resolution": "2k",
+  "authors": {
+    "Rico Cilliers": "All"
+  },
+  "categories": [
+    "nature",
+    "plants",
+    "ground cover",
+    "collection: verdant_trail"
+  ],
+  "tags": [
+    "meadow",
+    "field",
+    "shrub",
+    "botany",
+    "green",
+    "nature",
+    "plant",
+    "leaf",
+    "bush",
+    "foliage",
+    "small",
+    "ground cover",
+    "undergrowth",
+    "garden",
+    "flora",
+    "environment",
+    "vegetation"
+  ],
+  "source_url": "https://polyhaven.com/a/shrub_03",
+  "api_url": "https://api.polyhaven.com/info/shrub_03",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:09:43.835632+00:00",
+  "files": [
+    {
+      "path": "shrub_03_2k.gltf",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/shrub_03/shrub_03_2k.gltf",
+      "bytes": 7296,
+      "sha256": "68c6c0d1f0866a08ade5cdcd0e7db4c70416415c95e719d4ae38d119402d1fd4"
+    },
+    {
+      "path": "shrub_03.bin",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/shrub_03/shrub_03.bin",
+      "bytes": 238684,
+      "sha256": "bf4df21e6d2a2bc5f00b4c9142f776171fe7da00cf960001825748067af542b6"
+    },
+    {
+      "path": "textures/shrub_03_nor_gl_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/shrub_03/shrub_03_nor_gl_2k.jpg",
+      "bytes": 1526365,
+      "sha256": "d6ca015d7a283c772be266925fa4a4de6b133791c1f54a7606f6349f2fd9d451"
+    },
+    {
+      "path": "textures/shrub_03_diff_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/shrub_03/shrub_03_diff_2k.jpg",
+      "bytes": 1520137,
+      "sha256": "66290b6c5366dd0259f5a2a7d84deaac1dfe35f6be661c97752d98dbcdb427ed"
+    },
+    {
+      "path": "textures/shrub_03_arm_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/shrub_03/shrub_03_arm_2k.jpg",
+      "bytes": 1205240,
+      "sha256": "008b06b8dc1f49a4b38aa7c5b3fdd70754a66009645283fed921ddc178dab067"
+    }
+  ],
+  "total_bytes": 4497722
+}

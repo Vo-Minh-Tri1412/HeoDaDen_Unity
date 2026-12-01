@@ -1,0 +1,38 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "qwantani_late_afternoon_puresky",
+  "name": "Qwantani Late Afternoon (Pure Sky)",
+  "type": "hdris",
+  "resolution": "2k",
+  "authors": {
+    "Greg Zaal": "Photography",
+    "Jarod Guest": "Processing"
+  },
+  "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "high contrast",
+    "morning-afternoon",
+    "clear",
+    "pure skies"
+  ],
+  "tags": [
+    "pure skies"
+  ],
+  "source_url": "https://polyhaven.com/a/qwantani_late_afternoon_puresky",
+  "api_url": "https://api.polyhaven.com/info/qwantani_late_afternoon_puresky",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:07:29.311315+00:00",
+  "files": [
+    {
+      "path": "qwantani_late_afternoon_puresky_2k.hdr",
+      "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/qwantani_late_afternoon_puresky_2k.hdr",
+      "bytes": 4429634,
+      "sha256": "d1c4d610811b7b94328d67fa48fc107078af21318197e5b937310c825d72074d"
+    }
+  ],
+  "total_bytes": 4429634
+}

@@ -1,0 +1,78 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "hessian_230",
+  "name": "Hessian 230",
+  "type": "textures",
+  "resolution": "2k",
+  "authors": {
+    "colormass": "Photography",
+    "Rico Cilliers": "Processing"
+  },
+  "categories": [
+    "fabric",
+    "hessian"
+  ],
+  "tags": [
+    "burlap",
+    "rough",
+    "brown",
+    "natural",
+    "coarse",
+    "sack",
+    "hessian",
+    "jute",
+    "rustic",
+    "textile ",
+    "sackcloth"
+  ],
+  "source_url": "https://polyhaven.com/a/hessian_230",
+  "api_url": "https://api.polyhaven.com/info/hessian_230",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:41:25.536588+00:00",
+  "files": [
+    {
+      "path": "hessian_230_ao_2k.jpg",
+      "map": "AO",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/hessian_230/hessian_230_ao_2k.jpg",
+      "bytes": 2133408,
+      "sha256": "90e4fc2a23b63fab8c52370873195c4c2428128b7044eff54fa53b5b92c9f1a0"
+    },
+    {
+      "path": "hessian_230_arm_2k.jpg",
+      "map": "arm",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/hessian_230/hessian_230_arm_2k.jpg",
+      "bytes": 4692408,
+      "sha256": "cbebf37ba0422bbf9df10f2fe69134e06afa4458d17a9066c772991ade0056d3"
+    },
+    {
+      "path": "hessian_230_diff_2k.jpg",
+      "map": "Diffuse",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/hessian_230/hessian_230_diff_2k.jpg",
+      "bytes": 3828573,
+      "sha256": "1c1d66e3764dded1cfafa5147ea56a28ef7648e3c5cae6892b8dada92d408685"
+    },
+    {
+      "path": "hessian_230_disp_2k.png",
+      "map": "Displacement",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/hessian_230/hessian_230_disp_2k.png",
+      "bytes": 7148451,
+      "sha256": "02cbba24dfa937fddfe23df2cf100afedc4ae9f8100d5fa4b2bbb97b17cf0021"
+    },
+    {
+      "path": "hessian_230_nor_gl_2k.png",
+      "map": "nor_gl",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/hessian_230/hessian_230_nor_gl_2k.png",
+      "bytes": 21834132,
+      "sha256": "a15dc22dfdc3a57715afca999ae417266096146f63a1f6219066a91d58d65b9d"
+    },
+    {
+      "path": "hessian_230_rough_2k.jpg",
+      "map": "Rough",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/hessian_230/hessian_230_rough_2k.jpg",
+      "bytes": 3755640,
+      "sha256": "6c5be8aff1a36df639bf690e5acdc9116d12389614fb0db26a75ea31b65dd597"
+    }
+  ],
+  "total_bytes": 43392612
+}

@@ -1,0 +1,242 @@
+# HeoDaDen — Core Gameplay & System Design Directive
+
+## 1. Tầm nhìn cốt lõi
+
+HeoDaDen là một Sandbox RPG 3D chơi đơn, trong đó ma pháp tồn tại như một phần của quy luật tự nhiên.
+
+Ma pháp không bị giới hạn trong hệ thống chiến đấu. Nó là một công cụ mà con người có thể sử dụng để sinh sống, xây dựng, sản xuất, khám phá, nghiên cứu và phát triển nền văn minh.
+
+Câu hỏi thiết kế trung tâm của dự án là:
+
+> Nếu ma pháp thực sự tồn tại như một quy luật tự nhiên, con người sẽ sử dụng nó như thế nào để sống và phát triển nền văn minh?
+
+Mọi hệ thống gameplay liên quan đến ma pháp cần được phát triển dựa trên tầm nhìn này.
+
+## 2. Triết lý thiết kế ma pháp
+
+Không thiết kế ma pháp theo mô hình mỗi phép thuật chỉ có một công dụng được định nghĩa trước.
+
+Thay vào đó, hãy thiết kế ma pháp như tập hợp những khả năng tác động lên bản thân, vật chất và môi trường.
+
+Công dụng của phép thuật được hình thành từ sự tương tác giữa:
+
+- Nguyên tố.
+- Đặc tính của ma pháp.
+- Nguồn vật chất.
+- Đối tượng chịu tác động.
+- Phương thức thi triển.
+- Điều kiện môi trường.
+- Trạng thái hiện tại của đối tượng.
+
+Cùng một phép thuật có thể tạo ra nhiều kết quả khác nhau tùy theo hoàn cảnh sử dụng.
+
+Hệ thống phải khuyến khích người chơi khám phá, thử nghiệm và tự tìm ra những ứng dụng của ma pháp.
+
+## 3. Quy luật tồn tại của ma lực
+
+Tuân thủ ba trạng thái ma lực đã được xác định trong thiết kế của HeoDaDen:
+
+1. **Ma lực trong cơ thể:** Ma lực tồn tại bên trong sinh vật.
+2. **Vật chất đã thành hình:** Ma lực đã được chuyển hóa thành vật chất nhưng vẫn có khả năng bị điều khiển bởi người có đủ năng lực.
+3. **Vật chất thuần túy:** Vật chất đã hoàn tất quá trình chuyển hóa và không còn có thể bị điều khiển trực tiếp như ma lực.
+
+Việc không thể điều khiển trực tiếp vật chất thuần túy không đồng nghĩa với việc vật chất đó không thể chịu tác động từ các phép thuật khác.
+
+Đọc và tuân thủ các tài liệu ma pháp hiện có trong project, đặc biệt là những quy luật về nguồn vật chất, quá trình thi triển và chuyển đổi trạng thái.
+
+Không tự ý thay đổi lore hoặc sáng tạo thêm quy luật nền tảng để thuận tiện cho việc lập trình.
+
+## 4. Emergent Gameplay
+
+Ưu tiên thiết kế gameplay phát sinh từ sự tương tác giữa các quy luật chung (Emergent Gameplay).
+
+### Ví dụ: Đặc tính làm lạnh
+
+Một phép thuật có đặc tính làm lạnh có thể được sử dụng để:
+
+- Giảm nhiệt độ cơ thể.
+- Đóng băng nước.
+- Làm nguội kim loại.
+- Bảo quản thực phẩm.
+- Chế biến món ăn.
+- Tạo kết cấu bằng băng.
+- Tác động lên sinh vật trong chiến đấu.
+
+Không triển khai những ứng dụng trên thành bảy phép thuật độc lập chỉ vì chúng có mục đích sử dụng khác nhau.
+
+Hãy ưu tiên xây dựng một khả năng làm lạnh có thể tác động lên những đối tượng hỗ trợ sự thay đổi nhiệt độ.
+
+Kết quả cụ thể phụ thuộc vào đặc tính và trạng thái của đối tượng chịu tác động.
+
+### Ví dụ: Đặc tính gia nhiệt
+
+Cùng một khả năng gia nhiệt có thể:
+
+- Giữ ấm cơ thể.
+- Làm tan băng.
+- Đun nước.
+- Nấu chín thức ăn.
+- Hỗ trợ luyện kim.
+- Gây cháy vật liệu phù hợp.
+- Gây sát thương nhiệt.
+
+Những ví dụ này minh họa định hướng thiết kế, không phải yêu cầu triển khai toàn bộ tính năng ngay lập tức.
+
+## 5. Các hệ thống gameplay
+
+Thiết kế các hệ thống dưới đây sao cho chúng có thể hoạt động độc lập, đồng thời tương tác được với nhau thông qua những quy tắc và giao diện rõ ràng.
+
+### Magic System
+
+Chịu trách nhiệm diễn giải phép thuật, kiểm tra điều kiện thi triển, xác định đặc tính tác động và thực thi phép thuật.
+
+Không chứa logic chuyên biệt của mọi hệ thống như nấu ăn, xây dựng hay chiến đấu.
+
+### Material System
+
+Định nghĩa các đặc tính vật liệu có ý nghĩa đối với gameplay.
+
+Ví dụ:
+
+- Khả năng bắt cháy.
+- Khả năng dẫn nhiệt.
+- Trạng thái vật chất.
+- Độ bền.
+- Khả năng chuyển đổi trạng thái.
+
+Chỉ mô hình hóa những đặc tính cần thiết cho gameplay. Không cố gắng mô phỏng toàn bộ vật lý và hóa học ngoài đời thực.
+
+### Environmental Interaction System
+
+Cho phép ma pháp và các tác động khác tương tác với môi trường, vật thể và những đối tượng có khả năng phản ứng.
+
+Ví dụ: nước đóng băng, băng tan, vật liệu cháy hoặc cây cối chịu tác động.
+
+### Character State System
+
+Quản lý những trạng thái của sinh vật có liên quan đến gameplay, chẳng hạn như sức khỏe, ma lực, nhiệt độ cơ thể hoặc các hiệu ứng trạng thái.
+
+Cho phép những hệ thống khác tác động thông qua giao diện được xác định rõ ràng.
+
+### Construction System
+
+Cho phép người chơi xây dựng và sử dụng vật liệu.
+
+Vật liệu được tạo ra hoặc biến đổi thông qua ma pháp có thể tham gia vào quá trình xây dựng nếu phù hợp với quy luật của game.
+
+### Cooking System
+
+Quản lý quá trình chế biến thực phẩm.
+
+Nguồn nhiệt hoặc nguồn lạnh có thể đến từ môi trường, công cụ thông thường hoặc ma pháp.
+
+Hệ thống nấu ăn không cần quan tâm nguồn nhiệt được tạo ra bằng phương thức nào, miễn là nó đáp ứng được điều kiện chế biến.
+
+### Production System
+
+Quản lý quá trình chuyển đổi nguyên liệu thành sản phẩm.
+
+Ma pháp có thể tham gia vào các công đoạn sản xuất thông qua những đặc tính tác động tương ứng.
+
+### Combat System
+
+Quản lý chiến đấu, sát thương và phản ứng của sinh vật.
+
+Chiến đấu là một trong nhiều ứng dụng của ma pháp, không phải hệ thống trung tâm quyết định mọi công dụng của ma pháp.
+
+## 6. Kiến trúc tương tác giữa các hệ thống
+
+Ưu tiên luồng xử lý theo nguyên tắc:
+
+**Magic → Effect → Target → State Change → Reaction**
+
+Ví dụ:
+
+1. Người chơi thi triển ma pháp làm lạnh.
+2. Magic System xác định tác động làm lạnh hợp lệ.
+3. Tác động được truyền đến đối tượng phù hợp.
+4. Trạng thái nhiệt độ của đối tượng thay đổi.
+5. Hệ thống chịu trách nhiệm cho đối tượng xác định phản ứng tương ứng.
+
+Magic System không cần biết đối tượng đó là thức ăn, nước, kim loại hay sinh vật.
+
+Mỗi hệ thống chịu trách nhiệm cho trạng thái và quy luật thuộc phạm vi của mình.
+
+Tránh thiết kế khiến mọi hệ thống phải phụ thuộc trực tiếp vào mọi hệ thống khác.
+
+Đây là mô hình kiến trúc khái niệm. Không bắt buộc mỗi bước phải tương ứng với một class, manager hoặc GameObject riêng biệt.
+
+## 7. Nguyên tắc triển khai kỹ thuật
+
+- Ưu tiên khả năng kết hợp và tái sử dụng các hành vi.
+- Tách định nghĩa dữ liệu, trạng thái runtime, logic xử lý và phần hiển thị.
+- Sử dụng kiến trúc hướng dữ liệu khi phù hợp.
+- Ưu tiên Composition thay vì tạo cây kế thừa phức tạp.
+- Xác định rõ hệ thống nào sở hữu và chịu trách nhiệm thay đổi từng trạng thái.
+- Hạn chế hard-code các trường hợp tương tác cụ thể.
+- Không tạo abstraction hoặc hệ thống tổng quát khi chưa có nhu cầu thực tế.
+- Không xây dựng một kiến trúc mô phỏng vật lý khổng lồ chỉ để hỗ trợ vài tương tác đơn giản.
+- Không đánh đổi hiệu năng hoặc trải nghiệm người chơi để theo đuổi tính chân thực tuyệt đối.
+- Tách gameplay khỏi VFX, animation và các thành phần trình bày.
+
+Một quy luật đơn giản, nhất quán và có nhiều ứng dụng thường có giá trị hơn nhiều tính năng phức tạp nhưng không thể kết hợp với nhau.
+
+## 8. Trải nghiệm người chơi
+
+Người chơi cần có cảm giác mình đang học cách sử dụng ma pháp, thay vì chỉ mở khóa danh sách kỹ năng.
+
+Khuyến khích:
+
+- Thử nghiệm.
+- Quan sát.
+- Suy luận.
+- Khám phá những công dụng mới.
+- Giải quyết một vấn đề bằng nhiều phương pháp.
+- Áp dụng kiến thức đã học vào những tình huống khác nhau.
+
+Tuy nhiên, tính tự do phải đi cùng khả năng kiểm soát và sự dễ hiểu.
+
+Không biến hệ thống ma pháp thành một công cụ lập trình phức tạp mà người chơi phải sử dụng trong mọi hoạt động.
+
+## 9. Quy tắc phát triển cho Agent
+
+Trước khi triển khai bất kỳ hệ thống nào:
+
+1. Đọc những tài liệu thiết kế và mã nguồn có liên quan.
+2. Xác định trách nhiệm của hệ thống đang được yêu cầu.
+3. Xác định các hệ thống hiện có mà nó cần tương tác.
+4. Kiểm tra khả năng tái sử dụng những quy luật đã tồn tại.
+5. Đề xuất phương án triển khai phù hợp với phạm vi phát triển hiện tại.
+6. Kiểm tra xem thiết kế có hỗ trợ những ứng dụng khác trong tương lai mà không cần viết lại toàn bộ hay không.
+
+Không tự ý triển khai tất cả hệ thống được mô tả trong tài liệu này.
+
+Đây là định hướng dài hạn, không phải backlog bắt buộc phải hoàn thành ngay.
+
+Chỉ triển khai phạm vi được giao, đồng thời bảo đảm nó không mâu thuẫn với định hướng chung.
+
+Không tự ý refactor các hệ thống không liên quan, thay đổi kiến trúc dự án hoặc mở rộng phạm vi công việc.
+
+Dọn dẹp file tạm, tài nguyên thử nghiệm và các thành phần không còn cần thiết ngay trong quá trình làm việc.
+
+## 10. Tiêu chí đánh giá một hệ thống
+
+Khi hoàn thành một hệ thống, hãy tự kiểm tra:
+
+- Hệ thống có tuân thủ quy luật thế giới của HeoDaDen không?
+- Nó có thể tương tác với những hệ thống khác một cách hợp lý không?
+- Người chơi có thể áp dụng nó vào nhiều tình huống khác nhau không?
+- Việc bổ sung đối tượng hoặc vật liệu mới có đòi hỏi sửa lại quá nhiều code không?
+- Có logic nào đang bị lặp lại giữa các hệ thống không?
+- Kiến trúc có đang phức tạp hơn mức cần thiết không?
+- Hệ thống có thực sự mang lại giá trị gameplay không?
+
+## 11. Nguyên tắc bất biến
+
+**Build rules, not isolated features.**
+
+Xây dựng các quy luật có thể kết hợp với nhau.
+
+Ma pháp là nền tảng của nhiều hoạt động trong thế giới HeoDaDen. Chiến đấu, xây dựng, sinh hoạt, khám phá và sản xuất là những ứng dụng khác nhau của nền tảng đó.
+
+Mục tiêu cuối cùng là tạo ra một thế giới nơi người chơi có thể vận dụng hiểu biết về ma pháp để sáng tạo ra cách giải quyết vấn đề của riêng mình.

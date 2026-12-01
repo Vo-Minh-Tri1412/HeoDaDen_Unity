@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: PatchUnsMeadowGrass
+  m_Shader: {fileID: 4800000, guid: 605634afc3046d245bd7a3a76f54a7ea, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BaseMap:
+        m_Texture: {fileID: 2800000, guid: 2af1601ba09f43e4f8b69a794b72fb75, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _BaseScale: 1.1593188
+    - _BaseShade: 0.48
+    - _ColorVarAmt: 0.22
+    - _CullDistance: 110
+    - _Cutoff: 0.36
+    - _MeshHeight: 0.5002938
+    - _MeshMinY: -0.034653142
+    - _PatchAmount: 0.28
+    - _Translucency: 0.52
+    - _WindScale: 0.2
+    - _WindSpeed: 1.8
+    - _WindStrength: 0.28
+    m_Colors:
+    - _BaseColor: {r: 0.28, g: 0.5, b: 0.16, a: 1}
+    - _CharColor: {r: 0.11999995, g: 0.09999997, b: 0.089999996, a: 1}
+    - _FrostColor: {r: 0.65999997, g: 0.88, b: 1, a: 1}
+    - _PatchColor: {r: 0.48, g: 0.62, b: 0.2, a: 1}
+    - _TipColor: {r: 0.58, g: 0.8, b: 0.28, a: 1}
+    - _WindDir: {r: 0.85, g: 0.52, b: 0, a: 0}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

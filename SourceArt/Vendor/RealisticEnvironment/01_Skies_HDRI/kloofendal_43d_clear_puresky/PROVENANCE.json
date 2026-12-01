@@ -1,0 +1,38 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "kloofendal_43d_clear_puresky",
+  "name": "Kloofendal 43d Clear (Pure Sky)",
+  "type": "hdris",
+  "resolution": "2k",
+  "authors": {
+    "Greg Zaal": "All"
+  },
+  "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "partly cloudy",
+    "clear",
+    "skies",
+    "high contrast",
+    "midday",
+    "pure skies"
+  ],
+  "tags": [
+    "pure skies"
+  ],
+  "source_url": "https://polyhaven.com/a/kloofendal_43d_clear_puresky",
+  "api_url": "https://api.polyhaven.com/info/kloofendal_43d_clear_puresky",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:07:28.406877+00:00",
+  "files": [
+    {
+      "path": "kloofendal_43d_clear_puresky_2k.hdr",
+      "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/kloofendal_43d_clear_puresky_2k.hdr",
+      "bytes": 4624289,
+      "sha256": "462a3cc63bfcd9fe0299137a0f33f4ade84e237f4cb6115fe46f5ab400693fe6"
+    }
+  ],
+  "total_bytes": 4624289
+}

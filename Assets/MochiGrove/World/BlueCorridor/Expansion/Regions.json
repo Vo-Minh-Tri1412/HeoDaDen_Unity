@@ -1,0 +1,8 @@
+{
+  "regions": [
+    { "id": "SnowTraverse", "seed": 381721, "first": 516, "last": 710, "biomes": ["snow"], "radius": 66, "viewRadius": 520, "meshTreeRadius": 116, "halfTrail": 1.35, "beat": 22, "opening": 0.17, "anchors": [8, 22] },
+    { "id": "WoodlandBenches", "seed": 588029, "first": 1430, "last": 1616, "biomes": ["forest"], "radius": 63, "viewRadius": 510, "meshTreeRadius": 124, "halfTrail": 1.22, "beat": 19, "opening": 0.13, "anchors": [8, 20] },
+    { "id": "MeadowMargins", "seed": 790357, "first": 3728, "last": 3924, "biomes": ["plain"], "radius": 72, "viewRadius": 545, "meshTreeRadius": 145, "halfTrail": 1.54, "beat": 24, "opening": 0.21, "anchors": [9, 24],
+      "fields": [[3766, -1, 16, 32, 4], [3853, 1, 20, 39, 5], [3881, -1, 14, 31, 4]] }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "painted_wooden_bench",
+  "name": "Painted Wooden Bench",
+  "type": "models",
+  "resolution": "2k",
+  "authors": {
+    "Kirill Sannikov": "All"
+  },
+  "categories": [
+    "furniture",
+    "seating"
+  ],
+  "tags": [
+    "vintage",
+    "old",
+    "wooden",
+    "worn",
+    "antique",
+    "farmhouse",
+    "aged",
+    "rustic",
+    "small",
+    "seat",
+    "stool"
+  ],
+  "source_url": "https://polyhaven.com/a/painted_wooden_bench",
+  "api_url": "https://api.polyhaven.com/info/painted_wooden_bench",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:41:36.216768+00:00",
+  "files": [
+    {
+      "path": "painted_wooden_bench_2k.gltf",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/painted_wooden_bench/painted_wooden_bench_2k.gltf",
+      "bytes": 2835,
+      "sha256": "0321bf315d23f82d925353728632e32dad4d7fee8b75f58c3cc3a249635e96a3"
+    },
+    {
+      "path": "textures/painted_wooden_bench_arm_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/painted_wooden_bench/painted_wooden_bench_arm_2k.jpg",
+      "bytes": 2232819,
+      "sha256": "fb51834034b251cba6b37387ca962fbf4181a0d63a5c747a3aa7460903582ed8"
+    },
+    {
+      "path": "textures/painted_wooden_bench_nor_gl_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/painted_wooden_bench/painted_wooden_bench_nor_gl_2k.jpg",
+      "bytes": 3522953,
+      "sha256": "bb1992b136c436feb585fca9731d9e8f26e7397ed45a7e93efd1e5f6f68e3d36"
+    },
+    {
+      "path": "textures/painted_wooden_bench_diff_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/painted_wooden_bench/painted_wooden_bench_diff_2k.jpg",
+      "bytes": 2210706,
+      "sha256": "1a0d4439212e01daad3437511defd9551db16f4d076129a73d5d6b2028b9cc57"
+    },
+    {
+      "path": "painted_wooden_bench.bin",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/painted_wooden_bench/painted_wooden_bench.bin",
+      "bytes": 25444,
+      "sha256": "5799bcb20924105cccd6424de8cdb8e67eb57fddc19c395befeac634a7b2e013"
+    }
+  ],
+  "total_bytes": 7994757
+}
