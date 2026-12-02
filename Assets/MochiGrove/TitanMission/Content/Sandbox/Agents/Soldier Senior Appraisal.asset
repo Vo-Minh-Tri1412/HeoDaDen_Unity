@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a20913142c8cff74e9285ecf31f298c4, type: 3}
+  m_Name: Soldier Senior Appraisal
+  m_EditorClassIdentifier: 
+  archetype: {fileID: 11400000, guid: 0884669740a9445abbdc3645b09c818a, type: 2}
+  rules:
+  - signal: {fileID: 0}
+    channels: 1
+    attitudeSteps: -4
+    priority: 100
+  - signal: {fileID: 11400000, guid: 39fe911c7295426393862595d759672a, type: 2}
+    channels: 1
+    minimumStrength: 0.1
+    attitudeSteps: 4
+    priority: 20
+  responses:
+  - intentId: question
+    requiredCapabilityId: question
+    minimumAttitude: 0
+    maximumAttitude: 1
+    utilityByDetection:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    dialogueHookId: agent.guard.question.todo
+  - intentId: attack
+    requiredCapabilityId: attack
+    minimumAttitude: 3
+    maximumAttitude: 4
+    utilityByDetection:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    dialogueHookId: agent.guard.alarm.todo
+  switchMargin: 0

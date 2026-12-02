@@ -36,10 +36,13 @@ namespace MochiGrove.Agents.Runtime
                 ValidateDestination(block);
                 if (!string.IsNullOrEmpty(block.CheckInNodeId))
                 {
-                    if (!IsId(block.CheckInNodeId) || block.CheckInDeadlineOffsetTicks < 0 || checkIns == null ||
-                        !checkIns.TryGetValue(block.Id, out var assignment) || assignment.NodeId != block.CheckInNodeId ||
-                        !IsId(assignment.UnitId) || !assignment.Receiver.IsValid || !IsWorldPoint(assignment.AssignedArea))
-                        throw new ArgumentException($"Block '{block.Id}' needs a valid check-in deadline, receiver and assigned area.");
+                    if (!IsId(block.CheckInNodeId) || block.CheckInDeadlineOffsetTicks < 0 ||
+                        checkIns == null || !checkIns.TryGetValue(block.Id, out var assignment))
+                        throw new ArgumentException($"Block '{block.Id}' needs a check-in receiver and assignment for '{block.CheckInNodeId}'.");
+                    if (assignment.NodeId != block.CheckInNodeId || !IsId(assignment.UnitId) ||
+                        !assignment.Receiver.IsValid || !IsWorldPoint(assignment.AssignedArea))
+                        throw new ArgumentException($"Block '{block.Id}' cannot use check-in node '{assignment.NodeId}', " +
+                            $"unit '{assignment.UnitId}', receiver '{assignment.Receiver}' or area '{assignment.AssignedArea.RegionId}'.");
                     assignments.Add(block.Id, assignment);
                 }
 

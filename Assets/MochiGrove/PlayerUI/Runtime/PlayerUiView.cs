@@ -12,7 +12,7 @@ namespace MochiGrove.PlayerUI
 {
     [DisallowMultipleComponent]
     [RequireComponent(typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster))]
-    public sealed class PlayerUiView : MonoBehaviour, IPlayerFoundationView
+    public sealed partial class PlayerUiView : MonoBehaviour, IPlayerFoundationView
     {
         [SerializeField] private Font textFont;
         [SerializeField] private Texture wordmark;

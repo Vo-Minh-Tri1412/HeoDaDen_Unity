@@ -15,7 +15,7 @@ namespace MochiGrove.TitanMission.Integration
             "<Keyboard>/g", "<Keyboard>/leftCtrl", "<Keyboard>/space", "<Keyboard>/x",
             "<Keyboard>/5", "<Keyboard>/6", "<Keyboard>/7", "<Keyboard>/8",
             "<Keyboard>/c", "<Keyboard>/v", "<Keyboard>/t",
-            "<Keyboard>/tab", "<Keyboard>/z"
+            "<Keyboard>/tab", "<Keyboard>/z", "<Keyboard>/leftAlt", "<Keyboard>/j", "<Keyboard>/y", "<Keyboard>/u"
         };
 
         private readonly InputActionAsset ownedAsset;

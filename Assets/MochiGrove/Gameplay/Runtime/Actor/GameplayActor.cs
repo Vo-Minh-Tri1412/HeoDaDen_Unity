@@ -49,7 +49,7 @@ namespace MochiGrove.Gameplay.Runtime.Actor
         private bool elementInput;
         private bool active, disposed, jumpQueued;
         public event Action<ActionKind, HitRequest, DamageResult> HitAccepted;
-        public event Action<Vector3> ProjectileCommitted;
+        public event Action<Vector3, bool> ProjectileCommitted;
         public event Action<AbilityFailure> AimedCastRejected;
         public event Action<ProjectileImpact> ProjectileImpacted;
         public event Action<FootContact> FootPlanted
@@ -185,7 +185,7 @@ namespace MochiGrove.Gameplay.Runtime.Actor
                     Vector3 origin = presentation.CastingSocket.position;
                     interaction.Release();
                     if (active && abilities.Phase == AbilityPhase.Releasing && interaction.LastFailure == AbilityFailure.None)
-                        ProjectileCommitted?.Invoke(origin);
+                        ProjectileCommitted?.Invoke(origin, true);
                 }
                 else if (!elementInput && !frame.Aim) interaction.Cancel();
             }
@@ -216,7 +216,7 @@ namespace MochiGrove.Gameplay.Runtime.Actor
                         if (result == AbilityFailure.None)
                         {
                             actionInput.Clear();
-                            ProjectileCommitted?.Invoke(origin);
+                            ProjectileCommitted?.Invoke(origin, false);
                         }
                         else AimedCastRejected?.Invoke(result);
                     }

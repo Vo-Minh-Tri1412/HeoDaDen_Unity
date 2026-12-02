@@ -36,7 +36,6 @@ namespace MochiGrove.TitanMission.Integration
         private bool previousFeedbackOrb;
         private int previousFireSequence;
         private MissionStage previousFeedbackStage;
-        private int drawCommitFrame = -1;
         public CombatFeedbackBus Feedback { get; } = new();
         internal ActionPhase TitanStrikePhase => titan.Strike.Phase;
         internal int TitanStrikeTicksUntilContact => titan.Strike.Phase == ActionPhase.Windup
@@ -84,11 +83,8 @@ namespace MochiGrove.TitanMission.Integration
                 damage.AppliedDamage, element, isKill: damage.RemainingHealth <= 0));
         }
 
-        private void PublishProjectileCommit(Vector3 point)
+        private void PublishProjectileCommit(Vector3 point, bool drawn)
         {
-            int frame = Time.frameCount;
-            bool drawn = view.LastCaptureReleaseFrame == frame && drawCommitFrame != frame;
-            if (drawn) drawCommitFrame = frame;
             Feedback.Publish(new CombatFeedbackEvent(FeedbackKind.CastCommitted, point, -view.Forward,
                 elementId: CurrentElement ? CurrentElement.Id : null,
                 delivery: drawn ? FeedbackDelivery.Drawn : FeedbackDelivery.Aimed));
@@ -214,6 +210,7 @@ namespace MochiGrove.TitanMission.Integration
             }
             if (!damage.Applied) return;
             bool lethal = damage.RemainingHealth <= 0;
+            ShowAgentHit(data.titan);
             Feedback.Publish(new CombatFeedbackEvent(FeedbackKind.DamageTaken, contact.Point, contact.Direction,
                 damage.AppliedDamage, isKill: lethal, heavy: true));
             Say("The Blue counterattacked.");

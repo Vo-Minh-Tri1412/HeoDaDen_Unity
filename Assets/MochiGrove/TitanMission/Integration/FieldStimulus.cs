@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using MochiGrove.Agents.Runtime;
 using MochiGrove.TitanMission.Runtime;
 using UnityEngine;
 
@@ -7,12 +9,14 @@ namespace MochiGrove.TitanMission.Integration
     internal static class FieldStimulus
     {
         internal static MissionSignal Strongest(MissionSession session, MissionField field, Vector3 listener,
-            LayerMask blockers, Predicate<MissionSignal> accepts)
+            LayerMask blockers, Predicate<MissionSignal> accepts, List<MissionSignal> readings)
         {
             MissionSignal selected = null;
             float best = 0;
             double now = session.Data.clock;
-            foreach (var signal in session.Data.clues)
+            readings.Clear();
+            session.CollectTraces(listener, float.MaxValue, StimulusChannel.Sight | StimulusChannel.Hearing | StimulusChannel.Scent, readings);
+            foreach (var signal in readings)
             {
                 if (signal.expires <= now || !accepts(signal)) continue;
                 bool scent = signal.kind == MissionClue.Scent;

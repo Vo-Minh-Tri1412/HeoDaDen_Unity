@@ -67,6 +67,65 @@ namespace MochiGrove.Inventory.Tests
         }
 
         [Test]
+        public void ExactExchangePreservesSelectedIdentityAndPublishesBothSidesTogether()
+        {
+            var (ledger, buyer, stock) = Make();
+            ledger.TryInsert("ration", 2, new[] { buyer });
+            ledger.TryInsert("rope", 1, new[] { stock }, "first");
+            ledger.TryInsert("rope", 1, new[] { stock }, "selected");
+            var selected = stock.Entries[1];
+            int notifications = 0;
+            ledger.Changed += () =>
+            {
+                notifications++;
+                Assert.AreSame(selected, buyer.Entries[0]);
+                Assert.AreEqual(2, stock.CountOf("ration"));
+            };
+
+            Assert.IsTrue(ledger.TryExchangeExact(selected, 1, stock, buyer, "ration", 2));
+            Assert.AreEqual(1, notifications);
+            Assert.AreSame(selected, ledger.Find(selected.Id));
+            Assert.AreEqual("selected", selected.State);
+            Assert.AreEqual("first", stock.Entries[0].State);
+            Assert.IsFalse(ledger.TryExchangeExact(selected, 1, stock, buyer, "ration", 2));
+        }
+
+        [Test]
+        public void ExactExchangeRollsBackWhenCurrencyWillNotFitInStock()
+        {
+            var (ledger, buyer, _) = Make();
+            var stock = ledger.Create("stock", "vendor", 1, 1, ContainerLocation.At(Vector3.zero));
+            ledger.TryInsert("ration", 3, new[] { stock });
+            ledger.TryInsert("egg", 1, new[] { buyer }, "egg-object");
+            var selected = stock.Entries[0];
+            var currency = buyer.Entries[0];
+            string before = JsonUtility.ToJson(ledger.Capture());
+            int notifications = 0;
+            ledger.Changed += () => notifications++;
+
+            Assert.IsFalse(ledger.TryExchangeExact(selected, 1, stock, buyer, "egg", 1));
+            Assert.AreEqual(before, JsonUtility.ToJson(ledger.Capture()));
+            Assert.AreSame(currency, ledger.Find(currency.Id));
+            Assert.AreEqual(0, notifications);
+        }
+
+        [Test]
+        public void ExactExchangeRollsBackAfterPlacingGoodsIfPaymentDoesNotFit()
+        {
+            var (ledger, buyer, _) = Make();
+            var stock = ledger.Create("stock", "vendor", 1, 1, ContainerLocation.At(Vector3.zero));
+            ledger.TryInsert("ration", 3, new[] { stock });
+            ledger.TryInsert("egg", 1, new[] { buyer });
+            var selected = stock.Entries[0];
+            var currency = buyer.Entries[0];
+            string before = JsonUtility.ToJson(ledger.Capture());
+
+            Assert.IsFalse(ledger.TryExchangeExact(selected, 1, stock, buyer, "egg", 1));
+            Assert.AreEqual(before, JsonUtility.ToJson(ledger.Capture()));
+            Assert.AreSame(currency, ledger.Find(currency.Id));
+        }
+
+        [Test]
         public void PartialInsertReportsStoredCount()
         {
             var (ledger, body, _) = Make();

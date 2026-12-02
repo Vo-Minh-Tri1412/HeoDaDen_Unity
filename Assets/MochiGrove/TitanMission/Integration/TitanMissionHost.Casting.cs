@@ -87,6 +87,7 @@ namespace MochiGrove.TitanMission.Integration
                 sandbox.ReleaseMatter();
                 var outcome = sandbox.CastUtility(special);
                 if (outcome != AbilityFailure.None) OnAimedCastRejected(outcome);
+                else RecordAgentCast(element.Id, CastDelivery.Placed);
                 return;
             }
             if (!element.Drawing || !inventory.Unlocked(element.Drawing.Id)) { Say("Element not learned yet."); return; }
@@ -97,6 +98,7 @@ namespace MochiGrove.TitanMission.Integration
                 (out PlacedInfluence effect) => Open(cast.Value, point, heading, out effect), out var opened);
             if (result != AbilityFailure.None) { OnAimedCastRejected(result); return; }
             placed.Add(opened);
+            RecordAgentCast(element.Id, CastDelivery.Placed);
             EmitTraces(element, point, cast.Value.Seconds);
         }
 
@@ -110,6 +112,7 @@ namespace MochiGrove.TitanMission.Integration
                 (out PlacedInfluence effect) => Open(cast.Value, point, heading, out effect), out var opened);
             if (result != AbilityFailure.None) { OnAimedCastRejected(result); return; }
             channel = opened; channelMethod = method; channelCast = cast.Value; channelElement = element;
+            channelQualifiers = new[] { element.Id, DeliveryTag(CastDelivery.Channelled) };
             EmitTraces(element, point, cast.Value.Seconds);
         }
 
@@ -175,10 +178,12 @@ namespace MochiGrove.TitanMission.Integration
             return false;
         }
 
-        private void OnElementProjectileCommitted(Vector3 origin)
+        private void OnElementProjectileCommitted(Vector3 origin, bool drawn)
         {
             var element = CurrentElement;
-            if (element) EmitTraces(element, origin, 0);
+            if (!element) return;
+            RecordAgentCast(element.Id, drawn ? CastDelivery.Drawn : CastDelivery.Aimed);
+            EmitTraces(element, origin, 0);
         }
 
         /// <summary>Elements declare what the world can notice (light, smoke, darkness...). Perception reads the signals.</summary>

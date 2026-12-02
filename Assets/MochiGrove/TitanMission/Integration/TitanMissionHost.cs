@@ -239,7 +239,13 @@ namespace MochiGrove.TitanMission.Integration
                     witness.Perceived += RelayFieldStimulus;
                 }
                 foreach (var target in GetComponentsInChildren<MissionCombatTarget>(true)) target.Bind(Session);
+                BindAgentAppraisal();
+                BindAgentInformation();
+                BindAgentRoutines();
+                BindPhysicalActions();
+                BindAgentTrade();
                 BindExpedition();
+                BindAgentWildlife();
                 containerMarkers = new WorldContainerMarkerPresenter(inventory.Bag.Ledger, field,
                     groundPileMarkerPrefab, droppedBackpackMarkerPrefab);
                 sandbox.Bind(this, inventory, store.WorldObjects);
@@ -247,6 +253,7 @@ namespace MochiGrove.TitanMission.Integration
                 dryPlayer = actor.transform.position;
                 dryTitan = Session.Data.titan;
                 BindFoundationView(saved);
+                BindAgentHud();
                 shellInputsReady?.Invoke(this);
                 ready = true;
                 ApplyWorld();
@@ -336,12 +343,22 @@ namespace MochiGrove.TitanMission.Integration
                 AdvanceClock();
                 return;
             }
+            if (TradeOpen)
+            {
+                ReleaseSandboxVerb();
+                if (frame.Pause || commands.Pressed(MissionAction.Inventory) || commands.Pressed(MissionAction.Interact))
+                    CloseAgentTrade();
+                actor.SuppressInput();
+                AdvanceClock();
+                return;
+            }
             if (commands.Pressed(MissionAction.Inventory))
                 SetPanel(panel == PlayerPanel.Inventory ? PlayerPanel.None : PlayerPanel.Inventory);
             if (commands.Pressed(MissionAction.Map))
                 SetPanel(panel == PlayerPanel.WorldMap ? PlayerPanel.None : PlayerPanel.WorldMap);
             if (frame.Pause)
             {
+                ReleaseSandboxVerb();
                 ReleaseQuickWheelLease();
                 if (panel != PlayerPanel.None) SetPanel(PlayerPanel.None);
                 else TogglePause();
@@ -353,6 +370,7 @@ namespace MochiGrove.TitanMission.Integration
                 ReleaseQuickWheelLease();
                 return;
             }
+            ReadPhysicalInput(ref frame);
             bool wantQuickWheel = panel == PlayerPanel.None && !recovering && !actor.Interaction.IsCapturing &&
                 commands.Held(MissionAction.QuickWheel);
             if (wantQuickWheel) quickWheelUi ??= modes.Acquire(InputMode.UI);
@@ -377,7 +395,7 @@ namespace MochiGrove.TitanMission.Integration
                 if (commands.Pressed(MissionAction.PutFood)) sandbox.PlaceFood();
                 if (commands.Pressed(MissionAction.PutWater)) sandbox.PlaceFood(1);
                 if (commands.Pressed(MissionAction.DropSupplies)) sandbox.RiverJob?.Drop();
-                if (commands.Pressed(MissionAction.PlaceEgg)) sandbox.PlaceEgg();
+                if (commands.Pressed(MissionAction.PlaceEgg) && !PlaceCarriedAgent()) sandbox.PlaceEgg();
             }
             if (!wantQuickWheel && commands.Pressed(MissionAction.Interact)) Interact();
             if (!wantQuickWheel && commands.Pressed(MissionAction.Rest)) RequestRest();
@@ -446,13 +464,7 @@ namespace MochiGrove.TitanMission.Integration
             StepRecovery(dt);
             actor.Step();
             StepCasting(dt);
-            StepExpedition(dt);
-            titan.Step(Session, actor.transform.position, dt, field);
-            foreach (var witness in witnesses)
-            {
-                var heard = witness.Step(Session, titanTarget);
-                if (heard != null) Say(heard);
-            }
+            StepAgents(dt);
             ApplySandboxThreat();
             sandbox.Orb.Tick(dt);
             if (actor.transform.position.y < -4) Place(FieldStart);
@@ -567,6 +579,7 @@ namespace MochiGrove.TitanMission.Integration
                 stats.hasWaypoint = waypoint.HasValue;
                 stats.waypointUv = waypoint.GetValueOrDefault();
                 Session.Data.playerData = JsonUtility.ToJson(stats);
+                CaptureAgentCheckpoint();
                 store.Save(Session, sandbox.CaptureWorldChanges());
                 try { shellCheckpointSaved?.Invoke(Session.Data.stage.ToString(), sandbox.WorldHour, Session.Data.deaths); }
                 catch (Exception problem) { Debug.LogWarning("[Titan save] Slot metadata: " + problem.Message, this); }
@@ -596,9 +609,19 @@ namespace MochiGrove.TitanMission.Integration
             Application.Quit();
         }
 
-        private void LateUpdate() { if (ready && actor) actor.Present(); }
+        private void LateUpdate()
+        {
+            if (!ready || !actor) return;
+            actor.Present();
+            PresentAgentHud();
+        }
         private void OnDisable()
         {
+            UnbindAgentRoutines();
+            if (birdMaterial) Destroy(birdMaterial);
+            information?.Close();
+            CloseAgentTrade();
+            awarenessHud?.Clear();
             DisableCastMethods();
             Application.wantsToQuit -= SaveBeforeQuit;
             if (titan) titan.Strike.Cancel();

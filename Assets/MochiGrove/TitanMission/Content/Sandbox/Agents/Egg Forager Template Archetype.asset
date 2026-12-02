@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2880967d797e4d67bb7db86de568f501, type: 3}
+  m_Name: Egg Forager Template Archetype
+  m_EditorClassIdentifier:
+  contentId: egg-forager
+  body: {fileID: 11400000, guid: b94b9dabaff4457d9b72e3b272525571, type: 2}
+  capabilities:
+  - flee
+  - roll-egg
+  schedule:
+    near: {scanTicks: 12, evaluateTicks: 18}
+    far: {scanTicks: 48, evaluateTicks: 60}
+    unloaded: {scanTicks: 0, evaluateTicks: 180}

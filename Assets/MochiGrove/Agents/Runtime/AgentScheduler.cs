@@ -8,10 +8,12 @@ namespace MochiGrove.Agents.Runtime
     {
         private static readonly ProfilerMarker Schedule = new("MochiGrove.Agents.Schedule");
 
-        public static AgentUpdate Poll(SimulationClock clock, AgentRecord agent, AgentScheduleProfile profile, AgentDetail detail)
+        public static AgentUpdate Poll(SimulationClock clock, AgentRecord agent, AgentScheduleProfile profile, AgentDetail detail) =>
+            Poll(clock.Tick, agent, profile, detail);
+
+        public static AgentUpdate Poll(long now, AgentRecord agent, AgentScheduleProfile profile, AgentDetail detail)
         {
             using var _ = Schedule.Auto();
-            long now = clock.Tick;
             var cadence = profile.For(detail);
             bool changed = detail != agent.detail;
             agent.detail = detail;

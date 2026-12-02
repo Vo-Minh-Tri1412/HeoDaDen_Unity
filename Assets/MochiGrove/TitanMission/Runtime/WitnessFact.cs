@@ -7,6 +7,8 @@ namespace MochiGrove.TitanMission.Runtime
         public string id;
         public WitnessRole role;
         public double seenAt = -1;
+        public bool hasConfirmedPosition;
+        public UnityEngine.Vector3 confirmedPosition;
         public double escapedAt = -1;
         public double arrivedAt = -1;
         public double reportedAt = -1;
@@ -18,5 +20,7 @@ namespace MochiGrove.TitanMission.Runtime
         public UnityEngine.Vector3 bodyPosition;
         public double bodyFoundAt = -1;
         public string bodyFoundBy;
+        public double bodyReportedAt = -1;
+        public UnityEngine.Vector3 discoveryPosition;
     }
 }

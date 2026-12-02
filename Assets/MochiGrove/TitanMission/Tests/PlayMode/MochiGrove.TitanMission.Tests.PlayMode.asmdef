@@ -4,6 +4,10 @@
     "references": [
         "MochiGrove.TitanMission.Integration",
         "MochiGrove.TitanMission.Runtime",
+        "MochiGrove.Agents.Runtime",
+        "MochiGrove.Agents.Runtime.Trade",
+        "MochiGrove.Inventory.Runtime",
+        "Unity.ugui",
         "MochiGrove.Gameplay.Runtime",
         "MochiGrove.PlayerFoundation.Contracts",
         "MochiGrove.PlayerFoundation.Runtime",

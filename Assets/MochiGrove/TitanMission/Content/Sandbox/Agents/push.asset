@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3e4f7bf68838436429514bdd79bf77fc, type: 3}
+  m_Name: push
+  m_EditorClassIdentifier:
+  id: push
+  capabilityId: physical
+  targetPartId: body
+  targetSocketId: 
+  blockingEquipmentTags: []
+  minimumStrength: 0
+  targetStrengthFactor: 0
+  maximumTargetAttitude: 4
+  maximumTargetDetection01: 1
+  maximumTargetCourage01: 1
+  wakeEffectId: 
+  stages:
+  - effectId: push
+    holdTicks: 0

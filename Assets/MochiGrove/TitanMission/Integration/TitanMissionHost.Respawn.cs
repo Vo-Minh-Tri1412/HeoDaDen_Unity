@@ -29,13 +29,16 @@ namespace MochiGrove.TitanMission.Integration
         internal float RecoveryProgress => recovering ? 1 - (float)(recoveryLeft / respawnSkipSeconds) : 0;
         internal bool Exhausted => vitals != null && vitals.Rest < exhaustedBelowRest;
         /// <summary>All movement penalties that come from the body: carried load and exhaustion.</summary>
-        internal float MovementPace => CarryPace * (Exhausted ? exhaustedPace : 1);
+        internal float MovementPace => CarryPace * (Exhausted ? exhaustedPace : 1) * (sneaking || CarriesAgent ? .6f : 1);
 
         private void CheckDeath()
         {
             if (recovering || vitals.Health > 0) return;
             Vector3 fellAt = actor.transform.position;
             actor.InterruptActions();
+            ReleaseSandboxVerb();
+            PlaceCarriedAgent();
+            CloseAgentTrade();
             EndChannel();
             sandbox.ReleaseMatter();
             if (sandbox.Orb.Active) sandbox.Orb.End();

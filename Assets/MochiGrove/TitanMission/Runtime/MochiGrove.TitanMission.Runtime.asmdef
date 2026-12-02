@@ -1,1 +1,5 @@
-{"name":"MochiGrove.TitanMission.Runtime","rootNamespace":"MochiGrove.TitanMission.Runtime"}
+{
+    "name": "MochiGrove.TitanMission.Runtime",
+    "rootNamespace": "MochiGrove.TitanMission.Runtime",
+    "references": ["MochiGrove.Agents.Runtime", "MochiGrove.Gameplay.Runtime"]
+}

@@ -270,7 +270,7 @@ namespace MochiGrove.TitanMission.Integration
                 bool shouldSimulate = active && missionField.StreamAt(animal.Record.position) == FieldReadiness.Ready;
                 if (animal.gameObject.activeSelf != shouldSimulate) animal.gameObject.SetActive(shouldSimulate);
                 if (!shouldSimulate) continue;
-                animal.StepSandbox(sandbox, missionField, actor.transform.position, dt, blockers);
+                animal.StepSandbox(sandbox, missionField, actor.transform.position, dt, blockers, stepWildlife);
             }
             using var horseSample = HorseStepMarker.Auto();
             if (!active && Mounted)

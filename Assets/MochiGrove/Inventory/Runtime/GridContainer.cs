@@ -71,12 +71,14 @@ namespace MochiGrove.Inventory
             return mass;
         }
 
-        internal void Place(ItemEntry entry, in ItemSpec spec, int x, int y, bool rotated)
+        internal int IndexOf(ItemEntry entry) => entries.IndexOf(entry);
+
+        internal void Place(ItemEntry entry, in ItemSpec spec, int x, int y, bool rotated, int index = -1)
         {
             if (entry.Container != null || !Fits(spec, x, y, rotated)) throw new InvalidOperationException("Cell range is not free.");
             entry.X = x; entry.Y = y; entry.Rotated = rotated; entry.Container = this;
             Mark(entry, spec, entry);
-            entries.Add(entry);
+            entries.Insert(index < 0 ? entries.Count : index, entry);
         }
 
         internal void Remove(ItemEntry entry, in ItemSpec spec)

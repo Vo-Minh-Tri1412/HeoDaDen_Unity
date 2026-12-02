@@ -208,6 +208,41 @@ namespace MochiGrove.TitanMission.Tests.EditMode
         }
 
         [Test]
+        public void FlowV6CheckpointKeepsWitnessHistoryAndArchivesOriginalBeforeV7Save()
+        {
+            var liveTuning = AssetDatabase.LoadAssetAtPath<MissionTuning>(
+                "Assets/MochiGrove/TitanMission/Content/Sandbox/Tuning.asset");
+            string directory = Path.Combine(Path.GetTempPath(), "HeoDaDen-flow-v7-" + System.Guid.NewGuid().ToString("N"));
+            Directory.CreateDirectory(directory);
+            try
+            {
+                var mission = new MissionSession(liveTuning, liveTuning.sandboxNest, liveTuning.Layout.OpeningCamp);
+                mission.StartRouteSlice();
+                mission.Advance(36);
+                Assert.That(mission.Witness("guard-route"), Is.True);
+                var old = mission.Capture();
+                old.schemaVersion = MissionSnapshot.FlowSandboxVersion;
+                string original = JsonUtility.ToJson(new MissionCheckpoint
+                {
+                    version = MissionCheckpoint.CurrentVersion,
+                    mission = old,
+                    worldObjects = System.Array.Empty<WorldObjectChange>()
+                });
+                File.WriteAllText(Path.Combine(directory, "mission.json"), original);
+
+                using var store = new MissionStore(directory, includesWorldObjects: true);
+                var upgraded = store.Load(liveTuning, default, default);
+                Assert.That(upgraded.Data.clock, Is.EqualTo(36));
+                Assert.That(upgraded.Fact("guard-route").seenAt, Is.EqualTo(36));
+                Assert.That(upgraded.Fact("guard-route").hasConfirmedPosition, Is.False);
+                Assert.That(upgraded.Data.schemaVersion, Is.EqualTo(MissionSnapshot.SandboxVersion));
+                store.Save(upgraded, System.Array.Empty<WorldObjectChange>());
+                Assert.That(File.ReadAllText(Directory.GetFiles(directory, "mission.json.pre-v7-*")[0]), Is.EqualTo(original));
+            }
+            finally { Directory.Delete(directory, true); }
+        }
+
+        [Test]
         public void RefusesDuplicateInstanceIdsInV5()
         {
             var saved = new MissionSession(sandbox, default, default).Capture();

@@ -15740,6 +15740,37 @@ MonoBehaviour:
   field: {fileID: 396925071}
   sandbox: {fileID: 396925075}
   sandboxEggTarget: {fileID: 30797860}
+  castingSignal: {fileID: 11400000, guid: 39fe911c7295426393862595d759672a, type: 2}
+  patrolAppraisal: {fileID: 11400000, guid: 351bb0df837b4f269468d8d058856099, type: 2}
+  seniorAppraisal: {fileID: 11400000, guid: bdc52ec132324ea3939d58d5fbc477be, type: 2}
+  civilianAppraisal: {fileID: 11400000, guid: c01d2685b37b4c629c594b200e3eaa90, type: 2}
+  searchPolicy: {fileID: 11400000, guid: 783fc83663094d0491fdf5337638463a, type: 2}
+  reportHandoff: {fileID: 11400000, guid: 61130c8e380a4987a7ebdf5542bdc246, type: 2}
+  scavengerBirdProfile: {fileID: 11400000, guid: cdf9aafa5ce94741bb7e55a0bb100017, type: 2}
+  playerPhysicalArchetype: {fileID: 11400000, guid: a9d18715a6be46a78bb417f236402ab2, type: 2}
+  physicalVerbs:
+  - {fileID: 11400000, guid: 2b6025928e234eabacd10ba9e28b1101, type: 2}
+  - {fileID: 11400000, guid: 2b6025928e234eabacd10ba9e28b1102, type: 2}
+  - {fileID: 11400000, guid: 2b6025928e234eabacd10ba9e28b1103, type: 2}
+  - {fileID: 11400000, guid: 2b6025928e234eabacd10ba9e28b1104, type: 2}
+  - {fileID: 11400000, guid: 2b6025928e234eabacd10ba9e28b1105, type: 2}
+  - {fileID: 11400000, guid: 2b6025928e234eabacd10ba9e28b1106, type: 2}
+  - {fileID: 11400000, guid: 2b6025928e234eabacd10ba9e28b1107, type: 2}
+  - {fileID: 11400000, guid: 2b6025928e234eabacd10ba9e28b1108, type: 2}
+  - {fileID: 11400000, guid: 2b6025928e234eabacd10ba9e28b1109, type: 2}
+  - {fileID: 11400000, guid: 2b6025928e234eabacd10ba9e28b110a, type: 2}
+  - {fileID: 11400000, guid: 2b6025928e234eabacd10ba9e28b110b, type: 2}
+  unconsciousTicks: 600
+  vendorWitnessId: civilian-traders
+  vendorProfile: {fileID: 11400000, guid: f5ceb8efdc0e4ce8a2493a8c07259e54, type: 2}
+  vendorRoutine: {fileID: 11400000, guid: a7317489f02e4c828f4b097d047c05e6, type: 2}
+  patrolRoutine: {fileID: 11400000, guid: 2144491180aa481098e0c926a28ab562, type: 2}
+  civilianRoutine: {fileID: 11400000, guid: 464f20354d1848ec96af1116aafb87f2, type: 2}
+  vendorInitialStock:
+  - id: food.travel-ration
+    quantity: 5
+  - id: sandbox.trade-token
+    quantity: 12
 --- !u!4 &396925069
 Transform:
   m_ObjectHideFlags: 0
@@ -27085,6 +27116,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: MochiGrove.TitanMission.Integration::MochiGrove.TitanMission.Integration.WildlifeActor
   identity: forager-plain-01
+  behaviourProfile: {fileID: 11400000, guid: cdf9aafa5ce94741bb7e55a0bb100015, type: 2}
   body: {fileID: 667558182}
   lootMarker: {fileID: 816839810}
   hitbox: {fileID: 758209101}
@@ -28779,6 +28811,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: MochiGrove.TitanMission.Integration::MochiGrove.TitanMission.Integration.WildlifeActor
   identity: forager-snow-01
+  behaviourProfile: {fileID: 11400000, guid: cdf9aafa5ce94741bb7e55a0bb100014, type: 2}
   body: {fileID: 1152888801}
   lootMarker: {fileID: 1295771735}
   hitbox: {fileID: 813477958}
@@ -52323,6 +52356,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: MochiGrove.TitanMission.Integration::MochiGrove.TitanMission.Integration.WildlifeActor
   identity: forager-plain-02
+  behaviourProfile: {fileID: 11400000, guid: cdf9aafa5ce94741bb7e55a0bb100016, type: 2}
   body: {fileID: 1006155988}
   lootMarker: {fileID: 90363843}
   hitbox: {fileID: 1558814099}

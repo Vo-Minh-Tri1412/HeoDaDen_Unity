@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Catalog
   m_EditorClassIdentifier: MochiGrove.PlayerFoundation.Runtime::MochiGrove.PlayerFoundation.Runtime.FoundationCatalog
   items:
+  - {fileID: 11400000, guid: 51ccb9a9a87f4c20b8f0442b80452efb, type: 2}
   - {fileID: 11400000, guid: ffd08c172bb40c943872aafa52acf564, type: 2}
   - {fileID: 11400000, guid: 83ddfab34879e904aa46b6bb7b60a8db, type: 2}
   - {fileID: 11400000, guid: 5413af4370fd68245a5f2b09cbcbd782, type: 2}
@@ -39,6 +40,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 19e38eabe56504540845ea889ca42d5b, type: 2}
   - {fileID: 11400000, guid: ea1cab4c540f8374280685773fe9b95c, type: 2}
   starterInventory:
+  - id: sandbox.trade-token
+    quantity: 6
   - id: food.travel-ration
     quantity: 5
   - id: drink.water-flask

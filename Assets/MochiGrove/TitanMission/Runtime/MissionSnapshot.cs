@@ -12,7 +12,8 @@ namespace MochiGrove.TitanMission.Runtime
         public const int LegacyEggVersion = 3;
         public const int PreviousSandboxVersion = 4;
         public const int ThermalSandboxVersion = 5;
-        public const int SandboxVersion = 6;
+        public const int FlowSandboxVersion = 6;
+        public const int SandboxVersion = 7;
         public int schemaVersion = Version;
         public MissionStage stage;
         public MissionLesson lessons; // reserved
@@ -21,6 +22,7 @@ namespace MochiGrove.TitanMission.Runtime
         public MissionCause searchCause, publicCause;
         public string searchSource, publicSource;
         public double searchAt = -1, publicAt = -1;
+        public long searchTriggerTick = -1, searchDecisionTick = -1, searchDeploymentTick = -1;
         public double clock, campaignStarted = -1;
         public List<string> completedObjectives = new();
         public double recordedAt = -1;
@@ -28,6 +30,7 @@ namespace MochiGrove.TitanMission.Runtime
         public double nestGuardStartedAt;
         public List<WitnessFact> witnesses = new List<WitnessFact>();
         public List<MissionSignal> clues = new List<MissionSignal>();
+        public long nextTraceId;
         public int eggSlot = -1; // reserved
         public Vector3 titan, player;
         public Vector3 tabby, lastObserved, flamePosition; // reserved
@@ -41,6 +44,7 @@ namespace MochiGrove.TitanMission.Runtime
         public float tabbyHp; // reserved
         public float titanHp;
         public string playerData;
+        public string agentData;
         public ExpeditionState expedition;
         public SandboxState sandbox;
     }

@@ -10,6 +10,15 @@ namespace MochiGrove.Agents.Runtime
         private readonly Dictionary<string, long> changedAt = new(StringComparer.Ordinal);
         private readonly HashSet<string> removed = new(StringComparer.Ordinal);
 
+        // Active traces have a session-bounded lifetime. Keep retired IDs as replay guards.
+        public void RetireExpired(string traceId, long tick)
+        {
+            if (traceId == null || !traces.TryGetValue(traceId, out var trace) || tick < trace.ExpiresTick) return;
+            traces.Remove(traceId);
+            changedAt.Remove(traceId);
+            removed.Add(traceId);
+        }
+
         public AgentTraceField(IEnumerable<AgentTraceDefinition> definitions = null)
         {
             if (definitions == null)
@@ -77,7 +86,10 @@ namespace MochiGrove.Agents.Runtime
             TryPublish(trace);
         }
 
-        public bool TryPublish(in AgentTrace trace)
+        public bool TryPublish(in AgentTrace trace) => TryPublish(trace, allowSameTickRefresh: false);
+
+        /// <summary>Use same-tick refresh only for a single owner merging emissions of the same continued source.</summary>
+        public bool TryPublish(in AgentTrace trace, bool allowSameTickRefresh)
         {
             if (!InformationReadings.HasId(trace.TraceId) || !InformationReadings.HasId(trace.KindId) ||
                 !InformationReadings.HasPoint(trace.Location) || trace.CreatedTick < 0 ||
@@ -90,7 +102,9 @@ namespace MochiGrove.Agents.Runtime
             var origin = trace.CreatedTick;
             if (traces.TryGetValue(trace.TraceId, out var previous))
             {
-                if (trace.RefreshedTick <= previous.RefreshedTick || trace.RefreshedTick < changedAt[trace.TraceId] ||
+                if (trace.RefreshedTick < previous.RefreshedTick ||
+                    (trace.RefreshedTick == previous.RefreshedTick && !allowSameTickRefresh) ||
+                    trace.RefreshedTick < changedAt[trace.TraceId] ||
                     !trace.Source.Equals(previous.Source) || trace.KindId != previous.KindId)
                     return false;
 

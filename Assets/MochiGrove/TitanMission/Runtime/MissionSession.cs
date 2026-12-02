@@ -60,7 +60,7 @@ namespace MochiGrove.TitanMission.Runtime
                     else ReturnEggToNest();
                 }
             }
-            if (tuning.sandbox && tuning.flow && saved != null && Data.schemaVersion < MissionSnapshot.SandboxVersion)
+            if (tuning.sandbox && tuning.flow && saved != null && Data.schemaVersion < MissionSnapshot.FlowSandboxVersion)
                 throw new InvalidDataException("This authored mission flow requires a version 6 sandbox save.");
             UpgradedSandbox = tuning.sandbox && Data.schemaVersion == MissionSnapshot.LegacyEggVersion;
             if (UpgradedSandbox)
@@ -78,7 +78,7 @@ namespace MochiGrove.TitanMission.Runtime
                 Data.sandbox.UpgradeFood();
                 Data.schemaVersion = MissionSnapshot.SandboxVersion;
             }
-            if (tuning.sandbox && Data.schemaVersion == MissionSnapshot.ThermalSandboxVersion)
+            if (tuning.sandbox && Data.schemaVersion is MissionSnapshot.ThermalSandboxVersion or MissionSnapshot.FlowSandboxVersion)
                 Data.schemaVersion = MissionSnapshot.SandboxVersion;
             ValidateSnapshot();
             ValidateFlowProgress(objectiveIds);
@@ -105,11 +105,13 @@ namespace MochiGrove.TitanMission.Runtime
             }
             if (!tuning.sandbox) Data.schemaVersion = MissionSnapshot.Version;
             foreach (var fact in Data.witnesses) facts.Add(fact.id, fact);
+            RestoreMissionTraces();
         }
 
         public bool IsField => Data.stage == MissionStage.Campaign;
         public bool PublicKnown => Data.publicCause != MissionCause.None;
         public bool SearchActive => Data.searchCause != MissionCause.None;
+        internal bool AgentInformationOwnsSearch { get; set; }
         public int SeenGroups => Data.witnesses.Count(fact => fact.role == WitnessRole.CivilianGroup && fact.seenAt >= 0);
         public int ReportedGroups => Data.witnesses.Count(fact => fact.role == WitnessRole.CivilianGroup && fact.reportedAt >= 0);
         public int Deaths => Data.witnesses.Count(fact => fact.diedAt >= 0);
@@ -135,8 +137,7 @@ namespace MochiGrove.TitanMission.Runtime
         {
             if (!double.IsFinite(seconds) || seconds < 0) throw new ArgumentOutOfRangeException(nameof(seconds));
             Data.clock += seconds;
-            for (int i = Data.clues.Count - 1; i >= 0; i--)
-                if (Data.clues[i].expires <= Data.clock) Data.clues.RemoveAt(i);
+            ExpireMissionTraces();
         }
 
         internal void StartRouteSlice()
@@ -192,31 +193,6 @@ namespace MochiGrove.TitanMission.Runtime
             Data.expedition.darkUntil = Math.Max(Data.expedition.darkUntil, Data.clock + seconds);
         }
 
-        private const int MaxClues = 64;
-
-        public void Signal(MissionClue kind, Vector3 position, float range, float lifetime = 0)
-        {
-            if (!Finite(position) || !Positive(range) || !Nonnegative(lifetime)) return;
-            double expires = Data.clock + (lifetime > 0 ? lifetime : Tuning.clueLifetime);
-            // A repeated sign at the same place (a fire still smoking) refreshes the existing trace instead of piling up.
-            foreach (var existing in Data.clues)
-            {
-                if (existing.kind != kind || existing.covered || (existing.position - position).sqrMagnitude > range * range * .09f) continue;
-                existing.expires = Math.Max(existing.expires, expires);
-                existing.range = Math.Max(existing.range, range);
-                return;
-            }
-            // The world never forgets a fresh sign: when full, the trace that would vanish first makes room.
-            if (Data.clues.Count >= MaxClues)
-            {
-                int oldest = 0;
-                for (int i = 1; i < Data.clues.Count; i++)
-                    if (Data.clues[i].expires < Data.clues[oldest].expires) oldest = i;
-                Data.clues.RemoveAt(oldest);
-            }
-            Data.clues.Add(new MissionSignal { kind = kind, position = position, range = range, created = Data.clock, expires = expires });
-        }
-
         public bool Witness(string id)
         {
             var fact = Fact(id);
@@ -233,7 +209,7 @@ namespace MochiGrove.TitanMission.Runtime
             var fact = Fact(id);
             if (!IsField || !CanReport(fact) || !Military(fact) || fact.escapedAt >= 0) return false;
             fact.escapedAt = Data.clock;
-            StartSearch(MissionCause.GuardEscape, id);
+            if (!AgentInformationOwnsSearch) StartSearch(MissionCause.GuardEscape, id);
             Notify(schedule[id].label + " escaped toward the city.");
             return true;
         }
@@ -245,7 +221,10 @@ namespace MochiGrove.TitanMission.Runtime
                 return false;
             fact.reportedAt = Data.clock;
             Notify(schedule[id].label + " reported the sighting.");
-            if (Military(fact)) StartSearch(MissionCause.GuardReport, id);
+            if (Military(fact))
+            {
+                if (!AgentInformationOwnsSearch) StartSearch(MissionCause.GuardReport, id);
+            }
             else if (fact.role == WitnessRole.Trusted) Publish(MissionCause.TrustedReport, id);
             else if (Data.witnesses.Count(other => other.role == WitnessRole.CivilianGroup && other.reportedAt >= 0 &&
                 Data.clock - other.reportedAt <= Tuning.groupWindow && ValidPublicGroup(other.id)) >= Tuning.requiredGroups)
@@ -276,8 +255,11 @@ namespace MochiGrove.TitanMission.Runtime
             fact.health = 0;
             fact.bodyPosition = body;
             Notify(schedule[id].label + " is dead.");
-            if (fact.role == WitnessRole.SeniorGuard) StartSearch(MissionCause.SeniorLoss, id);
-            else if (Military(fact) && MilitaryDeaths > Tuning.toleratedGuardDeaths) StartSearch(MissionCause.GuardLosses, id);
+            if (!AgentInformationOwnsSearch)
+            {
+                if (fact.role == WitnessRole.SeniorGuard) StartSearch(MissionCause.SeniorLoss, id);
+                else if (Military(fact) && MilitaryDeaths > Tuning.toleratedGuardDeaths) StartSearch(MissionCause.GuardLosses, id);
+            }
             return true;
         }
 
@@ -301,7 +283,7 @@ namespace MochiGrove.TitanMission.Runtime
             dead.bodyFoundAt = Data.clock;
             dead.bodyFoundBy = finderId;
             Notify(schedule[finderId].label + " found a body.");
-            if (Data.witnesses.Count(fact => fact.bodyFoundAt >= 0) >= Tuning.bodiesForSearch)
+            if (!AgentInformationOwnsSearch && Data.witnesses.Count(fact => fact.bodyFoundAt >= 0) >= Tuning.bodiesForSearch)
                 StartSearch(MissionCause.BodiesFound, deadId);
             return true;
         }
@@ -341,7 +323,7 @@ namespace MochiGrove.TitanMission.Runtime
             Notify("The public now knows about The Blue.");
         }
 
-        private void StartSearch(MissionCause cause, string id)
+        internal void StartSearch(MissionCause cause, string id)
         {
             if (SearchActive) return;
             Data.searchCause = cause; Data.searchSource = id; Data.searchAt = Data.clock;
@@ -416,6 +398,8 @@ namespace MochiGrove.TitanMission.Runtime
                 };
             if (cause == MissionCause.BodiesFound)
                 return fact.bodyFoundAt == at && Data.witnesses.Count(other => other.bodyFoundAt >= 0 && other.bodyFoundAt <= at) >= Tuning.bodiesForSearch;
+            if (cause == MissionCause.CasualtyReport) return fact.bodyFoundAt >= 0 && fact.bodyFoundAt <= at;
+            if (cause == MissionCause.MassCasualties) return fact.diedAt >= 0 && fact.diedAt <= at;
             if (!Military(fact)) return false;
             return cause switch
             {

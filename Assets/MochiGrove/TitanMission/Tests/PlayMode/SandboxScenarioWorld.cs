@@ -34,6 +34,18 @@ namespace MochiGrove.TitanMission.Tests.PlayMode
                 Time.timeScale = 0;
             }
             slot = Path.Combine(Path.GetTempPath(), "HeoDaDen-scenario-" + Guid.NewGuid().ToString("N"));
+            yield return LoadScene();
+        }
+
+        internal IEnumerator Reload()
+        {
+            Assert.That(Host.SaveFromShell(), Is.True);
+            yield return Host.CloseForShell();
+            yield return LoadScene();
+        }
+
+        private IEnumerator LoadScene()
+        {
             SceneManager.sceneLoaded += ConfigureSlot;
             try
             {
@@ -143,5 +155,16 @@ namespace MochiGrove.TitanMission.Tests.PlayMode
         }
 
         internal MissionWitnessView Witness(string id) => Host.Witnesses.Single(view => view.Identity == id);
+
+        internal MissionWitnessView ApproachWitness(string id)
+        {
+            var route = Mission.Tuning.witnesses.Single(candidate => candidate.id == id);
+            Advance(route.departure + route.transit + .1);
+            var witness = Witness(id);
+            Assert.That(witness.Presence, Is.True, $"Witness {id} is outside the loaded field.");
+            Vector3 forward = Vector3.ProjectOnPlane(witness.transform.forward, Vector3.up).normalized;
+            PlacePlayer(witness.transform.position + forward * 1.9f);
+            return witness;
+        }
     }
 }

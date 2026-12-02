@@ -6,6 +6,10 @@
             "name": "The Blue",
             "id": "d21a8e40-5b91-4f88-9c61-01b8f4e2a100",
             "actions": [
+                {"name":"Sneak","type":"Button","id":"09db93a4-b964-440a-8dc0-925e71f1a000","expectedControlType":"","processors":"","interactions":"","initialStateCheck":false,"priority":0},
+                {"name":"PhysicalContact","type":"Button","id":"09db93a4-b964-440a-8dc0-925e71f1a001","expectedControlType":"","processors":"","interactions":"","initialStateCheck":false,"priority":0},
+                {"name":"Restrain","type":"Button","id":"09db93a4-b964-440a-8dc0-925e71f1a002","expectedControlType":"","processors":"","interactions":"","initialStateCheck":false,"priority":0},
+                {"name":"Scare","type":"Button","id":"09db93a4-b964-440a-8dc0-925e71f1a003","expectedControlType":"","processors":"","interactions":"","initialStateCheck":false,"priority":0},
                 {"name":"Interact","type":"Button","id":"d21a8e40-5b91-4f88-9c61-01b8f4e2a101","expectedControlType":"","processors":"","interactions":"","initialStateCheck":false,"priority":0},
                 {"name":"Scout","type":"Button","id":"d21a8e40-5b91-4f88-9c61-01b8f4e2a102","expectedControlType":"","processors":"","interactions":"","initialStateCheck":false,"priority":0},
                 {"name":"Map","type":"Button","id":"d21a8e40-5b91-4f88-9c61-01b8f4e2a103","expectedControlType":"","processors":"","interactions":"","initialStateCheck":false,"priority":0},
@@ -34,6 +38,10 @@
                 {"name":"PreviousElement","type":"Button","id":"8559c972-2652-4a54-9a7e-000000000072","expectedControlType":"Button","processors":"","interactions":"","initialStateCheck":false}
             ],
             "bindings": [
+                {"name":"","id":"09db93a4-b964-440a-8dc0-925e71f1b000","path":"<Keyboard>/leftAlt","interactions":"","processors":"","groups":"KeyboardMouse","action":"Sneak","isComposite":false,"isPartOfComposite":false},
+                {"name":"","id":"09db93a4-b964-440a-8dc0-925e71f1b001","path":"<Keyboard>/j","interactions":"","processors":"","groups":"KeyboardMouse","action":"PhysicalContact","isComposite":false,"isPartOfComposite":false},
+                {"name":"","id":"09db93a4-b964-440a-8dc0-925e71f1b002","path":"<Keyboard>/y","interactions":"","processors":"","groups":"KeyboardMouse","action":"Restrain","isComposite":false,"isPartOfComposite":false},
+                {"name":"","id":"09db93a4-b964-440a-8dc0-925e71f1b003","path":"<Keyboard>/u","interactions":"","processors":"","groups":"KeyboardMouse","action":"Scare","isComposite":false,"isPartOfComposite":false},
                 {"name":"","id":"d21a8e40-5b91-4f88-9c61-01b8f4e2b101","path":"<Keyboard>/e","interactions":"","processors":"","groups":"KeyboardMouse","action":"Interact","isComposite":false,"isPartOfComposite":false},
                 {"name":"","id":"d21a8e40-5b91-4f88-9c61-01b8f4e2b102","path":"<Keyboard>/f","interactions":"","processors":"","groups":"KeyboardMouse","action":"Scout","isComposite":false,"isPartOfComposite":false},
                 {"name":"","id":"d21a8e40-5b91-4f88-9c61-01b8f4e2b103","path":"<Keyboard>/m","interactions":"","processors":"","groups":"KeyboardMouse","action":"Map","isComposite":false,"isPartOfComposite":false},

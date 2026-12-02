@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using MochiGrove.Environment.Integration;
+using MochiGrove.Gameplay.Runtime.Timing;
 using MochiGrove.TitanMission.Runtime;
 using UnityEngine;
 
@@ -14,6 +15,7 @@ namespace MochiGrove.TitanMission.Integration
         private readonly bool includesWorldObjects;
         private bool recovered;
         private string migrationSource;
+        private int migrationVersion;
 
         internal WorldObjectChange[] WorldObjects { get; private set; } = Array.Empty<WorldObjectChange>();
 
@@ -56,7 +58,8 @@ namespace MochiGrove.TitanMission.Integration
             validatePayload?.Invoke(session);
             WorldObjects = changes;
             migrationSource = tuning.sandbox && version < MissionSnapshot.SandboxVersion ? path : null;
-            if (migrationSource != null && tuning.flow)
+            migrationVersion = version;
+            if (migrationSource != null && tuning.flow && IsOlderSandbox(version))
                 Debug.LogWarning($"[Titan save] Sandbox v{version} predates the authored mission flow. Starting a fresh mission.");
             return session;
         }
@@ -80,7 +83,8 @@ namespace MochiGrove.TitanMission.Integration
                         version = checkpoint.mission.schemaVersion;
                         return new MissionSession(tuning, titan, player);
                     }
-                    if (checkpoint.mission.schemaVersion is not (MissionSnapshot.ThermalSandboxVersion or MissionSnapshot.SandboxVersion))
+                    if (checkpoint.mission.schemaVersion is not (MissionSnapshot.ThermalSandboxVersion or
+                        MissionSnapshot.FlowSandboxVersion or MissionSnapshot.SandboxVersion))
                         throw new InvalidDataException("Unsupported v004 world checkpoint mission version.");
                     var ids = new HashSet<Guid>();
                     foreach (var change in checkpoint.worldObjects)
@@ -104,11 +108,13 @@ namespace MochiGrove.TitanMission.Integration
                 throw new NotSupportedException("Save does not belong to the configured mission format: " + saved.schemaVersion);
             if (saved.schemaVersion == MissionSnapshot.PreviousVersion) saved.expedition = null;
             if (!tuning.sandbox) saved.sandbox = null;
+            if (tuning.sandbox)
+                AgentMissionCheckpoint.Read(saved.agentData, (long)Math.Round(saved.clock * SimulationClock.TicksPerSecond));
             return new MissionSession(tuning, titan, player, saved);
         }
 
         private static bool IsOlderSandbox(int version) =>
-            version >= MissionSnapshot.LegacyEggVersion && version < MissionSnapshot.SandboxVersion;
+            version >= MissionSnapshot.LegacyEggVersion && version < MissionSnapshot.FlowSandboxVersion;
 
         internal void Save(MissionSession session, WorldObjectChange[] changes = null)
         {
@@ -134,7 +140,8 @@ namespace MochiGrove.TitanMission.Integration
             if (migrationSource != null)
             {
                 // Keep the validated input even when it came from .bak. Ordinary autosaves rotate .bak.
-                string boundary = session.Tuning.flow ? "v6" : "v5";
+                string boundary = migrationVersion == MissionSnapshot.FlowSandboxVersion ? "v7" :
+                    session.Tuning.flow ? "v6" : "v5";
                 string backup = primary + ".pre-" + boundary + "-" + Guid.NewGuid().ToString("N");
                 using (var input = File.OpenRead(migrationSource))
                 using (var output = new FileStream(backup + ".partial", FileMode.CreateNew, FileAccess.Write, FileShare.None))

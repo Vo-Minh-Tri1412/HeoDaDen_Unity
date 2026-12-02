@@ -404,6 +404,8 @@ namespace MochiGrove.TitanMission.Integration
             production.AddInteractions(actions);
             actions.AddRange(props.Interactions);
             host.AddWildlifeInteractions(actions);
+            host.AddVendorInteraction(actions);
+            host.AddAgentCarryInteractions(actions);
             host.AddContainerInteractions(actions);
             pickups = new NearbyInteractions(host.ContainerReach, PickupObstructed, actions.ToArray());
             interactionsDirty = false;
@@ -441,6 +443,7 @@ namespace MochiGrove.TitanMission.Integration
 
         private bool TakeEgg()
         {
+            if (host.CarriesAgent) return false;
             if (!State.EggOnGround && !Mission.CanTakeNestEgg)
             {
                 host.SandboxNotice(GameStrings.Get("notice.egg_nest_guarded"));

@@ -116,6 +116,36 @@ namespace MochiGrove.Inventory
             return ok;
         }
 
+        /// <summary>Exchanges units from one exact entry for fungible currency held in the recipient's container.</summary>
+        public bool TryExchangeExact(ItemEntry entry, int quantity, GridContainer source, GridContainer recipient,
+            string currencyId, int payment)
+        {
+            if (!Owns(source) || !Owns(recipient) || source == recipient || entry == null ||
+                entry.Container != source || Find(entry.Id) != entry || quantity < 1 || quantity > entry.Quantity ||
+                (!entry.Stackable && quantity != entry.Quantity) || payment < 1 || string.IsNullOrWhiteSpace(currencyId) ||
+                !catalog.TryGetSpec(currencyId, out var currency)) return false;
+
+            var goods = Spec(entry.ItemId);
+            var sourceScope = new[] { source };
+            var recipientScope = new[] { recipient };
+            return Transaction(() =>
+            {
+                bool wholeEntry = quantity == entry.Quantity;
+                TakeFrom(entry, quantity, goods);
+                if (RemoveUnits(currencyId, payment, recipientScope, fungibleOnly: true) != payment)
+                    return 0;
+
+                if (wholeEntry && (!entry.Stackable || goods.StackLimit == 1))
+                {
+                    if (!recipient.TryFindSpace(goods, out int x, out int y, out bool rotated)) return 0;
+                    PlaceLogged(entry, recipient, goods, x, y, rotated);
+                }
+                else if (InsertUnits(entry.ItemId, quantity, recipientScope, null) != quantity) return 0;
+
+                return InsertUnits(currency.Id, payment, sourceScope, null) == payment ? 1 : 0;
+            }, result => result == 1) == 1;
+        }
+
         /// <summary>Moves (part of) an entry to a cell. Drops onto an equal stack merge up to its limit.</summary>
         public bool TryMove(ItemEntry entry, int quantity, GridContainer target, int x, int y, bool rotated)
         {
@@ -254,11 +284,11 @@ namespace MochiGrove.Inventory
             {
                 result = body();
                 if (!commit(result)) { Rollback(); return 0; }
-                undo = null;
-                Changed?.Invoke();
-                return result;
             }
             catch { Rollback(); throw; }
+            undo = null;
+            Changed?.Invoke();
+            return result;
         }
 
         private void Rollback()
@@ -302,7 +332,7 @@ namespace MochiGrove.Inventory
             return quantity - remaining;
         }
 
-        private int RemoveUnits(string itemId, int quantity, IReadOnlyList<GridContainer> scope)
+        private int RemoveUnits(string itemId, int quantity, IReadOnlyList<GridContainer> scope, bool fungibleOnly = false)
         {
             if (quantity < 1 || scope == null) return 0;
             var spec = Spec(itemId);
@@ -313,7 +343,7 @@ namespace MochiGrove.Inventory
                 foreach (var entry in new List<ItemEntry>(container.Entries))
                 {
                     if (remaining == 0) break;
-                    if (entry.ItemId != itemId) continue;
+                    if (entry.ItemId != itemId || (fungibleOnly && !entry.Stackable)) continue;
                     int taken = Math.Min(remaining, entry.Quantity);
                     TakeFrom(entry, taken, spec);
                     remaining -= taken;
@@ -337,10 +367,11 @@ namespace MochiGrove.Inventory
             if (quantity < entry.Quantity) { SetQuantity(entry, entry.Quantity - quantity); return; }
             var container = entry.Container;
             int x = entry.X, y = entry.Y; bool rotated = entry.Rotated;
+            int index = container.IndexOf(entry);
             var captured = spec;
             container.Remove(entry, spec);
             entries.Remove(entry.Id);
-            Log(() => { container.Place(entry, captured, x, y, rotated); entries[entry.Id] = entry; });
+            Log(() => { container.Place(entry, captured, x, y, rotated, index); entries[entry.Id] = entry; });
         }
 
         private void SetQuantity(ItemEntry entry, int quantity)

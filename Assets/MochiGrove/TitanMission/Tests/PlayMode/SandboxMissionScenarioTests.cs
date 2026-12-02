@@ -1,15 +1,20 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.Linq;
+using MochiGrove.Agents.Runtime;
+using MochiGrove.Agents.Runtime.Trade;
 using MochiGrove.Gameplay.Runtime.Damage;
 using MochiGrove.Gameplay.Runtime.Timing;
 using MochiGrove.PlayerFoundation.Contracts;
+using MochiGrove.PlayerFoundation.Runtime;
 using MochiGrove.TitanMission.Integration;
 using MochiGrove.TitanMission.Runtime;
 using NUnit.Framework;
 using Unity.Profiling;
 using UnityEngine;
 using UnityEngine.TestTools;
+using UnityEngine.UI;
 
 namespace MochiGrove.TitanMission.Tests.PlayMode
 {
@@ -53,9 +58,11 @@ namespace MochiGrove.TitanMission.Tests.PlayMode
             world.PlaceTitan(route.post + forward * 14);
             var phases = new[]
             {
+                ("Agents.Step", TitanMissionHost.AgentStepMarker),
                 ("TheBlue.Step", TitanLure.StepMarker),
                 ("Witness.Step", MissionWitnessView.StepMarker),
                 ("Witness.Scan", MissionWitnessView.ScanMarker),
+                ("AgentAppraisal", TitanMissionHost.AppraisalMarker),
                 ("Wildlife.Step", WildlifeActor.StepMarker),
                 ("Wildlife.Scan", WildlifeActor.ScanMarker),
                 ("Horse.Step", TitanMissionHost.HorseStepMarker)
@@ -87,26 +94,171 @@ namespace MochiGrove.TitanMission.Tests.PlayMode
             }
         }
 
+        [UnityTest]
+        public IEnumerator SoldierQuestionsStrangerThenRaisesAlarmAfterSeeingCast()
+        {
+            var soldier = world.ApproachWitness("guard-route");
+            var host = world.Host;
+            var id = new AgentId(soldier.Identity);
+            world.Advance(.45);
+            yield return null;
+            Assert.That(soldier.PlayerDecision.IntentId, Is.EqualTo("question"));
+            Assert.That(soldier.SpokenToPlayer, Is.True);
+            Assert.That(host.Attention.TryGetAttention(id, TitanMissionHost.PlayerAgentId, host.AgentTick, out var attention));
+            Assert.That(attention.Attitude, Is.EqualTo(AgentAttitude.Normal));
+            var arcs = UnityEngine.Object.FindObjectsByType<Image>()
+                .Where(image => image.name == "Arc" && image.transform.parent?.parent?.name == "AwarenessEdge").ToArray();
+            Assert.That(arcs.Any(image => image.color == Color.white), Is.True);
+
+            host.RecordAgentCast("fire", CastDelivery.Placed);
+            world.Advance(.85);
+            yield return null;
+            Assert.That(soldier.PlayerDecision.Attitude, Is.EqualTo(AgentAttitude.Alarmed));
+            Assert.That(arcs.Any(image => image.gameObject.activeInHierarchy && image.color == Color.red), Is.True);
+            Assert.That(world.Mission.Fact(soldier.Identity).seenAt, Is.LessThan(0));
+        }
+
+        [Test]
+        public void CivilianGreetsTravellerThenPanicsOnVisibleCast()
+        {
+            var civilian = world.ApproachWitness("civilian-traders");
+            world.Advance(.5);
+            Assert.That(civilian.PlayerDecision.IntentId, Is.EqualTo("greet"));
+            Assert.That(civilian.SpokenToPlayer, Is.True);
+            world.Host.RecordAgentCast("ice", CastDelivery.Drawn);
+            world.Advance(.5);
+            Assert.That(civilian.Physical.fleeUntil, Is.GreaterThan(world.Host.AgentTick));
+            Assert.That(world.Host.OpenAgentTrade(), Is.False);
+        }
+
+        [Test]
+        public void ReleasedChokeholdLeavesSoldierUnconsciousThenSoldierWakes()
+        {
+            var soldier = world.ApproachWitness("guard-route");
+            Assert.That(world.Host.TryStartSandboxVerb("sneak", null), Is.True);
+            world.PlacePlayer(soldier.transform.position - soldier.PostFacing.normalized * 1.8f);
+            world.Advance(.5);
+            Assert.That(world.Host.TryStartSandboxVerb("chokehold", soldier), Is.True);
+            world.Advance(1.55);
+            Assert.That(soldier.Physical.wakeAt, Is.GreaterThan(world.Host.AgentTick));
+            world.Host.ReleaseSandboxVerb();
+            world.Advance(10.1);
+            Assert.That(soldier.Physical.wakeAt, Is.EqualTo(-1));
+            Assert.That(world.Mission.Fact(soldier.Identity).diedAt, Is.LessThan(0));
+        }
+
+        [Test]
+        public void CirclingBirdsRevealConcealedBodyAndFinderReportsIt()
+        {
+            var host = world.Host;
+            var witness = world.ApproachWitness("guard-route");
+            var mission = world.Mission;
+            world.PlacePlayer(host.FieldStart);
+            world.PlaceTitan(mission.Tuning.sandboxNest);
+            Vector3 point = world.Ground(witness.transform.position + witness.PostFacing * 11);
+            const string casualty = "guard-companion";
+            Assert.That(mission.Kill(casualty, point), Is.True);
+            host.AgentInformation.ScanDeaths();
+            Assert.That(host.AgentInformation.Bodies.TryGetBody(SandboxInformation.BodyId(casualty), out var body), Is.True);
+            Assert.That(host.MoveBody(body, false, point, "concealed"), Is.True);
+            Assert.That(mission.SearchActive, Is.False);
+
+            world.Advance(4);
+            Assert.That(mission.Fact(casualty).bodyFoundAt, Is.GreaterThanOrEqualTo(0));
+            Assert.That(mission.SearchActive, Is.False);
+            world.Advance(witness.Route.transit + 6);
+            Assert.That(mission.Fact(casualty).bodyReportedAt, Is.GreaterThanOrEqualTo(mission.Fact(casualty).bodyFoundAt));
+            Assert.That(mission.Data.searchCause, Is.EqualTo(MissionCause.CasualtyReport));
+        }
+
+        [Test]
+        public void TenDeathsInOneIncidentAndMissedCheckInStartSearch()
+        {
+            var mission = world.Mission;
+            var host = world.Host;
+            world.Advance(.05);
+            var guard = world.Witness("guard-route");
+            var point = host.AgentInformation.Point(guard.Route.post);
+            string area = SandboxInformation.Area(point.Position);
+            Assert.That(mission.Kill(guard.Identity, point.Position), Is.True);
+            host.AgentInformation.ScanDeaths();
+            Assert.That(host.AgentInformation.Bodies.TryGetBody(SandboxInformation.BodyId(guard.Identity), out var body), Is.True);
+            // Remove the physical evidence so this fixture exercises the missed check-in, even with a living patrol nearby.
+            Assert.That(host.AgentInformation.Bodies.TryUpdateBody(new BodyEvidence(body.BodyId, body.Deceased, body.Location,
+                body.Rotation, body.MassKg, "burned", body.LootContainerId, BodyDisposition.Destroyed, default, null,
+                body.Revision + 1), body.Revision), Is.True);
+            // The playable layout has two patrol views. The remaining casualties supply an unloaded unit
+            // to the same command store so the scenario does not add permanent actors to the sandbox.
+            for (int i = 1; i < 10; i++)
+                Assert.That(host.AgentInformation.Command.RecordCasualty(new CasualtyFact("fixture-death:" + i,
+                    new AgentId("fixture-soldier:" + i), SandboxInformation.Unit, area, null, point, host.AgentTick)), Is.True);
+            Assert.That(mission.SearchActive, Is.False);
+            world.Advance(79);
+            Assert.That(mission.SearchActive, Is.False);
+            world.Advance(2);
+            Assert.That(mission.Data.searchCause, Is.EqualTo(MissionCause.MassCasualties));
+            Assert.That(mission.Data.searchTriggerTick, Is.LessThan(mission.Data.searchDecisionTick));
+            Assert.That(mission.Data.searchDeploymentTick, Is.GreaterThanOrEqualTo(mission.Data.searchDecisionTick));
+        }
+
+        [Test]
+        public void HerdTemplateFleesTheBlue()
+        {
+            var herd = world.Host.Wildlife.Single(animal => animal.Identity == "forager-plain-01");
+            Vector3 start = herd.Record.position;
+            world.PlacePlayer(world.Host.FieldStart);
+            world.PlaceTitan(start + Vector3.right * 6);
+            world.Advance(.25);
+            Assert.That(herd.Objective, Is.EqualTo(WildlifeObjective.Flee));
+            Assert.That(herd.Record.position.x, Is.LessThan(start.x));
+        }
+
+        [UnityTest]
+        public IEnumerator CivilianTradesAndRemembersEncounterAfterSaveAndLoad()
+        {
+            var civilian = world.ApproachWitness("civilian-traders");
+            var id = new AgentId(civilian.Identity);
+            world.Advance(.5);
+            var host = world.Host;
+            Assert.That(host.OpenAgentTrade(), Is.True);
+            var ration = host.AgentVendorStock.Entries.Single(entry => entry.ItemId == "food.travel-ration");
+            Assert.That(host.TryQuoteAgentTrade(TradeDirection.BuyFromVendor, ration.Id, out var quote), Is.True);
+            Assert.That(host.TryAgentTrade(TradeDirection.BuyFromVendor, ration.Id, quote, out var receipt), Is.True);
+            Assert.That(ration.Quantity, Is.EqualTo(4));
+            Assert.That(host.AgentVendorStock.CountOf(quote.CurrencyItemId), Is.EqualTo(14));
+            var expectedId = receipt.VendorEncounter.EncounterId;
+            var records = new List<AgentEncounter>();
+            host.CollectAgentEncounters(id, records);
+            Assert.That(records.Count(record => record.EncounterId == expectedId), Is.EqualTo(1));
+
+            yield return world.Reload();
+            world.Host.CollectAgentEncounters(id, records = new List<AgentEncounter>());
+            var restored = records.Single(record => record.EncounterId == expectedId);
+            Assert.That(restored.RecognizedTarget.IsValid, Is.False);
+            Assert.That(world.Host.AgentVendorStock.CountOf("food.travel-ration"), Is.EqualTo(4));
+            Assert.That(world.Host.AgentVendorStock.CountOf(quote.CurrencyItemId), Is.EqualTo(14));
+        }
+
         [Test]
         public void SandboxBootsIntoCampaignWithAnEggAndFreshSave()
         {
             var mission = world.Mission;
             Assert.That(mission.Data.clock, Is.Zero);
             Assert.That(mission.Data.stage, Is.EqualTo(MissionStage.Campaign));
-            Assert.That(mission.Data.schemaVersion, Is.EqualTo(6));
+            Assert.That(mission.Data.schemaVersion, Is.EqualTo(MissionSnapshot.SandboxVersion));
             Assert.That(world.Egg.eggOwner, Is.EqualTo(SandboxEggOwner.Nest));
             Assert.That(world.Egg.eggPosition, Is.EqualTo(new Vector3(2130, 781.1055f, 4840)));
             Assert.That(world.Host.FieldStart, Is.EqualTo(new Vector3(2108.284f, 776.1808f, 4821.355f)));
             Assert.That(world.Host.Actor.transform.position, Is.EqualTo(world.Ground(world.Host.FieldStart) + Vector3.up * .11f));
             Assert.That(world.Host.State.BackpackWorn, Is.True);
             Assert.That(world.Host.SaveFromShell(), Is.True);
-            world.Record("mission", "campaign v6");
+            world.Record("mission", "campaign v7");
             world.Record("egg", "Nest");
             world.Advance(SimulationClock.StepSeconds);
             Assert.That(mission.Data.clock, Is.EqualTo(SimulationClock.StepSeconds).Within(1e-7));
             world.Record("mission", "first step");
             world.AssertTrace(nameof(SandboxBootsIntoCampaignWithAnEggAndFreshSave),
-                "0 mission campaign v6",
+                "0 mission campaign v7",
                 "0 egg Nest",
                 "1 mission first step");
         }

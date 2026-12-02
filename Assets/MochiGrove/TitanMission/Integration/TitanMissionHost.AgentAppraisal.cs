@@ -1,0 +1,237 @@
+using System;
+using System.Collections.Generic;
+using MochiGrove.Agents.Runtime;
+using MochiGrove.Agents.Runtime.Awareness;
+using MochiGrove.Gameplay.Runtime.Damage;
+using MochiGrove.Gameplay.Runtime.Feedback;
+using MochiGrove.Gameplay.Runtime.Localization;
+using MochiGrove.Gameplay.Runtime.Timing;
+using MochiGrove.NpcReaction.Runtime;
+using MochiGrove.PlayerFoundation.Contracts;
+using MochiGrove.PlayerFoundation.Runtime;
+using MochiGrove.PlayerUI;
+using MochiGrove.TitanMission.Runtime;
+using Unity.Profiling;
+using UnityEngine;
+
+namespace MochiGrove.TitanMission.Integration
+{
+    public sealed partial class TitanMissionHost
+    {
+        private const string PlayerTrack = "visible-stranger";
+        private const float ConversationDistance = 2.4f;
+        private const float ApproachDistance = 8f;
+        private static readonly string[] TravellerDescription = { "traveller" };
+        private static readonly string[] CasterDescription = { "traveller", "casting" };
+        internal static readonly ProfilerMarker AppraisalMarker = new("MochiGrove.TitanMission.AgentAppraisal");
+        internal static readonly AgentId PlayerAgentId = new("player");
+
+        [SerializeField] private AgentSignalDefinition castingSignal;
+        [SerializeField] private AppraisalProfile patrolAppraisal, seniorAppraisal, civilianAppraisal;
+        private readonly AgentSignalValue[] castSignalFrame = new AgentSignalValue[1];
+        private readonly PerceivedSignal[] perceivedCast = new PerceivedSignal[1];
+        private AgentSignalSource signals;
+        private AgentAppraisal appraisal;
+        private IAwarenessHud awarenessHud;
+        private readonly List<AgentAttention> displayedAttention = new();
+        private EncounterMemory encounterMemory;
+        private long castExpiresTick;
+        private string[] castQualifiers;
+        private string[] channelQualifiers;
+        private AgentId[] observerIds;
+        private AgentRecord[] witnessRecords;
+        private long attackSequence;
+
+        internal long AgentTick => (long)Math.Round(Session.Data.clock * SimulationClock.TicksPerSecond);
+        internal IAgentAttention Attention => appraisal;
+
+        private void BindAgentHud()
+        {
+            if (appraisal != null && foundationUiInstance.TryGetComponent<PlayerUiView>(out var playerUi))
+                awarenessHud = playerUi.BindAwareness(view.Camera, witnesses.Length);
+        }
+
+        private void PresentAgentHud()
+        {
+            if (awarenessHud == null) return;
+            if (recovering || !Session.IsField || sandbox.Orb.Active || panel != PlayerPanel.None || TradeOpen || ShellPaused)
+            {
+                awarenessHud.Clear();
+                return;
+            }
+            long tick = AgentTick;
+            displayedAttention.Clear();
+            appraisal.CollectObservers(PlayerAgentId, tick, displayedAttention);
+            awarenessHud.Render(PlayerAgentId, AgentPoint(actor.transform.position), tick, displayedAttention);
+        }
+
+        private void ShowAgentHit(Vector3 source) =>
+            awarenessHud?.ShowHit(new AwarenessHit(PlayerAgentId, AgentPoint(source), AgentTick));
+
+        private void BindAgentAppraisal()
+        {
+            if (!castingSignal && !patrolAppraisal && !seniorAppraisal && !civilianAppraisal) return;
+            signals = new AgentSignalSource();
+            signals.Register(castingSignal);
+            encounterMemory = new EncounterMemory();
+            appraisal = new AgentAppraisal(signals, encounterMemory);
+            appraisal.RegisterProfile(patrolAppraisal);
+            appraisal.RegisterProfile(seniorAppraisal);
+            appraisal.RegisterProfile(civilianAppraisal);
+            observerIds = Array.ConvertAll(witnesses, witness => new AgentId(witness.Identity));
+            witnessRecords = Array.ConvertAll(witnesses, witness =>
+                new AgentRecord(new AgentId(witness.Identity), WitnessAppraisalProfile(witness).Archetype.ContentId));
+            RestoreAgentEncounters();
+        }
+
+        internal void RecordAgentCast(string elementId, CastDelivery delivery)
+        {
+            if (signals == null) return;
+            castExpiresTick = AgentTick + SimulationClock.TicksPerSecond;
+            castQualifiers = new[] { elementId, DeliveryTag(delivery) };
+        }
+
+        private static string DeliveryTag(CastDelivery delivery) => delivery switch
+        {
+            CastDelivery.Drawn => "drawn",
+            CastDelivery.Aimed => "aimed",
+            CastDelivery.Placed => "placed",
+            _ => "channelled"
+        };
+
+        private void StepAgentAppraisal()
+        {
+            if (appraisal == null) return;
+            using var sample = AppraisalMarker.Auto();
+            long tick = AgentTick;
+            Vector3 position = actor.transform.position;
+            var player = AgentPoint(position);
+            bool canBeObserved = !recovering && Session.IsField;
+            var qualifiers = !canBeObserved ? null : channel != null ? channelQualifiers :
+                tick < castExpiresTick ? castQualifiers : null;
+            bool casting = qualifiers != null;
+            if (casting)
+            {
+                castSignalFrame[0] = new AgentSignalValue(castingSignal.Id, 1, qualifiers);
+                if (signals.TryPublish(new AgentSignalFrame(PlayerAgentId, player, tick, castSignalFrame)) &&
+                    signals.TryRead(PlayerAgentId, tick, out var frame))
+                    perceivedCast[0] = new PerceivedSignal(frame.Signals[0], StimulusChannel.Sight);
+            }
+
+            for (int i = 0; i < witnesses.Length; i++)
+            {
+                var witness = witnesses[i];
+                var profile = WitnessAppraisalProfile(witness);
+                var record = witnessRecords[i];
+                if (!canBeObserved || !witness.CanReactToPlayer(Session))
+                {
+                    AgentScheduler.Poll(tick, record, profile.Archetype.Schedule, AgentDetail.Unloaded);
+                    EndPlayerTrack(witness, observerIds[i], tick);
+                    continue;
+                }
+                var detail = (witness.transform.position - position).sqrMagnitude < 125 * 125 ? AgentDetail.Near : AgentDetail.Far;
+                if ((AgentScheduler.Poll(tick, record, profile.Archetype.Schedule, detail) & AgentUpdate.Scan) != 0)
+                {
+                    DiscoverCirclingBirds(witness);
+                    SamplePlayer(witness, profile, observerIds[i], player, tick, record.nextScanTick + 1, casting);
+                }
+                ExecutePlayerResponse(witness, i, position, tick);
+            }
+            appraisal.DiscardBefore(tick);
+        }
+
+        private void SamplePlayer(MissionWitnessView witness, AppraisalProfile profile, AgentId observer, AgentWorldPoint player,
+            long tick, long expires, bool casting)
+        {
+            if (!witness.TrySeePlayer(Session, player.Position + Vector3.up * .9f, out float detection, sneaking && !casting))
+            {
+                EndPlayerTrack(witness, observer, tick);
+                return;
+            }
+            var tags = casting ? CasterDescription : TravellerDescription;
+            var perception = new AgentPerceptionSample(observer, default, player, PlayerTrack, tick, expires,
+                detection, StimulusChannel.Sight, casting ? perceivedCast : null);
+            var context = new AppraisalContext("stranger", null, null, null, sandbox.WorldHour);
+            var previous = witness.PlayerDecision;
+            var decision = appraisal.EvaluateAt(tick, PlayerAgentId, AgentPoint(witness.transform.position),
+                perception, context, profile, previous.IntentId, tags);
+            witness.PlayerDecision = decision;
+            if (casting && decision.Attitude >= AgentAttitude.Suspicious && previous.Attitude < AgentAttitude.Suspicious)
+                RememberPlayer(observer, player, tick, detection, tags);
+            if (decision.Attitude >= AgentAttitude.Alarmed && previous.Attitude < AgentAttitude.Alarmed)
+            {
+                if (profile != civilianAppraisal && witness.Physical?.gagged != true)
+                    RelayInvestigation(witness, player.Position, Session.Data.clock);
+                if (!string.IsNullOrEmpty(decision.DialogueHookId)) Say(GameStrings.Get(decision.DialogueHookId));
+            }
+            if (decision.IntentId != previous.IntentId) witness.SpokenToPlayer = false;
+        }
+
+        private AppraisalProfile WitnessAppraisalProfile(MissionWitnessView witness) => witness.Role switch
+        {
+            WitnessRole.Guard => patrolAppraisal,
+            WitnessRole.SeniorGuard => seniorAppraisal,
+            _ => civilianAppraisal
+        };
+
+        private void ExecutePlayerResponse(MissionWitnessView witness, int index, Vector3 player, long tick)
+        {
+            var decision = witness.PlayerDecision;
+            Vector3 offset = player - witness.transform.position;
+            offset.y = 0;
+            float distance = offset.magnitude;
+            bool approach = witness.Objective == GuardObjective.Patrol && !witness.Memory.Visible &&
+                decision.IntentId == "question" && distance <= ApproachDistance;
+            bool flee = witness.Objective != GuardObjective.Report && decision.IntentId is ("panic" or "flee");
+            bool attack = witness.Objective != GuardObjective.Report && decision.IntentId == "attack";
+            if (flee) StartNpcFlight(witness);
+            bool frightened = witness.Physical != null && witness.Physical.fleeUntil > tick;
+            witness.SetPlayerIntentMovement(approach || flee || frightened || attack);
+            double now = Session.Data.clock;
+            if ((flee || frightened) && distance < 20)
+            {
+                Vector3 away = frightened ? witness.transform.position - witness.Physical.dangerOrigin : -offset;
+                away.y = 0;
+                witness.ReactToPlayer(witness.transform.position + away.normalized * 8, now, 4.4f);
+            }
+            if ((approach || attack) && distance > ConversationDistance) witness.ReactToPlayer(player, now, attack ? 4.4f : 2.4f);
+            if (attack && distance <= ConversationDistance && tick >= witness.NextPlayerAttack)
+                ApplyWitnessAttack(witness, index, player, tick);
+            if (distance > ConversationDistance || witness.SpokenToPlayer || witness.Physical?.gagged == true ||
+                string.IsNullOrEmpty(decision.DialogueHookId) ||
+                decision.Attitude >= AgentAttitude.Alarmed) return;
+            witness.SpokenToPlayer = true;
+            Say(GameStrings.Get(decision.DialogueHookId));
+            RememberPlayer(observerIds[index], AgentPoint(player), tick, 1, TravellerDescription);
+        }
+
+        private void ApplyWitnessAttack(MissionWitnessView witness, int index, Vector3 player, long tick)
+        {
+            if (!witness.TrySeePlayer(Session, player + Vector3.up * .9f, out _)) return;
+            witness.NextPlayerAttack = tick + Mathf.CeilToInt(tuning.attackInterval * SimulationClock.TicksPerSecond);
+            Vector3 source = witness.transform.position;
+            float damage = witness.Physical?.disarmed == true ? tuning.meleeThreat * .4f : tuning.meleeThreat;
+            var hit = new HitRequest(index + 3, ++attackSequence, "guard.melee", damage,
+                player + Vector3.up, (player - source).normalized);
+            var result = sandboxPlayerHealth.ReceiveHit(hit);
+            if (!result.Applied) return;
+            ShowAgentHit(source);
+            Feedback.Publish(new CombatFeedbackEvent(FeedbackKind.DamageTaken, hit.Point, hit.Direction,
+                result.AppliedDamage, isKill: result.RemainingHealth <= 0));
+        }
+
+        private void EndPlayerTrack(MissionWitnessView witness, AgentId observer, long tick)
+        {
+            if (witness.PlayerDecision.IntentId != null) appraisal.EndPerception(observer, PlayerTrack, tick);
+            witness.PlayerDecision = default;
+            witness.SpokenToPlayer = false;
+            witness.SetPlayerIntentMovement(false);
+        }
+
+        private AgentWorldPoint AgentPoint(Vector3 point) => new(tuning.Layout ? tuning.Layout.ContentId : "sandbox", point);
+
+        private void RememberPlayer(AgentId observer, AgentWorldPoint location, long tick, float confidence, string[] tags) =>
+            encounterMemory.RecordFirsthand(new AgentEncounter($"encounter:{observer}:{tick}", observer, default, location,
+                tick, tick + 300L * SimulationClock.TicksPerSecond, confidence, tags));
+    }
+}

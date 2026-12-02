@@ -3,6 +3,10 @@
     "rootNamespace": "MochiGrove.TitanMission.Integration",
     "references": [
         "MochiGrove.TitanMission.Runtime",
+        "MochiGrove.Agents.Runtime",
+        "MochiGrove.Agents.Runtime.Awareness",
+        "MochiGrove.Agents.Runtime.Trade",
+        "MochiGrove.PlayerUI.Runtime",
         "MochiGrove.Inventory.Runtime",
         "MochiGrove.Gameplay.Runtime",
         "MochiGrove.NpcReaction.Runtime",
