@@ -176,3 +176,7 @@ SourceArt/** -text
 
 # glTF binary buffers staged from vendor sources
 *.bin                   lfs
+
+# glTF models and binary buffers
+*.glb                   lfs
+*.gltf                  lfs

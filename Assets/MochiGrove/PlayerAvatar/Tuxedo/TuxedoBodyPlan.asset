@@ -1,0 +1,172 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 95c6bc43131040c38c1badce41088743, type: 3}
+  m_Name: TuxedoBodyPlan
+  m_EditorClassIdentifier: MochiGrove.Agents.Runtime::MochiGrove.Agents.Runtime.AgentBodyPlan
+  wholeBodyPartId: body
+  parts:
+  - id: body
+    parentId: 
+    tags: 1
+    hitMultiplier: 1
+    mass: 0
+    exposedArea: 0
+    baseInsulation: 0
+    canCoverWithArmor: 0
+  - id: torso
+    parentId: body
+    tags: 5
+    hitMultiplier: 1
+    mass: 0
+    exposedArea: 0
+    baseInsulation: 0
+    canCoverWithArmor: 1
+  - id: head
+    parentId: torso
+    tags: 5
+    hitMultiplier: 1
+    mass: 0
+    exposedArea: 0
+    baseInsulation: 0
+    canCoverWithArmor: 1
+  - id: nose
+    parentId: head
+    tags: 32
+    hitMultiplier: 1
+    mass: 0
+    exposedArea: 0
+    baseInsulation: 0
+    canCoverWithArmor: 0
+  - id: eye.l
+    parentId: head
+    tags: 8
+    hitMultiplier: 1
+    mass: 0
+    exposedArea: 0
+    baseInsulation: 0
+    canCoverWithArmor: 0
+  - id: ear.l
+    parentId: head
+    tags: 16
+    hitMultiplier: 1
+    mass: 0
+    exposedArea: 0
+    baseInsulation: 0
+    canCoverWithArmor: 0
+  - id: arm.l
+    parentId: torso
+    tags: 1
+    hitMultiplier: 1
+    mass: 0
+    exposedArea: 0
+    baseInsulation: 0
+    canCoverWithArmor: 1
+  - id: hand.l
+    parentId: arm.l
+    tags: 5
+    hitMultiplier: 1
+    mass: 0
+    exposedArea: 0
+    baseInsulation: 0
+    canCoverWithArmor: 1
+  - id: leg.l
+    parentId: torso
+    tags: 3
+    hitMultiplier: 1
+    mass: 0
+    exposedArea: 0
+    baseInsulation: 0
+    canCoverWithArmor: 1
+  - id: foot.l
+    parentId: leg.l
+    tags: 3
+    hitMultiplier: 1
+    mass: 0
+    exposedArea: 0
+    baseInsulation: 0
+    canCoverWithArmor: 1
+  - id: eye.r
+    parentId: head
+    tags: 8
+    hitMultiplier: 1
+    mass: 0
+    exposedArea: 0
+    baseInsulation: 0
+    canCoverWithArmor: 0
+  - id: ear.r
+    parentId: head
+    tags: 16
+    hitMultiplier: 1
+    mass: 0
+    exposedArea: 0
+    baseInsulation: 0
+    canCoverWithArmor: 0
+  - id: arm.r
+    parentId: torso
+    tags: 1
+    hitMultiplier: 1
+    mass: 0
+    exposedArea: 0
+    baseInsulation: 0
+    canCoverWithArmor: 1
+  - id: hand.r
+    parentId: arm.r
+    tags: 5
+    hitMultiplier: 1
+    mass: 0
+    exposedArea: 0
+    baseInsulation: 0
+    canCoverWithArmor: 1
+  - id: leg.r
+    parentId: torso
+    tags: 3
+    hitMultiplier: 1
+    mass: 0
+    exposedArea: 0
+    baseInsulation: 0
+    canCoverWithArmor: 1
+  - id: foot.r
+    parentId: leg.r
+    tags: 3
+    hitMultiplier: 1
+    mass: 0
+    exposedArea: 0
+    baseInsulation: 0
+    canCoverWithArmor: 1
+  sockets:
+  - id: back
+    partId: torso
+    compatibleItemTags: []
+  - id: hand_R
+    partId: hand.r
+    compatibleItemTags: []
+  - id: hand_L
+    partId: hand.l
+    compatibleItemTags: []
+  - id: head
+    partId: head
+    compatibleItemTags: []
+  - id: hips
+    partId: torso
+    compatibleItemTags: []
+  - id: chest
+    partId: torso
+    compatibleItemTags: []
+  - id: accessory
+    partId: head
+    compatibleItemTags: []
+  - id: foot_R
+    partId: foot.r
+    compatibleItemTags: []
+  - id: foot_L
+    partId: foot.l
+    compatibleItemTags: []

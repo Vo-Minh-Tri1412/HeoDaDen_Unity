@@ -1,6 +1,6 @@
 {
     "name": "MochiGrove.PlayerAvatar.Runtime",
     "rootNamespace": "MochiGrove.PlayerAvatar.Runtime",
-    "references": ["Unity.RenderPipelines.Universal.Runtime"],
+    "references": ["MochiGrove.Agents.Runtime", "Unity.RenderPipelines.Universal.Runtime"],
     "autoReferenced": true
 }
