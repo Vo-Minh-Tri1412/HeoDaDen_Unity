@@ -1,0 +1,11 @@
+{
+ "provider": "Fab (Quixel Megascans)",
+ "listing_uid": "82b4a272-5e9a-4113-a393-e513772da73f",
+ "source_url": "https://www.fab.com/listings/82b4a272-5e9a-4113-a393-e513772da73f",
+ "license": "Fab Standard License (https://www.fab.com/eula); free Personal and Professional tiers",
+ "original_archive": "grass_rough_meadow.zip",
+ "archive_sha256": "b76973cbad3826e7088fea2da9f8a625df27b816a6ed5c9062120aea99ac4c7d",
+ "model": "standard/skFjJ_tier_2_nonUE.gltf",
+ "retrieved_utc": "2026-12-02T18:26:46.089620+00:00",
+ "intended_use": "HeoDaDen v005 island vegetation and ground cover"
+}

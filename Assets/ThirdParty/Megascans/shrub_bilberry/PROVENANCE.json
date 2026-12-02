@@ -1,0 +1,11 @@
+{
+ "provider": "Fab (Quixel Megascans)",
+ "listing_uid": "0fe0b0f0-c39a-4162-808a-4aafea7a1d7b",
+ "source_url": "https://www.fab.com/listings/0fe0b0f0-c39a-4162-808a-4aafea7a1d7b",
+ "license": "Fab Standard License (https://www.fab.com/eula); free Personal and Professional tiers",
+ "original_archive": "shrub_bilberry.zip",
+ "archive_sha256": "e64edc394d9a15e9cb6268553af887dd7e873acf3c8692bdb777ba1eb274e06b",
+ "model": "standard/wmqlahuqx_tier_2_nonUE.gltf",
+ "retrieved_utc": "2026-12-02T18:26:49.414553+00:00",
+ "intended_use": "HeoDaDen v005 island vegetation and ground cover"
+}

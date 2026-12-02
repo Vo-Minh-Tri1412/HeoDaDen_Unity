@@ -1,0 +1,23 @@
+{
+ "provider": "Fab (Quixel Megascans)",
+ "listing_uid": "f9c3914d-931f-4d44-beaa-a85e2ad7437f",
+ "title": "Rocky Snow Pile",
+ "author": "Quixel Megascans",
+ "source_url": "https://www.fab.com/listings/f9c3914d-931f-4d44-beaa-a85e2ad7437f",
+ "license": "Fab Standard License (EULA https://www.fab.com/eula); free Personal and Professional tiers",
+ "license_tiers": [
+  "personal",
+  "professional"
+ ],
+ "file": "rocky_snow_pile_1.glb",
+ "quality": "medium (converted glb)",
+ "sha256": "a97954837efbe1f02d9e385ac7970a3262b7ea8ea7242231a124f6c5ca72f2a7",
+ "bytes": 13924040,
+ "approx_bounds_m": [
+  461.77,
+  206.78,
+  374.35
+ ],
+ "retrieved_utc": "2026-12-02T18:09:02.875609+00:00",
+ "intended_use": "HeoDaDen v005 island landforms (snow, forest, plains)"
+}

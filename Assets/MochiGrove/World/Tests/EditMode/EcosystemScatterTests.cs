@@ -18,6 +18,7 @@ namespace MochiGrove.World.Tests.EditMode
             public float ForestBiome(float x, float z) => forest;
             public float TrailDistance(float x, float z) => float.IsNaN(trailX) ? float.PositiveInfinity : Mathf.Abs(x - trailX);
             public float Moisture(float x, float z) => 0.5f;
+            public float Surface(string surfaceId, float x, float z) => surfaceId == "Snow" ? 0f : 1f;
         }
 
         private GameObject model;
@@ -123,6 +124,50 @@ namespace MochiGrove.World.Tests.EditMode
                 var outward = new Vector3(child.Position.x - parent.Position.x, 0, child.Position.z - parent.Position.z).normalized;
                 Assert.That(Vector3.Dot(child.Rotation * Vector3.forward, outward), Is.GreaterThan(0.5f));
             }
+        }
+
+        [Test]
+        public void BiomeGateKeepsEcosystemOnItsSurfaces()
+        {
+            var meadow = Layer("meadow", 20, 1);
+            var snow = Layer("snow", 20, 1);
+            snow.requiredSurfaces = "Snow";
+            var profile = Profile(meadow, snow);
+            profile.SetRequiredSurfaces("Meadow");
+            var placements = new EcosystemScatter(profile, new FlatField(), 4).Generate(Area, Area);
+            Assert.That(placements.Any(p => p.Layer == 0), Is.True);
+            Assert.That(placements.Any(p => p.Layer == 1), Is.False);
+        }
+
+        [Test]
+        public void ReliefIsDeterministicAndScalesWithRuggedness()
+        {
+            var relief = new TerrainRelief();
+            var snow = new ReliefBiomes(1, 0, 0, 0, 0);
+            var meadow = new ReliefBiomes(0, 0, 1, 0, 0);
+            float snowRange = 0, meadowRange = 0;
+            for (int i = 0; i < 400; i++)
+            {
+                float x = i * 37.3f - 5000f, z = i * 11.9f + 1200f;
+                Assert.That(relief.Apply(x, z, 500f, snow), Is.EqualTo(relief.Apply(x, z, 500f, snow)));
+                snowRange = Mathf.Max(snowRange, Mathf.Abs(relief.Apply(x, z, 500f, snow) - 500f));
+                meadowRange = Mathf.Max(meadowRange, Mathf.Abs(relief.Apply(x, z, 500f, meadow) - 500f));
+            }
+            Assert.That(meadowRange, Is.LessThan(6f));
+            Assert.That(snowRange, Is.GreaterThan(meadowRange * 3f));
+        }
+
+        [Test]
+        public void LeanAndCrownSpreadVaryShapeWithinLimits()
+        {
+            var layer = Layer("trees", 4, 2);
+            layer.leanDegrees = 8;
+            layer.crownSpread = 0.25f;
+            var placements = new EcosystemScatter(Profile(layer), new FlatField(), 2).Generate(Area, Area);
+            Assert.That(placements.Select(p => p.Width).Distinct().Count(), Is.GreaterThan(10));
+            Assert.That(placements.All(p => p.Width >= 0.75f - 1e-3f && p.Width <= 1.25f + 1e-3f));
+            Assert.That(placements.All(p => Vector3.Angle(Vector3.up, p.Rotation * Vector3.up) <= 8.01f));
+            Assert.That(placements.Any(p => Vector3.Angle(Vector3.up, p.Rotation * Vector3.up) > 1f));
         }
 
         private static float Flat(Vector3 v) => new Vector2(v.x, v.z).magnitude;

@@ -1,0 +1,28 @@
+{
+ "provider": "Sketchfab",
+ "uid": "d0cc5a9e76d94e0481bc15ed5e08a716",
+ "name": "Alder Tree ;0",
+ "author": "Nice2meetU2",
+ "author_username": "Nice2meetU2",
+ "author_url": "https://sketchfab.com/Nice2meetU2",
+ "source_url": "https://sketchfab.com/3d-models/alder-tree-0-d0cc5a9e76d94e0481bc15ed5e08a716",
+ "license": {
+  "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+  "label": "CC Attribution",
+  "fullName": "Creative Commons Attribution",
+  "requirements": "Author must be credited. Commercial use is allowed.",
+  "url": "http://creativecommons.org/licenses/by/4.0/",
+  "slug": "by"
+ },
+ "faces": 133376,
+ "vertices": 110160,
+ "format": "glb",
+ "retrieved_utc": "2026-12-02T13:41:55.030978Z",
+ "files": [
+  {
+   "path": "sf_alder_tree.glb",
+   "sha256": "cc4d08abe344c05fd6f7829a508c25d9d6f82fcecb0204551626eee4dde43d01"
+  }
+ ],
+ "intended_use": "HeoDaDen v005 Eastern Forest ecosystem scatter"
+}

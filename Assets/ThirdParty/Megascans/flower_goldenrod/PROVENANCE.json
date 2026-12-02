@@ -1,0 +1,11 @@
+{
+ "provider": "Fab (Quixel Megascans)",
+ "listing_uid": "d3fd133b-2160-4bbc-93b8-f8a0083e9689",
+ "source_url": "https://www.fab.com/listings/d3fd133b-2160-4bbc-93b8-f8a0083e9689",
+ "license": "Fab Standard License (https://www.fab.com/eula); free Personal and Professional tiers",
+ "original_archive": "flower_goldenrod.zip",
+ "archive_sha256": "e6a440ba7c01c9e22089918e1bd8389e459d993ea9badafb9dd3fd73b5117e26",
+ "model": "standard/xg1lbfxia_tier_2_nonUE.gltf",
+ "retrieved_utc": "2026-12-02T18:26:47.260379+00:00",
+ "intended_use": "HeoDaDen v005 island vegetation and ground cover"
+}

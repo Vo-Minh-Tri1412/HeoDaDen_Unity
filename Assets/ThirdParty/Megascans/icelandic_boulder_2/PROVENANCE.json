@@ -1,0 +1,23 @@
+{
+ "provider": "Fab (Quixel Megascans)",
+ "listing_uid": "9feea5ee-39bc-4f6f-b670-243793934b24",
+ "title": "Icelandic Boulder",
+ "author": "Quixel Megascans",
+ "source_url": "https://www.fab.com/listings/9feea5ee-39bc-4f6f-b670-243793934b24",
+ "license": "Fab Standard License (EULA https://www.fab.com/eula); free Personal and Professional tiers",
+ "license_tiers": [
+  "personal",
+  "professional"
+ ],
+ "file": "icelandic_boulder_2.glb",
+ "quality": "medium (converted glb)",
+ "sha256": "32062d79727bf0a6f97a1551efa49e91b1adca21b317ffc15c51b22bd4d42837",
+ "bytes": 11940076,
+ "approx_bounds_m": [
+  205.0,
+  147.34,
+  229.94
+ ],
+ "retrieved_utc": "2026-12-02T18:09:14.406483+00:00",
+ "intended_use": "HeoDaDen v005 island landforms (snow, forest, plains)"
+}

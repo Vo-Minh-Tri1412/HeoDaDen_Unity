@@ -1,0 +1,23 @@
+{
+ "provider": "Fab (Quixel Megascans)",
+ "listing_uid": "f8df12b2-e910-41ca-9191-9b97b801351a",
+ "title": "Forest Nordic Rock Boulder Stone Large 03",
+ "author": "Quixel Megascans",
+ "source_url": "https://www.fab.com/listings/f8df12b2-e910-41ca-9191-9b97b801351a",
+ "license": "Fab Standard License (EULA https://www.fab.com/eula); free Personal and Professional tiers",
+ "license_tiers": [
+  "personal",
+  "professional"
+ ],
+ "file": "nordic_boulder_large_3.glb",
+ "quality": "medium (converted glb)",
+ "sha256": "4f4b5afbdceb0f439c543bdf7a87cf4bbeb39c645dfac3bc948723a1fec864b7",
+ "bytes": 13290892,
+ "approx_bounds_m": [
+  2472.76,
+  361.72,
+  1408.43
+ ],
+ "retrieved_utc": "2026-12-02T18:09:22.192538+00:00",
+ "intended_use": "HeoDaDen v005 island landforms (snow, forest, plains)"
+}

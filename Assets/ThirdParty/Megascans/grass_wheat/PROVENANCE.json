@@ -1,0 +1,11 @@
+{
+ "provider": "Fab (Quixel Megascans)",
+ "listing_uid": "9070350f-dea8-40ec-ba57-0777a2c1fb24",
+ "source_url": "https://www.fab.com/listings/9070350f-dea8-40ec-ba57-0777a2c1fb24",
+ "license": "Fab Standard License (https://www.fab.com/eula); free Personal and Professional tiers",
+ "original_archive": "grass_wheat.zip",
+ "archive_sha256": "5ce9892d8e43c2f95db11e0bb08ba40d3373b21e74bf56c632a49ff3c0eb0331",
+ "model": "standard/tdcrdbur_tier_2_nonUE.gltf",
+ "retrieved_utc": "2026-12-02T18:26:44.017583+00:00",
+ "intended_use": "HeoDaDen v005 island vegetation and ground cover"
+}

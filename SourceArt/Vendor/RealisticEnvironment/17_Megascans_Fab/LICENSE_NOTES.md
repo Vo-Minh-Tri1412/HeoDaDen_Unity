@@ -1,0 +1,52 @@
+# Megascans via Fab (03/12/2026)
+
+All assets downloaded free from Fab under the Fab Standard License (https://www.fab.com/eula), Personal and Professional tiers both at 0. Quixel Megascans content: no attribution required, may not be redistributed as standalone assets.
+
+- large_ice_cliff: Large Ice Cliff
+- ice_cliff_1: Ice Cliff
+- ice_cliff_2: Ice Cliff
+- ice_cliff_3: Ice Cliff
+- ice_cliff_4: Ice Cliff
+- ice_cliff_5: Ice Cliff
+- ice_cliff_6: Ice Cliff
+- ice_cliff_7: Ice Cliff
+- ice_cliff_8: Ice Cliff
+- huge_snow_hill: Huge Snow Hill
+- snow_hill: Snow Hill
+- snow_embankment_1: Snow Embankment
+- snow_embankment_2: Snow Embankment
+- snow_embankment_3: Snow Embankment
+- rocky_snow_pile_1: Rocky Snow Pile
+- rocky_snow_pile_2: Rocky Snow Pile
+- snowy_rocks_pile: Snowy Rocks Pile
+- snow_clump: Snow Clump
+- massive_tundra_rock_formation: Massive Tundra Rock Formation
+- icelandic_rock_formation_1: Icelandic Rock Formation
+- icelandic_rock_formation_2: Icelandic Rock Formation
+- granite_cliff: Granite Cliff
+- sharp_cliff_1: Sharp Cliff
+- sharp_cliff_2: Sharp Cliff
+- nordic_coastal_cliff_massive_1: Massive Nordic Coastal Cliff
+- nordic_coastal_cliff_massive_2: Massive Nordic Coastal Cliff
+- nordic_coastal_cliff_massive_3: Massive Nordic Coastal Cliff
+- forest_rock_formation_1: Forest Rock Formation
+- forest_rock_formation_2: Forest Rock Formation
+- forest_rock_formation_3: Forest Rock Formation
+- mossy_rock_formation: Mossy Rock Formation
+- forest_rock_wall: Forest Rock Wall
+- tundra_boulder: Tundra Boulder
+- icelandic_boulder_1: Icelandic Boulder
+- icelandic_boulder_2: Icelandic Boulder
+- icelandic_boulder_3: Icelandic Boulder
+- granite_rock_1: Granite Rock
+- granite_rock_2: Granite Rock
+- granite_rock_3: Granite Rock
+- granite_rocks: Granite Rocks
+- sharp_granite: Sharp Granite
+- lichened_forest_boulder_1: Lichened Forest Boulder
+- lichened_forest_boulder_2: Lichened Forest Boulder
+- mossy_forest_boulder_1: Mossy Forest Boulder
+- mossy_forest_boulder_2: Mossy Forest Boulder
+- nordic_boulder_large_1: Forest Nordic Rock Boulder Stone Large 01
+- nordic_boulder_large_2: Forest Nordic Rock Boulder Stone Large 02
+- nordic_boulder_large_3: Forest Nordic Rock Boulder Stone Large 03

@@ -1,0 +1,28 @@
+{
+ "provider": "Sketchfab",
+ "uid": "ddff74ac0661414a9478bd4d7581c854",
+ "name": "Wheat — FREE",
+ "author": "Yaroslav Karas",
+ "author_username": "yakaras",
+ "author_url": "https://sketchfab.com/yakaras",
+ "source_url": "https://sketchfab.com/3d-models/wheat-free-ddff74ac0661414a9478bd4d7581c854",
+ "license": {
+  "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+  "label": "CC Attribution",
+  "fullName": "Creative Commons Attribution",
+  "requirements": "Author must be credited. Commercial use is allowed.",
+  "url": "http://creativecommons.org/licenses/by/4.0/",
+  "slug": "by"
+ },
+ "faces": 217100,
+ "vertices": 112230,
+ "format": "glb",
+ "retrieved_utc": "2026-12-02T14:37:14.318440Z",
+ "files": [
+  {
+   "path": "sf_wheat.glb",
+   "sha256": "819ab88cc3b912366dac02651762ba91946423288d17342404d3eba0633eeb61"
+  }
+ ],
+ "intended_use": "HeoDaDen v005 Eastern Forest ecosystem scatter"
+}

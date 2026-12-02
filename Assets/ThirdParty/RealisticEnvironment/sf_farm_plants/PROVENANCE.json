@@ -1,0 +1,28 @@
+{
+ "provider": "Sketchfab",
+ "uid": "9b59e7cf3bcd4feb80ff0cf5fb780055",
+ "name": "Farm plants models (mobile game-ready, lowpoly)",
+ "author": "LOLIPOP",
+ "author_username": "lolipop_1707",
+ "author_url": "https://sketchfab.com/lolipop_1707",
+ "source_url": "https://sketchfab.com/3d-models/farm-plants-models-mobile-game-ready-lowpoly-9b59e7cf3bcd4feb80ff0cf5fb780055",
+ "license": {
+  "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+  "label": "CC Attribution",
+  "fullName": "Creative Commons Attribution",
+  "requirements": "Author must be credited. Commercial use is allowed.",
+  "url": "http://creativecommons.org/licenses/by/4.0/",
+  "slug": "by"
+ },
+ "faces": 9265,
+ "vertices": 6652,
+ "format": "glb",
+ "retrieved_utc": "2026-12-02T14:37:01.912284Z",
+ "files": [
+  {
+   "path": "sf_farm_plants.glb",
+   "sha256": "a7f71ee810b41c66847421716b75d2c43a892c679c2b8d02674aa1d5a36db0df"
+  }
+ ],
+ "intended_use": "HeoDaDen v005 Eastern Forest ecosystem scatter"
+}

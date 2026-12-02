@@ -1,0 +1,11 @@
+{
+ "provider": "Fab (Quixel Megascans)",
+ "listing_uid": "d0e4e978-f881-4cc0-865e-faeb15ec70b9",
+ "source_url": "https://www.fab.com/listings/d0e4e978-f881-4cc0-865e-faeb15ec70b9",
+ "license": "Fab Standard License (https://www.fab.com/eula); free Personal and Professional tiers",
+ "original_archive": "grass_tall_1.zip",
+ "archive_sha256": "1da983882adcd8648da447fe0925c27dda6650aaebde1152f500ca559ed21099",
+ "model": "standard/rbEkI_tier_2_nonUE.gltf",
+ "retrieved_utc": "2026-12-02T18:26:44.684414+00:00",
+ "intended_use": "HeoDaDen v005 island vegetation and ground cover"
+}

@@ -1,0 +1,28 @@
+{
+ "provider": "Sketchfab",
+ "uid": "1f765eaa620840ea99b237a516799aa9",
+ "name": "Thistle",
+ "author": "Mandrake",
+ "author_username": "mandrake_3d",
+ "author_url": "https://sketchfab.com/mandrake_3d",
+ "source_url": "https://sketchfab.com/3d-models/thistle-1f765eaa620840ea99b237a516799aa9",
+ "license": {
+  "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+  "label": "CC Attribution",
+  "fullName": "Creative Commons Attribution",
+  "requirements": "Author must be credited. Commercial use is allowed.",
+  "url": "http://creativecommons.org/licenses/by/4.0/",
+  "slug": "by"
+ },
+ "faces": 1848,
+ "vertices": 1434,
+ "format": "glb",
+ "retrieved_utc": "2026-12-02T14:36:52.442095Z",
+ "files": [
+  {
+   "path": "sf_thistle.glb",
+   "sha256": "09e01cd0590608400ab2bb67da037241585ed0503500db09fcb695ccde8003a8"
+  }
+ ],
+ "intended_use": "HeoDaDen v005 Eastern Forest ecosystem scatter"
+}

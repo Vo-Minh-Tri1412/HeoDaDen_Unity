@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &7551988857607972659
+--- !u!1 &5293302207440580624
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -8,9 +8,9 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 8965512693372454697}
-  - component: {fileID: 973050857324102117}
-  - component: {fileID: 5209445919847345305}
+  - component: {fileID: 5824136317714942366}
+  - component: {fileID: 8177140834420534668}
+  - component: {fileID: 8217525782403425999}
   m_Layer: 0
   m_Name: periwinkle_plant_01_LOD0_detail
   m_TagString: Untagged
@@ -18,13 +18,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &8965512693372454697
+--- !u!4 &5824136317714942366
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7551988857607972659}
+  m_GameObject: {fileID: 5293302207440580624}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
@@ -33,21 +33,21 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!33 &973050857324102117
+--- !u!33 &8177140834420534668
 MeshFilter:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7551988857607972659}
+  m_GameObject: {fileID: 5293302207440580624}
   m_Mesh: {fileID: 4300000, guid: 98e8e70015518da4c92544a2e3a58da6, type: 2}
---- !u!23 &5209445919847345305
+--- !u!23 &8217525782403425999
 MeshRenderer:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7551988857607972659}
+  m_GameObject: {fileID: 5293302207440580624}
   m_Enabled: 1
   m_CastShadows: 1
   m_ReceiveShadows: 1

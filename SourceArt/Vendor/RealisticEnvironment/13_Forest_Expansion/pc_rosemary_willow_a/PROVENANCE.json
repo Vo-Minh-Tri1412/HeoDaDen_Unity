@@ -1,0 +1,28 @@
+{
+ "provider": "Sketchfab",
+ "uid": "0c401f19716f45609948ef6b3a991af2",
+ "name": "Realistic HD Rosemary willow (53/99)",
+ "author": "PlantCatalog",
+ "author_username": "PlantCatalog",
+ "author_url": "https://sketchfab.com/PlantCatalog",
+ "source_url": "https://sketchfab.com/3d-models/realistic-hd-rosemary-willow-5399-0c401f19716f45609948ef6b3a991af2",
+ "license": {
+  "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+  "label": "CC Attribution",
+  "fullName": "Creative Commons Attribution",
+  "requirements": "Author must be credited. Commercial use is allowed.",
+  "url": "http://creativecommons.org/licenses/by/4.0/",
+  "slug": "by"
+ },
+ "faces": 4508,
+ "vertices": 3944,
+ "format": "glb",
+ "retrieved_utc": "2026-12-02T00:47:48.066471Z",
+ "files": [
+  {
+   "path": "pc_rosemary_willow_a.glb",
+   "sha256": "2fd9b689be7c6f220e3c74af4eca135ed3226d3269f48db2df0187de369cdb4d"
+  }
+ ],
+ "intended_use": "HeoDaDen v005 Eastern Forest ecosystem scatter"
+}

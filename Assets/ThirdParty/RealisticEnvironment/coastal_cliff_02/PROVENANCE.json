@@ -1,0 +1,64 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "coastal_cliff_02",
+  "name": "Coastal Cliff 02",
+  "type": "models",
+  "resolution": "2k",
+  "authors": {
+    "Rob Tuytel": "All"
+  },
+  "categories": [
+    "nature",
+    "collection: smugglers_cove",
+    "collection: verdant_trail"
+  ],
+  "tags": [
+    "cliff",
+    "ocean",
+    "rocks",
+    "maritime",
+    "cove",
+    "formation",
+    "rock face",
+    "seaside",
+    "landscape"
+  ],
+  "source_url": "https://polyhaven.com/a/coastal_cliff_02",
+  "api_url": "https://api.polyhaven.com/info/coastal_cliff_02",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:09:25.310084+00:00",
+  "files": [
+    {
+      "path": "coastal_cliff_02_2k.gltf",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/coastal_cliff_02/coastal_cliff_02_2k.gltf",
+      "bytes": 3220,
+      "sha256": "6a2a3e01af4479a298f82cefe9af4fe44a44c2300b2fb1b3ada1053a28c35fcc"
+    },
+    {
+      "path": "textures/coastal_cliff_02_arm_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/coastal_cliff_02/coastal_cliff_02_arm_2k.jpg",
+      "bytes": 2299007,
+      "sha256": "0aa3a5dc63df835a60cda51839d89fb83a7f5fbe6588d32569407c43f7c25c62"
+    },
+    {
+      "path": "coastal_cliff_02.bin",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/coastal_cliff_02/coastal_cliff_02.bin",
+      "bytes": 26773008,
+      "sha256": "6717f1e620f71d2085a06be3ecc46c457d99780e4e3c9518f7d4ce55982b8fa7"
+    },
+    {
+      "path": "textures/coastal_cliff_02_diff_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/coastal_cliff_02/coastal_cliff_02_diff_2k.jpg",
+      "bytes": 2655313,
+      "sha256": "f2d65dfc3480ee2df23f47d768aa2a285cf1cd1a1b8be5173aa333f8ece854b8"
+    },
+    {
+      "path": "textures/coastal_cliff_02_nor_gl_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/coastal_cliff_02/coastal_cliff_02_nor_gl_2k.jpg",
+      "bytes": 4057806,
+      "sha256": "98f4d74f4f073c2a3b57b736fd30638381cc354a3955284ba4aa094d381086d1"
+    }
+  ],
+  "total_bytes": 35788354
+}

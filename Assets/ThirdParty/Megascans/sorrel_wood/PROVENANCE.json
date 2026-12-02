@@ -1,0 +1,11 @@
+{
+ "provider": "Fab (Quixel Megascans)",
+ "listing_uid": "c30ed226-e544-4a10-9314-6c9601afdaec",
+ "source_url": "https://www.fab.com/listings/c30ed226-e544-4a10-9314-6c9601afdaec",
+ "license": "Fab Standard License (https://www.fab.com/eula); free Personal and Professional tiers",
+ "original_archive": "sorrel_wood.zip",
+ "archive_sha256": "0c600215a04667a6485f3a4a43b9ebb765c2a3fd88e80be863077d95c3b2952e",
+ "model": "standard/wcwmchzja_tier_2_nonUE.gltf",
+ "retrieved_utc": "2026-12-02T18:26:48.794885+00:00",
+ "intended_use": "HeoDaDen v005 island vegetation and ground cover"
+}

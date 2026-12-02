@@ -1,0 +1,23 @@
+{
+ "provider": "Fab (Quixel Megascans)",
+ "listing_uid": "93b50c63-e6e4-4508-8c03-bbedbae99b13",
+ "title": "Massive Nordic Coastal Cliff",
+ "author": "Quixel Megascans",
+ "source_url": "https://www.fab.com/listings/93b50c63-e6e4-4508-8c03-bbedbae99b13",
+ "license": "Fab Standard License (EULA https://www.fab.com/eula); free Personal and Professional tiers",
+ "license_tiers": [
+  "personal",
+  "professional"
+ ],
+ "file": "nordic_coastal_cliff_massive_2.glb",
+ "quality": "medium (converted glb)",
+ "sha256": "5aba26b311c1e5c9d127924bc2afdbd2934ccd010044cc315dc231585653454d",
+ "bytes": 14266036,
+ "approx_bounds_m": [
+  2140.23,
+  1379.68,
+  997.93
+ ],
+ "retrieved_utc": "2026-12-02T18:09:09.549473+00:00",
+ "intended_use": "HeoDaDen v005 island landforms (snow, forest, plains)"
+}

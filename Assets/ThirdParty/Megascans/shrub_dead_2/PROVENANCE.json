@@ -1,0 +1,11 @@
+{
+ "provider": "Fab (Quixel Megascans)",
+ "listing_uid": "fd6fc816-8ede-469f-b900-60d3a1773971",
+ "source_url": "https://www.fab.com/listings/fd6fc816-8ede-469f-b900-60d3a1773971",
+ "license": "Fab Standard License (https://www.fab.com/eula); free Personal and Professional tiers",
+ "original_archive": "shrub_dead_2.zip",
+ "archive_sha256": "6cd9e8b83c7bcd4595a32172a168ee95b64a0422e876b596965d9a27b3932d21",
+ "model": "standard/vdknbbuha_tier_2_nonUE.gltf",
+ "retrieved_utc": "2026-12-02T18:26:49.718774+00:00",
+ "intended_use": "HeoDaDen v005 island vegetation and ground cover"
+}

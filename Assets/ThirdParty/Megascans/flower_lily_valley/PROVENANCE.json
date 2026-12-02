@@ -1,0 +1,11 @@
+{
+ "provider": "Fab (Quixel Megascans)",
+ "listing_uid": "404f4e4e-6823-4420-89af-7c3f60a8e27d",
+ "source_url": "https://www.fab.com/listings/404f4e4e-6823-4420-89af-7c3f60a8e27d",
+ "license": "Fab Standard License (https://www.fab.com/eula); free Personal and Professional tiers",
+ "original_archive": "flower_lily_valley.zip",
+ "archive_sha256": "23afdd68a0218c94349a091f8de91ced0381c43957ebc2870e7be3312b11d642",
+ "model": "standard/xikkdhjja_tier_2_nonUE.gltf",
+ "retrieved_utc": "2026-12-02T18:26:48.585794+00:00",
+ "intended_use": "HeoDaDen v005 island vegetation and ground cover"
+}

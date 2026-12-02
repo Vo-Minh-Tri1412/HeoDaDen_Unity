@@ -1,0 +1,28 @@
+{
+ "provider": "Sketchfab",
+ "uid": "7432e1741b6941298cd739746b99571b",
+ "name": "Mountain pine",
+ "author": "SCADL & Co",
+ "author_username": "scadl",
+ "author_url": "https://sketchfab.com/scadl",
+ "source_url": "https://sketchfab.com/3d-models/mountain-pine-7432e1741b6941298cd739746b99571b",
+ "license": {
+  "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+  "label": "CC Attribution",
+  "fullName": "Creative Commons Attribution",
+  "requirements": "Author must be credited. Commercial use is allowed.",
+  "url": "http://creativecommons.org/licenses/by/4.0/",
+  "slug": "by"
+ },
+ "faces": 9156,
+ "vertices": 6038,
+ "format": "glb",
+ "retrieved_utc": "2026-12-02T13:42:04.283790Z",
+ "files": [
+  {
+   "path": "sf_mountain_pine.glb",
+   "sha256": "628a436dd56acd6562cbf61e997c24b3f7746031605073560e93e9aab4ab1050"
+  }
+ ],
+ "intended_use": "HeoDaDen v005 Eastern Forest ecosystem scatter"
+}

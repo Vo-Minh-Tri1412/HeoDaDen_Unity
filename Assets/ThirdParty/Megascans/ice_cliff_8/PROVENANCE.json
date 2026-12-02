@@ -1,0 +1,23 @@
+{
+ "provider": "Fab (Quixel Megascans)",
+ "listing_uid": "339fd6af-6ca3-4f12-84e2-73e010f26360",
+ "title": "Ice Cliff",
+ "author": "Quixel Megascans",
+ "source_url": "https://www.fab.com/listings/339fd6af-6ca3-4f12-84e2-73e010f26360",
+ "license": "Fab Standard License (EULA https://www.fab.com/eula); free Personal and Professional tiers",
+ "license_tiers": [
+  "personal",
+  "professional"
+ ],
+ "file": "ice_cliff_8.glb",
+ "quality": "medium (converted glb)",
+ "sha256": "4ce57888bcdf1713dd89fcda4e9397e5bae111b746e8c7705b90e26f78e93420",
+ "bytes": 13539924,
+ "approx_bounds_m": [
+  476.99,
+  508.14,
+  196.07
+ ],
+ "retrieved_utc": "2026-12-02T18:08:57.544390+00:00",
+ "intended_use": "HeoDaDen v005 island landforms (snow, forest, plains)"
+}

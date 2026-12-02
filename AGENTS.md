@@ -71,6 +71,6 @@ For a request to **survey the project architecture**, begin with `$improve-codeb
 ## Assets and Blender
 
 - Before searching for, downloading, or importing external assets, read `.agents/ASSET_MCP.md`.
-- **Search sources side by side; none has priority.** Compare the project's own staged library (`SourceArt/Vendor/`), Patch, Sketchfab, BlendSwap, Poly Haven and AmbientCG on fit, license, quality and Unity/URP compatibility. Patch is one provider among these, not the first stop.
+- **Search sources side by side; none has priority.** Compare the project's own staged library (`SourceArt/Vendor/`), Patch, Sketchfab, BlendSwap, Poly Haven, AmbientCG, Fab/Quixel Megascans and the Unity Asset Store on fit, license, quality and Unity/URP compatibility. Patch is one provider among these, not the first stop.
 - **Blender runs locally** for every task in this project. Use Patch cloud Blender only when the user asks for it in that task.
 - Keep API tokens outside the repository. Preserve author, source URL, license, and file hashes with admitted content. Sketchfab MCP 1.0.10 omits license information in its responses, so fetch the original Sketchfab model metadata before choosing or downloading an asset. Downloadable does not mean suitable for this game.

@@ -1,0 +1,28 @@
+{
+ "provider": "Sketchfab",
+ "uid": "afa86de6322d4d68a9847890ed79048c",
+ "name": "Pine wood stone 1",
+ "author": "3dhdscan",
+ "author_username": "3dhdscan",
+ "author_url": "https://sketchfab.com/3dhdscan",
+ "source_url": "https://sketchfab.com/3d-models/pine-wood-stone-1-afa86de6322d4d68a9847890ed79048c",
+ "license": {
+  "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+  "label": "CC Attribution",
+  "fullName": "Creative Commons Attribution",
+  "requirements": "Author must be credited. Commercial use is allowed.",
+  "url": "http://creativecommons.org/licenses/by/4.0/",
+  "slug": "by"
+ },
+ "faces": 19969,
+ "vertices": 10303,
+ "format": "glb",
+ "retrieved_utc": "2026-12-02T17:26:10.339029Z",
+ "files": [
+  {
+   "path": "sf_pinewood_stone.glb",
+   "sha256": "cce191354123726d5fd6b1f1b4002986b1b48e31fee101236a1d8a6720a300ec"
+  }
+ ],
+ "intended_use": "HeoDaDen v005 Eastern Forest ecosystem scatter"
+}

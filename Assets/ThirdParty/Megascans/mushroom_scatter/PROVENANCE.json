@@ -1,0 +1,11 @@
+{
+ "provider": "Fab (Quixel Megascans)",
+ "listing_uid": "b487aa43-7c30-4fdb-952e-164691c326b4",
+ "source_url": "https://www.fab.com/listings/b487aa43-7c30-4fdb-952e-164691c326b4",
+ "license": "Fab Standard License (https://www.fab.com/eula); free Personal and Professional tiers",
+ "original_archive": "mushroom_scatter.glb",
+ "archive_sha256": "f7752a8f83f50f742854765391a63955e956d782540f3615c2cebde29f4aebbc",
+ "model": "mushroom_scatter.glb",
+ "retrieved_utc": "2026-12-02T18:27:01.488079+00:00",
+ "intended_use": "HeoDaDen v005 island vegetation and ground cover"
+}

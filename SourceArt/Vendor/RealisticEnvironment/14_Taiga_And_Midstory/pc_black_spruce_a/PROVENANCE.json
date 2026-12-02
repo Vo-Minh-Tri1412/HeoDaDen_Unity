@@ -1,0 +1,28 @@
+{
+ "provider": "Sketchfab",
+ "uid": "32e73f7c100e44768370b12bff737d34",
+ "name": "Realistic HD Black spruce (10/38)",
+ "author": "PlantCatalog",
+ "author_username": "PlantCatalog",
+ "author_url": "https://sketchfab.com/PlantCatalog",
+ "source_url": "https://sketchfab.com/3d-models/realistic-hd-black-spruce-1038-32e73f7c100e44768370b12bff737d34",
+ "license": {
+  "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+  "label": "CC Attribution",
+  "fullName": "Creative Commons Attribution",
+  "requirements": "Author must be credited. Commercial use is allowed.",
+  "url": "http://creativecommons.org/licenses/by/4.0/",
+  "slug": "by"
+ },
+ "faces": 119915,
+ "vertices": 150741,
+ "format": "glb",
+ "retrieved_utc": "2026-12-02T13:44:12.722655Z",
+ "files": [
+  {
+   "path": "pc_black_spruce_a.glb",
+   "sha256": "7472fec1648506668bb1bd8d4f972fe841cf22d232d4d83191ce890a3e503fe8"
+  }
+ ],
+ "intended_use": "HeoDaDen v005 Eastern Forest ecosystem scatter"
+}

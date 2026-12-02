@@ -1,0 +1,28 @@
+{
+ "provider": "Sketchfab",
+ "uid": "0983d8933531491f9be71c669e8a907b",
+ "name": "Beech tree",
+ "author": "evolveduk",
+ "author_username": "evolveduk",
+ "author_url": "https://sketchfab.com/evolveduk",
+ "source_url": "https://sketchfab.com/3d-models/beech-tree-0983d8933531491f9be71c669e8a907b",
+ "license": {
+  "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+  "label": "CC Attribution",
+  "fullName": "Creative Commons Attribution",
+  "requirements": "Author must be credited. Commercial use is allowed.",
+  "url": "http://creativecommons.org/licenses/by/4.0/",
+  "slug": "by"
+ },
+ "faces": 6577,
+ "vertices": 6085,
+ "format": "glb",
+ "retrieved_utc": "2026-12-02T00:45:25.652318Z",
+ "files": [
+  {
+   "path": "sf_beech_tree.glb",
+   "sha256": "1b2e4c04c1f50e396e7e703e66ae2a54b73a711b1ed3ede86e50f55dc810f176"
+  }
+ ],
+ "intended_use": "HeoDaDen v005 Eastern Forest ecosystem scatter"
+}

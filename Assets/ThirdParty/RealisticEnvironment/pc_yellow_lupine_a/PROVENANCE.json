@@ -1,0 +1,28 @@
+{
+ "provider": "Sketchfab",
+ "uid": "6533bddc1d4a423ab8817c9219d44ba0",
+ "name": "Realistic HD Yellow bush lupine (21/25)",
+ "author": "PlantCatalog",
+ "author_username": "PlantCatalog",
+ "author_url": "https://sketchfab.com/PlantCatalog",
+ "source_url": "https://sketchfab.com/3d-models/realistic-hd-yellow-bush-lupine-2125-6533bddc1d4a423ab8817c9219d44ba0",
+ "license": {
+  "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+  "label": "CC Attribution",
+  "fullName": "Creative Commons Attribution",
+  "requirements": "Author must be credited. Commercial use is allowed.",
+  "url": "http://creativecommons.org/licenses/by/4.0/",
+  "slug": "by"
+ },
+ "faces": 25180,
+ "vertices": 33282,
+ "format": "glb",
+ "retrieved_utc": "2026-12-02T14:37:22.575873Z",
+ "files": [
+  {
+   "path": "pc_yellow_lupine_a.glb",
+   "sha256": "af0c29e03638d9e0b7dad160fee7c5e20948a0b5dc3970469fccf4629e5816a2"
+  }
+ ],
+ "intended_use": "HeoDaDen v005 Eastern Forest ecosystem scatter"
+}

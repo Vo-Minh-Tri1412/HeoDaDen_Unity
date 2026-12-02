@@ -1,0 +1,28 @@
+{
+ "provider": "Sketchfab",
+ "uid": "89d739966ef24729a244c871cf83aba3",
+ "name": "Realistic HD Golden dewberry (6/20)",
+ "author": "PlantCatalog",
+ "author_username": "PlantCatalog",
+ "author_url": "https://sketchfab.com/PlantCatalog",
+ "source_url": "https://sketchfab.com/3d-models/realistic-hd-golden-dewberry-620-89d739966ef24729a244c871cf83aba3",
+ "license": {
+  "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+  "label": "CC Attribution",
+  "fullName": "Creative Commons Attribution",
+  "requirements": "Author must be credited. Commercial use is allowed.",
+  "url": "http://creativecommons.org/licenses/by/4.0/",
+  "slug": "by"
+ },
+ "faces": 13635,
+ "vertices": 12715,
+ "format": "glb",
+ "retrieved_utc": "2026-12-02T00:47:10.305193Z",
+ "files": [
+  {
+   "path": "pc_dewberry_a.glb",
+   "sha256": "8055674a606623eadec61063ef6c031511c4a680d0757ed013394a2e31044e06"
+  }
+ ],
+ "intended_use": "HeoDaDen v005 Eastern Forest ecosystem scatter"
+}

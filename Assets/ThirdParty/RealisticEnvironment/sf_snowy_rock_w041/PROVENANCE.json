@@ -1,0 +1,28 @@
+{
+ "provider": "Sketchfab",
+ "uid": "6d8b1911fe9b4714861966ccac355775",
+ "name": "W041 Snowy Rock - Free version",
+ "author": "bimage",
+ "author_username": "bimage",
+ "author_url": "https://sketchfab.com/bimage",
+ "source_url": "https://sketchfab.com/3d-models/w041-snowy-rock-free-version-6d8b1911fe9b4714861966ccac355775",
+ "license": {
+  "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+  "label": "CC Attribution",
+  "fullName": "Creative Commons Attribution",
+  "requirements": "Author must be credited. Commercial use is allowed.",
+  "url": "http://creativecommons.org/licenses/by/4.0/",
+  "slug": "by"
+ },
+ "faces": 17132,
+ "vertices": 8658,
+ "format": "glb",
+ "retrieved_utc": "2026-12-02T17:25:05.712832Z",
+ "files": [
+  {
+   "path": "sf_snowy_rock_w041.glb",
+   "sha256": "8324b5ee580f6360fbf58bc4588ed00a60d03638a31f08e49cd688914371d056"
+  }
+ ],
+ "intended_use": "HeoDaDen v005 Eastern Forest ecosystem scatter"
+}

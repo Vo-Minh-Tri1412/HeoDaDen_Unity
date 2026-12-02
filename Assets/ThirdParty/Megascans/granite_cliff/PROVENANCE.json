@@ -1,0 +1,23 @@
+{
+ "provider": "Fab (Quixel Megascans)",
+ "listing_uid": "9253e224-5522-4052-82e2-2447e62ff80f",
+ "title": "Granite Cliff",
+ "author": "Quixel Megascans",
+ "source_url": "https://www.fab.com/listings/9253e224-5522-4052-82e2-2447e62ff80f",
+ "license": "Fab Standard License (EULA https://www.fab.com/eula); free Personal and Professional tiers",
+ "license_tiers": [
+  "personal",
+  "professional"
+ ],
+ "file": "granite_cliff.glb",
+ "quality": "medium (converted glb)",
+ "sha256": "6a884ec258007bef5e802ddd1d2ccaa6755f16314b88dceb53e1a7bfdde5099e",
+ "bytes": 12190928,
+ "approx_bounds_m": [
+  2949.0,
+  1627.01,
+  803.6
+ ],
+ "retrieved_utc": "2026-12-02T18:09:06.743907+00:00",
+ "intended_use": "HeoDaDen v005 island landforms (snow, forest, plains)"
+}

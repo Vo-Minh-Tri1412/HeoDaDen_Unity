@@ -38,13 +38,13 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _AmbientBoost: 1.15
+    - _AmbientBoost: 1.35
     - _BumpScale: 1
     - _Cutoff: 0.5
-    - _Translucency: 0.55
-    - _Wrap: 0.4
+    - _Translucency: 1
+    - _Wrap: 0.55
     m_Colors:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
-    - _TranslucencyColor: {r: 0.85, g: 1, b: 0.4, a: 1}
+    - _TranslucencyColor: {r: 1, g: 0.95, b: 0.78, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

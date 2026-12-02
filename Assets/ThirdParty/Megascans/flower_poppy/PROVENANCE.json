@@ -1,0 +1,11 @@
+{
+ "provider": "Fab (Quixel Megascans)",
+ "listing_uid": "66cb2706-bc30-4f26-92ec-cad48723bd4a",
+ "source_url": "https://www.fab.com/listings/66cb2706-bc30-4f26-92ec-cad48723bd4a",
+ "license": "Fab Standard License (https://www.fab.com/eula); free Personal and Professional tiers",
+ "original_archive": "flower_poppy.zip",
+ "archive_sha256": "c352d4540409144ede44bfc5934138a286e8e228b1cd2cdf6dcbb5254886a250",
+ "model": "standard/vmcobd0ja_tier_2_nonUE.gltf",
+ "retrieved_utc": "2026-12-02T18:26:46.798056+00:00",
+ "intended_use": "HeoDaDen v005 island vegetation and ground cover"
+}

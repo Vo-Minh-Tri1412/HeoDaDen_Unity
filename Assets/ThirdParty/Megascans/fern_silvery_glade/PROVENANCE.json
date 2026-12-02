@@ -1,0 +1,11 @@
+{
+ "provider": "Fab (Quixel Megascans)",
+ "listing_uid": "981de672-418c-4e86-9c98-ebf78b9004fe",
+ "source_url": "https://www.fab.com/listings/981de672-418c-4e86-9c98-ebf78b9004fe",
+ "license": "Fab Standard License (https://www.fab.com/eula); free Personal and Professional tiers",
+ "original_archive": "fern_silvery_glade.zip",
+ "archive_sha256": "c12a1f5e525371e09a41fc756c795d25a5dc4789e9f51e15b9728ed4a102f88c",
+ "model": "standard/xf5lebcqx_tier_2_nonUE.gltf",
+ "retrieved_utc": "2026-12-02T18:26:55.835007+00:00",
+ "intended_use": "HeoDaDen v005 island vegetation and ground cover"
+}

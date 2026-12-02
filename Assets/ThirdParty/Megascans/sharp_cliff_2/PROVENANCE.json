@@ -1,0 +1,23 @@
+{
+ "provider": "Fab (Quixel Megascans)",
+ "listing_uid": "e4b55fd1-ffea-434d-8ea2-ee109450e9c0",
+ "title": "Sharp Cliff",
+ "author": "Quixel Megascans",
+ "source_url": "https://www.fab.com/listings/e4b55fd1-ffea-434d-8ea2-ee109450e9c0",
+ "license": "Fab Standard License (EULA https://www.fab.com/eula); free Personal and Professional tiers",
+ "license_tiers": [
+  "personal",
+  "professional"
+ ],
+ "file": "sharp_cliff_2.glb",
+ "quality": "medium (converted glb)",
+ "sha256": "e6f27fd440417b9e5544b9998d1dc570c0ac1024e6a67348dcb6ee8f4a7a250a",
+ "bytes": 12226372,
+ "approx_bounds_m": [
+  1960.0,
+  961.02,
+  284.09
+ ],
+ "retrieved_utc": "2026-12-02T18:09:08.494084+00:00",
+ "intended_use": "HeoDaDen v005 island landforms (snow, forest, plains)"
+}

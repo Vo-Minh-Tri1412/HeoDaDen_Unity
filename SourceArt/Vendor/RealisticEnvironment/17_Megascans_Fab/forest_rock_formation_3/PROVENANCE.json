@@ -1,0 +1,23 @@
+{
+ "provider": "Fab (Quixel Megascans)",
+ "listing_uid": "8b09cc62-a06e-4659-a709-1d75587ff1ea",
+ "title": "Forest Rock Formation",
+ "author": "Quixel Megascans",
+ "source_url": "https://www.fab.com/listings/8b09cc62-a06e-4659-a709-1d75587ff1ea",
+ "license": "Fab Standard License (EULA https://www.fab.com/eula); free Personal and Professional tiers",
+ "license_tiers": [
+  "personal",
+  "professional"
+ ],
+ "file": "forest_rock_formation_3.glb",
+ "quality": "medium (converted glb)",
+ "sha256": "eda9b04599b7caf2ff9959e23294deecce1a701d89efa5f564ab810f126b8697",
+ "bytes": 14760040,
+ "approx_bounds_m": [
+  439.6,
+  25.63,
+  173.23
+ ],
+ "retrieved_utc": "2026-12-02T18:09:11.692050+00:00",
+ "intended_use": "HeoDaDen v005 island landforms (snow, forest, plains)"
+}

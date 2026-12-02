@@ -1,0 +1,23 @@
+{
+ "provider": "Fab (Quixel Megascans)",
+ "listing_uid": "48dfb507-a1bf-43b1-9efd-84aa277608d9",
+ "title": "Sharp Granite",
+ "author": "Quixel Megascans",
+ "source_url": "https://www.fab.com/listings/48dfb507-a1bf-43b1-9efd-84aa277608d9",
+ "license": "Fab Standard License (EULA https://www.fab.com/eula); free Personal and Professional tiers",
+ "license_tiers": [
+  "personal",
+  "professional"
+ ],
+ "file": "sharp_granite.glb",
+ "quality": "medium (converted glb)",
+ "sha256": "4111fba568bd6e262320a0ca1768c8beecc4c4342f933ce863ac6bccdf983884",
+ "bytes": 13517464,
+ "approx_bounds_m": [
+  87.0,
+  59.76,
+  64.19
+ ],
+ "retrieved_utc": "2026-12-02T18:09:18.263281+00:00",
+ "intended_use": "HeoDaDen v005 island landforms (snow, forest, plains)"
+}

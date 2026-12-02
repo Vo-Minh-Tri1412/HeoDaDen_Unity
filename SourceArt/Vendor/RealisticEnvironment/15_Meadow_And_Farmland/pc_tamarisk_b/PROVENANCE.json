@@ -1,0 +1,28 @@
+{
+ "provider": "Sketchfab",
+ "uid": "2342303298c843cb88c7c6acc932e0e1",
+ "name": "Realistic HD French tamarisk (6/20)",
+ "author": "PlantCatalog",
+ "author_username": "PlantCatalog",
+ "author_url": "https://sketchfab.com/PlantCatalog",
+ "source_url": "https://sketchfab.com/3d-models/realistic-hd-french-tamarisk-620-2342303298c843cb88c7c6acc932e0e1",
+ "license": {
+  "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+  "label": "CC Attribution",
+  "fullName": "Creative Commons Attribution",
+  "requirements": "Author must be credited. Commercial use is allowed.",
+  "url": "http://creativecommons.org/licenses/by/4.0/",
+  "slug": "by"
+ },
+ "faces": 11959,
+ "vertices": 12802,
+ "format": "glb",
+ "retrieved_utc": "2026-12-02T14:37:51.567406Z",
+ "files": [
+  {
+   "path": "pc_tamarisk_b.glb",
+   "sha256": "df315ed98f3a68d4a8fe488acd33f7b3b7d2f8df52df3227ec46a812188c3335"
+  }
+ ],
+ "intended_use": "HeoDaDen v005 Eastern Forest ecosystem scatter"
+}

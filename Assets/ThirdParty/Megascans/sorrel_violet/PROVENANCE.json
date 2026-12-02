@@ -1,0 +1,11 @@
+{
+ "provider": "Fab (Quixel Megascans)",
+ "listing_uid": "bdcf3408-c6bc-4541-9fd7-378848b27705",
+ "source_url": "https://www.fab.com/listings/bdcf3408-c6bc-4541-9fd7-378848b27705",
+ "license": "Fab Standard License (https://www.fab.com/eula); free Personal and Professional tiers",
+ "original_archive": "sorrel_violet.zip",
+ "archive_sha256": "c98f3e6f38efb26f2a0861498a089701e009842a7e4f35c2e18dfd0f0669bc12",
+ "model": "standard/uchkajuia_tier_2_nonUE.gltf",
+ "retrieved_utc": "2026-12-02T18:26:48.902354+00:00",
+ "intended_use": "HeoDaDen v005 island vegetation and ground cover"
+}

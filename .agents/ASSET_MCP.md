@@ -10,6 +10,53 @@ Configured and checked on 2026-11-17 (Codex) and expanded on 2026-12-01 for **An
 - `patch` (`pch.exe mcp`) & `blender`: preserved in `mcp_config.json`.
 - **Staging root for Realistic PBR shift:** Stage vendor downloads under `SourceArt/Vendor/RealisticEnvironment/` (numbered category folders, currently `01_Skies_HDRI` .. `12_Volcanic_Materials`) with per-asset `PROVENANCE.json` + SHA-256 before selective Unity import into `Assets/ThirdParty/`.
 
+## Fab and Quixel Megascans (added 2026-12-03)
+
+Fab (https://www.fab.com) is an approved asset source, including the full free Quixel Megascans library (rocks, cliffs, ice, snow, vegetation, surfaces). Free listings carry the **Fab Standard License**; for Megascans both the Personal and Professional tiers are 0 and the content may be used in Unity. Megascans need no attribution but may not be redistributed as standalone assets. Record the license tiers per listing anyway: `uefn-reference-only` tiers do not restrict other engines, but a listing without a free tier is not free.
+
+**Search (no sign-in needed).** Fab's public JSON endpoints work without an account:
+- `https://www.fab.com/i/listings/search?is_free=1&count=48&q=<query>`: results with `uid`, `title`, `user.sellerName`, `category`, `assetFormats`.
+- `https://www.fab.com/i/listings/<uid>`: details including `licenses[].slug` and `priceTier.price`.
+
+Prefer listings whose formats include `gltf`/converted files (they offer `_mid.glb`, `_high.glb`, `_low.glb`) or `fbx`. Skip `unreal-engine`-only and `texture-set`-only listings when you need meshes.
+
+**Download (requires the user's sign-in).** Agents never sign in or type credentials. The user signs in to Fab in the Claude desktop built-in browser (or their own browser). Then:
+1. Fill `LISTINGS` in `Tools/AssetMcp/fab/fab_resolve_downloads.js` and run it in a signed-in fab.com page (DevTools console or the browser automation `javascript` tool). It calls the same internal endpoints as the Download dialog (`/i/listings/<uid>/asset-formats/converted-files` and `.../files/<fileUid>/download-info`). It returns signed CDN URLs. It does not purchase, add to library or change the account; free listings download without being added to the library.
+2. Save the output to a TSV outside `Assets/`, and **within about 10 minutes** (the signed URLs expire) run:
+   `python Tools/AssetMcp/fab/fab_stage.py <urls.tsv> --pack <NN_Name> --import-root Assets/ThirdParty/Megascans`
+   It downloads into a temp folder, records SHA-256 and listing metadata in `PROVENANCE.json`, and copies to `SourceArt/Vendor/RealisticEnvironment/<pack>/` and the Unity import root.
+3. Default quality: `_mid.glb` (2K textures, game-ready). Megascans glb files are in metres and import through glTFast.
+
+Ask the user before starting a download batch: say how many listings and the approximate size. Do not acquire paid listings or accept new license terms on the user's behalf without an explicit yes in chat.
+
+The first batch (48 rocks, cliffs, ice and snow landforms, ~600 MB) is in `SourceArt/Vendor/RealisticEnvironment/17_Megascans_Fab/` and `Assets/ThirdParty/Megascans/`. The search shortlist is in `Docs/Environment/AssetInventory/FAB_MEGASCANS_DOWNLOAD_LIST.md`.
+
+## Unity Asset Store (added 2026-12-03)
+
+The Unity Asset Store (https://assetstore.unity.com) is an approved source on equal footing with the others. Unlike Fab, it has no direct file download on the web: a package reaches disk only through the Unity Editor's Package Manager, after it is in the user's **My Assets** library.
+
+**Search (no sign-in needed).** Read listing pages as text (built-in browser `get_page_text`, or any fetch):
+- Free only: `https://assetstore.unity.com/search?q=<query>&nf-ec_price_filter=0...0` (confirm the page shows the Free filter applied; the result count should drop); by category, e.g. `https://assetstore.unity.com/3d/environments?free=true`.
+- Package page `https://assetstore.unity.com/packages/<category>/<slug>-<id>`: check price, **License agreement** (normally *Standard Unity Asset Store EULA*; some listings use a custom license, read it), *Supported render pipelines* (want URP or a URP conversion), Unity version, file size and the package contents list.
+- Record the publisher, listing URL, package id and license before acquiring anything.
+
+**Acquire (user's account, user's approval).** Agents never sign in or type credentials; the user signs in to the Asset Store (built-in browser or their own) and to Unity Hub/Editor. Clicking **Add to My Assets** accepts the Asset Store EULA on the user's account, so the lead lists the exact packages (title, URL, license, size) and gets the user's explicit yes in chat before clicking it, even for free packages. Never buy, never click *Buy now* / *Add to cart*, never accept extra publisher terms without a new yes.
+
+**Download (Unity Editor, not batchmode).** In the Unity Editor (any project, not necessarily this one): *Window > Package Manager > My Assets*, select the package, **Download** (do not press *Import* in the shared project). The Editor saves it to the Asset Store cache:
+`%APPDATA%\Unity\Asset Store-5.x\<Publisher>\<Category>\<Package>.unitypackage`.
+Only one Unity instance may run per project (see AGENTS.md); if a batch build is running in a project, download from a different project or wait. Downloading through private Package Manager APIs with the user's session token is not allowed.
+
+**Stage (agents).** Treat the .unitypackage as untrusted data. `Tools/AssetMcp/unity_asset_store/stage_unitypackage.py`:
+```
+python -I Tools/AssetMcp/unity_asset_store/stage_unitypackage.py list  "<cache path>.unitypackage"
+python -I Tools/AssetMcp/unity_asset_store/stage_unitypackage.py stage "<cache path>.unitypackage" SourceArt/Vendor/UnityAssetStore/<slug> --url <listing url> --publisher "<publisher>" [--only Assets/<Folder>/Models ...]
+```
+It extracts files with their `.meta` (stable GUIDs) under `<out>/files/` and writes `PROVENANCE.json` (package SHA-256, URL, publisher, license); it rejects absolute and `..` paths and executes nothing. Add `ATTRIBUTION.md`/`LICENSE_NOTES.md` like the other vendor folders.
+
+**Admit into Unity.** Copy only what the game uses into `Assets/ThirdParty/UnityAssetStore/<slug>/` (keep the `.meta` files). Do not import packages wholesale: skip demo scenes, editor scripts and C# code unless the task needs them and they were reviewed. Most packages ship Built-in RP materials: convert them to URP (or the project's MochiGrove shaders) and check for pink/black materials in a render before use.
+
+**License notes.** The Standard EULA allows use in the game but forbids redistributing the assets themselves: never put Asset Store files in a public repository or a public download. Keep the repository private, or exclude these folders from anything published. Some packages have a different license; follow the listing.
+
 ## Connections and credentials
 
 | Provider | Connection | Credentials | Available operations |
@@ -57,7 +104,7 @@ Choose sources by asset type and the needs of the current milestone.
 
 Prefer free assets for HeoDaDen. Consider paid options when the user asks for them or when a specific need remains unmet after checking free sources. Treat assets the user proposes as visually shortlisted. Check the usable files in the free tier, license, engine compatibility, and coverage for the milestone.
 
-- For existing assets, consider the project's own staged library (`SourceArt/Vendor/`), Patch, Sketchfab, BlendSwap, Poly Haven, AmbientCG, Unity Asset Store and Fab side by side. Compare visual fit, license, and Unity/URP compatibility before importing.
+- For existing assets, consider the project's own staged library (`SourceArt/Vendor/`), Patch, Sketchfab, BlendSwap, Poly Haven, AmbientCG, Unity Asset Store and Fab/Quixel Megascans (see the Fab section) side by side. Compare visual fit, license, and Unity/URP compatibility before importing.
 - Use AI image generation for concept art, references, and original 2D assets or textures when appropriate.
 - Use Meshy for original characters, creatures, and distinctive 3D models specific to HeoDaDen.
 

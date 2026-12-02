@@ -1,0 +1,28 @@
+{
+ "provider": "Sketchfab",
+ "uid": "240ce9cf0ad3474f809a59f9446e63cd",
+ "name": "Coniferous Forest Assets Pack",
+ "author": "Dari",
+ "author_username": "dariiiii",
+ "author_url": "https://sketchfab.com/dariiiii",
+ "source_url": "https://sketchfab.com/3d-models/coniferous-forest-assets-pack-240ce9cf0ad3474f809a59f9446e63cd",
+ "license": {
+  "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+  "label": "CC Attribution",
+  "fullName": "Creative Commons Attribution",
+  "requirements": "Author must be credited. Commercial use is allowed.",
+  "url": "http://creativecommons.org/licenses/by/4.0/",
+  "slug": "by"
+ },
+ "faces": 58390,
+ "vertices": 44465,
+ "format": "glb",
+ "retrieved_utc": "2026-12-02T13:39:09.903575Z",
+ "files": [
+  {
+   "path": "sf_conifer_pack.glb",
+   "sha256": "48c1e34111e280750d5100f0a0c8c2352b0de16d09542c1dae787da0d7548250"
+  }
+ ],
+ "intended_use": "HeoDaDen v005 Eastern Forest ecosystem scatter"
+}

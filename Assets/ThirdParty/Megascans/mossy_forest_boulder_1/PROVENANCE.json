@@ -1,0 +1,23 @@
+{
+ "provider": "Fab (Quixel Megascans)",
+ "listing_uid": "9fe77d07-75a8-43eb-afed-058b157fdcf9",
+ "title": "Mossy Forest Boulder",
+ "author": "Quixel Megascans",
+ "source_url": "https://www.fab.com/listings/9fe77d07-75a8-43eb-afed-058b157fdcf9",
+ "license": "Fab Standard License (EULA https://www.fab.com/eula); free Personal and Professional tiers",
+ "license_tiers": [
+  "personal",
+  "professional"
+ ],
+ "file": "mossy_forest_boulder_1.glb",
+ "quality": "medium (converted glb)",
+ "sha256": "0827a5b29cdce67ab5bcfd2c8292203bf314ceea14ccb57499092be3a92c7b1f",
+ "bytes": 13708272,
+ "approx_bounds_m": [
+  235.24,
+  154.74,
+  210.5
+ ],
+ "retrieved_utc": "2026-12-02T18:09:19.921137+00:00",
+ "intended_use": "HeoDaDen v005 island landforms (snow, forest, plains)"
+}

@@ -1,0 +1,28 @@
+{
+ "provider": "Sketchfab",
+ "uid": "506f25b6a2724f8ba67ab26cff66bdf3",
+ "name": "Weathered stone",
+ "author": "3dhdscan",
+ "author_username": "3dhdscan",
+ "author_url": "https://sketchfab.com/3dhdscan",
+ "source_url": "https://sketchfab.com/3d-models/weathered-stone-506f25b6a2724f8ba67ab26cff66bdf3",
+ "license": {
+  "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+  "label": "CC Attribution",
+  "fullName": "Creative Commons Attribution",
+  "requirements": "Author must be credited. Commercial use is allowed.",
+  "url": "http://creativecommons.org/licenses/by/4.0/",
+  "slug": "by"
+ },
+ "faces": 100000,
+ "vertices": 50002,
+ "format": "glb",
+ "retrieved_utc": "2026-12-02T17:25:48.025436Z",
+ "files": [
+  {
+   "path": "sf_weathered_stone.glb",
+   "sha256": "88b4cde721d6b3f9cac404bddae5104ec86141f704f080118c62923157daddbe"
+  }
+ ],
+ "intended_use": "HeoDaDen v005 Eastern Forest ecosystem scatter"
+}

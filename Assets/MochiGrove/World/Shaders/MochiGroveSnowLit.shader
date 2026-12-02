@@ -1,0 +1,255 @@
+// Opaque bark, wood and rock with snow lying on upward-facing surfaces (URP forward, diffuse only).
+Shader "MochiGrove/SnowLit"
+{
+    Properties
+    {
+        _BaseMap("Albedo (RGB) Alpha (A)", 2D) = "white" {}
+        _BaseColor("Tint", Color) = (1, 1, 1, 1)
+        [Normal] _BumpMap("Normal map", 2D) = "bump" {}
+        _BumpScale("Normal scale", Float) = 1
+        _Cutoff("Alpha cutoff", Range(0, 1)) = 0
+        _Wrap("Wrap lighting", Range(0, 1)) = 0.3
+        _Translucency("Sun transmission", Range(0, 3)) = 0
+        _TranslucencyColor("Transmission tint", Color) = (1, 0.95, 0.78, 1)
+        _AmbientBoost("Ambient boost", Range(0.5, 2)) = 1.45
+        _SnowAmount("Snow cover", Range(0, 1)) = 0
+        _SnowColor("Snow colour", Color) = (0.93, 0.96, 1, 1)
+    }
+
+    SubShader
+    {
+        Tags { "RenderType" = "Opaque" "Queue" = "Geometry" "RenderPipeline" = "UniversalPipeline" }
+        Cull Back
+
+        HLSLINCLUDE
+        #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+
+        TEXTURE2D(_BaseMap); SAMPLER(sampler_BaseMap);
+        TEXTURE2D(_BumpMap); SAMPLER(sampler_BumpMap);
+
+        CBUFFER_START(UnityPerMaterial)
+            float4 _BaseMap_ST;
+            half4 _BaseColor;
+            half _BumpScale;
+            half _Cutoff;
+            half _Wrap;
+            half _Translucency;
+            half4 _TranslucencyColor;
+            half _AmbientBoost;
+            half _SnowAmount;
+            half4 _SnowColor;
+        CBUFFER_END
+
+        half SampleAlpha(float2 uv)
+        {
+            return SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, uv).a * _BaseColor.a;
+        }
+        ENDHLSL
+
+        Pass
+        {
+            Name "ForwardLit"
+            Tags { "LightMode" = "UniversalForward" }
+
+            HLSLPROGRAM
+            #pragma target 3.5
+            #pragma vertex Vert
+            #pragma fragment Frag
+            #pragma multi_compile_instancing
+            #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE _MAIN_LIGHT_SHADOWS_SCREEN
+            #pragma multi_compile_fragment _ _SHADOWS_SOFT _SHADOWS_SOFT_LOW _SHADOWS_SOFT_MEDIUM _SHADOWS_SOFT_HIGH
+            #pragma multi_compile_fog
+
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
+
+            struct Attributes
+            {
+                float4 positionOS : POSITION;
+                float3 normalOS : NORMAL;
+                float4 tangentOS : TANGENT;
+                float2 uv : TEXCOORD0;
+                UNITY_VERTEX_INPUT_INSTANCE_ID
+            };
+
+            struct Varyings
+            {
+                float4 positionCS : SV_POSITION;
+                float2 uv : TEXCOORD0;
+                float3 positionWS : TEXCOORD1;
+                float3 normalWS : TEXCOORD2;
+                float4 tangentWS : TEXCOORD3;
+                half fog : TEXCOORD4;
+                UNITY_VERTEX_INPUT_INSTANCE_ID
+                UNITY_VERTEX_OUTPUT_STEREO
+            };
+
+            Varyings Vert(Attributes input)
+            {
+                Varyings output = (Varyings)0;
+                UNITY_SETUP_INSTANCE_ID(input);
+                UNITY_TRANSFER_INSTANCE_ID(input, output);
+                UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(output);
+                VertexPositionInputs position = GetVertexPositionInputs(input.positionOS.xyz);
+                VertexNormalInputs normal = GetVertexNormalInputs(input.normalOS, input.tangentOS);
+                output.positionCS = position.positionCS;
+                output.positionWS = position.positionWS;
+                output.normalWS = normal.normalWS;
+                output.tangentWS = float4(normal.tangentWS, input.tangentOS.w * GetOddNegativeScale());
+                output.uv = TRANSFORM_TEX(input.uv, _BaseMap);
+                output.fog = ComputeFogFactor(position.positionCS.z);
+                return output;
+            }
+
+            half4 Frag(Varyings input, bool frontFace : SV_IsFrontFace) : SV_Target
+            {
+                UNITY_SETUP_INSTANCE_ID(input);
+                half4 albedo = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, input.uv) * _BaseColor;
+                clip(albedo.a - _Cutoff);
+
+                float3 normalWS = normalize(input.normalWS);
+                // Some vendor meshes ship without tangents: keep the vertex normal instead of producing NaNs.
+                if (dot(input.tangentWS.xyz, input.tangentWS.xyz) > 1e-6)
+                {
+                    half3 normalTS = UnpackNormalScale(SAMPLE_TEXTURE2D(_BumpMap, sampler_BumpMap, input.uv), _BumpScale);
+                    float3 tangentWS = normalize(input.tangentWS.xyz);
+                    float3 bitangentWS = input.tangentWS.w * cross(normalWS, tangentWS);
+                    normalWS = normalize(mul(normalTS, float3x3(tangentWS, bitangentWS, normalWS)));
+                }
+                normalWS = frontFace ? normalWS : -normalWS;
+                // Snow settles on upward-facing needles and leaves.
+                half snow = _SnowAmount * smoothstep(0.35h, 0.75h, normalWS.y);
+                albedo.rgb = lerp(albedo.rgb, _SnowColor.rgb, snow);
+
+                Light light = GetMainLight(TransformWorldToShadowCoord(input.positionWS));
+                half attenuation = light.shadowAttenuation * light.distanceAttenuation;
+                half ndl = dot(normalWS, light.direction);
+                half diffuse = saturate((ndl + _Wrap) / (1.0h + _Wrap));
+
+                float3 viewWS = GetWorldSpaceNormalizeViewDir(input.positionWS);
+                half towardSun = saturate(dot(-viewWS, light.direction));
+                half transmission = pow(towardSun, 3.0h) * saturate(0.6h - ndl) * _Translucency;
+
+                half3 direct = light.color * attenuation *
+                               (albedo.rgb * diffuse + albedo.rgb * _TranslucencyColor.rgb * transmission);
+                half3 ambient = SampleSH(normalWS) * albedo.rgb * _AmbientBoost;
+                half3 color = MixFog(direct + ambient, input.fog);
+                return half4(color, 1.0h);
+            }
+            ENDHLSL
+        }
+
+        Pass
+        {
+            Name "ShadowCaster"
+            Tags { "LightMode" = "ShadowCaster" }
+            ZWrite On
+            ZTest LEqual
+            ColorMask 0
+
+            HLSLPROGRAM
+            #pragma target 3.5
+            #pragma vertex Vert
+            #pragma fragment Frag
+            #pragma multi_compile_instancing
+            #pragma multi_compile_vertex _ _CASTING_PUNCTUAL_LIGHT_SHADOW
+
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Shadows.hlsl"
+
+            float3 _LightDirection;
+            float3 _LightPosition;
+
+            struct Attributes
+            {
+                float4 positionOS : POSITION;
+                float3 normalOS : NORMAL;
+                float2 uv : TEXCOORD0;
+                UNITY_VERTEX_INPUT_INSTANCE_ID
+            };
+
+            struct Varyings
+            {
+                float4 positionCS : SV_POSITION;
+                float2 uv : TEXCOORD0;
+                UNITY_VERTEX_INPUT_INSTANCE_ID
+            };
+
+            Varyings Vert(Attributes input)
+            {
+                Varyings output = (Varyings)0;
+                UNITY_SETUP_INSTANCE_ID(input);
+                UNITY_TRANSFER_INSTANCE_ID(input, output);
+                float3 positionWS = TransformObjectToWorld(input.positionOS.xyz);
+                float3 normalWS = TransformObjectToWorldNormal(input.normalOS);
+            #if _CASTING_PUNCTUAL_LIGHT_SHADOW
+                float3 lightDirection = normalize(_LightPosition - positionWS);
+            #else
+                float3 lightDirection = _LightDirection;
+            #endif
+                float4 positionCS = TransformWorldToHClip(ApplyShadowBias(positionWS, normalWS, lightDirection));
+            #if UNITY_REVERSED_Z
+                positionCS.z = min(positionCS.z, UNITY_NEAR_CLIP_VALUE);
+            #else
+                positionCS.z = max(positionCS.z, UNITY_NEAR_CLIP_VALUE);
+            #endif
+                output.positionCS = positionCS;
+                output.uv = TRANSFORM_TEX(input.uv, _BaseMap);
+                return output;
+            }
+
+            half4 Frag(Varyings input) : SV_Target
+            {
+                UNITY_SETUP_INSTANCE_ID(input);
+                clip(SampleAlpha(input.uv) - _Cutoff);
+                return 0;
+            }
+            ENDHLSL
+        }
+
+        Pass
+        {
+            Name "DepthOnly"
+            Tags { "LightMode" = "DepthOnly" }
+            ZWrite On
+            ColorMask R
+
+            HLSLPROGRAM
+            #pragma target 3.5
+            #pragma vertex Vert
+            #pragma fragment Frag
+            #pragma multi_compile_instancing
+
+            struct Attributes
+            {
+                float4 positionOS : POSITION;
+                float2 uv : TEXCOORD0;
+                UNITY_VERTEX_INPUT_INSTANCE_ID
+            };
+
+            struct Varyings
+            {
+                float4 positionCS : SV_POSITION;
+                float2 uv : TEXCOORD0;
+                UNITY_VERTEX_INPUT_INSTANCE_ID
+            };
+
+            Varyings Vert(Attributes input)
+            {
+                Varyings output = (Varyings)0;
+                UNITY_SETUP_INSTANCE_ID(input);
+                UNITY_TRANSFER_INSTANCE_ID(input, output);
+                output.positionCS = TransformObjectToHClip(input.positionOS.xyz);
+                output.uv = TRANSFORM_TEX(input.uv, _BaseMap);
+                return output;
+            }
+
+            half Frag(Varyings input) : SV_Target
+            {
+                UNITY_SETUP_INSTANCE_ID(input);
+                clip(SampleAlpha(input.uv) - _Cutoff);
+                return input.positionCS.z;
+            }
+            ENDHLSL
+        }
+    }
+    FallBack Off
+}

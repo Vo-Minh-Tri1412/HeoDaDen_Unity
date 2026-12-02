@@ -1,0 +1,23 @@
+{
+ "provider": "Fab (Quixel Megascans)",
+ "listing_uid": "04274b83-2102-4255-9fca-37117e6a2045",
+ "title": "Snowy Rocks Pile",
+ "author": "Quixel Megascans",
+ "source_url": "https://www.fab.com/listings/04274b83-2102-4255-9fca-37117e6a2045",
+ "license": "Fab Standard License (EULA https://www.fab.com/eula); free Personal and Professional tiers",
+ "license_tiers": [
+  "personal",
+  "professional"
+ ],
+ "file": "snowy_rocks_pile.glb",
+ "quality": "medium (converted glb)",
+ "sha256": "7386bede2220ccbaa312de6f8244c513ac6733a95f49e9241e14763dbb4c602e",
+ "bytes": 11598112,
+ "approx_bounds_m": [
+  648.97,
+  147.04,
+  314.55
+ ],
+ "retrieved_utc": "2026-12-02T18:09:03.869313+00:00",
+ "intended_use": "HeoDaDen v005 island landforms (snow, forest, plains)"
+}

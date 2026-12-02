@@ -1,0 +1,23 @@
+{
+ "provider": "Fab (Quixel Megascans)",
+ "listing_uid": "3d107ff1-74c8-47ae-82b5-c5e9e2146beb",
+ "title": "Snow Embankment",
+ "author": "Quixel Megascans",
+ "source_url": "https://www.fab.com/listings/3d107ff1-74c8-47ae-82b5-c5e9e2146beb",
+ "license": "Fab Standard License (EULA https://www.fab.com/eula); free Personal and Professional tiers",
+ "license_tiers": [
+  "personal",
+  "professional"
+ ],
+ "file": "snow_embankment_1.glb",
+ "quality": "medium (converted glb)",
+ "sha256": "df1ca4259c8f9a0dd15fd99cc35659c144d40a2db184517066fbac5a80bad2b5",
+ "bytes": 15308392,
+ "approx_bounds_m": [
+  465.58,
+  97.49,
+  212.31
+ ],
+ "retrieved_utc": "2026-12-02T18:09:00.172377+00:00",
+ "intended_use": "HeoDaDen v005 island landforms (snow, forest, plains)"
+}

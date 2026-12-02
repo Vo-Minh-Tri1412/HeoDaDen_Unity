@@ -1,0 +1,28 @@
+{
+ "provider": "Sketchfab",
+ "uid": "c2e6a4a17404428aa1a4817c5c84f5ea",
+ "name": "snow pile \"1\"",
+ "author": "vicente betoret ferrero",
+ "author_username": "deathcow",
+ "author_url": "https://sketchfab.com/deathcow",
+ "source_url": "https://sketchfab.com/3d-models/snow-pile-1-c2e6a4a17404428aa1a4817c5c84f5ea",
+ "license": {
+  "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+  "label": "CC Attribution",
+  "fullName": "Creative Commons Attribution",
+  "requirements": "Author must be credited. Commercial use is allowed.",
+  "url": "http://creativecommons.org/licenses/by/4.0/",
+  "slug": "by"
+ },
+ "faces": 49782,
+ "vertices": 24883,
+ "format": "glb",
+ "retrieved_utc": "2026-12-02T17:26:42.771138Z",
+ "files": [
+  {
+   "path": "sf_snow_pile.glb",
+   "sha256": "8b1e090e3c18178a0a65867ce6889f8adb4d7e0ff3b934818475c4ac52ba5967"
+  }
+ ],
+ "intended_use": "HeoDaDen v005 Eastern Forest ecosystem scatter"
+}

@@ -13,6 +13,10 @@ namespace MochiGrove.World.Runtime.Ecosystem
     {
         [SerializeField] private string surfaceForest = "Forest";
         [SerializeField] private string surfaceOpen = "Meadow";
+        [Tooltip("Comma-separated source surfaces this ecosystem lives on (e.g. Forest, or Snow,Tundra). Empty = everywhere.")]
+        [SerializeField] private string requiredSurfaces = "";
+        [Tooltip("0..1 snow lying on upward-facing leaves, bark and rock for every species of this ecosystem.")]
+        [SerializeField, Range(0, 1)] private float snowCover;
         [SerializeField] private EcosystemStandSettings stands = new EcosystemStandSettings();
         [SerializeField] private List<EcosystemLayer> layers = new List<EcosystemLayer>();
 
@@ -20,6 +24,12 @@ namespace MochiGrove.World.Runtime.Ecosystem
         public string SurfaceForest => surfaceForest;
         /// <summary>Source biome mask whose weight pushes the stand field toward open ground.</summary>
         public string SurfaceOpen => surfaceOpen;
+        /// <summary>Biome gate shared by every layer that does not set its own.</summary>
+        public string RequiredSurfaces => requiredSurfaces;
+
+        public void SetRequiredSurfaces(string surfaces) => requiredSurfaces = surfaces ?? "";
+        public float SnowCover => snowCover;
+        public void SetSnowCover(float amount) => snowCover = Mathf.Clamp01(amount);
         public EcosystemStandSettings Stands => stands;
         public IReadOnlyList<EcosystemLayer> Layers => layers;
 
@@ -86,6 +96,8 @@ namespace MochiGrove.World.Runtime.Ecosystem
     {
         public string id = "layer";
         public EcosystemRenderMode renderMode = EcosystemRenderMode.Instances;
+        [Tooltip("Comma-separated source surfaces for this layer; empty uses the profile's surfaces.")]
+        public string requiredSurfaces = "";
         public List<EcosystemSpecies> species = new List<EcosystemSpecies>();
 
         [Header("Density")]
@@ -131,6 +143,10 @@ namespace MochiGrove.World.Runtime.Ecosystem
 
         [Header("Transform")]
         public Vector2 scaleRange = new Vector2(0.85f, 1.15f);
+        [Tooltip("Random lean away from vertical, degrees (trees and shrubs are rarely perfectly upright).")]
+        public float leanDegrees;
+        [Tooltip("Horizontal scale varies independently of height by up to this fraction (broad vs slender crowns).")]
+        [Range(0, 0.5f)] public float crownSpread;
         [Range(0, 1)] public float alignToSlope;
         [Tooltip("Fraction of the model height pushed below ground (rocks, logs).")]
         public Vector2 sinkFraction = Vector2.zero;
@@ -154,8 +170,12 @@ namespace MochiGrove.World.Runtime.Ecosystem
     {
         [Tooltip("Imported model (glTF/FBX prefab).")]
         public GameObject model;
-        [Tooltip("Treat each top-level child of the model as its own variant (Poly Haven packs variants side by side).")]
+        [Tooltip("Treat each child of the model as its own variant (Poly Haven and asset packs put variants side by side).")]
         public bool splitVariants;
+        [Tooltip("Comma-separated name fragments: keep only variants whose name contains one (e.g. Large,Medium). Empty = all.")]
+        public string variantFilter = "";
+        [Tooltip("Name of a child group whose children are the variants (packs that group variants, e.g. Grass_tall).")]
+        public string variantGroup = "";
         public float weight = 1f;
         [Tooltip("Normalised height in metres before the layer scale range. 0 keeps the model's real-world size.")]
         public float targetHeightMetres;

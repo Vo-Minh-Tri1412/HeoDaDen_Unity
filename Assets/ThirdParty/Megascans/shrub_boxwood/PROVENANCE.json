@@ -1,0 +1,11 @@
+{
+ "provider": "Fab (Quixel Megascans)",
+ "listing_uid": "ae90090d-cafb-4431-a74f-8cded15f93e1",
+ "source_url": "https://www.fab.com/listings/ae90090d-cafb-4431-a74f-8cded15f93e1",
+ "license": "Fab Standard License (https://www.fab.com/eula); free Personal and Professional tiers",
+ "original_archive": "shrub_boxwood.zip",
+ "archive_sha256": "e5926e314c431b33b99a932af8730065f5a0a5ddfad10f90ec8a3862b0cafcd2",
+ "model": "standard/wfypfa3ha_tier_2_nonUE.gltf",
+ "retrieved_utc": "2026-12-02T18:26:50.300468+00:00",
+ "intended_use": "HeoDaDen v005 island vegetation and ground cover"
+}

@@ -1,0 +1,28 @@
+{
+ "provider": "Sketchfab",
+ "uid": "f3e0a67b9ca243b09119177649f21e17",
+ "name": "Stone Pack",
+ "author": "ashkan.fancy",
+ "author_username": "ashkan.fancy",
+ "author_url": "https://sketchfab.com/ashkan.fancy",
+ "source_url": "https://sketchfab.com/3d-models/stone-pack-f3e0a67b9ca243b09119177649f21e17",
+ "license": {
+  "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+  "label": "CC Attribution",
+  "fullName": "Creative Commons Attribution",
+  "requirements": "Author must be credited. Commercial use is allowed.",
+  "url": "http://creativecommons.org/licenses/by/4.0/",
+  "slug": "by"
+ },
+ "faces": 46704,
+ "vertices": 23498,
+ "format": "glb",
+ "retrieved_utc": "2026-12-02T17:25:22.709580Z",
+ "files": [
+  {
+   "path": "sf_stone_pack.glb",
+   "sha256": "cefa07a0a7d6355ad1a2071643a2eb2048c747d53a3fc78459096b995c05a990"
+  }
+ ],
+ "intended_use": "HeoDaDen v005 Eastern Forest ecosystem scatter"
+}

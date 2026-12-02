@@ -1,0 +1,11 @@
+{
+ "provider": "Fab (Quixel Megascans)",
+ "listing_uid": "60c8edcc-9503-4160-bc58-167d213f54ac",
+ "source_url": "https://www.fab.com/listings/60c8edcc-9503-4160-bc58-167d213f54ac",
+ "license": "Fab Standard License (https://www.fab.com/eula); free Personal and Professional tiers",
+ "original_archive": "flower_chamomile.zip",
+ "archive_sha256": "5edc02845f85cf25a2ec9d085c93f86fda6df4b17a47ef5547302cbdd512a968",
+ "model": "standard/ujcnejvja_tier_2_nonUE.gltf",
+ "retrieved_utc": "2026-12-02T18:26:47.377662+00:00",
+ "intended_use": "HeoDaDen v005 island vegetation and ground cover"
+}

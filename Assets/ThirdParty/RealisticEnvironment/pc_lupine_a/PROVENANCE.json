@@ -1,0 +1,28 @@
+{
+ "provider": "Sketchfab",
+ "uid": "7db21dd207144f73889c5baa6f0e388f",
+ "name": "Realistic HD Large-leaved lupine (13/18)",
+ "author": "PlantCatalog",
+ "author_username": "PlantCatalog",
+ "author_url": "https://sketchfab.com/PlantCatalog",
+ "source_url": "https://sketchfab.com/3d-models/realistic-hd-large-leaved-lupine-1318-7db21dd207144f73889c5baa6f0e388f",
+ "license": {
+  "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+  "label": "CC Attribution",
+  "fullName": "Creative Commons Attribution",
+  "requirements": "Author must be credited. Commercial use is allowed.",
+  "url": "http://creativecommons.org/licenses/by/4.0/",
+  "slug": "by"
+ },
+ "faces": 4641,
+ "vertices": 3804,
+ "format": "glb",
+ "retrieved_utc": "2026-12-02T00:48:08.470313Z",
+ "files": [
+  {
+   "path": "pc_lupine_a.glb",
+   "sha256": "c1502ecada896472999785cbb88749527e69e60cae0d75cc059cc78a44bb4c43"
+  }
+ ],
+ "intended_use": "HeoDaDen v005 Eastern Forest ecosystem scatter"
+}

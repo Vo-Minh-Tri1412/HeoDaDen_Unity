@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &2629787054778030261
+--- !u!1 &4055448504531757979
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -8,9 +8,9 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 3010582896387142020}
-  - component: {fileID: 6459028698557029712}
-  - component: {fileID: 6318988045779442886}
+  - component: {fileID: 4244093622824540820}
+  - component: {fileID: 7778621969929999457}
+  - component: {fileID: 8445318557861366259}
   m_Layer: 0
   m_Name: weed_plant_02_a_LOD0_detail
   m_TagString: Untagged
@@ -18,13 +18,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &3010582896387142020
+--- !u!4 &4244093622824540820
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2629787054778030261}
+  m_GameObject: {fileID: 4055448504531757979}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
@@ -33,21 +33,21 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!33 &6459028698557029712
+--- !u!33 &7778621969929999457
 MeshFilter:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2629787054778030261}
+  m_GameObject: {fileID: 4055448504531757979}
   m_Mesh: {fileID: 4300000, guid: a920ff3b10b1bdc4890e63989a65bab9, type: 2}
---- !u!23 &6318988045779442886
+--- !u!23 &8445318557861366259
 MeshRenderer:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2629787054778030261}
+  m_GameObject: {fileID: 4055448504531757979}
   m_Enabled: 1
   m_CastShadows: 1
   m_ReceiveShadows: 1

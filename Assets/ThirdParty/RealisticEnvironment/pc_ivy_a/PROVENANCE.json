@@ -1,0 +1,28 @@
+{
+ "provider": "Sketchfab",
+ "uid": "ddcdc9dde2c8449eba46bcbca01a2f7f",
+ "name": "Realistic HD Green ivy bushy (6/10)",
+ "author": "PlantCatalog",
+ "author_username": "PlantCatalog",
+ "author_url": "https://sketchfab.com/PlantCatalog",
+ "source_url": "https://sketchfab.com/3d-models/realistic-hd-green-ivy-bushy-610-ddcdc9dde2c8449eba46bcbca01a2f7f",
+ "license": {
+  "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+  "label": "CC Attribution",
+  "fullName": "Creative Commons Attribution",
+  "requirements": "Author must be credited. Commercial use is allowed.",
+  "url": "http://creativecommons.org/licenses/by/4.0/",
+  "slug": "by"
+ },
+ "faces": 12164,
+ "vertices": 10593,
+ "format": "glb",
+ "retrieved_utc": "2026-12-02T00:46:55.244194Z",
+ "files": [
+  {
+   "path": "pc_ivy_a.glb",
+   "sha256": "a669bf59fb1203f59cb49d4163ea67a82a80acec252c74cb7011230be78fcc3e"
+  }
+ ],
+ "intended_use": "HeoDaDen v005 Eastern Forest ecosystem scatter"
+}
