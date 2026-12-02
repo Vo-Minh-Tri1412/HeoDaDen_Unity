@@ -1,0 +1,8 @@
+{
+    "name": "MochiGrove.Agents.Runtime.Awareness",
+    "rootNamespace": "MochiGrove.Agents.Runtime.Awareness",
+    "references": [
+        "MochiGrove.Agents.Runtime",
+        "Unity.ugui"
+    ]
+}

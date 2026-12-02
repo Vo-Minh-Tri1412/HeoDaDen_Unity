@@ -1,0 +1,8 @@
+{
+    "name": "MochiGrove.Agents.Runtime.Trade",
+    "rootNamespace": "MochiGrove.Agents.Runtime.Trade",
+    "references": [
+        "MochiGrove.Agents.Runtime",
+        "MochiGrove.Inventory.Runtime"
+    ]
+}

@@ -47,10 +47,13 @@ foreach ($name in $Assembly) {
         $failed += $name
         continue
     }
+    # Windows PowerShell turns native stderr into errors under 'Stop'; let dotnet write freely.
+    $ErrorActionPreference = 'Continue'
     $out = & dotnet build $proj -nologo -v q -nodeReuse:false -clp:NoSummary `
         "-p:CustomAfterMicrosoftCommonTargets=$targets" `
         "-p:CustomBeforeMicrosoftCommonProps=$props" `
-        "-p:MgRun=$run" 2>&1
+        "-p:MgRun=$run" 2>&1 | ForEach-Object { "$_" }
+    $ErrorActionPreference = 'Stop'
     $errors = $out | Where-Object { $_ -match ': error ' } | Sort-Object -Unique
     if ($LASTEXITCODE -ne 0 -or $errors) {
         Write-Host "FAIL     $name"

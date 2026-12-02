@@ -1,0 +1,25 @@
+{
+    "name": "MochiGrove.Agents.Tests.EditMode.UiTrade",
+    "rootNamespace": "MochiGrove.Agents.Tests.EditMode.UiTrade",
+    "references": [
+        "MochiGrove.Agents.Runtime",
+        "MochiGrove.Agents.Runtime.Trade",
+        "MochiGrove.Agents.Runtime.Awareness",
+        "MochiGrove.Gameplay.Runtime",
+        "MochiGrove.Inventory.Runtime",
+        "Unity.ugui",
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ]
+}
