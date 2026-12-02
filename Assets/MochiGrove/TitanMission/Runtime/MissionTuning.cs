@@ -9,6 +9,8 @@ namespace MochiGrove.TitanMission.Runtime
         [Min(1)] public int maximumGroupSize = 50;
         [Min(1)] public float groupWindow = 180;
         [Min(0)] public int toleratedGuardDeaths = 2;
+        [Tooltip("Discovered bodies (any creature killed by the player) before a kingdom-wide search starts.")]
+        [Min(1)] public int bodiesForSearch = 2;
         [Min(.1f)] public float titanSpeed = 2.5f;
         [Min(.1f)] public float lureRange = 42f;
         [Min(.1f)] public float safeDistance = 9f;

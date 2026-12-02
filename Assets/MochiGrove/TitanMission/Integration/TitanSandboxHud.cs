@@ -45,9 +45,7 @@ namespace MochiGrove.TitanMission.Integration
                 string cast = element
                     ? $"[1-7] {element.DisplayName} · Hold Q to draw, release to cast" +
                       (element.Alternate ? $" · Shift+Q+E {element.Alternate.DisplayName}" : "")
-                    : host.Field.UsesIslandRoute
-                    ? "[6] Fire · Hold RMB + LMB to cast"
-                    : "[Z] Light Fire";
+                    : "[1-7] Select element · Hold Q to draw, release to cast";
                 Draw(new Rect(18, bottomY, 460, 64),
                     $"{cast}\n{sandbox.PickupPrompt ?? "E Interact"} · I Bag & Gear · M Map · Alt Dodge");
 
@@ -71,20 +69,12 @@ namespace MochiGrove.TitanMission.Integration
         {
             string header = $"{(int)sandbox.WorldHour:00}:{(int)(sandbox.WorldHour % 1 * 60):00} · {(sandbox.IsFoggy ? "Misty" : "Clear")}";
             var sb = new System.Text.StringBuilder();
-            if (sandbox.RiverJob != null)
-            {
-                string line = !hostElementCheck(sandbox) && sandbox.CanCastRiverStroke
-                    ? "Y · Channel frost across the river"
-                    : sandbox.RiverJob.Prompt;
-                sb.AppendLine(line);
-            }
+            if (sandbox.RiverJob != null) sb.AppendLine(sandbox.RiverJob.Prompt);
             if (sandbox.DeliveryPrompt is string goal) sb.AppendLine(goal);
             sb.Append(header);
             if (sandbox.IsChilled) sb.AppendLine().Append("Chilled · movement slowed");
             return sb.ToString();
         }
-
-        private static bool hostElementCheck(TitanSandbox sandbox) => sandbox && sandbox.GetComponent<TitanMissionHost>()?.CurrentElement;
 
         private void EnsureStyles()
         {

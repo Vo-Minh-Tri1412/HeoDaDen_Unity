@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using MochiGrove.Gameplay.Runtime.Abilities;
 using MochiGrove.Gameplay.Runtime.Input;
+using MochiGrove.Gameplay.Runtime.Localization;
 using MochiGrove.Gameplay.Runtime.Timing;
 using MochiGrove.PlayerFoundation.Contracts;
 using MochiGrove.PlayerFoundation.Runtime;
@@ -41,7 +42,7 @@ namespace MochiGrove.TitanMission.Integration
         public event Action Changed;
         internal bool FoundationViewBound => foundationView != null;
         internal PlayerPanel FoundationPanel => panel;
-        internal MagicElement CurrentElement => elements ? elements.Get(selectedElement) : null;
+        internal MagicElement CurrentElement => elements.Get(selectedElement);
 
         private void BindFoundationView(FoundationSnapshot saved)
         {
@@ -81,11 +82,11 @@ namespace MochiGrove.TitanMission.Integration
         {
             if (foundationView == null) return;
             itemViews.Clear();
-            foreach (var pair in supplies.Personal) itemViews.Add(inventory.Items[pair.Key].View(pair.Value));
+            foreach (var pair in inventory.Inventory) itemViews.Add(inventory.Items[pair.Key].View(pair.Value));
             spellViews.Clear();
             foreach (var spell in inventory.Spells.Values)
             {
-                if (elements && !elements.Contains(spell)) continue;
+                if (!elements.Contains(spell)) continue;
                 ProjectileSettings projectile = spell.IsUtility ? default : spell.Ability.Snapshot();
                 spellViews.Add(new SpellView(spell.Id, spell.DisplayName, spell.Description, spell.Icon,
                     inventory.Unlocked(spell.Id), spell.IsUtility ? spell.UtilityMana : projectile.ManaCost,
@@ -95,7 +96,7 @@ namespace MochiGrove.TitanMission.Integration
             for (int i = 0; i < hotbarViews.Length; i++)
             {
                 int slot = i + 1;
-                var element = elements ? elements.Get(slot) : null;
+                var element = elements.Get(slot);
                 if (element)
                 {
                     float cooldown = element.Drawing ? Cooldown(element.Drawing.Id) : 0;
@@ -105,13 +106,8 @@ namespace MochiGrove.TitanMission.Integration
                 var binding = inventory.Binding(slot);
                 if (binding.kind == HotbarKind.Item)
                 {
-                    var item = inventory.Items[binding.id].View(inventory.Count(binding.id));
+                    var item = inventory.Items[binding.id].View(inventory.Bag.QuickCount(binding.id));
                     hotbarViews[i] = new HotbarView(slot, binding.kind, item.Id, item.Name, item.Icon, item.Quantity, 0);
-                }
-                else if (!elements && binding.kind == HotbarKind.Spell)
-                {
-                    var spell = inventory.Spells[binding.id];
-                    hotbarViews[i] = new HotbarView(slot, binding.kind, spell.Id, spell.DisplayName, spell.Icon, 0, Cooldown(spell.Id));
                 }
                 else hotbarViews[i] = new HotbarView(slot, HotbarKind.Empty, null, null, null, 0, 0);
             }
@@ -131,11 +127,13 @@ namespace MochiGrove.TitanMission.Integration
             Vector3 point = actor.transform.position;
             State = new PlayerViewState(vitals.Health, stats.MaxHealth, actor.Mana, stats.MaxMana,
                 vitals.Hunger, vitals.Thirst, vitals.Warmth, vitals.Rest, Session.Data.clock, point,
-                actor.transform.eulerAngles.y, panel, elements ? selectedElement : inventory.SelectedSlot, sandbox.IsWarm,
+                actor.transform.eulerAngles.y, panel, selectedElement, sandbox.IsWarm,
                 Session.Data.restUntil > Session.Data.clock, Message, stats, itemViews.ToArray(),
                 equipped, spellViews.ToArray(), (HotbarView[])hotbarViews.Clone(),
                 field.Exposure(point), waypoint.HasValue ? Map.UvToWorld(waypoint.Value, 0) : null,
-                observationViews.ToArray(), equipmentAvailable: equipmentAvatar != null);
+                observationViews.ToArray(), equipmentAvailable: equipmentAvatar != null,
+                containers: BuildContainerViews(), backpackWorn: inventory.Bag.WearingBackpack,
+                recovering: recovering, recoveryProgress: RecoveryProgress);
             Changed?.Invoke();
         }
 
@@ -143,13 +141,15 @@ namespace MochiGrove.TitanMission.Integration
 
         public PlayerCommandResult SetPanel(PlayerPanel target)
         {
-            if (!Ready || !sandbox || sandbox.Orb.Active) return PlayerCommandResult.Busy;
+            if (!Ready || sandbox.Orb.Active) return PlayerCommandResult.Busy;
             if (target is not (PlayerPanel.None or PlayerPanel.Inventory or PlayerPanel.WorldMap or PlayerPanel.Spellbook or PlayerPanel.Equipment) ||
                 target == PlayerPanel.Equipment && equipmentAvatar == null)
                 return PlayerCommandResult.Invalid;
-            if (target == PlayerPanel.Inventory && !supplies.PersonalAccess)
+            // The personal panel needs the backpack on; without it the panel only opens to handle something within reach.
+            if (target == PlayerPanel.Inventory && !supplies.PersonalAccess &&
+                inventory.Bag.Nearby(actor.transform.position, containerReach, HorseReachable).Count == 0)
             {
-                Say("Wear your backpack to open inventory.");
+                Say(GameStrings.Format("notice.backpack_required_inventory", BindingDisplay(MissionAction.QuickWheel)));
                 PublishFoundationView();
                 return PlayerCommandResult.Locked;
             }
@@ -175,7 +175,6 @@ namespace MochiGrove.TitanMission.Integration
                 pause?.Dispose(); pause = null;
                 actor.SuppressInput();
             }
-            else if (panel == PlayerPanel.WorldMap) Session.ReadMap();
             PublishFoundationView();
             return PlayerCommandResult.Ok;
         }
@@ -184,56 +183,33 @@ namespace MochiGrove.TitanMission.Integration
 
         private PlayerCommandResult UseSupply(string itemId, bool fromPersonalPanel)
         {
-            if (!Ready || !sandbox || sandbox.Orb.Active || actor.Interaction.IsCapturing ||
+            if (!Ready || sandbox.Orb.Active || actor.Interaction.IsCapturing ||
                 !field.HasFootSupport(actor.transform.position) || Session.Data.restUntil > Session.Data.clock ||
                 (fromPersonalPanel && !supplies.PersonalAccess)) return PlayerCommandResult.Busy;
             if (itemId == null || !inventory.Items.TryGetValue(itemId, out var item) ||
                 item.Kind is not (ItemKind.Food or ItemKind.Drink)) return PlayerCommandResult.Invalid;
-            if (!supplies.UseQuick(item, vitals)) return PlayerCommandResult.Missing;
+            if (!(fromPersonalPanel ? supplies.UsePersonal(item, vitals) : supplies.UseQuick(item, vitals))) return PlayerCommandResult.Missing;
             SetPanel(PlayerPanel.None);
-            Say(item.Kind == ItemKind.Food ? "Ate " + item.View(1).Name : "Drank " + item.View(1).Name);
+            Say(GameStrings.Format(item.Kind == ItemKind.Food ? "notice.ate_item" : "notice.drank_item", item.View(1).Name));
             PublishFoundationView();
             return PlayerCommandResult.Ok;
         }
 
         public PlayerCommandResult ActivateHotbar(int slot)
         {
-            if (!Ready || !sandbox || slot < 1 || slot > 8 || actor.Interaction.IsCapturing) return PlayerCommandResult.Invalid;
-            var binding = inventory.Binding(slot);
-            if (sandbox.Orb.Active)
-            {
-                if (elements || binding.id != TitanScoutOrb.SkillId) return PlayerCommandResult.Busy;
-                sandbox.Orb.End();
-                Say("Returned to Tuxedo.");
-                return PlayerCommandResult.Ok;
-            }
+            if (!Ready || slot < 1 || slot > 8 || actor.Interaction.IsCapturing) return PlayerCommandResult.Invalid;
+            if (sandbox.Orb.Active) return PlayerCommandResult.Busy;
             if (IsPaused && panel == PlayerPanel.None) return PlayerCommandResult.Busy;
-            if (elements && elements.Get(slot) is MagicElement element)
+            if (elements.Get(slot) is MagicElement element)
             {
                 selectedElement = slot;
                 UpdateElementDrawing(element);
                 PublishFoundationView();
                 return PlayerCommandResult.Ok;
             }
+            var binding = inventory.Binding(slot);
             if (binding.kind == HotbarKind.Item) return UseSupply(binding.id, fromPersonalPanel: false);
-            if (elements) return PlayerCommandResult.Invalid;
-            if (binding.kind != HotbarKind.Spell || !inventory.Unlocked(binding.id)) return PlayerCommandResult.Missing;
-            var spell = inventory.Spells[binding.id];
-            if (spell.IsUtility)
-            {
-                SetPanel(PlayerPanel.None);
-                var failure = sandbox.CastUtility(spell);
-                if (failure != AbilityFailure.None)
-                {
-                    if (spell.Id == TitanScoutOrb.SkillId) OnAimedCastRejected(failure);
-                    return PlayerCommandResult.Busy;
-                }
-            }
-            inventory.SelectSlot(slot);
-            if (!spell.IsUtility)
-                ApplyFoundationLoadout();
-            PublishFoundationView();
-            return PlayerCommandResult.Ok;
+            return PlayerCommandResult.Invalid;
         }
 
         public PlayerCommandResult UnlockSpell(string spellId)
@@ -249,9 +225,9 @@ namespace MochiGrove.TitanMission.Integration
 
         public PlayerCommandResult AssignHotbar(int slot, HotbarKind kind, string id)
         {
-            if (elements && (slot <= elements.Count || kind == HotbarKind.Spell))
+            if (slot <= elements.Count || kind == HotbarKind.Spell)
             {
-                Say("Element hotkeys follow the configured elemental sequence.");
+                Say(GameStrings.Get("notice.hotbar_elements_fixed"));
                 return PlayerCommandResult.Invalid;
             }
             var result = inventory.Assign(slot, kind, id);
@@ -270,8 +246,20 @@ namespace MochiGrove.TitanMission.Integration
         public PlayerCommandResult ClearWaypoint()
         {
             waypoint = null;
+            CancelAutoRide(notify: false);
             PublishFoundationView();
             return PlayerCommandResult.Ok;
+        }
+
+        internal bool TryGetWaypointWorld(out Vector3 world)
+        {
+            if (waypoint.HasValue && Map != null)
+            {
+                world = Map.UvToWorld(waypoint.Value, 0);
+                return true;
+            }
+            world = default;
+            return false;
         }
 
         private static bool ValidWaypoint(Vector2 uv) => float.IsFinite(uv.x) && float.IsFinite(uv.y) &&
@@ -280,14 +268,21 @@ namespace MochiGrove.TitanMission.Integration
         public PlayerCommandResult TryRest() => RequestRest() ? PlayerCommandResult.Ok : PlayerCommandResult.Unsafe;
         public PlayerCommandResult Equip(string itemId)
         {
-            if (!Ready || equipmentAvatar == null || !supplies.PersonalAccess) return PlayerCommandResult.Busy;
+            if (!Ready || equipmentAvatar == null) return PlayerCommandResult.Busy; // equipment changes do not need the backpack
             return ApplyEquipmentChange(inventory.Equip(itemId));
         }
 
         public PlayerCommandResult Unequip(EquipmentSlot slot)
         {
-            if (!Ready || equipmentAvatar == null || !supplies.PersonalAccess) return PlayerCommandResult.Busy;
-            return ApplyEquipmentChange(inventory.Unequip(slot));
+            if (!Ready || equipmentAvatar == null) return PlayerCommandResult.Busy;
+            var result = inventory.Unequip(slot);
+            if (result == PlayerCommandResult.Full && inventory.Equipped(slot) is string id)
+            {
+                inventory.Strip(slot); // no room on you: the item goes on the ground, never lost
+                inventory.Bag.SpillToGround(id, 1, actor.transform.position);
+                result = PlayerCommandResult.Ok;
+            }
+            return ApplyEquipmentChange(result);
         }
 
         private PlayerCommandResult ApplyEquipmentChange(PlayerCommandResult result)
@@ -305,22 +300,6 @@ namespace MochiGrove.TitanMission.Integration
             var stats = inventory.Stats;
             actor.ConfigureLoadout(inventory.Spells[inventory.ActiveSpell].Ability, stats.MaxMana,
                 stats.MoveSpeed / actor.BaseWalkSpeed, stats.Attack - actor.BaseMeleeDamage);
-        }
-
-        private void UpdateElementDrawing(MagicElement element)
-        {
-            var spell = element.Drawing;
-            actor.SelectElementDrawing(spell && inventory.Unlocked(spell.Id) ? element.CreateDrawing() : null);
-        }
-
-        private void CastElementAlternate(FoundationSpell spell)
-        {
-            if (!inventory.Unlocked(spell.Id)) { Say("Spell is not unlocked yet."); return; }
-            if (Session.Data.restUntil > Session.Data.clock) return;
-            actor.Interaction.Cancel();
-            sandbox.ReleaseMatter();
-            var result = sandbox.CastUtility(spell);
-            if (result != AbilityFailure.None) OnAimedCastRejected(result);
         }
 
         private void RefreshEquipment()
@@ -355,42 +334,17 @@ namespace MochiGrove.TitanMission.Integration
 
         private FoundationSnapshot ReadSandboxFoundation(MissionSession mission, FoundationSnapshot snapshot)
         {
-            if (!mission.Tuning.sandbox || snapshot == null) return snapshot;
+            if (snapshot == null) return null;
             if (snapshot.hasWaypoint && !ValidWaypoint(snapshot.waypointUv) ||
-                snapshot.inventory == null || snapshot.hotbar == null || snapshot.unlocked == null)
+                snapshot.containers == null || snapshot.hotbar == null || snapshot.unlocked == null)
                 throw new InvalidDataException("Invalid sandbox inventory or waypoint.");
             if (grantNewStarterSpells) GrantStarterSpells(snapshot);
-            if (elements)
-            {
-                var available = new List<string>(snapshot.unlocked);
-                foreach (var spell in playerCatalog.Spells)
-                    if (elements.Contains(spell) && spell.UnlockCost == 0 && string.IsNullOrEmpty(spell.PrerequisiteId) &&
-                        !available.Contains(spell.Id))
-                        available.Add(spell.Id);
-                snapshot.unlocked = available.ToArray();
-            }
-            if (!mission.UpgradedSandbox) return snapshot;
-
-            string id = TitanSandbox.EggItemId;
-            var old = snapshot.inventory.Where(stack => stack.id == id).ToArray();
-            if (old.Length > 1 || old.Length == 1 && (old[0].quantity < 1 || old[0].quantity > 4))
-                throw new InvalidDataException("Invalid v3 egg count.");
-            var items = snapshot.inventory.Where(stack => stack.id != id).ToList();
-            if (mission.Data.sandbox.eggOwner == SandboxEggOwner.Player)
-            {
-                if (old.Length == 0 && items.Count >= playerCatalog.Capacity)
-                    mission.Data.sandbox.eggOwner = SandboxEggOwner.Nest;
-                else items.Add(new FoundationStack(id, 1));
-            }
-            snapshot.inventory = items.ToArray();
-            if (!snapshot.unlocked.Contains(TitanScoutOrb.SkillId))
-                snapshot.unlocked = snapshot.unlocked.Append(TitanScoutOrb.SkillId).ToArray();
-            if (!snapshot.hotbar.Any(binding => binding.id == TitanScoutOrb.SkillId))
-            {
-                int empty = Array.FindIndex(snapshot.hotbar, binding => binding.kind == HotbarKind.Empty);
-                if (empty >= 0) snapshot.hotbar[empty] = new FoundationBinding(HotbarKind.Spell, TitanScoutOrb.SkillId);
-            }
-            mission.Data.playerData = JsonUtility.ToJson(snapshot);
+            var available = new List<string>(snapshot.unlocked);
+            foreach (var spell in playerCatalog.Spells)
+                if (elements.Contains(spell) && spell.UnlockCost == 0 && string.IsNullOrEmpty(spell.PrerequisiteId) &&
+                    !available.Contains(spell.Id))
+                    available.Add(spell.Id);
+            snapshot.unlocked = available.ToArray();
             return snapshot;
         }
 

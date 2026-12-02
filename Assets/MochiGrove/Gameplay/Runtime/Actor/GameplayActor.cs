@@ -44,6 +44,7 @@ namespace MochiGrove.Gameplay.Runtime.Actor
         private GameplayInputFrame input;
         private ProjectileAbilityDefinition selectedAbility;
         private ProjectileSettings? elementDrawing;
+        private ProjectileSettings? elementAimed;
         private readonly Dictionary<GameObject, Queue<PatchTimedVfx>> impactPool = new();
         private bool elementInput;
         private bool active, disposed, jumpQueued;
@@ -112,11 +113,15 @@ namespace MochiGrove.Gameplay.Runtime.Actor
 
         public void RestoreResources(float mana) => budget.RestoreMana(mana);
 
-        public void SelectElementDrawing(ProjectileSettings? drawing)
+        public void SelectElementDrawing(ProjectileSettings? drawing) => SelectElement(drawing, null);
+
+        /// <summary>Element mode: the drawn (hold draw) and aimed (aim + attack) deliveries of the selected element.</summary>
+        public void SelectElement(ProjectileSettings? drawing, ProjectileSettings? aimed)
         {
             if (interaction.IsCapturing) interaction.Cancel();
             elementInput = true;
             elementDrawing = drawing;
+            elementAimed = aimed;
         }
         public void RestoreCooldown(string id, long ticks) => budget.RestoreCooldown(id, ticks, services.Clock.Tick);
 
@@ -203,10 +208,11 @@ namespace MochiGrove.Gameplay.Runtime.Actor
                 if (!wantsDodge && !interaction.IsCapturing && frame.Attack)
                 {
                     var ability = selectedAbility ? selectedAbility : projectile;
-                    if (!elementInput && frame.Aim && ability.AllowsAimedCast)
+                    ProjectileSettings? aimed = elementInput ? elementAimed : ability.AllowsAimedCast ? ability.Snapshot() : null;
+                    if (frame.Aim && aimed.HasValue)
                     {
                         Vector3 origin = presentation.CastingSocket.position;
-                        var result = interaction.CastAimed(ability.Snapshot());
+                        var result = interaction.CastAimed(aimed.Value);
                         if (result == AbilityFailure.None)
                         {
                             actionInput.Clear();

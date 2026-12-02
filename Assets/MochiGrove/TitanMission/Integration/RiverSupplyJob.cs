@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using MochiGrove.Gameplay.Runtime.Interaction;
+using MochiGrove.Gameplay.Runtime.Localization;
 using MochiGrove.Gameplay.Runtime.WorldObjects;
 using MochiGrove.PlayerFoundation.Contracts;
 using MochiGrove.PlayerFoundation.Runtime;
@@ -61,9 +62,9 @@ namespace MochiGrove.TitanMission.Integration
             required = new[] { new FoundationStack(setup.meal.Id, 1), new FoundationStack(setup.water.Id, 1) };
             Interactions = new[]
             {
-                new WorldInteraction("E Carry Supply Crate", () =>
+                new WorldInteraction("carry.crate", "interact.carry_crate", () =>
                     !state.carrying && !state.delivered && cargo && cargo.gameObject.activeSelf ? cargo.position : null, Take),
-                new WorldInteraction("E Deliver Crate, Cooked Meat & Boiled Water", () =>
+                new WorldInteraction("deliver.crate", "interact.deliver_crate", () =>
                     state.carrying && station && station.gameObject.activeSelf ? station.position : null, Deliver)
             };
             Step();
@@ -86,7 +87,7 @@ namespace MochiGrove.TitanMission.Integration
             {
                 state.dropped = false;
                 point = setup.depot;
-                host.SandboxNotice("The ice under the crate melted. Crate returned to depot.");
+                host.SandboxNotice(GameStrings.Get("notice.crate_ice_melted"));
             }
             UpdateMarker(CargoId, setup.cargoPrefab, point, !state.carrying && !state.delivered, .35f, ref cargo);
         }
@@ -119,7 +120,7 @@ namespace MochiGrove.TitanMission.Integration
             state.carrying = true;
             state.dropped = false;
             Step();
-            host.SandboxNotice("Carrying crate. Bring 1 Cooked Meat and 1 Boiled Water to the outpost.");
+            host.SandboxNotice(GameStrings.Get("notice.crate_carrying"));
             return true;
         }
 
@@ -131,7 +132,7 @@ namespace MochiGrove.TitanMission.Integration
                 Physics.Linecast(host.Actor.transform.position + Vector3.up, support.point + Vector3.up * .35f,
                     host.SandboxBlockers, QueryTriggerInteraction.Ignore))
             {
-                host.SandboxNotice("Solid ground or frozen ice is required to set down the crate.");
+                host.SandboxNotice(GameStrings.Get("notice.crate_need_ground"));
                 return;
             }
             state.cargoPosition = support.point;
@@ -145,14 +146,14 @@ namespace MochiGrove.TitanMission.Integration
             if (!state.carrying || state.delivered || host.Mounted) return false;
             if (bag.TryExchange(required, Array.Empty<FoundationStack>()) != PlayerCommandResult.Ok)
             {
-                host.SandboxNotice("Outpost requires 1 Cooked Meat and 1 Boiled Water.");
+                host.SandboxNotice(GameStrings.Get("notice.crate_need_supplies"));
                 return false;
             }
             state.delivered = true;
             state.carrying = false;
             state.dropped = false;
             Step();
-            host.SandboxNotice("Delivered crate and supplies to the river outpost.");
+            host.SandboxNotice(GameStrings.Get("notice.crate_delivered_outpost"));
             return true;
         }
     }

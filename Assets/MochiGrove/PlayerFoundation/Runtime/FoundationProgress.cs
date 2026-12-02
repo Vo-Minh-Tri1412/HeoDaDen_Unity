@@ -13,21 +13,34 @@ namespace MochiGrove.PlayerFoundation.Runtime
         private readonly float baseAttack, baseWalkSpeed;
         private readonly Dictionary<string, FoundationItem> items = new Dictionary<string, FoundationItem>(StringComparer.Ordinal);
         private readonly Dictionary<string, FoundationSpell> spells = new Dictionary<string, FoundationSpell>(StringComparer.Ordinal);
-        private Dictionary<string, int> inventory = new Dictionary<string, int>(StringComparer.Ordinal);
+        private readonly PlayerInventory bag;
         private readonly Dictionary<EquipmentSlot, string> equipment = new Dictionary<EquipmentSlot, string>();
         private readonly HashSet<string> unlocked = new HashSet<string>(StringComparer.Ordinal);
         private readonly FoundationBinding[] hotbar = new FoundationBinding[8];
         public IReadOnlyDictionary<string, FoundationItem> Items => items;
         public IReadOnlyDictionary<string, FoundationSpell> Spells => spells;
-        public IEnumerable<KeyValuePair<string, int>> Inventory => inventory;
+        /// <summary>Totals of what the player carries (body pockets + worn backpack).</summary>
+        public IEnumerable<KeyValuePair<string, int>> Inventory
+        {
+            get
+            {
+                var totals = new SortedDictionary<string, int>(StringComparer.Ordinal);
+                foreach (var container in bag.Personal())
+                    foreach (var entry in container.Entries)
+                        totals[entry.ItemId] = (totals.TryGetValue(entry.ItemId, out int n) ? n : 0) + entry.Quantity;
+                return totals;
+            }
+        }
+        public PlayerInventory Bag => bag;
         public string ActiveSpell { get; private set; }
         public int SelectedSlot { get; private set; } = 1;
         public PlayerStats Stats => ResolveStats(EquipmentSlot.None, null);
 
-        public FoundationProgress(FoundationCatalog catalog, FoundationSnapshot saved = null,
+        public FoundationProgress(FoundationCatalog catalog, PlayerInventory bag, FoundationSnapshot saved = null,
             float baseAttack = 0, float baseWalkSpeed = 1)
         {
             this.catalog = catalog;
+            this.bag = bag ?? throw new ArgumentNullException(nameof(bag));
             if (!PositiveOrZero(baseAttack) || !float.IsFinite(baseWalkSpeed) || baseWalkSpeed <= 0)
                 throw new ArgumentOutOfRangeException(nameof(baseWalkSpeed), "Invalid base player stats.");
             this.baseAttack = baseAttack;
@@ -69,48 +82,28 @@ namespace MochiGrove.PlayerFoundation.Runtime
                 }
             }
             if (ActiveSpell == null) throw new InvalidOperationException("Catalog requires an initially unlocked spell.");
-            if (saved == null)
-            {
-                LoadInventory(catalog.StarterInventory);
-                LoadBindings(catalog.StarterHotbar);
-            }
+            if (saved == null) LoadBindings(catalog.StarterHotbar);
             else Load(saved);
         }
 
-        public int Count(string id) => id != null && inventory.TryGetValue(id, out var count) ? count : 0;
+        public int Count(string id) => id != null ? bag.Count(id) : 0;
         public bool Unlocked(string id) => id != null && unlocked.Contains(id);
         public string Equipped(EquipmentSlot slot) => equipment.TryGetValue(slot, out var item) ? item : null;
         public FoundationBinding Binding(int slot) => hotbar[slot - 1];
 
-        public bool Consume(string id)
-        {
-            int quantity = Count(id);
-            if (quantity == 0) return false;
-            SetCount(inventory, id, quantity - 1);
-            return true;
-        }
+        /// <summary>Consumes one unit from the body pockets first, then the worn backpack.</summary>
+        public bool Consume(string id) => id != null && items.ContainsKey(id) &&
+            (bag.Ledger.TryConsume(id, 1, bag.Quick()) || bag.Ledger.TryConsume(id, 1, bag.Personal()));
 
         public PlayerCommandResult TryExchange(IReadOnlyList<FoundationStack> outgoing, IReadOnlyList<FoundationStack> incoming)
         {
             if (outgoing == null || incoming == null) return PlayerCommandResult.Invalid;
-            var proposed = new Dictionary<string, int>(inventory, StringComparer.Ordinal);
-            foreach (var stack in outgoing)
-            {
-                if (!ValidExchangeStack(stack)) return PlayerCommandResult.Invalid;
-                proposed.TryGetValue(stack.id, out int count);
-                if (count < stack.quantity) return PlayerCommandResult.Missing;
-                SetCount(proposed, stack.id, count - stack.quantity);
-            }
-            foreach (var stack in incoming)
-            {
-                if (!ValidExchangeStack(stack)) return PlayerCommandResult.Invalid;
-                proposed.TryGetValue(stack.id, out int count);
-                if (count > int.MaxValue - stack.quantity) return PlayerCommandResult.Full;
-                SetCount(proposed, stack.id, count + stack.quantity);
-            }
-            if (!Fits(proposed)) return PlayerCommandResult.Full;
-            inventory = proposed;
-            return PlayerCommandResult.Ok;
+            foreach (var stack in outgoing) if (!ValidExchangeStack(stack)) return PlayerCommandResult.Invalid;
+            foreach (var stack in incoming) if (!ValidExchangeStack(stack)) return PlayerCommandResult.Invalid;
+            foreach (var stack in outgoing) if (Count(stack.id) < stack.quantity) return PlayerCommandResult.Missing;
+            var outs = new List<(string, int)>(); foreach (var stack in outgoing) outs.Add((stack.id, stack.quantity));
+            var ins = new List<(string, int)>(); foreach (var stack in incoming) ins.Add((stack.id, stack.quantity));
+            return bag.Ledger.TryExchange(outs, ins, bag.Personal()) ? PlayerCommandResult.Ok : PlayerCommandResult.Full;
         }
 
         private bool ValidExchangeStack(FoundationStack stack) =>
@@ -123,15 +116,8 @@ namespace MochiGrove.PlayerFoundation.Runtime
             if (Count(id) <= 0) return PlayerCommandResult.Missing;
             string old = Equipped(item.Slot);
             if (id == old) return PlayerCommandResult.Ok;
-            var proposed = new Dictionary<string, int>(inventory, StringComparer.Ordinal);
-            SetCount(proposed, id, Count(id) - 1);
-            if (old != null)
-            {
-                if (Count(old) == int.MaxValue) return PlayerCommandResult.Full;
-                SetCount(proposed, old, Count(old) + 1);
-            }
-            if (!Fits(proposed)) return PlayerCommandResult.Full;
-            inventory = proposed;
+            var incoming = old != null ? new[] { (old, 1) } : Array.Empty<(string, int)>();
+            if (!bag.Ledger.TryExchange(new[] { (id, 1) }, incoming, bag.Personal())) return PlayerCommandResult.Full;
             equipment[item.Slot] = id;
             return PlayerCommandResult.Ok;
         }
@@ -140,13 +126,17 @@ namespace MochiGrove.PlayerFoundation.Runtime
         {
             string id = Equipped(slot);
             if (id == null) return PlayerCommandResult.Missing;
-            var proposed = new Dictionary<string, int>(inventory, StringComparer.Ordinal);
-            if (Count(id) == int.MaxValue) return PlayerCommandResult.Full;
-            SetCount(proposed, id, Count(id) + 1);
-            if (!Fits(proposed)) return PlayerCommandResult.Full;
-            inventory = proposed;
+            if (!bag.Ledger.TryInsert(id, 1, bag.Personal())) return PlayerCommandResult.Full;
             equipment.Remove(slot);
             return PlayerCommandResult.Ok;
+        }
+
+        /// <summary>Removes equipment without returning it to the bag (caller places it, e.g. on the ground).</summary>
+        public string Strip(EquipmentSlot slot)
+        {
+            string id = Equipped(slot);
+            if (id != null) equipment.Remove(slot);
+            return id;
         }
 
         public PlayerStats Preview(string id)
@@ -162,8 +152,8 @@ namespace MochiGrove.PlayerFoundation.Runtime
             if (!string.IsNullOrEmpty(spell.PrerequisiteId) && !Unlocked(spell.PrerequisiteId))
                 return PlayerCommandResult.Locked;
             if (Count(catalog.InsightItemId) < spell.UnlockCost) return PlayerCommandResult.Missing;
-            if (spell.UnlockCost > 0)
-                SetCount(inventory, catalog.InsightItemId, Count(catalog.InsightItemId) - spell.UnlockCost);
+            if (spell.UnlockCost > 0 && !bag.Ledger.TryConsume(catalog.InsightItemId, spell.UnlockCost, bag.Personal()))
+                return PlayerCommandResult.Missing;
             unlocked.Add(id);
             return PlayerCommandResult.Ok;
         }
@@ -171,7 +161,6 @@ namespace MochiGrove.PlayerFoundation.Runtime
         public PlayerCommandResult Assign(int slot, HotbarKind kind, string id)
         {
             if (!ValidSlot(slot)) return PlayerCommandResult.Invalid;
-            if (kind == HotbarKind.Item && Count(id) == 0) return PlayerCommandResult.Missing;
             if (kind == HotbarKind.Spell && spells.ContainsKey(id ?? "") && !Unlocked(id)) return PlayerCommandResult.Locked;
             var binding = new FoundationBinding(kind, kind == HotbarKind.Empty ? null : id);
             if (!ValidBinding(binding)) return PlayerCommandResult.Invalid;
@@ -189,7 +178,8 @@ namespace MochiGrove.PlayerFoundation.Runtime
 
         public void CaptureInto(FoundationSnapshot snapshot)
         {
-            snapshot.inventory = inventory.OrderBy(x => x.Key, StringComparer.Ordinal).Select(x => new FoundationStack(x.Key, x.Value)).ToArray();
+            snapshot.inventory = Array.Empty<FoundationStack>();
+            snapshot.containers = bag.Ledger.Capture();
             snapshot.equipment = equipment.OrderBy(x => x.Key).Select(x => new FoundationGear(x.Key, x.Value)).ToArray();
             snapshot.unlocked = unlocked.OrderBy(x => x, StringComparer.Ordinal).ToArray();
             snapshot.hotbar = (FoundationBinding[])hotbar.Clone();
@@ -201,7 +191,6 @@ namespace MochiGrove.PlayerFoundation.Runtime
         {
             if (!FoundationSaveStore.ShapeValid(saved) || !ValidSlot(saved.selectedHotbar))
                 throw new InvalidDataException("Unsupported Foundation save.");
-            LoadInventory(saved.inventory);
             foreach (var gear in saved.equipment)
                 if (string.IsNullOrWhiteSpace(gear.id) || !items.TryGetValue(gear.id, out var item) ||
                     item.Kind != ItemKind.Equipment || gear.slot != item.Slot || !equipment.TryAdd(gear.slot, gear.id))
@@ -221,16 +210,6 @@ namespace MochiGrove.PlayerFoundation.Runtime
             ActiveSpell = saved.activeSpell;
             SelectedSlot = saved.selectedHotbar;
             LoadBindings(saved.hotbar);
-        }
-
-        private void LoadInventory(FoundationStack[] stacks)
-        {
-            if (stacks == null) throw new InvalidDataException("Inventory missing.");
-            foreach (var stack in stacks)
-                if (string.IsNullOrWhiteSpace(stack.id) || stack.quantity < 1 ||
-                    !items.ContainsKey(stack.id) || !inventory.TryAdd(stack.id, stack.quantity))
-                    throw new InvalidDataException("Unknown, invalid, or duplicate saved item.");
-            if (!Fits(inventory)) throw new InvalidDataException("Inventory exceeds configured capacity.");
         }
 
         private void LoadBindings(FoundationBinding[] bindings)
@@ -257,30 +236,17 @@ namespace MochiGrove.PlayerFoundation.Runtime
 
         private static bool ValidSlot(int slot) => slot >= 1 && slot <= 8;
 
-        private bool Fits(Dictionary<string, int> bag)
-        {
-            long slots = 0;
-            foreach (var stack in bag) slots += ((long)stack.Value + items[stack.Key].StackLimit - 1) / items[stack.Key].StackLimit;
-            return slots <= catalog.Capacity;
-        }
-
-        private static void SetCount(Dictionary<string, int> bag, string id, int count)
-        {
-            if (count == 0) bag.Remove(id);
-            else bag[id] = count;
-        }
-
         // Equipment is the sole modifier source. Preview and commit ask the same calculator.
         private PlayerStats ResolveStats(EquipmentSlot replacement, string replacementId)
         {
-            float attack = baseAttack, defense = 0, health = catalog.MaxHealth, mana = catalog.MaxMana, speed = baseWalkSpeed;
+            float attack = baseAttack, defense = 0, health = catalog.MaxHealth, mana = catalog.MaxMana, speed = baseWalkSpeed, insulation = 0;
             foreach (var gear in equipment)
             {
                 if (gear.Key == replacement) continue;
                 Add(items[gear.Value].Modifiers);
             }
             if (replacementId != null) Add(items[replacementId].Modifiers);
-            return new PlayerStats(attack, defense, health, mana, speed);
+            return new PlayerStats(attack, defense, health, mana, speed, insulation);
 
             void Add(PlayerStats value)
             {
@@ -289,11 +255,12 @@ namespace MochiGrove.PlayerFoundation.Runtime
                 health += value.MaxHealth;
                 mana += value.MaxMana;
                 speed += value.MoveSpeed;
+                insulation += value.Insulation;
             }
         }
 
         private static bool ValidStats(PlayerStats stats) => PositiveOrZero(stats.Attack) && PositiveOrZero(stats.Defense) &&
-            PositiveOrZero(stats.MaxHealth) && PositiveOrZero(stats.MaxMana) && PositiveOrZero(stats.MoveSpeed);
+            PositiveOrZero(stats.MaxHealth) && PositiveOrZero(stats.MaxMana) && PositiveOrZero(stats.MoveSpeed) && PositiveOrZero(stats.Insulation);
         private static bool PositiveOrZero(float value) => float.IsFinite(value) && value >= 0;
     }
 }

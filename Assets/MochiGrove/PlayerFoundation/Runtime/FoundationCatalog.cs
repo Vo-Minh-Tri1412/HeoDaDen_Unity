@@ -12,10 +12,15 @@ namespace MochiGrove.PlayerFoundation.Runtime
         [SerializeField] private FoundationBinding[] starterHotbar;
         [SerializeField] private string insightItemId = "skill.insight";
         [SerializeField, Range(1, 120)] private int capacity = 24;
+        [Tooltip("Body pockets grid (always carried).")]
+        [SerializeField] private Vector2Int bodyGrid = new(2, 2);
+        [Tooltip("Backpack grid.")]
+        [SerializeField] private Vector2Int backpackGrid = new(6, 4);
         [SerializeField, Min(1)] private float maxHealth = 100, maxMana = 100;
         [SerializeField, Min(.1f)] private float foodSeconds = 1, drinkSeconds = .75f, restSeconds = 8;
         [SerializeField, Min(0)] private float hungerPerSecond = .15f, thirstPerSecond = .23f, fatiguePerSecond = .12f;
         [SerializeField, Min(0)] private float coldLossPerSecond = 3, shelteredGainPerSecond = 4;
+        [SerializeField, Min(0)] private float starvationDamagePerSecond = 1;
 
         public FoundationItem[] Items => items;
         public FoundationSpell[] Spells => spells;
@@ -23,6 +28,8 @@ namespace MochiGrove.PlayerFoundation.Runtime
         public FoundationBinding[] StarterHotbar => starterHotbar;
         public string InsightItemId => insightItemId;
         public int Capacity => capacity;
+        public Vector2Int BodyGrid => new(Mathf.Clamp(bodyGrid.x, 1, 8), Mathf.Clamp(bodyGrid.y, 1, 8));
+        public Vector2Int BackpackGrid => new(Mathf.Clamp(backpackGrid.x, 1, 16), Mathf.Clamp(backpackGrid.y, 1, 16));
         public float MaxHealth => maxHealth;
         public float MaxMana => maxMana;
         public float FoodSeconds => foodSeconds;
@@ -33,6 +40,7 @@ namespace MochiGrove.PlayerFoundation.Runtime
         public float FatiguePerSecond => fatiguePerSecond;
         public float ColdLossPerSecond => coldLossPerSecond;
         public float ShelteredGainPerSecond => shelteredGainPerSecond;
+        public float StarvationDamagePerSecond => starvationDamagePerSecond;
 
         public void ValidateTiming()
         {

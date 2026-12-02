@@ -10,17 +10,19 @@ namespace MochiGrove.Gameplay.Runtime.Trajectory
         private readonly TrajectorySnapshot path;
         private readonly float radius;
         private readonly float skin;
+        private readonly bool passThrough;
         private int next = 1;
         public Vector3 Position { get; private set; }
         public bool Completed { get; private set; }
 
-        public TrajectorySweep(ActorPhysicsQuery physics, TrajectorySnapshot trajectory, float collisionRadius, float collisionSkin)
+        public TrajectorySweep(ActorPhysicsQuery physics, TrajectorySnapshot trajectory, float collisionRadius, float collisionSkin,
+            bool passesThrough = false)
         {
             query = physics ?? throw new ArgumentNullException(nameof(physics));
             path = trajectory ?? throw new ArgumentNullException(nameof(trajectory));
             if (!float.IsFinite(collisionRadius) || collisionRadius <= 0 || !float.IsFinite(collisionSkin) || collisionSkin < 0)
                 throw new ArgumentException("Invalid projectile collision volume.");
-            radius = collisionRadius; skin = collisionSkin; Position = path[0];
+            radius = collisionRadius; skin = collisionSkin; passThrough = passesThrough; Position = path[0];
         }
 
         public bool Advance(float distance, out ProjectileImpact impact) => Advance(distance, null, out impact);
@@ -31,7 +33,7 @@ namespace MochiGrove.Gameplay.Runtime.Trajectory
             if (!float.IsFinite(distance) || distance < 0) throw new ArgumentOutOfRangeException(nameof(distance));
             if (Completed) return false;
             // A moving obstacle may enter the projectile between two simulation ticks.
-            if (query.TryOverlap(Position, radius, out var overlap))
+            if (!passThrough && query.TryOverlap(Position, radius, out var overlap))
             {
                 impact = new ProjectileImpact(overlap, overlap.ClosestPoint(Position), Vector3.up);
                 Completed = true; return true;
@@ -44,7 +46,7 @@ namespace MochiGrove.Gameplay.Runtime.Trajectory
                 if (length < 1e-6f) { Position = path[next++]; continue; }
                 float step = Mathf.Min(length, distance);
                 Vector3 direction = delta / length;
-                if (query.SphereCast(new Ray(Position, direction), radius, step, out var hit))
+                if (!passThrough && query.SphereCast(new Ray(Position, direction), radius, step, out var hit))
                 {
                     Vector3 from = Position;
                     float travelled = Mathf.Max(0, hit.distance - skin);

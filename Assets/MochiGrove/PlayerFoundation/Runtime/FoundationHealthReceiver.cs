@@ -26,7 +26,7 @@ namespace MochiGrove.PlayerFoundation.Runtime
             if (!CanReceiveHits || !request.IsValid) return new DamageResult(0, vitals?.Health ?? 0);
             if (actor && actor.EvadesHits) return new DamageResult(0, vitals.Health, evaded: true);
             var stats = progress.Stats;
-            float adjusted = mitigate == null ? request.Damage / (1 + stats.Defense * .08f) : mitigate(request.Damage, stats.Defense);
+            float adjusted = mitigate == null ? CombatRules.Mitigate(request.Damage, stats.Defense) : mitigate(request.Damage, stats.Defense);
             if (!float.IsFinite(adjusted) || adjusted < 0) throw new InvalidOperationException("Invalid armor mitigation.");
             float damage = Mathf.Min(vitals.Health, adjusted);
             vitals.ChangeHealth(-damage, stats.MaxHealth);

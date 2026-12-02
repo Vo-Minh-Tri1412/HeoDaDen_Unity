@@ -47,7 +47,8 @@ namespace MochiGrove.Gameplay.Runtime.Abilities
             if (request.Path == null || request.Path.Count < 2 || request.Settings.VisualPrefab == null ||
                 request.ActorId == 0 || request.ExecutionId <= 0 ||
                 observerFactory == null && request.Settings.WorldInfluences.Count > 0) return AbilityFailure.InvalidRequest;
-            if (query.OverlapsWorld(request.Path[0], request.Settings.Radius + request.Settings.Skin)) return AbilityFailure.SpawnBlocked;
+            if (!request.Settings.PassesThrough &&
+                query.OverlapsWorld(request.Path[0], request.Settings.Radius + request.Settings.Skin)) return AbilityFailure.SpawnBlocked;
             for (int i = 0; i < slots.Length; ++i)
             {
                 var slot = slots[i];
@@ -93,7 +94,8 @@ namespace MochiGrove.Gameplay.Runtime.Abilities
         {
             var slot = slots[index];
             if (disposed || cancelling || slot.Generation != generation || slot.State != ProjectileState.Reserved) return false;
-            slot.Sweep = new TrajectorySweep(query, slot.Request.Path, slot.Request.Settings.Radius, slot.Request.Settings.Skin);
+            slot.Sweep = new TrajectorySweep(query, slot.Request.Path, slot.Request.Settings.Radius, slot.Request.Settings.Skin,
+                slot.Request.Settings.PassesThrough);
             slot.Resolver.Begin(slot.Request.ActorId, slot.Request.ExecutionId);
             slot.Ticks = 0; slot.State = ProjectileState.Active;
             bool activated = slot.Observer == null || slot.Observer.Activate();

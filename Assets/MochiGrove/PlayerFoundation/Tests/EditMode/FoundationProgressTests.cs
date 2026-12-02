@@ -18,8 +18,8 @@ namespace MochiGrove.PlayerFoundation.Tests.EditMode
         public void TwoSessionsStartIndependentlyAndEquipmentPreviewMatchesRealModifier()
         {
             Assert.That(Catalog, Is.Not.Null);
-            var player = new FoundationProgress(Catalog);
-            var other = new FoundationProgress(Catalog);
+            var player = NewPlayer(Catalog);
+            var other = NewPlayer(Catalog);
             float health = player.Stats.MaxHealth;
             var predicted = player.Preview("armor.field-coat");
             Assert.That(predicted.MaxHealth, Is.GreaterThan(health));
@@ -37,28 +37,36 @@ namespace MochiGrove.PlayerFoundation.Tests.EditMode
         [Test]
         public void FullBagCannotUnequipOrLoseTheModifier()
         {
-            var tuning = UnityEngine.Object.Instantiate(Catalog);
-            try
-            {
-                var snapshot = Snapshot();
-                snapshot.inventory = new[] { new FoundationStack("food.travel-ration", 20) };
-                snapshot.equipment = new[] { new FoundationGear(EquipmentSlot.Body, "armor.field-coat") };
-                var fields = new SerializedObject(tuning);
-                fields.FindProperty("capacity").intValue = 2;
-                fields.ApplyModifiedPropertiesWithoutUndo();
-                var player = new FoundationProgress(tuning, snapshot);
-                Assert.That(player.Unequip(EquipmentSlot.Body), Is.EqualTo(PlayerCommandResult.Full));
-                Assert.That(player.Equipped(EquipmentSlot.Body), Is.EqualTo("armor.field-coat"));
-                Assert.That(player.Count("armor.field-coat"), Is.Zero);
-                Assert.That(player.Stats.Defense, Is.GreaterThan(0));
-            }
-            finally { UnityEngine.Object.DestroyImmediate(tuning); }
+            var player = NewPlayer(Catalog);
+            Assert.That(player.Equip("armor.field-coat"), Is.EqualTo(PlayerCommandResult.Ok));
+            var ledger = player.Bag.Ledger;
+            foreach (var container in player.Bag.Personal())
+                while (container.TryFindSpace(ledger.Spec("food.travel-ration"), out _, out _, out _))
+                    ledger.TryInsert("food.travel-ration", 1, new[] { container }, "filler-" + Guid.NewGuid().ToString("N"));
+            Assert.That(player.Unequip(EquipmentSlot.Body), Is.EqualTo(PlayerCommandResult.Full));
+            Assert.That(player.Equipped(EquipmentSlot.Body), Is.EqualTo("armor.field-coat"));
+            Assert.That(player.Count("armor.field-coat"), Is.Zero);
+            Assert.That(player.Stats.Defense, Is.GreaterThan(0));
+        }
+
+        [Test]
+        public void BackpackLeftOnTheGroundIsNotPersonalInventory()
+        {
+            var player = NewPlayer(Catalog);
+            int rations = player.Count("food.travel-ration");
+            Assert.That(rations, Is.GreaterThan(0));
+            player.Bag.PutBackpack(new Vector3(5, 0, 5));
+            Assert.That(player.Bag.WearingBackpack, Is.False);
+            Assert.That(player.Bag.Nearby(Vector3.zero, 2).Count, Is.Zero);
+            Assert.That(player.Bag.Nearby(new Vector3(5, 0, 4), 2).Count, Is.EqualTo(1));
+            player.Bag.WearBackpack();
+            Assert.That(player.Count("food.travel-ration"), Is.EqualTo(rations));
         }
 
         [Test]
         public void UnlockAndHotbarRoundTripWithEquipmentAndNeeds()
         {
-            var player = new FoundationProgress(Catalog);
+            var player = NewPlayer(Catalog);
             Assert.That(player.Assign(4, HotbarKind.Spell, "ice-drawn-focused-v1"), Is.EqualTo(PlayerCommandResult.Locked));
             Assert.That(player.Unlock("ice-drawn-focused-v1"), Is.EqualTo(PlayerCommandResult.Ok));
             Assert.That(player.Count("skill.insight"), Is.EqualTo(1));
@@ -83,7 +91,7 @@ namespace MochiGrove.PlayerFoundation.Tests.EditMode
                 using (var store = new FoundationSaveStore(root))
                 {
                     var loaded = store.Load();
-                    var renewed = new FoundationProgress(Catalog, loaded);
+                    var renewed = Load(Catalog, loaded);
                     Assert.That(loaded.hunger, Is.EqualTo(snapshot.hunger));
                     Assert.That(loaded.seconds, Is.EqualTo(snapshot.seconds).Within(1e-12));
                     Assert.That(renewed.ActiveSpell, Is.EqualTo("ice-drawn-focused-v1"));
@@ -104,7 +112,7 @@ namespace MochiGrove.PlayerFoundation.Tests.EditMode
         [Test]
         public void CoatMitigatesColdAndRestAdvancesTheSameWorldTime()
         {
-            var player = new FoundationProgress(Catalog);
+            var player = NewPlayer(Catalog);
             var bare = new FoundationVitals(Catalog, null);
             bare.Tick(4, false, 100, false, player.Stats);
             player.Equip("armor.field-coat");
@@ -121,12 +129,18 @@ namespace MochiGrove.PlayerFoundation.Tests.EditMode
             Assert.That(clothed.Seconds, Is.EqualTo(12));
         }
 
+        private static FoundationProgress NewPlayer(FoundationCatalog catalog) =>
+            new FoundationProgress(catalog, PlayerInventory.Starter(catalog, Vector3.zero));
+
+        private static FoundationProgress Load(FoundationCatalog catalog, FoundationSnapshot snapshot) =>
+            new FoundationProgress(catalog, PlayerInventory.Restore(catalog, snapshot.containers, out _), snapshot);
+
         private FoundationSnapshot Snapshot()
         {
-            var player = new FoundationProgress(Catalog);
+            var player = NewPlayer(Catalog);
             var value = new FoundationSnapshot
             {
-                schemaVersion = 1, mana = 67, health = 80, hunger = 65, thirst = 55, warmth = 90, rest = 50,
+                schemaVersion = FoundationSnapshot.Version, mana = 67, health = 80, hunger = 65, thirst = 55, warmth = 90, rest = 50,
                 cooldowns = Array.Empty<FoundationCooldown>()
             };
             player.CaptureInto(value);

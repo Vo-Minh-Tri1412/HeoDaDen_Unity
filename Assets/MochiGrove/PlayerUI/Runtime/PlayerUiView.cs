@@ -15,6 +15,7 @@ namespace MochiGrove.PlayerUI
         [SerializeField] private Font textFont;
         [SerializeField] private Texture wordmark;
         [SerializeField] private Texture riverOverlay;
+        [SerializeField] private InputActionReference quickWheelAction;
         [SerializeField, Min(.01f)] private float transitionSeconds = .18f;
         private readonly Dictionary<PlayerUiScreen, ScreenView> _screens = new Dictionary<PlayerUiScreen, ScreenView>();
         private readonly List<Selectable> _focus = new List<Selectable>();
@@ -26,6 +27,8 @@ namespace MochiGrove.PlayerUI
         private PlayerUiGear _gear;
         private PlayerUiSpellbook _spellbook;
         private PlayerUiWorldMap _map;
+        private PlayerUiRadialWheel _radialWheel;
+        private PlayerUiRecoveryOverlay _recoveryOverlay;
         private PlayerUiStyleGuide _styleGuide;
         private bool _showStyleGuide;
 
@@ -56,6 +59,18 @@ namespace MochiGrove.PlayerUI
         }
 
         private void Awake() => Build();
+        private void OnEnable()
+        {
+            if (quickWheelAction != null && quickWheelAction.action != null)
+                quickWheelAction.action.Enable();
+        }
+        private void OnDisable()
+        {
+            _radialWheel?.Close();
+            _gear?.CancelDrag();
+            if (quickWheelAction != null && quickWheelAction.action != null)
+                quickWheelAction.action.Disable();
+        }
         private void OnDestroy()
         {
             Unbind();
@@ -89,6 +104,9 @@ namespace MochiGrove.PlayerUI
             ClearFocus(_menuChrome.transform);
             _layout.HideTooltip();
             _spellbook.CancelDrag();
+            _gear.CancelDrag();
+            _radialWheel.Close();
+            _recoveryOverlay.Hide();
             ClearFocus(_screens[_active].Root);
             foreach (var screen in _screens.Values) SetVisibility(screen, false);
             _active = PlayerUiScreen.Hud;
@@ -128,6 +146,8 @@ namespace MochiGrove.PlayerUI
                 value => _session?.SetEquipmentPreviewZoom(value), () => _session?.ResetEquipmentPreview());
             _spellbook = new PlayerUiSpellbook(_layout, AddScreen(PlayerUiScreen.Spellbook), Command);
             _map = new PlayerUiWorldMap(_layout, AddScreen(PlayerUiScreen.WorldMap), Command);
+            _radialWheel = new PlayerUiRadialWheel(_layout, root, Command);
+            _recoveryOverlay = new PlayerUiRecoveryOverlay(_layout, root);
             _menuFeedbackRoot = _layout.Frame(root, "CommandFeedback", 609, 865, 454, 35).rectTransform;
             _menuFeedback = _layout.Label(_menuFeedbackRoot, "Feedback", "", 8, 0, 438, 35, 15, TextAnchor.MiddleCenter);
             _menuFeedbackRoot.gameObject.SetActive(false);
@@ -223,6 +243,8 @@ namespace MochiGrove.PlayerUI
                 ClearFocus(_screens[_active].Root);
                 if (!IsMainMenu(next)) ClearFocus(_menuChrome.transform);
                 _spellbook.CancelDrag();
+                _gear.CancelDrag();
+                if (next != PlayerUiScreen.Hud) _radialWheel.Close();
                 _layout.HideTooltip();
                 _active = next;
                 _menuBackdrop.blocksRaycasts = next != PlayerUiScreen.Hud;
@@ -258,6 +280,9 @@ namespace MochiGrove.PlayerUI
                 case PlayerUiScreen.StyleGuide: _styleGuide.Render(data); break;
                 default: _hud.Render(data); break;
             }
+            _radialWheel.Render(data);
+            if (data.Recovering || next != PlayerUiScreen.Hud) _radialWheel.Close();
+            _recoveryOverlay.Render(data.Recovering, data.RecoveryProgress);
 
             foreach (var tab in _navTabs) tab.Value.Present(tab.Key == next, _layout.Pink, null);
             if (changed && next != PlayerUiScreen.Hud && !preserveNavFocus) FocusActiveTab(next);
@@ -284,6 +309,11 @@ namespace MochiGrove.PlayerUI
                 PlayerUiCommandKind.ClearHotbar => _session.AssignHotbar(slot, HotbarKind.Empty, null),
                 PlayerUiCommandKind.ActivateQuickItem => _session.UseItem(command.Id),
                 PlayerUiCommandKind.UseItem => _session.UseItem(command.Id),
+                PlayerUiCommandKind.UseInstance => _session.UseInstance(command.Id),
+                PlayerUiCommandKind.QuickUse => _session.QuickUse(command.Id),
+                PlayerUiCommandKind.MoveItem => _session.MoveItem(command.Id, command.Quantity, command.ContainerId,
+                    command.GridX, command.GridY, command.Rotated),
+                PlayerUiCommandKind.DropItem => _session.DropItem(command.Id, command.Quantity),
                 PlayerUiCommandKind.Equip => _session.Equip(command.Id),
                 PlayerUiCommandKind.Unequip => Enum.TryParse(command.Id, out EquipmentSlot gear)
                     ? _session.Unequip(gear) : PlayerCommandResult.Invalid,
@@ -340,11 +370,29 @@ namespace MochiGrove.PlayerUI
                 Refresh();
 
             var keyboard = Keyboard.current;
-            if (keyboard == null || _active == PlayerUiScreen.Hud) return;
+            if (_active == PlayerUiScreen.Hud)
+            {
+                bool canWheel = !_session.State.Recovering && !_showStyleGuide && Time.timeScale > 0f;
+                bool wheelHeld = canWheel && IsQuickWheelHeld(keyboard);
+                if (wheelHeld)
+                {
+                    if (!_radialWheel.IsOpen) _radialWheel.Open();
+                    _radialWheel.UpdatePointer();
+                }
+                else if (_radialWheel.IsOpen)
+                {
+                    if (canWheel) _radialWheel.ReleaseAndUse();
+                    else _radialWheel.Close();
+                }
+                return;
+            }
+            if (_radialWheel.IsOpen) _radialWheel.Close();
+            if (keyboard == null) return;
             if (keyboard.tabKey.wasPressedThisFrame) FocusNext(keyboard.shiftKey.isPressed);
             if (_active == PlayerUiScreen.WorldMap) _map.UpdateInput(keyboard);
             if (_active == PlayerUiScreen.Equipment)
             {
+                _gear.UpdateInput();
                 float axis = (keyboard.dKey.isPressed ? 1 : 0) - (keyboard.aKey.isPressed ? 1 : 0);
                 if (axis != 0) _session.RotateEquipmentPreview(axis * 80 * Time.unscaledDeltaTime);
                 if (keyboard.fKey.wasPressedThisFrame) _gear.Unequip();
@@ -357,6 +405,13 @@ namespace MochiGrove.PlayerUI
                 else _gear.Assign(i);
                 break;
             }
+        }
+
+        private bool IsQuickWheelHeld(Keyboard keyboard)
+        {
+            if (quickWheelAction != null && quickWheelAction.action != null)
+                return quickWheelAction.action.IsPressed();
+            return keyboard != null && keyboard.tabKey.isPressed;
         }
 
         private void FocusActiveTab(PlayerUiScreen selectedTab)

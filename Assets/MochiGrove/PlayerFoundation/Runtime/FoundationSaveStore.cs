@@ -103,7 +103,7 @@ namespace MochiGrove.PlayerFoundation.Runtime
         }
 
         internal static bool ShapeValid(FoundationSnapshot value) => value != null && value.schemaVersion == FoundationSnapshot.Version &&
-            value.inventory != null && value.equipment != null && value.hotbar != null && value.unlocked != null &&
+            value.containers != null && value.equipment != null && value.hotbar != null && value.unlocked != null &&
             value.cooldowns != null && float.IsFinite(value.health) && value.health >= 0 && float.IsFinite(value.mana) && value.mana >= 0 &&
             Meter(value.hunger) && Meter(value.thirst) && Meter(value.warmth) && Meter(value.rest) &&
             double.IsFinite(value.seconds) && value.seconds >= 0 && (!value.hasWaypoint ||

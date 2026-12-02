@@ -1,7 +1,6 @@
 using System;
 using System.IO;
 using System.Linq;
-using MochiGrove.PlayerFoundation.Contracts;
 using MochiGrove.PlayerFoundation.Runtime;
 using MochiGrove.TitanMission.Integration;
 using MochiGrove.TitanMission.Runtime;
@@ -28,53 +27,36 @@ namespace MochiGrove.TitanMission.Tests.EditMode
             Assert.That(tuning && tuning.expedition && catalog, Is.True);
         }
 
-        [Test]
-        public void FullBagLeavesTheWholeCorpseLootAndRepeatedHitsDoNotRefillIt()
+        private static readonly Vector2Int Saddle = new(4, 3);
+
+        private FoundationProgress Bag(FoundationCatalog source, bool starter = true)
         {
-            var limited = Object.Instantiate(catalog);
-            try
-            {
-                var fields = new SerializedObject(limited);
-                fields.FindProperty("starterInventory").arraySize = 0;
-                fields.FindProperty("capacity").intValue = 1;
-                fields.ApplyModifiedPropertiesWithoutUndo();
-                var inventory = new FoundationProgress(limited);
-                var mission = new MissionSession(tuning, default, default);
-                var rule = mission.Expedition;
-                var supplies = new ExpeditionSupplies(inventory, rule, tuning.expedition);
-                var corpse = rule.State.wildlife[0];
-                Assert.That(inventory.TryExchange(Array.Empty<FoundationStack>(), new[] { new FoundationStack(Hide, 5) }),
-                    Is.EqualTo(PlayerCommandResult.Ok));
-                rule.Hit(corpse.id, 100, 0);
-                Assert.That(supplies.Pickup(corpse), Is.False);
-                Assert.That(inventory.Count(Raw), Is.Zero);
-                Assert.That(inventory.Count(Hide), Is.EqualTo(5));
-                Assert.That(corpse.remaining.Length, Is.EqualTo(2));
-                Assert.That(rule.Hit(corpse.id, 100, 0), Is.Zero);
-                var restored = new MissionSession(tuning, default, default, mission.Capture());
-                Assert.That(restored.Expedition.Animal(corpse.id).remaining.Length, Is.EqualTo(2));
-            }
-            finally { Object.DestroyImmediate(limited); }
+            var bag = starter ? PlayerInventory.Starter(source, Vector3.zero)
+                : new PlayerInventory(PlayerInventory.CreateNew(new FoundationItemCatalog(source.Items), source.BodyGrid, source.BackpackGrid, true, Vector3.zero));
+            return new FoundationProgress(source, bag);
         }
 
         [Test]
-        public void ColdEggKeepsFreshnessAndLosesScentWhileEatingChangesTitanNeeds()
+        public void FullBagLeavesTheWholeCorpseLootAndRepeatedHitsDoNotRefillIt()
         {
-            var warm = new MissionSession(tuning, default, default).Expedition;
-            var cold = new MissionSession(tuning, default, default).Expedition;
-            cold.ChillEgg();
-            Assert.That(cold.Scent, Is.LessThan(warm.Scent));
-            cold.Tick(10, true);
-            warm.Tick(10, true);
-            Assert.That(cold.State.eggFreshness, Is.GreaterThan(warm.State.eggFreshness));
-            Assert.That(cold.State.eggC, Is.GreaterThan(tuning.expedition.coldEggC));
-            warm.State.titanHunger = 30;
-            float strength = warm.Attraction;
-            warm.EatEgg(true, 10);
-            Assert.That(warm.Attraction, Is.LessThan(strength));
-            Assert.That(warm.State.titanRestUntil, Is.GreaterThan(10));
-            warm.EatEgg(false, 10);
-            Assert.That(warm.State.eggsEatenByWildlife, Is.EqualTo(1));
+            var inventory = Bag(catalog, starter: false);
+            var mission = new MissionSession(tuning, default, default);
+            var rule = mission.Expedition;
+            var supplies = new ExpeditionSupplies(inventory, rule, tuning.expedition, Saddle);
+            var corpse = rule.State.wildlife[0];
+            var ledger = inventory.Bag.Ledger;
+            foreach (var container in inventory.Bag.Personal())
+                while (container.TryFindSpace(ledger.Spec(Hide), out _, out _, out _))
+                    ledger.TryInsert(Hide, 1, new[] { container }, Guid.NewGuid().ToString("N"));
+            int hides = inventory.Count(Hide);
+            rule.Hit(corpse.id, 100, 0);
+            Assert.That(supplies.Pickup(corpse), Is.False);
+            Assert.That(inventory.Count(Raw), Is.Zero);
+            Assert.That(inventory.Count(Hide), Is.EqualTo(hides));
+            Assert.That(corpse.remaining.Length, Is.EqualTo(2));
+            Assert.That(rule.Hit(corpse.id, 100, 0), Is.Zero);
+            var restored = new MissionSession(tuning, default, default, mission.Capture());
+            Assert.That(restored.Expedition.Animal(corpse.id).remaining.Length, Is.EqualTo(2));
         }
 
         [Test]
@@ -83,10 +65,10 @@ namespace MochiGrove.TitanMission.Tests.EditMode
             var baseline = new MissionSession(tuning, default, default).Capture();
             baseline.schemaVersion = MissionSnapshot.PreviousVersion;
             baseline.expedition = null;
-            baseline.knowsSchedules = true;
+            baseline.clock = 12;
             var loaded = new MissionSession(tuning, default, default, baseline);
             Assert.That(loaded.Capture().schemaVersion, Is.EqualTo(MissionSnapshot.Version));
-            Assert.That(loaded.Capture().knowsSchedules, Is.True);
+            Assert.That(loaded.Capture().clock, Is.EqualTo(12));
             Assert.That(baseline.expedition, Is.Null);
             Assert.That(loaded.Capture().expedition.wildlife.All(animal => animal.health > 0));
             var copy = loaded.Capture();
@@ -95,23 +77,23 @@ namespace MochiGrove.TitanMission.Tests.EditMode
         }
 
         [Test]
-        public void MountCargoIsSeparateAndBackpackLocationGatesPersonalAccessAndTransfers()
+        public void BackpackOnHorseLeavesOnlyPocketsAndSaddlebagIsSeparate()
         {
             var mission = new MissionSession(tuning, default, default);
-            var bag = new FoundationProgress(catalog);
-            var supplies = new ExpeditionSupplies(bag, mission.Expedition, tuning.expedition);
+            var bag = Bag(catalog, starter: false);
+            var supplies = new ExpeditionSupplies(bag, mission.Expedition, tuning.expedition, Saddle);
+            Assert.That(supplies.PersonalAccess, Is.True);
+            bag.Bag.GiveBackpack(ExpeditionSupplies.HorseHolder);
+            Assert.That(supplies.PersonalAccess, Is.False);
+            Assert.That(supplies.BackpackOnHorse, Is.True);
             mission.Expedition.Hit(mission.Expedition.State.wildlife[0].id, 100, 0);
-            mission.Expedition.State.backpack = BackpackLocation.Mount;
-            Assert.That(supplies.Personal, Is.Empty);
+            // Loot still fits in the 2x2 pockets but never enters the backpack hanging on the horse.
             Assert.That(supplies.Pickup(mission.Expedition.State.wildlife[0]), Is.True);
-            Assert.That(supplies.Transfer(Hide, true), Is.False);
-            mission.Expedition.State.backpack = BackpackLocation.Worn;
-            Assert.That(supplies.Transfer(Hide, true), Is.True);
-            Assert.That(bag.Count(Hide), Is.Zero);
-            Assert.That(supplies.Cargo.Single().id, Is.EqualTo(Hide));
-            Assert.That(supplies.Transfer(Hide, false), Is.True);
-            Assert.That(bag.Count(Hide), Is.EqualTo(1));
-            Assert.That(supplies.Cargo, Is.Empty);
+            Assert.That(bag.Bag.Backpack.IsEmpty, Is.True);
+            Assert.That(supplies.StoreOnHorse(), Is.True);
+            Assert.That(supplies.Saddlebag.IsEmpty, Is.False);
+            Assert.That(supplies.TakeFromHorse(), Is.True);
+            Assert.That(supplies.Ledger.CarriedMass(ExpeditionSupplies.HorseHolder), Is.EqualTo(0).Within(.001f));
         }
 
         [Test]
@@ -124,19 +106,18 @@ namespace MochiGrove.TitanMission.Tests.EditMode
                 {
                     var mission = new MissionSession(tuning, default, default);
                     store.Save(mission);
-                    mission.CollectSchedules();
+                    mission.Advance(5);
                     store.Save(mission);
                 }
                 string primary = Path.Combine(directory, "mission.json");
                 var damaged = JsonUtility.FromJson<MissionSnapshot>(File.ReadAllText(primary));
-                damaged.expedition.cargo = new[] { new SupplyStack("unknown.item.id", 1) };
+                damaged.witnesses.Add(new WitnessFact { id = "unknown-witness" });
                 File.WriteAllText(primary, JsonUtility.ToJson(damaged));
                 using (var store = new MissionStore(directory))
                 {
                     var restored = store.Load(tuning, default, default, loaded =>
-                        _ = new ExpeditionSupplies(new FoundationProgress(catalog), loaded.Expedition, tuning.expedition));
-                    Assert.That(restored.Capture().knowsSchedules, Is.False);
-                    Assert.That(restored.Capture().expedition.cargo, Is.Empty);
+                        _ = new ExpeditionSupplies(Bag(catalog), loaded.Expedition, tuning.expedition, Saddle));
+                    Assert.That(restored.Capture().clock, Is.Zero);
                 }
             }
             finally { if (Directory.Exists(directory)) Directory.Delete(directory, true); }

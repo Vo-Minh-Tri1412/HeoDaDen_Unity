@@ -69,7 +69,8 @@ namespace MochiGrove.TitanMission.Integration
         {
             var state = session.Data;
             var fact = session.Fact(witnessId);
-            bool present = session.IsField && fact.diedAt < 0 && fact.reportedAt < 0;
+            if (fact.diedAt >= 0) { ShowBody(fact); return null; }
+            bool present = session.IsField && fact.reportedAt < 0;
             if (present && elemental != null)
             {
                 elemental.Step((float)MochiGrove.Gameplay.Runtime.Timing.SimulationClock.StepSeconds);
@@ -106,6 +107,8 @@ namespace MochiGrove.TitanMission.Integration
             bool atPost = !field || HorizontalDistanceSquared(transform.position, route.post) <= .35f * .35f;
             var sight = atPost || investigating ? sensor.Sample(eyes, target, rangeForSight, reaction.FieldOfView, occlusionMask) : default;
             Memory.Observe(sight, state.clock, reaction);
+            string found = LookForBodies(session, rangeForSight);
+            if (found != null) return found;
             if (Memory.ConfirmedIdentity != null && fact.seenAt < 0) session.Witness(witnessId);
 
             for (int i = receivedClues.Count - 1; i >= 0; --i)
@@ -114,7 +117,7 @@ namespace MochiGrove.TitanMission.Integration
             if (signal == null) return null;
             receivedClues.Add(signal);
             if (state.sandbox != null && atPost && route.Military && fact.seenAt < 0 &&
-                (signal.kind == MissionClue.Light || signal.kind == MissionClue.Smoke || signal.kind == MissionClue.Sound))
+                (signal.kind is MissionClue.Light or MissionClue.Smoke or MissionClue.Sound or MissionClue.Darkness))
             {
                 Investigate(signal.position, state.clock, ClueOrigin.Perceived);
                 Perceived?.Invoke(this, signal);
@@ -205,6 +208,37 @@ namespace MochiGrove.TitanMission.Integration
             return delta.x * delta.x + delta.z * delta.z;
         }
 
+        private bool lyingDown;
+
+        /// <summary>A dead witness stays in the world as a body others can find; it no longer blocks or takes hits.</summary>
+        private void ShowBody(WitnessFact fact)
+        {
+            if (lyingDown) return;
+            lyingDown = true;
+            visible = true;
+            foreach (var renderer in visuals) renderer.enabled = true;
+            foreach (var collider in colliders) collider.enabled = false;
+            Vector3 point = fact.bodyPosition;
+            if (field && field.TrySurface(point, out var ground)) point = ground.point + Vector3.up * .25f;
+            transform.SetPositionAndRotation(point, Quaternion.Euler(0, transform.eulerAngles.y, 0) * Quaternion.Euler(0, 0, 90));
+        }
+
+        private string LookForBodies(MissionSession session, float range)
+        {
+            float minimumDot = Mathf.Cos(reaction.FieldOfView * .5f * Mathf.Deg2Rad);
+            foreach (var other in session.Data.witnesses)
+            {
+                if (other.diedAt < 0 || other.bodyFoundAt >= 0 || other.id == witnessId) continue;
+                Vector3 body = other.bodyPosition + Vector3.up * .3f, offset = body - eyes.position;
+                if (offset.sqrMagnitude > range * range || Vector3.Dot(eyes.forward, offset.normalized) < minimumDot) continue;
+                if (Physics.Linecast(eyes.position, body, occlusionMask, QueryTriggerInteraction.Ignore)) continue;
+                if (!session.DiscoverBody(other.id, witnessId)) continue;
+                Investigate(other.bodyPosition, session.Data.clock, ClueOrigin.Perceived);
+                return route.label + " found a body.";
+            }
+            return null;
+        }
+
         private void SetPresence(bool active)
         {
             if (visible == active) return;
@@ -213,14 +247,15 @@ namespace MochiGrove.TitanMission.Integration
             foreach (var collider in colliders) collider.enabled = active;
         }
 
-        internal static string ClueLabel(MissionClue kind) => kind switch
+        internal static string ClueLabel(MissionClue kind) => MochiGrove.Gameplay.Runtime.Localization.GameStrings.Get(kind switch
         {
-            MissionClue.IceBridge => "an ice bridge",
-            MissionClue.Light => "firelight",
-            MissionClue.Smoke => "rising smoke",
-            MissionClue.Scent => "cooked food scent",
-            MissionClue.Sound => "a loud impact",
-            _ => "tracks"
-        };
+            MissionClue.IceBridge => "clue.ice_bridge",
+            MissionClue.Light => "clue.light",
+            MissionClue.Smoke => "clue.smoke",
+            MissionClue.Scent => "clue.scent",
+            MissionClue.Sound => "clue.sound",
+            MissionClue.Darkness => "clue.darkness",
+            _ => "clue.tracks"
+        });
     }
 }

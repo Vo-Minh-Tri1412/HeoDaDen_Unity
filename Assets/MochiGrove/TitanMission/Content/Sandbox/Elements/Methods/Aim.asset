@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c6edc7f7a21c1344beb3c066b51fb2d, type: 3}
+  m_Name: Aim
+  m_EditorClassIdentifier: MochiGrove.PlayerFoundation.Runtime::MochiGrove.PlayerFoundation.Runtime.CastMethod
+  id: aim
+  displayName: Aimed shot
+  delivery: 1
+  trigger:
+    m_Name: Cast
+    m_Type: 1
+    m_ExpectedControlType: 
+    m_Id: 4d0b1525-1398-4da2-ade8-51fb56b4dc5e
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings: []
+    m_Flags: 0
+    m_Priority: 0
+  baseMana: 8
+  manaPerMetre: 0.2
+  manaPerSecond: 0
+  cooldownSeconds: 0.9
+  range: 30
+  radius: 2
+  seconds: 4

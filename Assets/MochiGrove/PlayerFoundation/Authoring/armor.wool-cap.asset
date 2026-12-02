@@ -21,6 +21,7 @@ MonoBehaviour:
   stackLimit: 1
   attack: 0
   defense: 3
+  insulation: 3
   maxHealth: 0
   maxMana: 5
   moveSpeed: 0

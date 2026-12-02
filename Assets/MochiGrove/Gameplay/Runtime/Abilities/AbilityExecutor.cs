@@ -95,7 +95,7 @@ namespace MochiGrove.Gameplay.Runtime.Abilities
             {
                 // Instantiating a replaceable visual can invoke user callbacks: validate ownership again.
                 if (!Owns(handle) || !IsCollectingInput) return AbilityFailure.StaleHandle;
-                var result = budget.TryCommit(settings.Id, settings.ManaCost, settings.CooldownTicks, clock.Tick);
+                var result = budget.TryCommit(settings.Id, settings.CostFor(trajectory.Length), settings.CooldownTicks, clock.Tick);
                 if (result != AbilityFailure.None) return result;
                 Phase = AbilityPhase.Releasing;
                 releaseAt = clock.Tick + settings.RecoveryTicks;

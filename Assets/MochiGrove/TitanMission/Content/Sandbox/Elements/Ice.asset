@@ -19,3 +19,7 @@ MonoBehaviour:
   alternate: {fileID: 0}
   influences:
   - {fileID: 11400000, guid: 36874f4ea2342884481ed308ecf35198, type: 2}
+  pureMana: 0
+  traces: []
+  traceRange: 18
+  overrides: []

@@ -160,8 +160,8 @@ namespace MochiGrove.Gameplay.Runtime.Interaction
             trajectoryError = processor.Build(sampler, camera, origin, endpoint, settings.Geometry);
             if (trajectoryError != TrajectoryError.None) { Hide(); return; }
             int blocked = -1; Vector3 contact = default;
-            if (context.Query.OverlapsWorld(origin, projectile.Radius + projectile.Skin)) { blocked = 0; contact = origin; }
-            for (int i = 1; blocked < 0 && i < processor.Count; ++i)
+            if (!projectile.PassesThrough && context.Query.OverlapsWorld(origin, projectile.Radius + projectile.Skin)) { blocked = 0; contact = origin; }
+            for (int i = 1; !projectile.PassesThrough && blocked < 0 && i < processor.Count; ++i)
             {
                 Vector3 segment = processor[i] - processor[i - 1];
                 if (!context.Query.SphereCast(new Ray(processor[i - 1], segment.normalized), projectile.Radius, segment.magnitude, out var hit)) continue;

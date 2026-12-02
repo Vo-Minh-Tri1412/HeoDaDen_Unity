@@ -70,10 +70,7 @@ namespace MochiGrove.TitanMission.Integration
             if (damage.RemainingHealth > 0) return;
             behavior.titanPursuing = false;
             strike.Cancel();
-            if (sandbox.Orb.Active) sandbox.Orb.End();
-            Place(fieldSpawn.position);
-            var stats = inventory.Stats;
-            vitals.ChangeHealth(stats.MaxHealth, stats.MaxHealth);
+            CheckDeath();
         }
 
         private void CheckOddEgg(SandboxState state, double now)

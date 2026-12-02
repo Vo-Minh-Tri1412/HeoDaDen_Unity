@@ -15654,7 +15654,6 @@ GameObject:
   - component: {fileID: 396925074}
   - component: {fileID: 396925073}
   - component: {fileID: 396925072}
-  - component: {fileID: 396925076}
   - component: {fileID: 396925077}
   - component: {fileID: 396925081}
   - component: {fileID: 396925080}
@@ -15681,6 +15680,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe274a021fb9d77449fefce5c70bc20d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: MochiGrove.TitanMission.Integration::MochiGrove.TitanMission.Integration.TitanMissionHost
+  castMethods:
+  - {fileID: 11400000, guid: fce08796ebc9efe4a897677d289e8377, type: 2}
+  - {fileID: 11400000, guid: 0f0ddfefcf66be249a037fc4900c3684, type: 2}
+  - {fileID: 11400000, guid: 67f7df62d81daea439c2d62560b331e9, type: 2}
+  - {fileID: 11400000, guid: 7d86096bf4357754c88396a075a818fc, type: 2}
   rawMeat: {fileID: 11400000, guid: abe145004f798904cae7237af6851f16, type: 2}
   cookedMeat: {fileID: 11400000, guid: 4ad36f2e343455042b75e1be7249091a, type: 2}
   hide: {fileID: 11400000, guid: 3a48872e15cfa324eb2407c863d4e268, type: 2}
@@ -15689,36 +15693,45 @@ MonoBehaviour:
   - {fileID: 813477959}
   - {fileID: 758209102}
   - {fileID: 1558814098}
+  saddlebagGrid: {x: 4, y: 3}
+  playerLoad: {fileID: 0}
+  horseLoad: {fileID: 0}
   foundationUiPrefab: {fileID: 1000, guid: 5994b98bb5ff4efd8fa09ac0ad123c3e, type: 3}
   foundationUiInput: {fileID: 2013826390}
   grantNewStarterSpells: 0
   elements: {fileID: 11400000, guid: 54ce610c1c4aded4584df0347beb96d2, type: 2}
   islandMap: {fileID: 396925077}
   avatarAdapter: {fileID: 396925081}
+  containerReach: 2.5
+  respawnHealth: 0.35
+  respawnMana: 0.25
+  respawnRest: 10
+  respawnSkipSeconds: 600
+  recoverySpeedup: 30
+  maxRecoveryStepsPerFrame: 900
+  exhaustedBelowRest: 20
+  exhaustedPace: 0.8
   tuning: {fileID: 11400000, guid: 8559ed85a9c0d614295612edf1015ea1, type: 2}
   playerCatalog: {fileID: 11400000, guid: d7bd2b4372ad4074e8b78b2801195cb2, type: 2}
-  ration: {fileID: 11400000, guid: ffd08c172bb40c943872aafa52acf564, type: 2}
   bindings: {fileID: 11400000, guid: d358caacf8367504e98a37b792af1210, type: 2}
+  missionControls: {fileID: -944628639613478452, guid: 867483c469ac0e1409017b9aca73c6b0, type: 3}
+  localizedStrings: {fileID: 4900000, guid: 2233da978a8ad024d876d2f373692591, type: 3}
+  groundPileMarkerPrefab: {fileID: 0}
+  droppedBackpackMarkerPrefab: {fileID: 0}
   playerPrefab: {fileID: 369110642942505811, guid: 6ab0b027b39b0d7469542eb7823758e4, type: 3}
   view: {fileID: 596351595}
-  hubSpawn: {fileID: 1651532651}
   fieldSpawn: {fileID: 1651532651}
-  tabby: {fileID: 14293307}
   projectiles: {fileID: 2018401869}
   staging: {fileID: 1572266011}
   titan: {fileID: 1746516123}
   titanTarget: {fileID: 1746516121}
-  trialTarget: {fileID: 854235931}
   blockers:
     serializedVersion: 2
     m_Bits: 1
-  sites:
-  - {fileID: 735991251}
   witnesses:
   - {fileID: 1430531923}
   - {fileID: 1581209550}
   - {fileID: 2046042807}
-  bridge: {fileID: 920377720}
   egg: {fileID: 30797856}
   field: {fileID: 396925071}
   sandbox: {fileID: 396925075}
@@ -15920,19 +15933,6 @@ MonoBehaviour:
   warmAtCelsius: 27
   chillAtCelsius: 8
   chilledSpeed: 0.8
---- !u!114 &396925076
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 396925065}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 40f2c84b2a6e85c4d913d0a2669bec58, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: MochiGrove.TitanMission.Integration::MochiGrove.TitanMission.Integration.TitanSandboxProof
-  host: {fileID: 396925068}
 --- !u!114 &396925077
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -59978,8 +59978,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8585060af92299244a4a6abdf05a92e1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: MochiGrove.TitanMission.Integration::MochiGrove.TitanMission.Integration.TitanLure
-  riverPass: {fileID: 1033632378}
-  wallBoundary: {fileID: 185494604}
   blockers:
     serializedVersion: 2
     m_Bits: 1

@@ -6,8 +6,6 @@ namespace MochiGrove.PlayerUI
 {
     internal sealed class PlayerUiGear
     {
-        private const int Columns = 6;
-        private const int Rows = 5;
         private static readonly (int index, string label, bool left, float y)[] ActiveSlots =
         {
             (0, "Head", true, 160),
@@ -26,18 +24,20 @@ namespace MochiGrove.PlayerUI
         private readonly RectTransform _previewBounds;
         private readonly PlayerUiSlot[] _gearSlots = new PlayerUiSlot[ActiveSlots.Length];
         private readonly PlayerUiGearSlot[] _visibleGear = new PlayerUiGearSlot[ActiveSlots.Length];
-        private readonly PlayerUiSlot[] _bagSlots = new PlayerUiSlot[Columns * Rows];
+        private readonly PlayerUiGridInventory _grid;
         private readonly Text[] _stats = new Text[5];
-        private readonly Text _bagSummary, _pageText, _emptyBag, _compareHeading;
+        private readonly Text _bagSummary, _compareHeading;
         private readonly PlayerUiItemDetails _details, _compare;
-        private readonly PlayerUiControl _use, _equip, _unequip, _prevPage, _nextPage;
+        private readonly PlayerUiControl _use, _equip, _unequip;
         private PlayerUiState _state;
         private string _selectedGearSlot;
-        private string _selectedBagId;
-        private int _page;
+        private string _selectedInstanceId;
+        private string _selectedItemId;
         private float _zoom = 1f;
 
         internal void ResetZoom() => _zoom = 1f;
+        internal void UpdateInput() => _grid.UpdateDrag();
+        internal void CancelDrag() => _grid.CancelDrag();
 
         internal void Unequip()
         {
@@ -47,10 +47,10 @@ namespace MochiGrove.PlayerUI
 
         internal void Assign(int slot)
         {
-            if (_state == null || string.IsNullOrEmpty(_selectedBagId)) return;
-            var item = Array.Find(_state.Inventory, entry => entry != null && entry.Id == _selectedBagId);
-            if (item?.CanUse == true)
-                _command(new PlayerUiCommand(PlayerUiCommandKind.AssignItem, item.Id, slot));
+            if (_state == null || string.IsNullOrEmpty(_selectedInstanceId)) return;
+            var cell = _grid.FindCellByInstance(_selectedInstanceId);
+            if (cell != null && cell.Usable && cell.Item != null)
+                _command(new PlayerUiCommand(PlayerUiCommandKind.AssignItem, cell.Item.Id, slot));
         }
 
         internal PlayerUiGear(PlayerUiLayout ui, RectTransform root, Action<PlayerUiCommand> command,
@@ -60,7 +60,7 @@ namespace MochiGrove.PlayerUI
             _command = command;
             _previewStats = previewStats;
 
-            // Left zone: 3D character + 7 real equipment slots + compact stats (no dead buttons, no duplicate HP/MP bars).
+            // Left zone: 3D character + 7 real equipment slots + compact stats.
             ui.Heading(root, "E Q U I P M E N T", 24, 112, 512, 18);
             var equipPanel = ui.Frame(root, "EquipmentZone", 24, 144, 512, 542, true).transform;
             PlayerUiGlyph.Create(equipPanel, "PreviewSideLight", 112, 30, 288, 430, PlayerUiGlyph.Shape.SoftLight,
@@ -99,7 +99,8 @@ namespace MochiGrove.PlayerUI
                     var clicked = _visibleGear[slotIdx];
                     if (clicked == null) return;
                     _selectedGearSlot = clicked.Id;
-                    _selectedBagId = null;
+                    _selectedInstanceId = null;
+                    _selectedItemId = null;
                     Render(_state);
                 }, description: info.label);
                 PlayerUiLayout.Line(equipPanel, info.left ? x + 90 : x - 24, y + 46, 20, ui.Faint);
@@ -121,39 +122,37 @@ namespace MochiGrove.PlayerUI
                 _stats[i] = ui.Label(statsPanel, "Stat" + i, "", colX + 4, rowY, 218, 25, 15);
             }
 
-            // Center zone: Unified Inventory grid right next to Equipment.
+            // Center zone: Multi-container 2D grid inventory.
             ui.Heading(root, "I N V E N T O R Y", 552, 112, 300, 18);
             _bagSummary = ui.Label(root, "BagSummary", "", 860, 112, 326, 26, 15, TextAnchor.MiddleRight, ui.Muted);
-            var bag = ui.Frame(root, "InventoryGrid", 552, 144, 634, 702, true).transform;
-            for (int i = 0; i < _bagSlots.Length; i++)
-            {
-                int slot = i;
-                _bagSlots[i] = new PlayerUiSlot(ui, bag, "Item" + (i + 1), 16 + i % Columns * 101,
-                    16 + i / Columns * 124, 93, 112, () => SelectBag(slot));
-            }
-            _emptyBag = ui.Label(bag, "EmptyInventory", "Inventory is empty", 100, 290, 434, 41, 20, TextAnchor.MiddleCenter, ui.Muted);
-            _prevPage = ui.Button(bag, "PreviousPage", "‹", 244, 654, 42, 32, () => Page(-1));
-            _pageText = ui.Label(bag, "Page", "", 288, 654, 60, 32, 15, TextAnchor.MiddleCenter);
-            _nextPage = ui.Button(bag, "NextPage", "›", 350, 654, 42, 32, () => Page(1));
+            _grid = new PlayerUiGridInventory(ui, root, 552, 144, command, OnSelectGridCell, RefreshInspection);
 
             // Right zone: Item Details + Direct Equip / Unequip / Use + Live Stat Comparison.
             ui.Heading(root, "I T E M   D E T A I L S", 1202, 112, 446, 18);
             _details = new PlayerUiItemDetails(ui, root, "ItemDetails", 1202, 144, 446, 344);
             _equip = ui.Button(root, "EquipItem", "Equip", 1482, 442, 146, 34,
-                () => command(new PlayerUiCommand(PlayerUiCommandKind.Equip, _selectedBagId)));
+                () => command(new PlayerUiCommand(PlayerUiCommandKind.Equip, _selectedItemId)));
             _unequip = ui.Button(root, "UnequipItem", "Unequip", 1482, 442, 146, 34,
                 () => command(new PlayerUiCommand(PlayerUiCommandKind.Unequip, _selectedGearSlot)));
             _use = ui.Button(root, "UseItem", "Use", 1482, 442, 146, 34,
-                () => command(new PlayerUiCommand(PlayerUiCommandKind.UseItem, _selectedBagId)));
+                () => command(new PlayerUiCommand(PlayerUiCommandKind.UseInstance, _selectedInstanceId)));
 
             _compareHeading = ui.Label(root, "CompareHeading", "G E A R   C O M P A R I S O N", 1226, 502, 418, 25, 16);
             ui.Heading(root, "", 1202, 502, 24);
             _compare = new PlayerUiItemDetails(ui, root, "Comparison", 1202, 536, 446, 310);
 
             PlayerUiLayout.Line(root, 19, 859, 1630, ui.Edge);
-            ui.Label(root, "RotateHint", "A / D · Drag   Rotate Character       Scroll   Zoom", 32, 861, 560, 59, 15);
-            ui.Label(root, "ActionHint", "1–8   Assign Consumable       F   Unequip       Esc   Close",
-                940, 861, 700, 59, 15, TextAnchor.MiddleRight);
+            ui.Label(root, "RotateHint", "A / D · Drag   Rotate Character       Scroll   Zoom", 32, 861, 510, 59, 15);
+            ui.Label(root, "ActionHint", "Drag   Move       R   Rotate       Shift+Drag   Split       Drop Outside   Ground       8   Hotbar       F   Unequip       Esc   Close",
+                556, 861, 1084, 59, 14, TextAnchor.MiddleRight);
+        }
+
+        private void OnSelectGridCell(PlayerUiGridCell cell)
+        {
+            _selectedInstanceId = cell?.InstanceId;
+            _selectedItemId = cell?.Item?.Id;
+            if (cell != null) _selectedGearSlot = null;
+            if (_state != null) Render(_state);
         }
 
         internal void Render(PlayerUiState state)
@@ -165,58 +164,86 @@ namespace MochiGrove.PlayerUI
                     ? state.CharacterStats[i].Name + "   " + state.CharacterStats[i].Value
                     : "";
 
-            // Resolve inventory pagination & selection.
-            int pages = Mathf.Max(1, Mathf.CeilToInt((float)state.Inventory.Length / _bagSlots.Length));
-            _page = Mathf.Clamp(_page, 0, pages - 1);
-            _prevPage.interactable = _page > 0;
-            _nextPage.interactable = _page + 1 < pages;
-            _pageText.text = $"{_page + 1} / {pages}";
-            _bagSummary.text = $"{state.Inventory.Length} items";
-            _emptyBag.enabled = state.Inventory.Length == 0;
-
-            PlayerUiEntry selectedBag = null;
-            if (!string.IsNullOrEmpty(_selectedBagId))
-                selectedBag = Array.Find(state.Inventory, e => e != null && e.Id == _selectedBagId);
-            if (selectedBag == null) _selectedBagId = null;
-
-            for (int i = 0; i < _bagSlots.Length; i++)
+            int totalStacks = 0;
+            if (state.Containers != null)
             {
-                var item = BagAt(i);
-                bool picked = item != null && item.Id == _selectedBagId;
-                _bagSlots[i].Render(item, picked, item != null);
+                for (int i = 0; i < state.Containers.Length; i++)
+                    totalStacks += state.Containers[i].Cells?.Length ?? 0;
+            }
+            int containerCount = state.Containers?.Length ?? 0;
+            _bagSummary.text = $"{containerCount} {(containerCount == 1 ? "container" : "containers")} · {totalStacks} {(totalStacks == 1 ? "item" : "items")}";
+
+            _grid.Render(state.Containers, _selectedInstanceId);
+
+            var selectedCell = _grid.FindCellByInstance(_selectedInstanceId);
+            if (selectedCell == null)
+            {
+                _selectedInstanceId = null;
+                _selectedItemId = null;
+            }
+            else
+            {
+                _selectedItemId = selectedCell.Item?.Id;
             }
 
             // Render active equipment slots (7 real slots).
-            PlayerUiGearSlot selectedGear = null;
             for (int i = 0; i < ActiveSlots.Length; i++)
             {
                 int srcIdx = ActiveSlots[i].index;
                 var slot = srcIdx < state.Equipment.Length ? state.Equipment[srcIdx] : null;
                 _visibleGear[i] = slot;
-                bool matchFromBag = selectedBag != null && slot != null && selectedBag.EquipmentSlotId == slot.Id;
+                var inspected = _grid.HoveredCell ?? selectedCell;
+                bool matchFromBag = inspected?.Item != null && slot != null && inspected.Item.EquipmentSlotId == slot.Id;
                 bool picked = slot != null && (slot.Id == _selectedGearSlot || matchFromBag);
-                if (slot != null && slot.Id == _selectedGearSlot) selectedGear = slot;
                 _gearSlots[i].Render(slot?.Equipped, picked, slot != null, slot?.EmptyIcon);
             }
 
-            if (selectedBag != null)
+            RefreshInspection();
+        }
+
+        private void RefreshInspection()
+        {
+            if (_state == null) return;
+            var hoveredCell = _grid.HoveredCell;
+            var selectedCell = _grid.FindCellByInstance(_selectedInstanceId);
+            var inspectedCell = hoveredCell ?? selectedCell;
+
+            PlayerUiGearSlot selectedGear = null;
+            if (!string.IsNullOrEmpty(_selectedGearSlot))
             {
-                _details.Render(selectedBag, "Select an item");
-                _equip.gameObject.SetActive(selectedBag.CanEquip);
-                _use.gameObject.SetActive(selectedBag.CanUse);
+                for (int i = 0; i < _visibleGear.Length; i++)
+                {
+                    if (_visibleGear[i] != null && _visibleGear[i].Id == _selectedGearSlot)
+                    {
+                        selectedGear = _visibleGear[i];
+                        break;
+                    }
+                }
+            }
+
+            if (inspectedCell?.Item != null)
+            {
+                var entry = inspectedCell.Item;
+                _details.Render(entry, "Select an item");
+                bool showActions = selectedCell != null;
+                _equip.gameObject.SetActive(showActions && selectedCell.Item?.CanEquip == true);
+                _use.gameObject.SetActive(showActions && selectedCell.Usable);
                 _unequip.gameObject.SetActive(false);
 
-                if (selectedBag.CanEquip)
+                if (entry.CanEquip)
                 {
                     _compareHeading.text = "G E A R   C O M P A R I S O N";
-                    var currentInSlot = FindEquippedForSlot(state, selectedBag.EquipmentSlotId);
+                    var currentInSlot = FindEquippedForSlot(_state, entry.EquipmentSlotId);
                     _compare.Render(currentInSlot?.Equipped, "Selected equipment slot is empty",
-                        _previewStats(selectedBag.Id));
+                        _previewStats(entry.Id));
                 }
                 else
                 {
                     _compareHeading.text = "N O T E";
-                    _compare.Render(null, selectedBag.CanUse ? "Press keys 1–8 to assign to the quick hotbar." : "Mission or material item.");
+                    string hint = inspectedCell.Usable
+                        ? "Click to select and press Use, drag to Pockets for the Tab wheel, or press 8 to assign hotbar."
+                        : "Drag to rearrange (R to rotate, Shift+Drag to split) or drop outside to place on the ground.";
+                    _compare.Render(null, hint);
                 }
             }
             else if (selectedGear != null)
@@ -226,16 +253,16 @@ namespace MochiGrove.PlayerUI
                 _equip.gameObject.SetActive(false);
                 _use.gameObject.SetActive(false);
                 _compareHeading.text = "T I P";
-                _compare.Render(null, "Select gear in the Inventory panel to compare stats and equip directly.");
+                _compare.Render(null, "Hover or select gear in a container to compare stats and equip.");
             }
             else
             {
-                _details.Render(null, "Select an item or equipment slot");
+                _details.Render(null, "Hover or select an item");
                 _equip.gameObject.SetActive(false);
                 _unequip.gameObject.SetActive(false);
                 _use.gameObject.SetActive(false);
                 _compareHeading.text = "G E A R   C O M P A R I S O N";
-                _compare.Render(null, "Select gear from your bag to preview stat changes");
+                _compare.Render(null, "Drag items between grids · R to rotate · Shift+Drag to split · Drop outside to drop on ground.");
             }
         }
 
@@ -245,27 +272,6 @@ namespace MochiGrove.PlayerUI
             foreach (var slot in state.Equipment)
                 if (slot != null && slot.Id == slotId) return slot;
             return null;
-        }
-
-        private void SelectBag(int slot)
-        {
-            var picked = BagAt(slot);
-            _selectedBagId = picked?.Id;
-            if (picked != null) _selectedGearSlot = null;
-            Render(_state);
-        }
-
-        private PlayerUiEntry BagAt(int slot)
-        {
-            int index = _page * _bagSlots.Length + slot;
-            return _state != null && index < _state.Inventory.Length ? _state.Inventory[index] : null;
-        }
-
-        private void Page(int delta)
-        {
-            _page += delta;
-            _selectedBagId = null;
-            Render(_state);
         }
 
         private void RenderPreview(Texture texture)

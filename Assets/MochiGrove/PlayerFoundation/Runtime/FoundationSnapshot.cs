@@ -6,9 +6,10 @@ namespace MochiGrove.PlayerFoundation.Runtime
     [Serializable]
     public sealed class FoundationSnapshot
     {
-        public const int Version = 1;
+        public const int Version = 2;
         public int schemaVersion;
-        public FoundationStack[] inventory;
+        public FoundationStack[] inventory; // v1 only; v2 keeps items in containers
+        public MochiGrove.Inventory.InventorySnapshot containers;
         public FoundationGear[] equipment;
         public FoundationBinding[] hotbar;
         public string[] unlocked;

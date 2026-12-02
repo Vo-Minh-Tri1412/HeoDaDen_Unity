@@ -17,8 +17,9 @@ namespace MochiGrove.TitanMission.Integration
                 if (signal.expires <= now || !accepts(signal)) continue;
                 bool scent = signal.kind == MissionClue.Scent;
                 bool sound = signal.kind == MissionClue.Sound;
+                bool dark = signal.kind == MissionClue.Darkness; // the darkness itself is what looks wrong
                 float nominal = signal.range;
-                if (!scent && !sound)
+                if (!scent && !sound && !dark)
                     nominal *= session.LocalVisibility(signal.position) * (field ? field.VisibilityAt(signal.position) : 1);
                 if (session.Expedition == null && signal.covered) nominal *= .18f;
                 if (nominal <= 0) continue;

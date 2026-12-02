@@ -13,7 +13,6 @@ namespace MochiGrove.TitanMission.Runtime
         internal ExpeditionState State { get; }
         internal bool WearingBackpack => State.backpack == BackpackLocation.Worn;
         internal float Scent => Mathf.Lerp(tuning.chilledScent, 1, TemperatureFactor) * State.eggFreshness;
-        internal float Attraction => Scent * Mathf.Lerp(.55f, 1.25f, State.titanHunger / 100);
         private float TemperatureFactor => Mathf.InverseLerp(tuning.coldEggC, tuning.ambientEggC, State.eggC);
 
         internal ExpeditionRules(ExpeditionTuning profile, ExpeditionState restored = null, bool usesThermalWorld = false)
@@ -23,10 +22,7 @@ namespace MochiGrove.TitanMission.Runtime
                 !Finite(tuning.mountOrigin) || !Positive(tuning.mountSpeed) || !Positive(tuning.mountAlarmRange) ||
                 !Positive(tuning.mountAlarmSeconds) || !Positive(tuning.staminaDrain) || !Positive(tuning.staminaRecovery) ||
                 !float.IsFinite(tuning.ambientEggC) || !float.IsFinite(tuning.coldEggC) || tuning.coldEggC >= tuning.ambientEggC ||
-                !Positive(tuning.eggTemperatureRate) || !Positive(tuning.warmSpoilSeconds) ||
-                !Fraction(tuning.chilledScent) || !Fraction(tuning.chilledSpoil) || !Positive(tuning.titanRestSeconds) ||
-                !Positive(tuning.titanMealSatiety) || !Positive(tuning.titanHungerRate) || !Positive(tuning.titanMoveFatigue) ||
-                !Percent(tuning.titanRestThreshold) || !Positive(tuning.darkSeconds) || !Fraction(tuning.darkVisionRangeFactor))
+                !Fraction(tuning.chilledScent) || !Positive(tuning.darkSeconds) || !Fraction(tuning.darkVisionRangeFactor))
                 throw new InvalidOperationException("Invalid expedition tuning.");
             var initial = new WildlifeRecord[tuning.wildlife.Length];
             for (int i = 0; i < initial.Length; i++)
@@ -48,12 +44,11 @@ namespace MochiGrove.TitanMission.Runtime
         {
             if (State.wildlife == null || State.wildlife.Length != species.Count ||
                 !Enum.IsDefined(typeof(BackpackLocation), State.backpack) || !Finite(State.mount) ||
-                !Percent(State.mountStamina) || !TimeValue(State.mountAlarmUntil) || !TimeValue(State.titanRestUntil) ||
+                !Percent(State.mountStamina) || !TimeValue(State.mountAlarmUntil) ||
                 !TimeValue(State.darkUntil) || !Finite(State.darkPosition) ||
-                !Percent(State.titanHunger) || !Percent(State.titanFatigue) || !Fraction(State.eggFreshness) ||
+                !Fraction(State.eggFreshness) ||
                 !float.IsFinite(State.eggC) || (usesThermalWorld ? State.eggC < -273.15f :
                     State.eggC < tuning.coldEggC || State.eggC > tuning.ambientEggC) ||
-                State.eggsEatenByTitan < 0 || State.eggsEatenByWildlife < 0 ||
                 State.cargo == null || !ValidStacks(State.cargo) || Units(State.cargo) > tuning.mountUnits)
                 throw new InvalidDataException("Invalid expedition save.");
             foreach (var record in State.wildlife)
@@ -92,44 +87,6 @@ namespace MochiGrove.TitanMission.Runtime
                 !insert((SupplyStack[])record.remaining.Clone())) return false;
             record.remaining = Array.Empty<SupplyStack>();
             return true;
-        }
-
-        internal void ResetEgg()
-        {
-            State.eggC = tuning.ambientEggC;
-            State.eggFreshness = 1;
-        }
-
-        internal void ChillEgg() => State.eggC = tuning.coldEggC;
-
-        internal void Tick(float dt, bool hasEgg)
-        {
-            if (hasEgg)
-            {
-                State.eggFreshness = Mathf.Max(0, State.eggFreshness -
-                    dt * Mathf.Lerp(tuning.chilledSpoil, 1, TemperatureFactor) / tuning.warmSpoilSeconds);
-                State.eggC = Mathf.MoveTowards(State.eggC, tuning.ambientEggC, dt * tuning.eggTemperatureRate);
-            }
-            State.titanHunger = Mathf.Min(100, State.titanHunger + tuning.titanHungerRate * dt);
-        }
-
-        internal void TitanMoved(float dt, double now)
-        {
-            State.titanFatigue = Mathf.Min(100, State.titanFatigue + dt * tuning.titanMoveFatigue);
-            if (State.titanFatigue >= tuning.titanRestThreshold)
-                State.titanRestUntil = now + tuning.titanRestSeconds;
-        }
-
-        internal void TitanRested(float dt) =>
-            State.titanFatigue = Mathf.Max(0, State.titanFatigue - dt * 100 / tuning.titanRestSeconds);
-
-        internal void EatEgg(bool titan, double now)
-        {
-            if (!titan) { State.eggsEatenByWildlife++; return; }
-            State.eggsEatenByTitan++;
-            State.titanHunger = Mathf.Max(0, State.titanHunger - tuning.titanMealSatiety);
-            if (State.titanHunger < 26)
-                State.titanRestUntil = now + tuning.titanRestSeconds;
         }
 
         internal int CargoUnits => (int)Units(State.cargo);

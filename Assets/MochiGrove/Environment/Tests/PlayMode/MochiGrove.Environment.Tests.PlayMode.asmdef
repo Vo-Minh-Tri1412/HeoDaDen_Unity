@@ -1,7 +1,7 @@
 {
   "name": "MochiGrove.Environment.Tests.PlayMode",
   "rootNamespace": "MochiGrove.Environment.Tests.PlayMode",
-  "references": ["MochiGrove.Environment.Runtime", "MochiGrove.Environment.Integration", "MochiGrove.World.Runtime", "MochiGrove.Gameplay.Runtime", "MochiGrove.Training.Runtime", "Unity.InputSystem", "UnityEngine.TestRunner", "UnityEditor.TestRunner"],
+  "references": ["MochiGrove.Environment.Runtime", "MochiGrove.Environment.Integration", "MochiGrove.World.Runtime", "MochiGrove.Gameplay.Runtime", "Unity.InputSystem", "UnityEngine.TestRunner", "UnityEditor.TestRunner"],
   "includePlatforms": [],
   "overrideReferences": true,
   "precompiledReferences": ["nunit.framework.dll"],

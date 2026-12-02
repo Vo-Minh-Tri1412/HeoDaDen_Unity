@@ -14,21 +14,27 @@ namespace MochiGrove.TitanMission.Runtime
         public const int SandboxVersion = 5;
         public int schemaVersion = Version;
         public MissionStage stage;
-        public MissionLesson lessons;
-        public bool knowsSchedules, trialScanned, trialMapRead, hasSummoning, wonDuel, helpedKingdom, riverFrozen;
-        public int duelLosses, briefingPage;
+        public MissionLesson lessons; // reserved
+        public bool knowsSchedules, trialScanned, trialMapRead, hasSummoning, wonDuel, helpedKingdom, riverFrozen; // reserved
+        public int duelLosses, briefingPage; // reserved
         public MissionCause searchCause, publicCause;
         public string searchSource, publicSource;
         public double searchAt = -1, publicAt = -1;
         public double clock, campaignStarted = -1;
         public List<WitnessFact> witnesses = new List<WitnessFact>();
         public List<MissionSignal> clues = new List<MissionSignal>();
-        public int eggSlot = -1;
-        public Vector3 titan, player, tabby, lastObserved, flamePosition;
-        public double lastObservedAt = -1;
-        public double warmUntil, restUntil;
+        public int eggSlot = -1; // reserved
+        public Vector3 titan, player;
+        public Vector3 tabby, lastObserved, flamePosition; // reserved
+        public double lastObservedAt = -1; // reserved
+        public double warmUntil; // reserved
+        public double restUntil;
         public bool atWall;
-        public float tabbyHp, titanHp;
+        public bool hasRestPoint;
+        public Vector3 restPoint;
+        public int deaths;
+        public float tabbyHp; // reserved
+        public float titanHp;
         public string playerData;
         public ExpeditionState expedition;
         public SandboxState sandbox;

@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c6edc7f7a21c1344beb3c066b51fb2d, type: 3}
+  m_Name: Place
+  m_EditorClassIdentifier: MochiGrove.PlayerFoundation.Runtime::MochiGrove.PlayerFoundation.Runtime.CastMethod
+  id: place
+  displayName: Place
+  delivery: 2
+  trigger:
+    m_Name: Place
+    m_Type: 1
+    m_ExpectedControlType: 
+    m_Id: 573143c4-1741-45b7-b211-eaa2710ffffa
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings:
+    - m_Name: OneModifier
+      m_Id: f2c0ba01-9612-4249-abed-43724f58994d
+      m_Path: OneModifier
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Place
+      m_Flags: 4
+    - m_Name: Modifier
+      m_Id: ba32ca26-a034-41fa-bbbb-6e3838e19ef1
+      m_Path: <Keyboard>/shift
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Place
+      m_Flags: 8
+    - m_Name: Binding
+      m_Id: c2fc9008-334e-43fe-be27-2ec47ab88657
+      m_Path: <Keyboard>/q
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Place
+      m_Flags: 8
+    m_Flags: 0
+    m_Priority: 0
+  baseMana: 10
+  manaPerMetre: 0
+  manaPerSecond: 0
+  cooldownSeconds: 1.2
+  range: 18
+  radius: 2.5
+  seconds: 5

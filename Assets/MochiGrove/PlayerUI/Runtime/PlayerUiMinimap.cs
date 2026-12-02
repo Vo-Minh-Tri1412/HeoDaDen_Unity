@@ -28,6 +28,7 @@ namespace MochiGrove.PlayerUI
             {
                 var circle = PlayerUiGlyph.Create(crop, "Disc", 0, 0, size * .88f, size * .88f,
                     PlayerUiGlyph.Shape.Disc, ui.Cell);
+                if (!circle.TryGetComponent<CanvasRenderer>(out _)) circle.gameObject.AddComponent<CanvasRenderer>();
                 var mask = circle.gameObject.AddComponent<Mask>();
                 circle.raycastTarget = false;
                 mask.showMaskGraphic = true;

@@ -80,23 +80,10 @@ namespace MochiGrove.TitanMission.Editor
             if (!host.TryGetComponent<EquipmentAvatarAdapter>(out var adapter)) adapter = host.gameObject.AddComponent<EquipmentAvatarAdapter>();
             if (!host.TryGetComponent<EquipmentAvatarPreview>(out var preview)) preview = host.gameObject.AddComponent<EquipmentAvatarPreview>();
             if (!host.TryGetComponent<PlayerAvatarView>(out var avatar)) avatar = host.gameObject.AddComponent<PlayerAvatarView>();
-            const string sample = "Assets/MochiGrove/PlayerFoundation/Scenes/PlayerFoundation.unity";
-            var template = EditorSceneManager.OpenScene(sample, OpenSceneMode.Additive);
-            try
-            {
-                var original = template.GetRootGameObjects()
-                    .SelectMany(root => root.GetComponentsInChildren<EquipmentAvatarAdapter>(true)).Single();
-                EditorUtility.CopySerialized(original, adapter);
-                Set(adapter, "gameplayCamera", gameplayCamera.Camera);
-                Set(adapter, "preview", preview);
-                Set(adapter, "gameplayView", avatar);
-                Set(host, "avatarAdapter", adapter);
-            }
-            finally
-            {
-                EditorSceneManager.CloseScene(template, true);
-                SceneManager.SetActiveScene(scene);
-            }
+            Set(adapter, "gameplayCamera", gameplayCamera.Camera);
+            Set(adapter, "preview", preview);
+            Set(adapter, "gameplayView", avatar);
+            Set(host, "avatarAdapter", adapter);
         }
 
         private static CorridorCellArt CorridorCell(int x, int z, string asset)

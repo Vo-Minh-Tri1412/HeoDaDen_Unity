@@ -17,8 +17,17 @@ namespace MochiGrove.TitanMission.Integration
         [SerializeField, Min(.1f)] private float flameScale = .65f;
         [SerializeField, Min(0f)] private float burnDamagePerSecond = 6f;
 
+        [Header("Body temperature (placeholders unless a material profile is set)")]
+        [SerializeField] private float ambientCelsius = 15f;
+        [Tooltip("Fraction of the body-temperature gap closed per second (heat exchange with surroundings).")]
+        [SerializeField, Range(.005f, 1f)] private float equalisePerSecond = .08f;
+        [Tooltip("Ignition for creatures without a material profile (fur/clothing catching fire).")]
+        [SerializeField] private float defaultIgnitionCelsius = 38f;
+        [SerializeField] private float chillBelowCelsius = 5f;
+        [SerializeField] private float defaultFreezeBelowCelsius = -1f;
+
+        private float temperature = float.NaN;
         private float burnSeconds;
-        private float chillSeconds;
         private float wetSeconds;
         private float startledSeconds;
         private float burnTickTimer;
@@ -32,17 +41,23 @@ namespace MochiGrove.TitanMission.Integration
         private int lastVisualState = -1;
         private long burnTickCount;
 
+        /// <summary>Body temperature in degrees C. Every thermal effect moves this one value; states are read from it.</summary>
+        public float Temperature { get { EnsureTemperature(); return temperature; } }
         public float BurnSeconds => burnSeconds;
-        public float ChillSeconds => chillSeconds;
         public float WetSeconds => wetSeconds;
         public float StartledSeconds => startledSeconds;
         public bool IsBurning => burnSeconds > 0f;
-        public bool IsFrozen => chillSeconds > 0f && wetSeconds > 0f;
-        public bool IsChilled => chillSeconds > 0f;
+        public bool IsChilled => Temperature <= chillBelowCelsius;
+        public bool IsFrozen => IsWet && CanFreeze && Temperature <= FreezeBelow;
         public bool IsWet => wetSeconds > 0f;
         public bool IsAlerted => startledSeconds > 0f || burnSeconds > 0f || pendingPush.sqrMagnitude > .01f;
         public Vector3 LastStimulusPoint => hasStimulus ? lastStimulusPoint : transform.position;
         public float SpeedMultiplier => IsFrozen ? .2f : IsChilled ? .45f : IsBurning ? 1.25f : 1f;
+        private bool CanBurn => !materialProfile || materialProfile.CanBurn;
+        private bool CanFreeze => !materialProfile || materialProfile.CanFreeze;
+        private float Ignition => materialProfile ? (float)materialProfile.IgnitionCelsius : defaultIgnitionCelsius;
+        private float FreezeBelow => materialProfile ? (float)materialProfile.FreezeBelowCelsius : defaultFreezeBelowCelsius;
+        private float BurnDuration => materialProfile && materialProfile.CanBurn ? materialProfile.BurnSeconds : 6f;
 
         internal static void RegisterFlamePrefab(GameObject prefab) => sharedFlamePrefab = prefab;
 
@@ -61,47 +76,38 @@ namespace MochiGrove.TitanMission.Integration
             renderers ??= GetComponentsInChildren<Renderer>(true);
             block ??= new MaterialPropertyBlock();
             damageReceiver ??= GetComponent<IDamageReceiver>();
+            EnsureTemperature();
         }
 
+        private void EnsureTemperature() { if (float.IsNaN(temperature)) temperature = ambientCelsius; }
+
+        /// <summary>Heat (+) or cold (-) delivered by any source, in degrees C of body temperature change.</summary>
         public void ApplyThermal(float deltaCelsius, Vector3 sourcePoint)
         {
-            if (Mathf.Approximately(deltaCelsius, 0f)) return;
+            if (!float.IsFinite(deltaCelsius) || Mathf.Approximately(deltaCelsius, 0f)) return;
+            EnsureTemperature();
             RecordStimulus(sourcePoint);
-            if (deltaCelsius > 0f)
+            // Water on the body soaks up heat before the body warms (evaporation).
+            if (deltaCelsius > 0f && wetSeconds > 0f)
             {
-                if (wetSeconds > 0f)
-                {
-                    wetSeconds = Mathf.Max(0f, wetSeconds - deltaCelsius * .18f);
-                    if (wetSeconds > 0f)
-                    {
-                        chillSeconds = Mathf.Max(0f, chillSeconds - deltaCelsius * .12f);
-                        RefreshVisuals();
-                        return;
-                    }
-                }
-                chillSeconds = Mathf.Max(0f, chillSeconds - deltaCelsius * .15f);
-                float burnDur = materialProfile && materialProfile.CanBurn ? materialProfile.BurnSeconds : 6f;
-                if (deltaCelsius >= 5f && (!materialProfile || materialProfile.CanBurn))
-                {
-                    burnSeconds = Mathf.Max(burnSeconds, burnDur);
-                    startledSeconds = Mathf.Max(startledSeconds, burnDur);
-                }
+                float absorbed = Mathf.Min(deltaCelsius, wetSeconds * 2f);
+                wetSeconds = Mathf.Max(0f, wetSeconds - absorbed * .5f);
+                deltaCelsius -= absorbed;
             }
-            else
-            {
-                burnSeconds = 0f;
-                if (!materialProfile || materialProfile.CanFreeze)
-                    chillSeconds = Mathf.Max(chillSeconds, wetSeconds > 0f ? 8f : 6f);
-                startledSeconds = Mathf.Max(startledSeconds, 4f);
-            }
+            temperature += deltaCelsius;
+            if (deltaCelsius < 0f) burnSeconds = 0f;
+            Resolve();
+            startledSeconds = Mathf.Max(startledSeconds, deltaCelsius > 0 ? BurnDuration : 4f);
             RefreshVisuals();
         }
 
         public void ApplyWet(float durationSeconds, Vector3 sourcePoint)
         {
             if (durationSeconds <= 0f) return;
+            EnsureTemperature();
             RecordStimulus(sourcePoint);
             burnSeconds = 0f;
+            temperature = Mathf.Min(temperature, ambientCelsius);
             wetSeconds = Mathf.Max(wetSeconds, durationSeconds);
             startledSeconds = Mathf.Max(startledSeconds, 4f);
             RefreshVisuals();
@@ -124,6 +130,11 @@ namespace MochiGrove.TitanMission.Integration
             startledSeconds = Mathf.Max(startledSeconds, 4.5f);
         }
 
+        private void Resolve()
+        {
+            if (CanBurn && !IsWet && temperature >= Ignition && burnSeconds <= 0f) burnSeconds = BurnDuration;
+        }
+
         public Vector3 ConsumeDisplacement(float dt)
         {
             if (dt <= 0f || pendingPush.sqrMagnitude <= .0001f)
@@ -140,11 +151,14 @@ namespace MochiGrove.TitanMission.Integration
         public void Step(float dt)
         {
             if (dt <= 0f) return;
+            EnsureTemperature();
             if (burnSeconds > 0f)
             {
-                burnSeconds = Mathf.Max(0f, burnSeconds - dt);
+                // Burning holds the body at least at its ignition point until the fire runs out or water puts it out.
+                burnSeconds = IsWet ? 0f : Mathf.Max(0f, burnSeconds - dt);
+                if (burnSeconds > 0f) temperature = Mathf.Max(temperature, Ignition);
                 burnTickTimer += dt;
-                if (burnTickTimer >= .5f)
+                if (burnSeconds > 0f && burnTickTimer >= .5f)
                 {
                     burnTickTimer -= .5f;
                     EnsureCached();
@@ -154,10 +168,10 @@ namespace MochiGrove.TitanMission.Integration
                 }
             }
             else burnTickTimer = 0f;
-
-            if (chillSeconds > 0f) chillSeconds = Mathf.Max(0f, chillSeconds - dt);
-            if (wetSeconds > 0f) wetSeconds = Mathf.Max(0f, wetSeconds - dt);
+            temperature += (ambientCelsius - temperature) * (1f - Mathf.Exp(-equalisePerSecond * dt));
+            if (wetSeconds > 0f) wetSeconds = Mathf.Max(0f, wetSeconds - dt * (temperature > 30f ? 3f : 1f));
             if (startledSeconds > 0f) startledSeconds = Mathf.Max(0f, startledSeconds - dt);
+            Resolve();
             RefreshVisuals();
         }
 

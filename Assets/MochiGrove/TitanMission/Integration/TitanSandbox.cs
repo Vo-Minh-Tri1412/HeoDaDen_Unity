@@ -5,6 +5,7 @@ using MochiGrove.Environment.Runtime;
 using MochiGrove.Gameplay.Runtime.Abilities;
 using MochiGrove.Gameplay.Runtime.Input;
 using MochiGrove.Gameplay.Runtime.Interaction;
+using MochiGrove.Gameplay.Runtime.Localization;
 using MochiGrove.Gameplay.Runtime.Status;
 using MochiGrove.Gameplay.Runtime.Timing;
 using MochiGrove.Gameplay.Runtime.WorldObjects;
@@ -74,10 +75,13 @@ namespace MochiGrove.TitanMission.Integration
         private TitanMissionHost host;
         private FoundationProgress bag;
         private NearbyInteractions pickups;
+        private bool interactionsDirty;
         private readonly Guid runtimeScope = new Guid("22a491fa-283e-4fc5-a141-fdd814302cbd");
         private readonly FoundationStack[] empty = Array.Empty<FoundationStack>();
         private double nextSignal, pendingHeatSeconds;
         internal TitanScoutOrb Orb => orb;
+        /// <summary>World component that owns influence state (passed to placed/channelled casts).</summary>
+        internal Component InfluenceWorld => environment;
         internal int Eggs => bag?.Count(lureEgg.Id) ?? 0;
         internal const string EggItemId = "sandbox.lure-egg";
         internal void RememberEgg(Vector3 position, string detail) =>
@@ -164,8 +168,9 @@ namespace MochiGrove.TitanMission.Integration
                 reactiveWorld.Ignited += OnFuelIgnited;
                 reactiveWorld.MatterIgnited += OnMatterIgnited;
             }
-            // The gameplay controller encloses the thermal body; only the physical terrain and props occlude it.
-            host.Actor.gameObject.layer = 2; // Ignore Raycast, also used by the other mission actors.
+            // The gameplay controller encloses the thermal body; place the player on the dedicated Player layer.
+            int playerLayer = LayerMask.NameToLayer(TitanMissionHost.PlayerLayerName);
+            host.Actor.gameObject.layer = playerLayer >= 0 ? playerLayer : 2;
             warmthBody = Instantiate(warmthPrefab, host.Actor.transform);
             warmthBody.transform.localPosition = Vector3.up * .85f;
             environment.BindHierarchy(warmthBody.transform, runtimeScope);
@@ -191,6 +196,7 @@ namespace MochiGrove.TitanMission.Integration
             host.Field.ConfigureRoutes(anchors);
             host.Field.PropObstructs = props.Obstructs;
             production = new SandboxThermalProduction(host, bag, worldObjects, environment, recipes, BindPickups);
+            bag.Bag.Ledger.Changed += MarkInteractionsDirty;
             BindPickups();
             if (State.fireUntil > Mission.Data.clock)
             {
@@ -213,12 +219,12 @@ namespace MochiGrove.TitanMission.Integration
         {
             if (!AimFire(out var point))
             {
-                host.SandboxNotice("Aim at dry ground or nearby flammable material.");
+                host.SandboxNotice(GameStrings.Get("notice.ignite_aim_invalid"));
                 return AbilityFailure.InvalidTrajectory;
             }
             if (fire != null)
             {
-                host.SandboxNotice("Campfire is already burning. Stay near to warm up or cook food.");
+                host.SandboxNotice(GameStrings.Get("notice.ignite_already_burning"));
                 return AbilityFailure.Busy;
             }
             int sequence = checked(State.fireSequence + 1);
@@ -229,9 +235,9 @@ namespace MochiGrove.TitanMission.Integration
                 ReserveHeat, out IThermalInfluence effect);
             if (cast != AbilityFailure.None)
             {
-                host.SandboxNotice(cast == AbilityFailure.InsufficientMana ? "Not enough MP." :
-                    cast == AbilityFailure.Busy ? "Finish the current action before lighting a fire." :
-                    environment.LastPreparationError ?? "Unable to apply heat here.");
+                host.SandboxNotice(cast == AbilityFailure.InsufficientMana ? GameStrings.Get("notice.not_enough_mp") :
+                    cast == AbilityFailure.Busy ? GameStrings.Get("notice.ignite_busy") :
+                    environment.LastPreparationError ?? GameStrings.Get("notice.ignite_failed"));
                 return cast;
             }
             fire = effect;
@@ -240,7 +246,8 @@ namespace MochiGrove.TitanMission.Integration
             State.fireUntil = Mission.Data.clock + fireSeconds;
             nextSignal = 0;
             ShowFire(true);
-            host.SandboxNotice("Fire lit. Press X to place meat or V to place water nearby.");
+            host.SandboxNotice(GameStrings.Format("notice.fire_lit",
+                host.BindingDisplay(MissionAction.PutFood), host.BindingDisplay(MissionAction.PutWater)));
             return AbilityFailure.None;
         }
 
@@ -281,23 +288,33 @@ namespace MochiGrove.TitanMission.Integration
         internal void PlaceEgg()
         {
             if (State.eggOwner != SandboxEggOwner.Player)
-            { host.SandboxNotice("Tuxedo is not carrying The Blue's egg."); return; }
-            if (!AimAtGround(out var point)) { host.SandboxNotice("Aim at valid flat ground to place the egg."); return; }
+            { host.SandboxNotice(GameStrings.Get("notice.egg_not_carried")); return; }
+            if (!AimAtGround(out var point)) { host.SandboxNotice(GameStrings.Get("notice.egg_aim_ground")); return; }
             if (Vector3.Distance(point, Mission.Data.titan) < Mission.Tuning.safeDistance ||
                 Vector3.Distance(host.Actor.transform.position, Mission.Data.titan) < Mission.Tuning.safeDistance)
-            { host.SandboxNotice("The Blue is too close to place bait."); return; }
-            if (!bag.Consume(lureEgg.Id)) { host.SandboxNotice("No eggs remaining."); return; }
+            { host.SandboxNotice(GameStrings.Get("notice.egg_titan_too_close")); return; }
+            if (!bag.Consume(lureEgg.Id)) { host.SandboxNotice(GameStrings.Get("notice.egg_take_out_first")); return; }
             State.eggPosition = point;
             State.eggOwner = SandboxEggOwner.Ground;
             worldObjects.SetPlacement(BaitId, point + Vector3.up * .23f);
             RememberEgg(point, "Placed");
             EggSound(point, 1);
-            host.SandboxNotice("Placed The Blue's egg.");
+            host.SandboxNotice(GameStrings.Get("notice.egg_placed"));
+        }
+
+        /// <summary>The egg falls where its carrier fell (death, knockdown). It is then an ordinary egg on the ground.</summary>
+        internal void DropEggAt(Vector3 point)
+        {
+            if (host.Field.TrySurface(point, out var ground)) point = ground.point;
+            State.eggPosition = point;
+            State.eggOwner = SandboxEggOwner.Ground;
+            worldObjects.SetPlacement(BaitId, point + Vector3.up * .23f);
+            RememberEgg(point, "Dropped");
         }
 
         internal void PlaceFood(int recipe = 0)
         {
-            if (!AimAtGround(out var point)) { host.SandboxNotice("Aim at flat ground near your target spot."); return; }
+            if (!AimAtGround(out var point)) { host.SandboxNotice(GameStrings.Get("notice.food_aim_ground")); return; }
             production.Place(recipe, point);
         }
 
@@ -309,7 +326,7 @@ namespace MochiGrove.TitanMission.Integration
             if (host.Mounted || !host.Field.TryColdStroke(host.Actor.transform.position, host.View.Forward,
                 out var start, out var end))
             {
-                host.SandboxNotice("Stand at the riverbank and aim across the channel to freeze a crossing.");
+                host.SandboxNotice(GameStrings.Get("notice.river_aim_bank"));
                 return AbilityFailure.InvalidTrajectory;
             }
 
@@ -326,13 +343,13 @@ namespace MochiGrove.TitanMission.Integration
                 Reserve, out riverStroke);
             if (result != AbilityFailure.None)
             {
-                host.SandboxNotice(result == AbilityFailure.InsufficientMana ? "Not enough MP." : "Cannot freeze water here.");
+                host.SandboxNotice(GameStrings.Get(result == AbilityFailure.InsufficientMana ? "notice.not_enough_mp" : "notice.river_cannot_freeze"));
                 return result;
             }
             strokeStart = start;
             strokeEnd = end;
             strokeDistance = 0;
-            host.SandboxNotice("Frost is spreading across the water.");
+            host.SandboxNotice(GameStrings.Get("notice.river_frost_spreading"));
             return AbilityFailure.None;
         }
 
@@ -352,24 +369,51 @@ namespace MochiGrove.TitanMission.Integration
             strokeDistance = next;
         }
 
+        private void MarkInteractionsDirty() => interactionsDirty = true;
+
+        private void EnsurePickupsCurrent()
+        {
+            if (interactionsDirty || pickups == null) BindPickups();
+        }
+
+        private Vector3 LookDirection
+        {
+            get
+            {
+                Vector3 forward = host.View.Forward;
+                Vector3 flat = new Vector3(forward.x, 0f, forward.z);
+                return flat.sqrMagnitude > 1e-4f ? flat.normalized : forward;
+            }
+        }
+
         private void BindPickups()
         {
-            var actions = new List<WorldInteraction> { new("E Pick up egg", () => State.EggOnGround ? State.eggPosition : null, TakeEgg) };
+            var actions = new List<WorldInteraction>
+            {
+                new("pickup.egg", "interact.pickup_egg",
+                    () => State.EggOnGround ? State.eggPosition : null,
+                    TakeEgg,
+                    hintKey: () => Mission.Expedition.State.eggC <= Mission.Tuning.expedition.coldEggC + 1f
+                        ? "interact.hint.chilled_scent"
+                        : null)
+            };
             if (riverJob != null) actions.InsertRange(0, riverJob.Interactions);
             production.AddInteractions(actions);
             actions.AddRange(props.Interactions);
-            pickups = new NearbyInteractions(2.3f, PickupObstructed, actions.ToArray());
+            host.AddWildlifeInteractions(actions);
+            host.AddContainerInteractions(actions);
+            pickups = new NearbyInteractions(host.ContainerReach, PickupObstructed, actions.ToArray());
+            interactionsDirty = false;
         }
 
         internal string PickupPrompt
         {
             get
             {
-                if (IsControllingMatter) return "Release C to drop";
-                string prompt = pickups?.PromptAt(host.Actor.transform.position);
-                if (prompt == "E Pick up egg" && Mission.Expedition.State.eggC <= Mission.Tuning.expedition.coldEggC + 1f)
-                    return prompt + " (chilled · faint scent)";
-                return prompt;
+                if (IsControllingMatter)
+                    return GameStrings.Format("interact.release_matter", host.BindingDisplay(MissionAction.ControlMatter));
+                EnsurePickupsCurrent();
+                return pickups?.PromptAt(host.Actor.transform.position, LookDirection, host.BindingDisplay(MissionAction.Interact));
             }
         }
 
@@ -379,15 +423,16 @@ namespace MochiGrove.TitanMission.Integration
 
         internal bool Pickup()
         {
-            var result = pickups.TryExecute(host.Actor.transform.position);
-            if (result == InteractionOutcome.Blocked) host.SandboxNotice("Path to item is blocked.");
+            EnsurePickupsCurrent();
+            var result = pickups.TryExecute(host.Actor.transform.position, LookDirection);
+            if (result == InteractionOutcome.Blocked) host.SandboxNotice(GameStrings.Get("notice.interaction_blocked"));
             return result != InteractionOutcome.NoTarget;
         }
 
         private bool StoreOne(FoundationItem item)
         {
             if (bag.TryExchange(empty, new[] { new FoundationStack(item.Id, 1) }) == PlayerCommandResult.Ok) return true;
-            host.SandboxNotice("Inventory full. Item left on the ground.");
+            host.SandboxNotice(GameStrings.Get("notice.inventory_full_item"));
             return false;
         }
 
@@ -395,10 +440,9 @@ namespace MochiGrove.TitanMission.Integration
         {
             if (!StoreOne(lureEgg)) return false;
             State.eggOwner = SandboxEggOwner.Player;
-            worldObjects.SetPlacement(BaitId, null);
             RememberEgg(host.Actor.transform.position, "Carried by Tuxedo");
             EggSound(State.eggPosition, 1.2f);
-            host.SandboxNotice("Picked up the egg.");
+            host.SandboxNotice(GameStrings.Get("notice.egg_picked_up"));
             return true;
         }
 
@@ -431,13 +475,18 @@ namespace MochiGrove.TitanMission.Integration
                 Mission.Signal(MissionClue.Light, State.firePosition, 26, 6);
                 Mission.Signal(MissionClue.Smoke, State.firePosition + Vector3.up * 1.4f, 32, 8);
             }
-            if (eggBody.gameObject.activeSelf != State.EggOnGround)
-                worldObjects.SetPlacement(BaitId, State.EggOnGround ? State.eggPosition + Vector3.up * .23f : null);
+            // The egg's thermal body always exists where the egg physically is: on the ground, or with whoever
+            // carries the container holding it (player, horse, a pile), so its temperature follows real exposure.
+            Vector3? eggAt = State.EggOnGround ? State.eggPosition + Vector3.up * .23f :
+                State.eggOwner == SandboxEggOwner.Player ? host.EggCarrierPosition() : null;
+            if (eggAt.HasValue != eggBody.gameObject.activeSelf ||
+                eggAt.HasValue && (eggBody.transform.position - eggAt.Value).sqrMagnitude > .01f)
+                worldObjects.SetPlacement(BaitId, eggAt);
             StepRiverStroke(dt);
             environment.Step(clock.Tick);
             host.Field.StepThermalCrossing();
             riverJob?.Step();
-            if (State.EggOnGround && environment.TryReadBody(eggBody, out var bait) && bait.Active)
+            if (eggAt.HasValue && environment.TryReadBody(eggBody, out var bait) && bait.Active)
                 Mission.Expedition.State.eggC = (float)bait.TemperatureCelsius;
             bool hasBody = environment.TryReadBody(warmthBody, out var body) && body.Active;
             IsWarm = hasBody && body.TemperatureCelsius >= warmAtCelsius;
@@ -446,7 +495,7 @@ namespace MochiGrove.TitanMission.Integration
             else if (IsWarm) movementEffects.Remove("cold-exposure");
             float pace = movementEffects.ReadMultiplier(clock.Tick);
             IsChilled = pace < 1;
-            host.Actor.Motor.SetStatusMultiplier(pace);
+            host.Actor.Motor.SetStatusMultiplier(Mathf.Clamp(pace * host.MovementPace, .05f, 1));
             production.Step(dt);
         }
 
@@ -488,7 +537,7 @@ namespace MochiGrove.TitanMission.Integration
             if (ready && delivery.Step(dt))
             {
                 State.cargoDelivered = true;
-                host.SandboxNotice("Crate delivered inside the receiving zone.");
+                host.SandboxNotice(GameStrings.Get("notice.crate_delivered"));
             }
         }
 
@@ -525,6 +574,7 @@ namespace MochiGrove.TitanMission.Integration
             ambientPollenNode.transform.localPosition = Vector3.up * 2.5f;
 
             var ps = ambientPollenNode.AddComponent<ParticleSystem>();
+            ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear); // AddComponent starts playing; configure stopped
             var main = ps.main;
             main.playOnAwake = true;
             main.loop = true;
@@ -563,6 +613,7 @@ namespace MochiGrove.TitanMission.Integration
             renderer.sharedMaterial = ambientPollenMaterial;
             renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             renderer.receiveShadows = false;
+            ps.Play(true);
         }
 
         private void EggSound(Vector3 point, float pitch)
@@ -575,6 +626,8 @@ namespace MochiGrove.TitanMission.Integration
 
         internal void Close()
         {
+            if (bag?.Bag?.Ledger != null) bag.Bag.Ledger.Changed -= MarkInteractionsDirty;
+            interactionsDirty = false;
             utilityCasts.Clear();
             pickups = null;
             props?.Close();

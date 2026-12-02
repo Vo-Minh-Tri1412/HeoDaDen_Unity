@@ -19,6 +19,9 @@ MonoBehaviour:
   kind: 0
   slot: 0
   stackLimit: 4
+  width: 2
+  height: 2
+  mass: 9
   attack: 0
   defense: 0
   maxHealth: 0

@@ -14,5 +14,9 @@ namespace MochiGrove.TitanMission.Runtime
         public bool questioned;
         public bool hostile;
         public float health;
+        /// <summary>Where the body lies (any creature can be killed; bodies can be found).</summary>
+        public UnityEngine.Vector3 bodyPosition;
+        public double bodyFoundAt = -1;
+        public string bodyFoundBy;
     }
 }

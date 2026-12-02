@@ -14,11 +14,11 @@ namespace MochiGrove.TitanMission.Runtime
         public double mountAlarmUntil;
         public float eggC = 18;
         public float eggFreshness = 1;
-        public float titanHunger = 88;
-        public float titanFatigue;
-        public double titanRestUntil;
+        public float titanHunger = 88; // reserved
+        public float titanFatigue; // reserved
+        public double titanRestUntil; // reserved
         public double darkUntil;
         public Vector3 darkPosition;
-        public int eggsEatenByWildlife, eggsEatenByTitan;
+        public int eggsEatenByWildlife, eggsEatenByTitan; // reserved
     }
 }

@@ -14,8 +14,10 @@ namespace MochiGrove.TitanMission.Integration
         public bool CanReceiveHits => isActiveAndEnabled && session != null && (role switch
         {
             MissionCombatRole.Titan => session.CanDamageTitan,
-            MissionCombatRole.Tabby => session.Data.stage == MissionStage.Duel && session.Data.tabbyHp > 0,
-            _ => session.Fact(witnessId) is { health: > 0, hostile: true, diedAt: < 0, escapedAt: < 0, arrivedAt: < 0 }
+            // Any living witness creature can be hurt; there is no civilian/guard special-casing.
+            MissionCombatRole.Guard => session.Fact(witnessId) is { health: > 0, diedAt: < 0, escapedAt: < 0, arrivedAt: < 0 } fact &&
+                fact.role != WitnessRole.WallPublic,
+            _ => false
         });
 
         public DamageResult ReceiveHit(HitRequest request)
@@ -30,15 +32,12 @@ namespace MochiGrove.TitanMission.Integration
                     session.DamageTitan(request.Damage);
                     remaining = session.Data.titanHp;
                     break;
-                case MissionCombatRole.Tabby:
-                    before = session.Data.tabbyHp;
-                    session.DamageTabby(request.Damage);
-                    remaining = session.Data.tabbyHp;
+                case MissionCombatRole.Guard:
+                    before = session.Fact(witnessId).health;
+                    remaining = session.DamageWitness(witnessId, request.Damage, transform.position);
                     break;
                 default:
-                    before = session.Fact(witnessId).health;
-                    remaining = session.DamageGuard(witnessId, request.Damage);
-                    break;
+                    return default;
             }
             return new DamageResult(before - remaining, remaining);
         }

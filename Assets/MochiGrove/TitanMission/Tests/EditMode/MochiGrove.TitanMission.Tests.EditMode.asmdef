@@ -1,1 +1,27 @@
-{"name":"MochiGrove.TitanMission.Tests.EditMode","rootNamespace":"MochiGrove.TitanMission.Tests.EditMode","references":["MochiGrove.TitanMission.Runtime","MochiGrove.TitanMission.Integration","MochiGrove.TitanMission.Editor","MochiGrove.Environment.Integration","MochiGrove.PlayerFoundation.Runtime","MochiGrove.PlayerFoundation.Contracts","UnityEngine.TestRunner","UnityEditor.TestRunner"],"includePlatforms":["Editor"],"overrideReferences":true,"precompiledReferences":["nunit.framework.dll"],"autoReferenced":false,"defineConstraints":["UNITY_INCLUDE_TESTS"]}
+{
+    "name": "MochiGrove.TitanMission.Tests.EditMode",
+    "rootNamespace": "MochiGrove.TitanMission.Tests.EditMode",
+    "references": [
+        "MochiGrove.TitanMission.Runtime",
+        "MochiGrove.Inventory.Runtime",
+        "MochiGrove.TitanMission.Integration",
+        "MochiGrove.TitanMission.Editor",
+        "MochiGrove.Environment.Integration",
+        "MochiGrove.PlayerFoundation.Runtime",
+        "MochiGrove.PlayerFoundation.Contracts",
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner",
+        "MochiGrove.Gameplay.Runtime"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ]
+}

@@ -21,6 +21,7 @@ namespace MochiGrove.PlayerUI
         private readonly Text[] _questTitles = new Text[2];
         private readonly Text[] _questObjectives = new Text[2];
         private readonly Text _feedback;
+        private readonly RectTransform _backpackHint;
 
         internal PlayerUiHud(PlayerUiLayout ui, RectTransform root, Action<PlayerUiCommand> command, Action showMap)
         {
@@ -63,6 +64,13 @@ namespace MochiGrove.PlayerUI
             _feedback = ui.Label(root, "ActionFeedback", "", 548, 753, 576, 36, 17, TextAnchor.MiddleCenter, bold: true);
             var shadow = _feedback.gameObject.AddComponent<Shadow>();
             shadow.effectColor = Color.black;
+
+            var hintFrame = ui.Frame(root, "BackpackOffHint", 626, 715, 420, 30, cut: 8);
+            hintFrame.Style(new Color32(24, 15, 31, 210), ui.Faint, Color.clear, 8);
+            ui.Label(hintFrame.transform, "Text", "Backpack off — hold Tab for pockets", 10, 0, 400, 30, 14,
+                TextAnchor.MiddleCenter, ui.Muted);
+            _backpackHint = hintFrame.rectTransform;
+            _backpackHint.gameObject.SetActive(false);
         }
 
         internal void Render(PlayerUiState state)
@@ -96,6 +104,9 @@ namespace MochiGrove.PlayerUI
                 _questObjectives[i].text = quest.Objective;
             }
             if (_feedback.text != state.Feedback) _feedback.text = state.Feedback;
+            bool showBackpackHint = !state.BackpackWorn && !state.Recovering;
+            if (_backpackHint.gameObject.activeSelf != showBackpackHint)
+                _backpackHint.gameObject.SetActive(showBackpackHint);
         }
 
         internal static void RenderVitals(PlayerUiBar health, PlayerUiBar mana, PlayerUiState state)

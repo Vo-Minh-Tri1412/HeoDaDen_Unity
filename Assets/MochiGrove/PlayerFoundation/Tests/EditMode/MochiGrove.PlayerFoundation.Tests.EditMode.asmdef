@@ -4,6 +4,7 @@
   "references": [
     "MochiGrove.PlayerFoundation.Runtime",
     "MochiGrove.PlayerFoundation.Contracts",
+    "MochiGrove.Inventory.Runtime",
     "MochiGrove.Gameplay.Runtime",
     "UnityEngine.TestRunner",
     "UnityEditor.TestRunner"

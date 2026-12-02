@@ -49,8 +49,6 @@ namespace MochiGrove.TitanMission.Tests.EditMode
             Assert.That(restored.Capture().sandbox.portions[0].cooked, Is.True);
             Assert.Throws<InvalidDataException>(() => new MissionSession(legacy, default, default, saved));
             Assert.That(new MissionSession(legacy, default, default).Capture().sandbox, Is.Null);
-            Assert.That(restored.EatEgg(true), Is.False);
-            Assert.That(restored.EatEgg(false), Is.False);
             Assert.That(mission.TryEggPosition(out _), Is.True);
         }
 

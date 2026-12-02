@@ -30,12 +30,12 @@ namespace MochiGrove.PlayerFoundation.Runtime
             Seconds += seconds;
             Hunger = Mathf.Clamp(Hunger - seconds * tuning.HungerPerSecond, 0, 100);
             Thirst = Mathf.Clamp(Thirst - seconds * tuning.ThirstPerSecond, 0, 100);
-            float coldLoss = tuning.ColdLossPerSecond * exposure / 100 / (1 + stats.Defense * .08f);
+            float coldLoss = tuning.ColdLossPerSecond * exposure / 100 / (1 + stats.Insulation * .08f);
             Warmth = Mathf.Clamp(Warmth + seconds * (sheltered ? tuning.ShelteredGainPerSecond : -coldLoss), 0, 100);
             Rest = Mathf.Clamp(Rest + seconds * (sleeping ? 9 : -tuning.FatiguePerSecond), 0, 100);
             if (sleeping) ChangeHealth(seconds * 2, stats.MaxHealth);
             else if (Warmth <= 0 || Thirst <= 0 || Hunger <= 0)
-                Health = Mathf.Max(Mathf.Min(Health, 1), Health - seconds / (1 + stats.Defense * .08f));
+                Health = Mathf.Max(0, Health - seconds * tuning.StarvationDamagePerSecond); // survival can kill
         }
 
         public void Consume(FoundationItem item, PlayerStats stats)
@@ -44,6 +44,16 @@ namespace MochiGrove.PlayerFoundation.Runtime
             Thirst = Mathf.Min(100, Thirst + item.Thirst);
             Warmth = Mathf.Min(100, Warmth + item.Warmth);
             ChangeHealth(item.Health, stats.MaxHealth);
+        }
+
+        /// <summary>After death: wake up at a fraction of health, exhausted, hungrier and thirstier by the skipped time.</summary>
+        public void Revive(float healthFraction, float rest, float skippedSeconds, float maxHealth)
+        {
+            Health = Mathf.Clamp(maxHealth * Mathf.Clamp01(healthFraction), 1, maxHealth);
+            Rest = Mathf.Clamp(rest, 0, 100);
+            Hunger = Mathf.Clamp(Hunger - skippedSeconds * tuning.HungerPerSecond, 5, 100);
+            Thirst = Mathf.Clamp(Thirst - skippedSeconds * tuning.ThirstPerSecond, 5, 100);
+            Warmth = Mathf.Max(Warmth, 30);
         }
 
         public void ClampHealth(float maximum) => ChangeHealth(0, maximum);

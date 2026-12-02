@@ -6,6 +6,7 @@ using MochiGrove.Environment.Integration;
 using MochiGrove.Gameplay.Runtime.Abilities;
 using MochiGrove.Gameplay.Runtime.Damage;
 using MochiGrove.Gameplay.Runtime.Interaction;
+using MochiGrove.Gameplay.Runtime.Localization;
 using MochiGrove.Gameplay.Runtime.WorldObjects;
 using MochiGrove.TitanMission.Runtime;
 using UnityEngine;
@@ -78,8 +79,8 @@ namespace MochiGrove.TitanMission.Integration
                 }
                 if (reactiveWorld) reactiveWorld.Track(id, prop.gameObject);
                 props.Add((id, home, prop, thermal, durability));
-                var action = new WorldInteraction("E Push " + prop.DisplayName, () => prop.Available ? prop.Center : null,
-                    () => Push(prop));
+                var action = new WorldInteraction("push.prop", "interact.push_prop", () => prop.Available ? prop.Center : null,
+                    () => Push(prop), promptArg: () => prop.DisplayName);
                 actions.Add(action);
                 prop.Impacted += Impact;
             }
@@ -92,7 +93,7 @@ namespace MochiGrove.TitanMission.Integration
         {
             Vector3 direction = Vector3.ProjectOnPlane(prop.Center - host.Actor.transform.position, Vector3.up);
             if (!host.Mounted && direction.sqrMagnitude > .001f && prop.TryPush(direction.normalized * PushImpulse)) return true;
-            host.SandboxNotice("Dismount or stow spell before pushing.");
+            host.SandboxNotice(GameStrings.Get("notice.push_dismount"));
             return false;
         }
 
@@ -124,7 +125,7 @@ namespace MochiGrove.TitanMission.Integration
             var result = host.Actor.TryExecuteUtility(ControlAbility, 1, 0, Reserve, out MatterControlLease control);
             if (result != AbilityFailure.None)
             {
-                host.SandboxNotice(result == AbilityFailure.InsufficientMana ? "Not enough MP." : "Object is uncharged, too heavy, or already held.");
+                host.SandboxNotice(GameStrings.Get(result == AbilityFailure.InsufficientMana ? "notice.not_enough_mp" : "notice.control_matter_failed"));
                 return;
             }
             controlled = control;

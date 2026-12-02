@@ -56,44 +56,6 @@ namespace MochiGrove.TitanMission.Integration
             lootMarker.SetActive(!alive && Record.remaining.Length != 0);
         }
 
-        internal void Step(Vector3 player, float dt, LayerMask groundMask)
-        {
-            if (!CanReceiveHits) return;
-            Vector3 titan = mission.Data.titan;
-            var profile = spawn.species;
-            Vector3 here = Record.position;
-            Vector3 next = here;
-            Vector3 egg = default;
-            bool hasEgg = !mission.Tuning.sandbox && mission.TryEggPosition(out egg);
-            Vector3 towardPlayer = Flat(here - player);
-            Vector3 towardTitan = Flat(here - titan);
-            bool threatened = towardTitan.sqrMagnitude < profile.fearRange * profile.fearRange * 2.4f;
-            if (threatened || towardPlayer.sqrMagnitude < profile.fearRange * profile.fearRange)
-                next += (threatened ? towardTitan : towardPlayer).normalized * (profile.speed * dt);
-            else if (hasEgg)
-            {
-                float scentRange = profile.foodSense * mission.Expedition.Scent;
-                if (Flat(egg - spawn.origin).sqrMagnitude <= profile.forageRadius * profile.forageRadius &&
-                    Flat(egg - here).sqrMagnitude <= scentRange * scentRange)
-                {
-                    if (Flat(egg - here).sqrMagnitude < .7f)
-                    {
-                        mission.EatEgg(false);
-                        return;
-                    }
-                    next = Vector3.MoveTowards(here, egg, profile.speed * dt);
-                }
-            }
-
-            if (Flat(next - spawn.origin).sqrMagnitude > profile.forageRadius * profile.forageRadius) return;
-            Vector3 movement = Flat(next - here);
-            if (movement.sqrMagnitude < .000001f) return;
-            if (Physics.Raycast(here + Vector3.up * .4f, movement.normalized, movement.magnitude + .2f, groundMask) ||
-                !Physics.Raycast(next + Vector3.up * .8f, Vector3.down, out var ground, 1.2f, groundMask)) return;
-            Record.position = ground.point;
-            transform.SetPositionAndRotation(Record.position, Quaternion.LookRotation(movement));
-        }
-
         private static Vector3 Flat(Vector3 point) { point.y = 0; return point; }
 
         internal void StepSandbox(TitanSandbox sandbox, TitanV004Field field, Vector3 player, float dt, LayerMask blockers)

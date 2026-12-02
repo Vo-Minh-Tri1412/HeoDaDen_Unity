@@ -7,8 +7,6 @@ namespace MochiGrove.TitanMission.Integration
 {
     public sealed class TitanLure : MonoBehaviour
     {
-        [SerializeField] private Transform riverPass;
-        [SerializeField] private Transform wallBoundary;
         [SerializeField] private LayerMask blockers;
         [SerializeField] private Animator sandboxAnimator;
         [SerializeField, Min(0)] private float contactImpulse = 150;
@@ -37,25 +35,16 @@ namespace MochiGrove.TitanMission.Integration
             var state = session.Data;
             var previous = state.titan;
             Blocked = false;
-            if (session.Tuning.sandbox && state.titanHp <= 0) Activity = "Defeated";
-            else if (session.Expedition != null && !session.Tuning.sandbox && state.clock < state.expedition.titanRestUntil)
+            if (state.titanHp <= 0) Activity = "Defeated";
+            else if (session.IsField && state.stage == MissionStage.Campaign)
             {
-                session.Expedition.TitanRested(delta);
-                Activity = "Resting";
-            }
-            else if (session.IsField && state.stage is MissionStage.Campaign or MissionStage.ReturnToKingdom)
-            {
-                if (state.sandbox != null)
-                {
-                    if (elemental.IsAlerted && !state.sandbox.titanPursuing &&
-                        Vector3.Distance(player, state.titan) <= session.Tuning.sandboxPursuitRange * .75f)
-                        state.sandbox.titanPursuing = true;
-                    if (!Pursue(session, player, effectiveDelta, field)) Forage(session, effectiveDelta, field);
-                }
-                else if (session.TryEggPosition(out Vector3 bait)) FollowAuthoredBait(session, bait, player, effectiveDelta, field);
+                if (elemental.IsAlerted && !state.sandbox.titanPursuing &&
+                    Vector3.Distance(player, state.titan) <= session.Tuning.sandboxPursuitRange * .75f)
+                    state.sandbox.titanPursuing = true;
+                if (!Pursue(session, player, effectiveDelta, field)) Forage(session, effectiveDelta, field);
             }
             transform.position = state.titan;
-            if (sandboxAnimator && state.sandbox != null)
+            if (sandboxAnimator)
             {
                 int animation = state.titanHp <= 0 ? Death : Strike.Phase is ActionPhase.Windup or ActionPhase.Active ? Punch :
                     (state.titan - previous).sqrMagnitude > .00001f ? Walk : Idle;
@@ -65,16 +54,6 @@ namespace MochiGrove.TitanMission.Integration
                     previousAnimation = animation;
                 }
             }
-        }
-
-        private void FollowAuthoredBait(MissionSession session, Vector3 bait, Vector3 player, float dt, TitanV004Field field)
-        {
-            Vector3 from = session.Data.titan;
-            float distance = Flat(bait - from).sqrMagnitude;
-            float range = session.Tuning.lureRange * (session.Expedition?.Attraction ?? 1);
-            if (distance <= .64f && session.Expedition?.Scent > .02f) session.EatEgg(true);
-            if (distance > .64f && distance <= range * range && Vector3.Distance(player, from) >= session.Tuning.safeDistance)
-                Blocked = !TryMove(session, bait, dt, field);
         }
 
         private bool Pursue(MissionSession session, Vector3 player, float dt, TitanV004Field field)
@@ -182,7 +161,7 @@ namespace MochiGrove.TitanMission.Integration
                 navigator ??= new FieldNavigator(field, blockers, true, 1.35f);
                 if (!navigator.Advance(from, target, session.Data.clock, session.Tuning.titanSpeed * delta, out var next))
                     return false;
-                MoveTo(session, from, next, delta, field);
+                MoveTo(session, from, next, field);
                 return true;
             }
             if (TryMove(session, target, delta, field)) return true;
@@ -198,16 +177,14 @@ namespace MochiGrove.TitanMission.Integration
             Vector3 motion = Vector3.ClampMagnitude(direction, session.Tuning.titanSpeed * delta);
             if (motion.sqrMagnitude < .000001f) return false;
             Vector3 destination = state.titan + motion;
-            bool riverBlocked = field ? !field.TryTitanStep(state.titan, destination, out destination) :
-                !state.riverFrozen && destination.z >= riverPass.position.z && state.titan.z < riverPass.position.z + .5f;
-            if (riverBlocked) return false;
+            if (!field.TryTitanStep(state.titan, destination, out destination)) return false;
             Vector3 sweepOrigin = state.titan + Vector3.up * 2.5f;
             Vector3 heading = motion.normalized;
             float distance = motion.magnitude + .12f;
             if (Physics.SphereCast(sweepOrigin, 1.5f, heading, out var hit, distance, blockers,
                 QueryTriggerInteraction.Ignore))
             {
-                if (!field || !hit.collider.TryGetComponent<ToppleableObject>(out var obstacle) ||
+                if (!hit.collider.TryGetComponent<ToppleableObject>(out var obstacle) ||
                     !obstacle.TryTopple(heading * contactImpulse, field.DryGroundForFall, blockers)) return false;
                 field.ObstacleChanged();
                 session.Signal(MissionClue.Sound, obstacle.transform.position, 32, 6);
@@ -217,17 +194,16 @@ namespace MochiGrove.TitanMission.Integration
                     return false;
             }
             else if (requireTopple) return false;
-            MoveTo(session, state.titan, destination, delta, field);
+            MoveTo(session, state.titan, destination, field);
             return true;
         }
 
-        private void MoveTo(MissionSession session, Vector3 origin, Vector3 destination, float delta, TitanV004Field field)
+        private void MoveTo(MissionSession session, Vector3 origin, Vector3 destination, TitanV004Field field)
         {
             Vector3 forward = Flat(destination - origin);
             if (forward.sqrMagnitude > .000001f) transform.rotation = Quaternion.LookRotation(forward);
-            session.SetTitan(destination, !field && destination.z >= wallBoundary.position.z);
+            session.SetTitan(destination, false);
             double now = session.Data.clock;
-            if (!session.Tuning.sandbox) session.Expedition?.TitanMoved(delta, now);
             if (now >= nextTracks)
             {
                 session.Signal(MissionClue.Tracks, destination, 12);

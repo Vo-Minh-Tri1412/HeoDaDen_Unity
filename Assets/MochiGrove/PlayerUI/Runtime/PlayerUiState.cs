@@ -6,8 +6,8 @@ namespace MochiGrove.PlayerUI
     internal enum PlayerUiScreen { Hud, Character, Equipment, Inventory, Spellbook, WorldMap, StyleGuide }
     internal enum PlayerUiCommandKind
     {
-        ActivateHotbar, ActivateQuickItem, AssignHotbar, AssignItem, ClearHotbar, UseItem, Equip, Unequip,
-        UpgradeSkill, SetWaypoint, ClearWaypoint
+        ActivateHotbar, ActivateQuickItem, AssignHotbar, AssignItem, ClearHotbar, UseItem, UseInstance, QuickUse,
+        MoveItem, DropItem, Equip, Unequip, UpgradeSkill, SetWaypoint, ClearWaypoint
     }
 
     internal readonly struct PlayerUiCommand
@@ -16,13 +16,24 @@ namespace MochiGrove.PlayerUI
         public readonly string Id;
         public readonly int Slot;
         public readonly Vector2 MapPosition;
+        public readonly int Quantity;
+        public readonly string ContainerId;
+        public readonly int GridX;
+        public readonly int GridY;
+        public readonly bool Rotated;
 
-        public PlayerUiCommand(PlayerUiCommandKind kind, string id = null, int slot = -1, Vector2 mapPosition = default)
+        public PlayerUiCommand(PlayerUiCommandKind kind, string id = null, int slot = -1, Vector2 mapPosition = default,
+            int quantity = 1, string containerId = null, int gridX = 0, int gridY = 0, bool rotated = false)
         {
             Kind = kind;
             Id = id;
             Slot = slot;
             MapPosition = mapPosition;
+            Quantity = quantity;
+            ContainerId = containerId;
+            GridX = gridX;
+            GridY = gridY;
+            Rotated = rotated;
         }
     }
 
@@ -51,6 +62,10 @@ namespace MochiGrove.PlayerUI
         public PlayerUiEntry[] Hotbar = Array.Empty<PlayerUiEntry>();
         public PlayerUiEntry[] QuickItems = Array.Empty<PlayerUiEntry>();
         public PlayerUiEntry[] Inventory = Array.Empty<PlayerUiEntry>();
+        public PlayerUiContainer[] Containers = Array.Empty<PlayerUiContainer>();
+        public bool BackpackWorn = true;
+        public bool Recovering;
+        public float RecoveryProgress;
         public PlayerUiGearSlot[] Equipment = Array.Empty<PlayerUiGearSlot>();
         public PlayerUiSkill[] Skills = Array.Empty<PlayerUiSkill>();
         public PlayerUiQuest[] Quests = Array.Empty<PlayerUiQuest>();
@@ -60,6 +75,29 @@ namespace MochiGrove.PlayerUI
         public int SkillPoints;
         public string Feedback;
         public PlayerUiMap Map;
+    }
+
+    internal sealed class PlayerUiContainer
+    {
+        public string Id;
+        public string Kind;
+        public string Title;
+        public int Width;
+        public int Height;
+        public bool Personal;
+        public PlayerUiGridCell[] Cells = Array.Empty<PlayerUiGridCell>();
+    }
+
+    internal sealed class PlayerUiGridCell
+    {
+        public string InstanceId;
+        public PlayerUiEntry Item;
+        public int X;
+        public int Y;
+        public int Width;
+        public int Height;
+        public bool Rotated;
+        public bool Usable;
     }
 
     internal struct PlayerUiNeedState

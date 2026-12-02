@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
 using MochiGrove.Gameplay.Runtime.Input;
-using MochiGrove.PlayerFoundation.Contracts;
+using MochiGrove.Gameplay.Runtime.Interaction;
+using MochiGrove.Gameplay.Runtime.Localization;
+using MochiGrove.Inventory;
 using MochiGrove.PlayerFoundation.Runtime;
 using MochiGrove.TitanMission.Runtime;
 using UnityEngine;
@@ -10,16 +12,47 @@ namespace MochiGrove.TitanMission.Integration
 {
     public sealed partial class TitanMissionHost
     {
+        private const float AutoRideArrivalRadius = 2.2f;
+        private const float AutoRideHorseRadius = 0.45f;
+        private const float AutoRideBlockedTimeout = 0.75f;
+        private const float AutoRideMaxSegment = 45f;
+
         [SerializeField] private FoundationItem rawMeat, cookedMeat, hide;
         [SerializeField] private Transform horse;
         [SerializeField] private WildlifeActor[] wildlife;
+        [SerializeField] private Vector2Int saddlebagGrid = new(4, 3);
+        [Tooltip("Carried mass → walking speed for Tuxedo.")]
+        [SerializeField] private CarryLoad playerLoad;
+        [Tooltip("Saddlebag + backpack mass → horse speed.")]
+        [SerializeField] private CarryLoad horseLoad;
         private ExpeditionSupplies supplies;
-        private bool cargoOpen, ridingPose;
+        private FieldNavigator horseNavigator;
+        private bool cargoOpen, ridingPose, autoRiding;
+        private Vector3 autoRideWorldDir;
+        private float autoRideBlockedSeconds;
         private float modelFootY;
         private float mountSpeedMultiplier = 1f;
+        internal bool AutoRiding => autoRiding && Mounted;
         internal bool CargoOpen => cargoOpen && NearHorse && Session.IsField;
-        internal IReadOnlyList<SupplyStack> Cargo => supplies?.Cargo ?? Array.Empty<SupplyStack>();
-        internal BackpackLocation Backpack => Session.Expedition?.State.backpack ?? BackpackLocation.Worn;
+        internal GridContainer Saddlebag => supplies?.Saddlebag;
+        /// <summary>Walking-speed factor from carried mass (1 = unburdened).</summary>
+        internal float CarryPace => supplies == null ? 1 :
+            playerLoad ? playerLoad.SpeedMultiplier(inventory.Bag.CarriedMass) : CarryLoad.Evaluate(inventory.Bag.CarriedMass, 12, 40, .45f);
+        private float HorsePace => supplies == null ? 1 : horseLoad
+            ? horseLoad.SpeedMultiplier(supplies.Ledger.CarriedMass(ExpeditionSupplies.HorseHolder))
+            : CarryLoad.Evaluate(supplies.Ledger.CarriedMass(ExpeditionSupplies.HorseHolder), 60, 160, .5f);
+        /// <summary>World position of whoever (or wherever) holds the container with the egg.</summary>
+        internal Vector3? EggCarrierPosition()
+        {
+            var location = supplies?.LocationOf(TitanSandbox.EggItemId);
+            if (!location.HasValue) return null;
+            var where = location.Value;
+            if (where.InWorld) return where.Position + Vector3.up * .23f;
+            if (where.IsHeldBy(ExpeditionSupplies.HorseHolder)) return horse.position + Vector3.up * 1.2f;
+            return actor.transform.position + Vector3.up * .9f;
+        }
+
+        internal bool HorseReachable(string holder) => holder == ExpeditionSupplies.HorseHolder && NearHorse && !Mounted;
         internal bool Mounted => Session.Expedition?.State.mounted == true;
         internal bool NearHorse => horse && actor && Vector3.Distance(actor.transform.position, horse.position) < 4;
         internal int SupplyCount(string id) => supplies?.Count(id) ?? 0;
@@ -32,7 +65,7 @@ namespace MochiGrove.TitanMission.Integration
             if (!horse || !rawMeat || !cookedMeat || !hide || wildlife == null ||
                 wildlife.Length != tuning.expedition.wildlife.Length)
                 throw new InvalidOperationException("Expedition scene bindings are incomplete.");
-            supplies = new ExpeditionSupplies(inventory, Session.Expedition, tuning.expedition);
+            supplies = new ExpeditionSupplies(inventory, Session.Expedition, tuning.expedition, saddlebagGrid);
             modelFootY = actor.ModelRoot.localPosition.y;
             foreach (var animal in wildlife)
             {
@@ -46,126 +79,171 @@ namespace MochiGrove.TitanMission.Integration
 
         private void ReadExpeditionInput()
         {
-            if (supplies == null) return;
-            if (!sandbox && commands.Pressed(MissionAction.Eat))
-            {
-                if (supplies.UseQuick(cookedMeat, vitals)) Say("Ate cooked meat.");
-                else Say(sandbox ? "Place raw meat beside fire first." : "Need to cook meat at camp first.");
-            }
-            if (!Session.IsField) return;
+            if (supplies == null || !Session.IsField) return;
             if (commands.Pressed(MissionAction.Backpack)) ToggleBackpack();
             if (commands.Pressed(MissionAction.Mount)) ToggleMount();
+            if (commands.Pressed(MissionAction.AutoRide)) ToggleAutoRide();
             if (commands.Pressed(MissionAction.Cargo))
             {
-                if (NearHorse && !Mounted)
-                {
-                    cargoOpen = !cargoOpen;
-                    inventoryOpen = false;
-                    mapOpen = false;
-                }
-                else Say("Dismount and stand beside saddlebags to check horse cargo.");
+                if (NearHorse && !Mounted) cargoOpen = !cargoOpen;
+                else Say(GameStrings.Get("notice.cargo_dismount_required"));
             }
             if (cargoOpen && NearHorse && !Mounted)
             {
-                if (commands.Pressed(MissionAction.Deposit)) MoveSupply(true);
-                if (commands.Pressed(MissionAction.Withdraw)) MoveSupply(false);
+                if (commands.Pressed(MissionAction.Deposit))
+                    Say(GameStrings.Get(supplies.StoreOnHorse() ? "notice.saddlebag_stored" : "notice.saddlebag_no_fit"));
+                if (commands.Pressed(MissionAction.Withdraw))
+                    Say(GameStrings.Get(supplies.TakeFromHorse() ? "notice.saddlebag_took" : "notice.saddlebag_no_room"));
             }
         }
 
-        private bool TryPickupWildlife()
+        internal void AddWildlifeInteractions(List<WorldInteraction> actions)
         {
-            if (supplies == null || !Session.IsField || Mounted) return false;
-            WildlifeRecord nearest = null;
-            float distance = 2.5f * 2.5f;
+            if (wildlife == null) return;
             foreach (var animal in wildlife)
             {
-                var record = animal.Record;
-                if (record == null || record.health > 0 || record.remaining.Length == 0) continue;
-                float separation = (record.position - actor.transform.position).sqrMagnitude;
-                if (separation < distance) { distance = separation; nearest = record; }
+                if (!animal) continue;
+                var candidate = animal;
+                actions.Add(new WorldInteraction(
+                    "loot.corpse",
+                    "interact.loot_corpse",
+                    () => WildlifeLootPosition(candidate),
+                    () => LootWildlife(candidate)));
             }
-            if (nearest == null) return false;
-            if (supplies.Pickup(nearest))
-            {
-                Say(sandbox ? "Picked up raw meat and hide." : "Picked up raw meat and hide. Visit a camp to cook.");
-                foreach (var animal in wildlife)
-                    if (animal.Record == nearest) animal.ApplyView();
-            }
-            else Say("Personal inventory full. Items remain on ground.");
-            return true;
         }
 
-        private bool TryCookHuntedFood(Vector3 position)
+        private Vector3? WildlifeLootPosition(WildlifeActor animal)
         {
-            if (supplies == null || inventory.Count(rawMeat.Id) == 0) return false;
-            if (supplies.Cook(rawMeat, cookedMeat) != PlayerCommandResult.Ok)
+            if (supplies == null || !Session.IsField || Mounted || !animal) return null;
+            var record = animal.Record;
+            if (record == null || record.health > 0 || record.remaining.Length == 0) return null;
+            return record.position;
+        }
+
+        private bool LootWildlife(WildlifeActor animal)
+        {
+            if (supplies == null || !Session.IsField || Mounted || !animal) return false;
+            var record = animal.Record;
+            if (record == null || record.health > 0 || record.remaining.Length == 0) return false;
+            if (supplies.Pickup(record))
             {
-                Say("Not enough space for cooked meat.");
+                Say(GameStrings.Get("notice.wildlife_looted"));
+                animal.ApplyView();
+                PublishFoundationView();
                 return true;
             }
-            Session.FireAt(position, true, ate: false);
-            Say("Cooked meat. Press 4 to eat.");
-            return true;
+            Say(GameStrings.Get("notice.inventory_full_ground"));
+            return false;
         }
 
-        private bool ConsumeLegacyRation()
-        {
-            if (!inventory.Consume(ration.Id)) return false;
-            vitals.Consume(ration, inventory.Stats);
-            return true;
-        }
-
-        private void MoveSupply(bool deposit)
-        {
-            bool moved = supplies.Transfer(hide.Id, deposit);
-            Say(moved ? (deposit ? "Stored hide in horse cargo." : "Retrieved hide into backpack.") :
-                "Wear your backpack with hide and space available in destination.");
-        }
-
+        /// <summary>B: wear / take off the backpack. Near a calm horse it goes on the horse; elsewhere it is set on the ground.</summary>
         private void ToggleBackpack()
         {
-            var state = Session.Expedition.State;
-            var site = NearestSite;
-            bool atCamp = site && site.Kind == MissionSiteKind.Camp;
+            var bag = inventory.Bag;
             bool atMount = NearHorse && !Mounted;
-            if (state.backpack == BackpackLocation.Worn && (atCamp || atMount))
-                state.backpack = atMount ? BackpackLocation.Mount : BackpackLocation.Camp;
-            else if (state.backpack == BackpackLocation.Camp && atCamp ||
-                     state.backpack == BackpackLocation.Mount && atMount)
-                state.backpack = BackpackLocation.Worn;
-            else { Say("Press B at camp or beside saddlebags to store/equip backpack."); return; }
-            if (!supplies.PersonalAccess) inventoryOpen = false;
-            Say(supplies.PersonalAccess ? "Backpack equipped." : "Backpack stored. Personal inventory is currently inaccessible.");
+            if (bag.WearingBackpack)
+            {
+                if (atMount) { bag.GiveBackpack(ExpeditionSupplies.HorseHolder); Say(GameStrings.Get("notice.backpack_on_horse")); }
+                else { bag.PutBackpack(actor.transform.position); Say(GameStrings.Get("notice.backpack_set_down")); }
+                if (panel == PlayerFoundation.Contracts.PlayerPanel.Inventory) SetPanel(PlayerFoundation.Contracts.PlayerPanel.None);
+                return;
+            }
+            var location = bag.Ledger.LocationOf(bag.Backpack);
+            bool reachable = location.InWorld ? (location.Position - actor.transform.position).sqrMagnitude <= containerReach * containerReach
+                : HorseReachable(location.Holder);
+            if (!reachable) { Say(GameStrings.Get(location.InWorld ? "notice.backpack_not_here" : "notice.backpack_near_horse")); return; }
+            bag.WearBackpack();
+            Say(GameStrings.Get("notice.backpack_worn"));
         }
 
         private void ToggleMount()
         {
             var state = Session.Expedition.State;
-            if (state.mounted) state.mounted = false;
+            if (state.mounted)
+            {
+                state.mounted = false;
+                CancelAutoRide(notify: false);
+            }
             else if (NearHorse && state.mountAlarmUntil <= Session.Data.clock && Session.Data.stage == MissionStage.Campaign)
             {
                 state.mounted = true;
                 Place(horse.position + Vector3.up * .08f);
             }
-            else { Say("Stand near a calm horse to mount."); return; }
+            else { Say(GameStrings.Get("notice.mount_need_calm_horse")); return; }
             actor.Interaction.Cancel();
             cargoOpen = false;
             ApplyRiding();
-            Say(state.mounted ? "Mounted. Hold Shift to gallop (uses stamina)." : "Dismounted.");
+            Say(GameStrings.Get(state.mounted ? "notice.mounted" : "notice.dismounted"));
+        }
+
+        private void ToggleAutoRide()
+        {
+            if (!Mounted || !Session.IsField || recovering) return;
+            if (autoRiding)
+            {
+                CancelAutoRide(notify: true);
+                return;
+            }
+            if (!TryGetWaypointWorld(out _))
+            {
+                Say(GameStrings.Get("notice.autoride_no_waypoint"));
+                return;
+            }
+            autoRiding = true;
+            autoRideBlockedSeconds = 0f;
+            autoRideWorldDir = Vector3.zero;
+            horseNavigator ??= new FieldNavigator(field, blockers, heavy: false, radius: AutoRideHorseRadius);
+            Say(GameStrings.Get("notice.autoride_started"));
+        }
+
+        internal void CancelAutoRide(bool notify = false)
+        {
+            bool wasActive = autoRiding;
+            autoRiding = false;
+            autoRideWorldDir = Vector3.zero;
+            autoRideBlockedSeconds = 0f;
+            if (notify && wasActive) Say(GameStrings.Get("notice.autoride_cancelled"));
         }
 
         private GameplayInputFrame TravelInput(GameplayInputFrame input)
         {
+            if (Exhausted && input.Sprint) // too tired to run
+                input = new GameplayInputFrame(input.Move, input.Pointer, input.Attack, input.Aim, input.DrawPressed,
+                    input.DrawReleased, input.Jump, false, input.Pause, input.Dodge);
             if (!Mounted) return input;
-            bool moving = input.Move.sqrMagnitude > .001f;
+
+            Vector2 move = input.Move;
+            if (autoRiding)
+            {
+                if (input.Move.sqrMagnitude > .01f)
+                {
+                    CancelAutoRide(notify: true);
+                }
+                else
+                {
+                    move = Vector2.zero;
+                    if (autoRideWorldDir.sqrMagnitude > 1e-4f)
+                    {
+                        Vector3 camForward = view.Forward;
+                        Vector3 camRight = view.Right;
+                        camForward.y = 0f;
+                        camRight.y = 0f;
+                        if (camForward.sqrMagnitude > 1e-6f) camForward.Normalize();
+                        if (camRight.sqrMagnitude > 1e-6f) camRight.Normalize();
+                        move = new Vector2(Vector3.Dot(autoRideWorldDir, camRight), Vector3.Dot(autoRideWorldDir, camForward));
+                        if (move.sqrMagnitude > 1f) move.Normalize();
+                    }
+                }
+            }
+
             var state = Session.Expedition.State;
             var profile = tuning.expedition;
             bool sprint = input.Sprint && state.mountStamina > 1 && state.mountAlarmUntil <= Session.Data.clock;
-            mountSpeedMultiplier = profile.mountSpeed / (1 + Session.Expedition.CargoUnits * .045f);
+            mountSpeedMultiplier = profile.mountSpeed * HorsePace;
             actor.Motor.SetSpeedMultiplier(mountSpeedMultiplier);
-            bool aiming = input.Aim && !moving;
-            return new GameplayInputFrame(input.Move, input.Pointer, false, aiming,
-                input.DrawPressed && aiming, input.DrawReleased, false, sprint, input.Pause);
+            // Riding: aim and cast while moving; no melee, no jump.
+            return new GameplayInputFrame(move, input.Pointer, input.Attack && input.Aim, input.Aim,
+                input.DrawPressed, input.DrawReleased, false, sprint, input.Pause);
         }
 
         private void ApplyRiding()
@@ -183,21 +261,20 @@ namespace MochiGrove.TitanMission.Integration
             if (supplies == null) return;
             var state = Session.Expedition.State;
             var profile = tuning.expedition;
-            if (!sandbox) Session.Expedition.Tick(dt, Session.TryEggPosition(out _));
             bool active = Session.IsField;
             foreach (var animal in wildlife)
             {
-                bool shouldSimulate = active && (!sandbox || field.World.IsReadyAt(animal.Record.position));
+                bool shouldSimulate = active && field.World.IsReadyAt(animal.Record.position);
                 if (animal.gameObject.activeSelf != shouldSimulate) animal.gameObject.SetActive(shouldSimulate);
                 if (!shouldSimulate) continue;
-                if (sandbox) animal.StepSandbox(sandbox, field, actor.transform.position, dt, blockers);
-                else animal.Step(actor.transform.position, dt, blockers);
+                animal.StepSandbox(sandbox, field, actor.transform.position, dt, blockers);
             }
             if (horse.gameObject.activeSelf != active) horse.gameObject.SetActive(active);
             if (!active) return;
             if (Mounted && Session.Data.stage != MissionStage.Campaign)
             {
                 state.mounted = false;
+                CancelAutoRide(notify: false);
                 ApplyRiding();
             }
 
@@ -205,13 +282,17 @@ namespace MochiGrove.TitanMission.Integration
             away.y = 0;
             bool alarm = away.sqrMagnitude < profile.mountAlarmRange * profile.mountAlarmRange;
             if (alarm && state.mountAlarmUntil <= Session.Data.clock)
-                Say("Horse spooked. Check surroundings.");
-            if (alarm) state.mountAlarmUntil = Session.Data.clock + profile.mountAlarmSeconds;
+                Say(GameStrings.Get("notice.horse_spooked"));
+            if (alarm)
+            {
+                state.mountAlarmUntil = Session.Data.clock + profile.mountAlarmSeconds;
+                CancelAutoRide(notify: false);
+            }
             if (Mounted)
             {
+                StepAutoRide(dt);
                 var foot = actor.transform.position;
-                if (field && field.TrySurface(foot, out var ground)) foot.y = ground.point.y;
-                else if (!field) foot.y = 0;
+                if (field.TrySurface(foot, out var ground)) foot.y = ground.point.y;
                 state.mount = foot;
                 horse.rotation = actor.transform.rotation;
                 float speed = actor.Motor.HorizontalSpeed;
@@ -220,20 +301,105 @@ namespace MochiGrove.TitanMission.Integration
             }
             else
             {
+                CancelAutoRide(notify: false);
                 state.mountStamina = Mathf.Min(100, state.mountStamina + dt * profile.staminaRecovery);
                 if (alarm && away.sqrMagnitude > .01f)
                 {
                     Vector3 next = state.mount + away.normalized * (2 * dt);
-                    if (CanEnter(next))
-                    {
-                        if (field && field.TrySurface(next, out var ground)) state.mount = ground.point;
-                        else if (!field && Physics.Raycast(next + Vector3.up, Vector3.down, 1.3f, blockers))
-                            state.mount = next;
-                    }
+                    if (CanEnter(next) && field.TrySurface(next, out var ground))
+                        state.mount = ground.point;
                 }
             }
             horse.position = state.mount;
             if (!NearHorse || Mounted) cargoOpen = false;
+        }
+
+        private void StepAutoRide(float dt)
+        {
+            if (!autoRiding) return;
+            if (!Mounted || Session.Data.stage != MissionStage.Campaign || recovering || !TryGetWaypointWorld(out var destination))
+            {
+                CancelAutoRide(notify: false);
+                return;
+            }
+
+            Vector3 origin = actor.transform.position;
+            Vector3 toDest = destination - origin;
+            toDest.y = 0f;
+            float remaining = toDest.magnitude;
+            if (remaining <= AutoRideArrivalRadius)
+            {
+                CancelAutoRide(notify: false);
+                Say(GameStrings.Get("notice.autoride_arrived"));
+                return;
+            }
+
+            Vector3 dirToDest = toDest / remaining;
+            Vector3 subGoal = destination;
+            bool hasLoadedSubGoal = remaining <= AutoRideMaxSegment && field.IsLoadedAt(destination);
+            if (!hasLoadedSubGoal)
+            {
+                for (float dist = Mathf.Min(remaining, AutoRideMaxSegment); dist >= 8f; dist -= 8f)
+                {
+                    Vector3 candidate = origin + dirToDest * dist;
+                    if (field.IsLoadedAt(candidate))
+                    {
+                        subGoal = candidate;
+                        hasLoadedSubGoal = true;
+                        break;
+                    }
+                }
+            }
+
+            bool stepped = false;
+            Vector3 grounded = origin;
+            float probeStep = Mathf.Clamp(actor.BaseWalkSpeed * mountSpeedMultiplier * 0.35f, 1.0f, Mathf.Min(remaining, 3.0f));
+            if (hasLoadedSubGoal)
+            {
+                horseNavigator ??= new FieldNavigator(field, blockers, heavy: false, radius: AutoRideHorseRadius);
+                stepped = horseNavigator.Advance(origin, subGoal, Session.Data.clock, probeStep, out grounded);
+                if (!stepped)
+                {
+                    Vector3 localDir = subGoal - origin;
+                    localDir.y = 0f;
+                    if (localDir.sqrMagnitude > 1e-4f)
+                    {
+                        localDir.Normalize();
+                        float[] steerAngles = { 0f, 22f, -22f, 45f, -45f };
+                        for (int i = 0; i < steerAngles.Length; i++)
+                        {
+                            Vector3 candidateDir = steerAngles[i] == 0f
+                                ? localDir
+                                : Quaternion.Euler(0f, steerAngles[i], 0f) * localDir;
+                            if (field.TryNavigationStep(origin, origin + candidateDir * probeStep, false, AutoRideHorseRadius, blockers, out grounded))
+                            {
+                                stepped = true;
+                                break;
+                            }
+                        }
+                    }
+                }
+            }
+
+            if (stepped)
+            {
+                Vector3 delta = grounded - origin;
+                delta.y = 0f;
+                if (delta.sqrMagnitude > 1e-6f)
+                {
+                    autoRideWorldDir = delta.normalized;
+                    autoRideBlockedSeconds = 0f;
+                    return;
+                }
+            }
+
+            autoRideWorldDir = Vector3.zero;
+            autoRideBlockedSeconds += dt;
+            if (autoRideBlockedSeconds >= AutoRideBlockedTimeout)
+            {
+                CancelAutoRide(notify: false);
+                Say(GameStrings.Get("notice.autoride_blocked"));
+            }
         }
     }
 }

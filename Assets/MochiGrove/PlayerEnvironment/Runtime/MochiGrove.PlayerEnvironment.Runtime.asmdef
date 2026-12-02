@@ -1,5 +1,0 @@
-{
-  "name": "MochiGrove.PlayerEnvironment.Runtime",
-  "rootNamespace": "MochiGrove.PlayerEnvironment.Runtime",
-  "references": ["MochiGrove.World.Runtime"]
-}

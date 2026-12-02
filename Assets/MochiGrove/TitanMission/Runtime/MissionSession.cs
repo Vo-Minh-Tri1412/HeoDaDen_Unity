@@ -22,13 +22,10 @@ namespace MochiGrove.TitanMission.Runtime
             if (tuning.requiredGroups < 1 || tuning.minimumGroupSize < 1 || tuning.maximumGroupSize < tuning.minimumGroupSize ||
                 !Positive(tuning.groupWindow) || tuning.toleratedGuardDeaths < 0 || !Positive(tuning.titanSpeed) ||
                 !Positive(tuning.lureRange) || !Positive(tuning.safeDistance) || !Positive(tuning.scoutRange) ||
-                !Positive(tuning.interactRadius) || !Positive(tuning.duelHp) || !Positive(tuning.titanHp) ||
+                !Positive(tuning.interactRadius) || !Positive(tuning.titanHp) ||
                 !Positive(tuning.attackInterval) || !Positive(tuning.restDuration) || !Positive(tuning.meleeThreat) ||
-                !Positive(tuning.kingdomSupportInterval) || !Nonnegative(tuning.kingdomSupportDamage) ||
                 !float.IsFinite(tuning.searchSightMultiplier) || tuning.searchSightMultiplier < 1 ||
-                !Positive(tuning.clueLifetime) || !Positive(tuning.flameLifetime) ||
-                !Nonnegative(tuning.scoutMana) || !Nonnegative(tuning.coverMana) || !Nonnegative(tuning.freezeMana) ||
-                tuning.eggSlots == null || !tuning.sandbox && tuning.eggSlots.Length == 0 || !tuning.eggSlots.All(Finite) || tuning.witnesses == null)
+                !Positive(tuning.clueLifetime) || tuning.witnesses == null)
                 throw new InvalidOperationException("Invalid Titan Mission tuning.");
             foreach (var route in tuning.witnesses)
             {
@@ -43,7 +40,7 @@ namespace MochiGrove.TitanMission.Runtime
 
             Data = saved != null ? Copy(saved) : new MissionSnapshot
             {
-                titan = titanStart, player = playerStart, tabbyHp = tuning.duelHp, titanHp = tuning.titanHp,
+                titan = titanStart, player = playerStart, titanHp = tuning.titanHp,
                 schemaVersion = tuning.sandbox ? MissionSnapshot.SandboxVersion : MissionSnapshot.Version,
                 sandbox = tuning.sandbox ? new SandboxState() : null
             };
@@ -69,7 +66,7 @@ namespace MochiGrove.TitanMission.Runtime
             ValidateSnapshot();
             if (tuning.sandbox)
             {
-                if (!tuning.expedition || Data.sandbox == null || Data.eggSlot != -1 || !Finite(tuning.sandboxNest) || !Positive(tuning.sandboxSearchSeconds) ||
+                if (!tuning.expedition || Data.sandbox == null || !Finite(tuning.sandboxNest) || !Positive(tuning.sandboxSearchSeconds) ||
                     !Positive(tuning.sandboxPursuitRange) || !Positive(tuning.sandboxStrikeRange) ||
                     tuning.sandboxStrikeRange >= tuning.sandboxPursuitRange || !Positive(tuning.sandboxStrikeWindup))
                     throw new InvalidDataException("Sandbox requires its own expedition state.");
@@ -90,7 +87,7 @@ namespace MochiGrove.TitanMission.Runtime
             foreach (var fact in Data.witnesses) facts.Add(fact.id, fact);
         }
 
-        public bool IsField => Data.stage >= MissionStage.Campaign && Data.stage < MissionStage.Recorded;
+        public bool IsField => Data.stage == MissionStage.Campaign;
         public bool PublicKnown => Data.publicCause != MissionCause.None;
         public bool SearchActive => Data.searchCause != MissionCause.None;
         public int SeenGroups => Data.witnesses.Count(fact => fact.role == WitnessRole.CivilianGroup && fact.seenAt >= 0);
@@ -99,7 +96,7 @@ namespace MochiGrove.TitanMission.Runtime
         public bool AnyGuardEscaped => Data.witnesses.Any(fact => fact.escapedAt >= 0);
         internal WitnessFact PendingGuard => Data.stage == MissionStage.Campaign
             ? Data.witnesses.FirstOrDefault(fact => Military(fact) && fact.seenAt >= 0 && fact.diedAt < 0 &&
-                fact.escapedAt < 0 && fact.reportedAt < 0 && !fact.questioned)
+                fact.escapedAt < 0 && fact.reportedAt < 0)
             : null;
 
         internal WitnessFact Fact(string id) => id != null && facts.TryGetValue(id, out var result) ? result : null;
@@ -117,95 +114,17 @@ namespace MochiGrove.TitanMission.Runtime
         public void Advance(double seconds)
         {
             if (!double.IsFinite(seconds) || seconds < 0) throw new ArgumentOutOfRangeException(nameof(seconds));
-            if (Data.stage == MissionStage.Recorded || Data.stage == MissionStage.Respawn) return;
             Data.clock += seconds;
             for (int i = Data.clues.Count - 1; i >= 0; i--)
                 if (Data.clues[i].expires <= Data.clock) Data.clues.RemoveAt(i);
         }
 
-        public void Learn(MissionLesson lesson)
-        {
-            if (Data.stage != MissionStage.Hub || lesson == MissionLesson.None || (lesson & ~MissionLesson.All) != 0 ||
-                (Data.lessons & lesson) == lesson) return;
-            Data.lessons |= lesson;
-            Notify("Lesson recorded.");
-        }
-
-        public bool CollectSchedules()
-        {
-            if (Data.knowsSchedules) return false;
-            Data.knowsSchedules = true;
-            Notify("Recorded city patrol schedules.");
-            return true;
-        }
-
-        public bool MeetTabby()
-        {
-            if (Data.stage != MissionStage.Hub || Data.lessons != MissionLesson.All) return false;
-            Transition(MissionStage.ScoutTrial, "Tabby: Tuxedo? Try out that scouting spell, then open your map.");
-            return true;
-        }
-
-        public void ObserveByScout(Vector3 point)
-        {
-            if (!Finite(point) || (!IsField && Data.stage != MissionStage.ScoutTrial)) return;
-            Data.lastObserved = point;
-            Data.lastObservedAt = Data.clock;
-            if (Data.stage == MissionStage.ScoutTrial) Data.trialScanned = true;
-            Notify("Map updated with the observed location.");
-        }
-
-        public void ReadMap()
-        {
-            if (Data.stage != MissionStage.ScoutTrial || !Data.trialScanned || Data.trialMapRead) return;
-            Data.trialMapRead = true;
-            Notify("Tuxedo: Nice. I want to test this in the field.");
-        }
-
-        public bool AcceptPreparation()
-        {
-            if (Data.stage != MissionStage.ScoutTrial || !Data.trialMapRead) return false;
-            Transition(MissionStage.Preparation, "Tabby: You know the terrain. Come with me.");
-            return true;
-        }
-
-        public bool StartCampaign()
-        {
-            if (Data.stage != MissionStage.Preparation) return false;
-            Data.campaignStarted = Data.clock;
-            Data.lastObservedAt = -1;
-            Data.lastObserved = default;
-            Transition(MissionStage.Campaign, "Hide the egg and observe The Blue from a distance.");
-            return true;
-        }
-
         internal void StartRouteSlice()
         {
-            if (Data.stage != MissionStage.Hub || Data.clock != 0 || Data.eggSlot != -1)
+            if (Data.stage != MissionStage.Hub || Data.clock != 0)
                 throw new InvalidOperationException("A route slice can only start from a fresh slot.");
-            Data.lessons = MissionLesson.All;
-            Data.knowsSchedules = true;
-            Data.stage = MissionStage.Preparation;
-            StartCampaign();
-        }
-
-        public int ReadBriefing()
-        {
-            if (Data.stage != MissionStage.Preparation) return 0;
-            Data.briefingPage = Math.Min(4, Data.briefingPage + 1);
-            return Data.briefingPage;
-        }
-
-        public bool HideEgg(int slot, Vector3 player)
-        {
-            if (Tuning.sandbox || !IsField || (Data.stage != MissionStage.Campaign && Data.stage != MissionStage.ReturnToKingdom) ||
-                slot < 0 || slot >= Tuning.eggSlots.Length || !Finite(player) ||
-                Vector3.Distance(player, Tuning.eggSlots[slot]) > Tuning.interactRadius ||
-                Vector3.Distance(player, Data.titan) < Tuning.safeDistance || Data.eggSlot == slot) return false;
-            Data.eggSlot = slot;
-            Expedition?.ResetEgg();
-            Notify("Egg hidden. Step back and track The Blue.");
-            return true;
+            Data.campaignStarted = Data.clock;
+            Data.stage = MissionStage.Campaign;
         }
 
         internal bool TryEggPosition(out Vector3 position)
@@ -215,17 +134,8 @@ namespace MochiGrove.TitanMission.Runtime
                 position = Data.sandbox.eggPosition;
                 return Data.sandbox.EggOnGround;
             }
-            position = Data.eggSlot >= 0 ? Tuning.eggSlots[Data.eggSlot] : default;
-            return Data.eggSlot >= 0;
-        }
-
-        internal bool EatEgg(bool titan)
-        {
-            if (Tuning.sandbox || !TryEggPosition(out _) || Expedition == null) return false;
-            Data.eggSlot = -1;
-            Expedition.EatEgg(titan, Data.clock);
-            Notify(titan ? "The Blue ate the bait." : "Wildlife found and ate the bait. Choose another spot.");
-            return true;
+            position = default;
+            return false;
         }
 
         public void SetTitan(Vector3 position, bool nearWall)
@@ -233,29 +143,6 @@ namespace MochiGrove.TitanMission.Runtime
             if (!IsField || !Finite(position)) return;
             Data.titan = position;
             Data.atWall = nearWall;
-        }
-
-        public bool FreezeAt(Vector3 position)
-        {
-            if (!Finite(position) || Data.riverFrozen || !(IsField || Data.stage == MissionStage.Hub)) return false;
-            if (Data.stage == MissionStage.Hub) Learn(MissionLesson.Freeze);
-            else Data.riverFrozen = true;
-            Signal(MissionClue.IceBridge, position, 19);
-            Notify("Ice bridge formed. Frozen tracks leave a trail.");
-            return true;
-        }
-
-        public void FireAt(Vector3 position, bool cooking, bool ate = true)
-        {
-            if (!Finite(position)) return;
-            Data.warmUntil = Data.clock + Tuning.flameLifetime;
-            Data.flamePosition = position;
-            Signal(MissionClue.Light, position, 15);
-            Signal(MissionClue.Smoke, position, 20);
-            if (cooking) Signal(MissionClue.Scent, position, 15);
-            Learn(cooking ? MissionLesson.Cook : MissionLesson.Warm);
-            Notify(cooking ? (ate ? "Cooked and ate." : "Cooked.") + " Smoke and scent may draw attention." :
-                "Fire lit for warmth. Light and smoke may draw attention.");
         }
 
         public bool CanRest(Vector3 position) =>
@@ -266,32 +153,9 @@ namespace MochiGrove.TitanMission.Runtime
         {
             if (!CanRest(position)) return false;
             Data.restUntil = Data.clock + Tuning.restDuration;
+            Data.restPoint = position;
+            Data.hasRestPoint = true;
             Notify("Resting. The Blue and patrols continue moving.");
-            return true;
-        }
-
-        public bool CanCover(Vector3 position) => Data.stage == MissionStage.Hub && (Data.lessons & MissionLesson.Cover) == 0 ||
-            (IsField && Expedition != null && (Data.expedition.darkUntil <= Data.clock ||
-                Vector3.Distance(position, Data.expedition.darkPosition) > Tuning.interactRadius * 2)) ||
-            Data.clues.Any(signal => !signal.covered && VisibleTrace(signal.kind) &&
-                Vector3.Distance(position, signal.position) <= Tuning.interactRadius * 2);
-
-        public bool Cover(Vector3 position)
-        {
-            if (!Finite(position) || !CanCover(position)) return false;
-            if (Expedition != null)
-            {
-                Data.expedition.darkPosition = position;
-                Data.expedition.darkUntil = Data.clock + Tuning.expedition.darkSeconds;
-            }
-            else
-            {
-                foreach (var signal in Data.clues)
-                    if (VisibleTrace(signal.kind) && Vector3.Distance(position, signal.position) <= Tuning.interactRadius * 2)
-                        signal.covered = true;
-            }
-            Learn(MissionLesson.Cover);
-            Notify("Used darkness to obscure nearby traces.");
             return true;
         }
 
@@ -300,11 +164,37 @@ namespace MochiGrove.TitanMission.Runtime
             Vector3.Distance(target, Data.expedition.darkPosition) <= Tuning.interactRadius * 2
                 ? Tuning.expedition.darkVisionRangeFactor : 1f;
 
+        /// <summary>Unnatural darkness lowers sight inside it (and is itself a suspicious sign, emitted as a Darkness clue).</summary>
+        public void Darken(Vector3 position, double seconds)
+        {
+            if (Expedition == null || !Finite(position) || !double.IsFinite(seconds) || seconds <= 0) return;
+            Data.expedition.darkPosition = position;
+            Data.expedition.darkUntil = Math.Max(Data.expedition.darkUntil, Data.clock + seconds);
+        }
+
+        private const int MaxClues = 64;
+
         public void Signal(MissionClue kind, Vector3 position, float range, float lifetime = 0)
         {
-            if (!Finite(position) || !Positive(range) || !Nonnegative(lifetime) || Data.clues.Count >= 64) return;
-            Data.clues.Add(new MissionSignal { kind = kind, position = position, range = range, created = Data.clock,
-                expires = Data.clock + (lifetime > 0 ? lifetime : Tuning.clueLifetime) });
+            if (!Finite(position) || !Positive(range) || !Nonnegative(lifetime)) return;
+            double expires = Data.clock + (lifetime > 0 ? lifetime : Tuning.clueLifetime);
+            // A repeated sign at the same place (a fire still smoking) refreshes the existing trace instead of piling up.
+            foreach (var existing in Data.clues)
+            {
+                if (existing.kind != kind || existing.covered || (existing.position - position).sqrMagnitude > range * range * .09f) continue;
+                existing.expires = Math.Max(existing.expires, expires);
+                existing.range = Math.Max(existing.range, range);
+                return;
+            }
+            // The world never forgets a fresh sign: when full, the trace that would vanish first makes room.
+            if (Data.clues.Count >= MaxClues)
+            {
+                int oldest = 0;
+                for (int i = 1; i < Data.clues.Count; i++)
+                    if (Data.clues[i].expires < Data.clues[oldest].expires) oldest = i;
+                Data.clues.RemoveAt(oldest);
+            }
+            Data.clues.Add(new MissionSignal { kind = kind, position = position, range = range, created = Data.clock, expires = expires });
         }
 
         public bool Witness(string id)
@@ -352,128 +242,76 @@ namespace MochiGrove.TitanMission.Runtime
             return true;
         }
 
-        public bool DecideGuard(string id, bool spare)
+        /// <summary>
+        /// Any witness creature can be killed at any time (systemic: creatures take damage, objects react).
+        /// Military losses can trigger a search directly; every body can later be found and escalate suspicion.
+        /// </summary>
+        public bool Kill(string id, Vector3 body)
         {
             var fact = Fact(id);
-            if (Data.stage != MissionStage.Campaign || fact == null || !Military(fact) || fact.seenAt < 0 ||
-                fact.diedAt >= 0 || fact.questioned || fact.reportedAt >= 0 || fact.escapedAt >= 0) return false;
-            fact.questioned = true;
-            fact.hostile = !spare;
-            if (spare)
-            {
-                Data.tabbyHp = Tuning.duelHp;
-                Transition(MissionStage.Duel, "Tabby: I'll finish the job myself.");
-            }
-            else Notify("Chose to confront the guard.");
-            return true;
-        }
-
-        public bool KillGuard(string id)
-        {
-            var fact = Fact(id);
-            if (!IsField || fact == null || !Military(fact) || !fact.hostile || fact.diedAt >= 0 ||
-                fact.reportedAt >= 0 || fact.arrivedAt >= 0 || fact.escapedAt >= 0)
+            if (!IsField || fact == null || fact.diedAt >= 0 || fact.role == WitnessRole.WallPublic ||
+                fact.reportedAt >= 0 || fact.arrivedAt >= 0 || fact.escapedAt >= 0 || !Finite(body))
                 return false;
             fact.diedAt = Data.clock;
             fact.health = 0;
-            Notify("Defeated " + schedule[id].label + ". Continue luring The Blue.");
+            fact.bodyPosition = body;
+            Notify(schedule[id].label + " is dead.");
             if (fact.role == WitnessRole.SeniorGuard) StartSearch(MissionCause.SeniorLoss, id);
-            else if (Deaths > Tuning.toleratedGuardDeaths) StartSearch(MissionCause.GuardLosses, id);
+            else if (Military(fact) && MilitaryDeaths > Tuning.toleratedGuardDeaths) StartSearch(MissionCause.GuardLosses, id);
             return true;
         }
 
-        internal float DamageGuard(string id, float damage)
+        internal float DamageWitness(string id, float damage, Vector3 at)
         {
             var fact = Fact(id);
-            if (fact == null || !Positive(damage) || !fact.hostile || fact.escapedAt >= 0 || fact.arrivedAt >= 0)
+            if (fact == null || !Positive(damage) || fact.diedAt >= 0 || fact.escapedAt >= 0 || fact.arrivedAt >= 0 ||
+                fact.role == WitnessRole.WallPublic)
                 return fact?.health ?? 0;
-            if (damage >= fact.health) KillGuard(id);
+            if (damage >= fact.health) Kill(id, at);
             else fact.health -= damage;
             return fact.health;
         }
 
-        public void DamageTabby(float damage)
+        /// <summary>A living witness found a body. Enough discovered bodies escalate into a kingdom-wide search.</summary>
+        public bool DiscoverBody(string deadId, string finderId)
         {
-            if (Data.stage != MissionStage.Duel || !Positive(damage)) return;
-            Data.tabbyHp = Mathf.Max(0, Data.tabbyHp - damage);
-            if (Data.tabbyHp > 0) return;
-            Data.wonDuel = true;
-            Transition(MissionStage.ReturnToKingdom, "Defeated Tabby. Return to the gate to intercept The Blue.");
-        }
-
-        public void PlayerDefeated()
-        {
-            if (Data.stage != MissionStage.Duel) return;
-            Data.duelLosses++;
-            Transition(MissionStage.Respawn, "Defeated by Tabby. Press E to revive.");
-        }
-
-        public bool Respawn()
-        {
-            if (Data.stage != MissionStage.Respawn) return false;
-            Data.tabbyHp = Tuning.duelHp;
-            Transition(MissionStage.Duel, "Revived. Ready for a rematch.");
+            var dead = Fact(deadId);
+            var finder = Fact(finderId);
+            if (!IsField || dead == null || finder == null || dead.diedAt < 0 || dead.bodyFoundAt >= 0 || finder.diedAt >= 0) return false;
+            dead.bodyFoundAt = Data.clock;
+            dead.bodyFoundBy = finderId;
+            Notify(schedule[finderId].label + " found a body.");
+            if (Data.witnesses.Count(fact => fact.bodyFoundAt >= 0) >= Tuning.bodiesForSearch)
+                StartSearch(MissionCause.BodiesFound, deadId);
             return true;
         }
 
-        public bool JoinKingdom()
-        {
-            if (Data.stage != MissionStage.ReturnToKingdom || !Data.wonDuel || Data.tabbyHp != 0 || Data.helpedKingdom)
-                return false;
-            Data.helpedKingdom = true;
-            Notify("Rejoined kingdom forces. Prepare to intercept.");
-            return true;
-        }
+        private int MilitaryDeaths => Data.witnesses.Count(fact => fact.diedAt >= 0 && Military(fact));
 
-        public bool BeginIntercept(bool inDefenseRange)
-        {
-            if (!inDefenseRange ||
-                !((Data.stage == MissionStage.Campaign && PublicKnown && PendingGuard == null) ||
-                    (Data.stage == MissionStage.ReturnToKingdom && Data.helpedKingdom)))
-                return false;
-            Transition(MissionStage.Intercept, "Intercept The Blue. Use melee or drawn spells.");
-            return true;
-        }
-
-        internal bool CanDamageTitan => Data.titanHp > 0 &&
-            (Data.stage == MissionStage.Intercept || Tuning.sandbox && Data.stage == MissionStage.Campaign);
+        internal bool CanDamageTitan => Data.titanHp > 0 && Data.stage == MissionStage.Campaign;
 
         public void DamageTitan(float damage)
         {
             if (!CanDamageTitan || !Positive(damage)) return;
             Data.titanHp = Mathf.Max(0, Data.titanHp - damage);
-            if (Tuning.sandbox)
-            {
-                if (Data.titanHp == 0)
-                {
-                    var state = Data.sandbox;
-                    state.titanPursuing = false;
-                    state.titanStrikeAt = -1;
-                    if (state.eggOwner == SandboxEggOwner.TheBlue)
-                    {
-                        state.eggPosition = Data.titan;
-                        state.eggOwner = SandboxEggOwner.Ground;
-                    }
-                    Notify("The Blue fell in the sandbox slice.");
-                }
-                else
-                {
-                    Data.sandbox.titanPursuing = true;
-                    Notify($"The Blue is pursuing · {Data.titanHp:0}/{Tuning.titanHp:0} HP");
-                }
-                return;
-            }
+            if (Data.sandbox == null) return;
             if (Data.titanHp == 0)
             {
-                Data.hasSummoning = true;
-                Transition(MissionStage.Recorded, "Recorded intercept data and summoning reward.");
+                var state = Data.sandbox;
+                state.titanPursuing = false;
+                state.titanStrikeAt = -1;
+                if (state.eggOwner == SandboxEggOwner.TheBlue)
+                {
+                    state.eggPosition = Data.titan;
+                    state.eggOwner = SandboxEggOwner.Ground;
+                }
+                Notify("The Blue fell in the sandbox slice.");
             }
-        }
-
-        internal void DamageTitanSupport(float damage)
-        {
-            if (Data.stage != MissionStage.Intercept || Data.titanHp <= 1 || !Positive(damage)) return;
-            Data.titanHp = Mathf.Max(1, Data.titanHp - damage);
+            else
+            {
+                Data.sandbox.titanPursuing = true;
+                Notify($"The Blue is pursuing · {Data.titanHp:0}/{Tuning.titanHp:0} HP");
+            }
         }
 
         private void Publish(MissionCause cause, string id)
@@ -492,14 +330,11 @@ namespace MochiGrove.TitanMission.Runtime
 
         private bool ValidPublicGroup(string id) => schedule[id].people >= Tuning.minimumGroupSize &&
             schedule[id].people <= Tuning.maximumGroupSize;
-        private static bool VisibleTrace(MissionClue clue) =>
-            clue is MissionClue.Tracks or MissionClue.IceBridge or MissionClue.Light;
         private static bool CanReport(WitnessFact fact) => fact != null && fact.seenAt >= 0 && fact.diedAt < 0;
         private static bool Military(WitnessFact fact) => fact.role == WitnessRole.Guard || fact.role == WitnessRole.SeniorGuard;
         private static bool Positive(float value) => float.IsFinite(value) && value > 0;
         private static bool Nonnegative(float value) => float.IsFinite(value) && value >= 0;
         private static bool Finite(Vector3 value) => float.IsFinite(value.x) && float.IsFinite(value.y) && float.IsFinite(value.z);
-        private void Transition(MissionStage stage, string message) { Data.stage = stage; Notify(message); }
         private void Notify(string message) => Changed?.Invoke(message);
 
         private void ValidateSnapshot()
@@ -508,22 +343,14 @@ namespace MochiGrove.TitanMission.Runtime
                 Data.schemaVersion != MissionSnapshot.Version && Data.schemaVersion != MissionSnapshot.PreviousVersion) ||
                 !Enum.IsDefined(typeof(MissionStage), Data.stage) ||
                 !Enum.IsDefined(typeof(MissionCause), Data.searchCause) || !Enum.IsDefined(typeof(MissionCause), Data.publicCause) ||
-                (Data.lessons & ~MissionLesson.All) != 0 || !double.IsFinite(Data.clock) || Data.clock < 0 ||
-                !Finite(Data.player) || !Finite(Data.titan) || !Finite(Data.tabby) || !Finite(Data.lastObserved) ||
-                !Finite(Data.flamePosition) || Data.briefingPage < 0 || Data.briefingPage > 4 ||
+                !double.IsFinite(Data.clock) || Data.clock < 0 ||
+                !Finite(Data.player) || !Finite(Data.titan) ||
                 Data.witnesses == null || Data.witnesses.Count != schedule.Count || Data.clues == null || Data.clues.Count > 64 ||
-                Data.eggSlot < -1 || Data.eggSlot >= Tuning.eggSlots.Length || Data.duelLosses < 0 ||
-                !Nonnegative(Data.tabbyHp) || Data.tabbyHp > Tuning.duelHp || !Nonnegative(Data.titanHp) || Data.titanHp > Tuning.titanHp ||
-                !TimeInHistory(Data.campaignStarted) || !TimeInHistory(Data.lastObservedAt) ||
+                !Nonnegative(Data.titanHp) || Data.titanHp > Tuning.titanHp ||
+                !TimeInHistory(Data.campaignStarted) ||
                 !TimeInHistory(Data.publicAt) || !TimeInHistory(Data.searchAt) ||
-                (!Tuning.sandbox && (Data.stage == MissionStage.Recorded) != (Data.titanHp == 0)) ||
-                Data.hasSummoning != (Data.stage == MissionStage.Recorded) ||
-                (Data.stage >= MissionStage.Campaign) != (Data.campaignStarted >= 0) ||
-                (Data.stage == MissionStage.ReturnToKingdom && !Data.wonDuel) ||
-                (Data.wonDuel && (Data.stage < MissionStage.ReturnToKingdom || Data.tabbyHp != 0)) ||
-                (!Data.wonDuel && Data.tabbyHp == 0) ||
-                (Data.helpedKingdom && !Data.wonDuel) || (Data.wonDuel && Data.stage >= MissionStage.Intercept && !Data.helpedKingdom) ||
-                !double.IsFinite(Data.warmUntil) || !double.IsFinite(Data.restUntil))
+                (Data.stage == MissionStage.Campaign) != (Data.campaignStarted >= 0) ||
+                !double.IsFinite(Data.restUntil))
                 throw new InvalidDataException("Invalid or unsupported Titan Mission save.");
             var ids = new HashSet<string>(StringComparer.Ordinal);
             foreach (var fact in Data.witnesses)
@@ -536,8 +363,8 @@ namespace MochiGrove.TitanMission.Runtime
                     (fact.reportedAt >= 0 && (fact.arrivedAt < 0 || fact.reportedAt < fact.arrivedAt)) ||
                     (fact.escapedAt >= 0 && (!Military(fact) || fact.seenAt < 0 || fact.escapedAt < fact.seenAt)) ||
                     (fact.escapedAt >= 0 && fact.arrivedAt >= 0 && fact.escapedAt > fact.arrivedAt) ||
-                    (fact.diedAt >= 0 && (!Military(fact) || !fact.hostile || !fact.questioned || fact.seenAt < 0 ||
-                        fact.diedAt < fact.seenAt || fact.reportedAt >= 0 || fact.escapedAt >= 0 || fact.arrivedAt >= 0)))
+                    (fact.diedAt >= 0 && (fact.reportedAt >= 0 || fact.escapedAt >= 0 || fact.arrivedAt >= 0 || !Finite(fact.bodyPosition))) ||
+                    !TimeInHistory(fact.bodyFoundAt) || (fact.bodyFoundAt >= 0 && (fact.diedAt < 0 || fact.bodyFoundAt < fact.diedAt)))
                     throw new InvalidDataException("Invalid mission witness data.");
             }
             foreach (var clue in Data.clues)
@@ -565,13 +392,15 @@ namespace MochiGrove.TitanMission.Runtime
                     MissionCause.WallSight => fact.role == WitnessRole.WallPublic && fact.seenAt == at,
                     _ => false
                 };
+            if (cause == MissionCause.BodiesFound)
+                return fact.bodyFoundAt == at && Data.witnesses.Count(other => other.bodyFoundAt >= 0 && other.bodyFoundAt <= at) >= Tuning.bodiesForSearch;
             if (!Military(fact)) return false;
             return cause switch
             {
                 MissionCause.GuardEscape => fact.escapedAt == at,
                 MissionCause.GuardReport => fact.reportedAt == at,
                 MissionCause.GuardLosses => fact.diedAt == at &&
-                    Data.witnesses.Count(other => other.diedAt >= 0 && other.diedAt <= at) > Tuning.toleratedGuardDeaths,
+                    Data.witnesses.Count(other => other.diedAt >= 0 && other.diedAt <= at && Military(other)) > Tuning.toleratedGuardDeaths,
                 MissionCause.SeniorLoss => fact.role == WitnessRole.SeniorGuard && fact.diedAt == at,
                 _ => false
             };

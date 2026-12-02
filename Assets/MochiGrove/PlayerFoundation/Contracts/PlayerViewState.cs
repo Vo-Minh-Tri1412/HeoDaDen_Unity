@@ -31,9 +31,16 @@ namespace MochiGrove.PlayerFoundation.Contracts
         public Vector3? Waypoint { get; }
         public IReadOnlyList<PlayerMapObservation> Observations { get; }
         public bool EquipmentAvailable { get; }
+        /// <summary>Grid containers the player can see now. First is always the body pockets.</summary>
+        public IReadOnlyList<ContainerView> Containers { get; }
+        public bool BackpackWorn { get; }
+        /// <summary>Respawn recovery in progress: world is fast-forwarding, input is limited.</summary>
+        public bool Recovering { get; }
+        public float RecoveryProgress { get; }
 
         public PlayerViewState(float health, float maxHealth, float mana, float maxMana, float hunger, float thirst, float warmth, float rest, double worldSeconds, Vector3 position, float headingDegrees, PlayerPanel panel, int selectedHotbar, bool sheltered, bool sleeping, string feedback, PlayerStats stats, IReadOnlyList<ItemView> inventory, IReadOnlyList<EquipmentView> equipment, IReadOnlyList<SpellView> spells, IReadOnlyList<HotbarView> hotbar, float coldExposure = 0, Vector3? waypoint = null,
-            IReadOnlyList<PlayerMapObservation> observations = null, bool equipmentAvailable = true)
+            IReadOnlyList<PlayerMapObservation> observations = null, bool equipmentAvailable = true,
+            IReadOnlyList<ContainerView> containers = null, bool backpackWorn = true, bool recovering = false, float recoveryProgress = 0)
         {
             Health = health;
             MaxHealth = maxHealth;
@@ -60,6 +67,10 @@ namespace MochiGrove.PlayerFoundation.Contracts
             Waypoint = waypoint;
             Observations = observations ?? Array.Empty<PlayerMapObservation>();
             EquipmentAvailable = equipmentAvailable;
+            Containers = containers ?? Array.Empty<ContainerView>();
+            BackpackWorn = backpackWorn;
+            Recovering = recovering;
+            RecoveryProgress = recoveryProgress;
         }
     }
 }

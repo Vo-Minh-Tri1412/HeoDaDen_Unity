@@ -3,6 +3,7 @@
   "rootNamespace": "MochiGrove.PlayerFoundation.Runtime",
   "references": [
     "MochiGrove.PlayerFoundation.Contracts",
+    "MochiGrove.Inventory.Runtime",
     "MochiGrove.Gameplay.Runtime",
     "MochiGrove.World.Runtime",
     "Unity.InputSystem",

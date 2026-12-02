@@ -1,1 +1,29 @@
-{"name":"MochiGrove.TitanMission.Editor","rootNamespace":"MochiGrove.TitanMission.Editor","includePlatforms":["Editor"],"references":["MochiGrove.Environment.Runtime","MochiGrove.Environment.Integration","MochiGrove.TitanMission.Runtime","MochiGrove.TitanMission.Integration","MochiGrove.Gameplay.Runtime","MochiGrove.PlayerFoundation.Runtime","MochiGrove.PlayerFoundation.Contracts","MochiGrove.NpcReaction.Runtime","MochiGrove.World.Runtime","MochiGrove.World.Editor","MochiGrove.PlayerFoundation.Integration","MochiGrove.PlayerAvatar.Runtime","MochiGrove.PlayerMap.Runtime","Unity.Addressables","Unity.InputSystem","Unity.ugui","Unity.RenderPipelines.Core.Runtime","Unity.RenderPipelines.Universal.Runtime","Unity.RenderPipelines.Universal.Editor"]}
+{
+    "name": "MochiGrove.TitanMission.Editor",
+    "rootNamespace": "MochiGrove.TitanMission.Editor",
+    "includePlatforms": [
+        "Editor"
+    ],
+    "references": [
+        "MochiGrove.Environment.Runtime",
+        "MochiGrove.Inventory.Runtime",
+        "MochiGrove.Environment.Integration",
+        "MochiGrove.TitanMission.Runtime",
+        "MochiGrove.TitanMission.Integration",
+        "MochiGrove.Gameplay.Runtime",
+        "MochiGrove.PlayerFoundation.Runtime",
+        "MochiGrove.PlayerFoundation.Contracts",
+        "MochiGrove.NpcReaction.Runtime",
+        "MochiGrove.World.Runtime",
+        "MochiGrove.World.Editor",
+        "MochiGrove.PlayerFoundation.Integration",
+        "MochiGrove.PlayerAvatar.Runtime",
+        "MochiGrove.PlayerMap.Runtime",
+        "Unity.Addressables",
+        "Unity.InputSystem",
+        "Unity.ugui",
+        "Unity.RenderPipelines.Core.Runtime",
+        "Unity.RenderPipelines.Universal.Runtime",
+        "Unity.RenderPipelines.Universal.Editor"
+    ]
+}

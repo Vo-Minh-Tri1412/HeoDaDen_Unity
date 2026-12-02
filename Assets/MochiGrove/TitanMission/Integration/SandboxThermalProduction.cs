@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using MochiGrove.Environment.Integration;
 using MochiGrove.Gameplay.Runtime.Interaction;
+using MochiGrove.Gameplay.Runtime.Localization;
 using MochiGrove.Gameplay.Runtime.WorldObjects;
 using MochiGrove.PlayerFoundation.Contracts;
 using MochiGrove.PlayerFoundation.Runtime;
@@ -54,7 +55,7 @@ namespace MochiGrove.TitanMission.Integration
             SandboxThermalRecipe recipe = recipes[slot];
             if (bag.Count(recipe.ingredient.Id) == 0)
             {
-                host.SandboxNotice($"Need {recipe.rawName} in bag.");
+                host.SandboxNotice(GameStrings.Format("notice.recipe_need_ingredient", recipe.rawName));
                 return;
             }
 
@@ -67,7 +68,7 @@ namespace MochiGrove.TitanMission.Integration
             }
             Portions.Add(portion);
             changed();
-            host.SandboxNotice($"Placed {recipe.rawName}. Press E to pick up.");
+            host.SandboxNotice(GameStrings.Format("notice.recipe_placed", recipe.rawName, host.BindingDisplay(MissionAction.Interact)));
         }
 
         internal void AddInteractions(List<WorldInteraction> actions)
@@ -75,8 +76,9 @@ namespace MochiGrove.TitanMission.Integration
             foreach (var portion in Portions)
             {
                 var recipe = Resolve(portion);
-                actions.Add(new WorldInteraction("E Pick up " + (portion.cooked ? recipe.readyName : recipe.rawName),
-                    () => portion.position, () => Collect(portion, recipe)));
+                actions.Add(new WorldInteraction("pickup.food", "interact.pickup_item",
+                    () => portion.position, () => Collect(portion, recipe),
+                    promptArg: () => portion.cooked ? recipe.readyName : recipe.rawName));
             }
         }
 
@@ -94,7 +96,7 @@ namespace MochiGrove.TitanMission.Integration
                 portion.cooked = true;
                 Paint(pair.Value, recipe.readyColor);
                 if (recipe.scentRange > 0) host.Session.Signal(MissionClue.Scent, portion.position, recipe.scentRange, 19);
-                host.SandboxNotice($"{recipe.readyName} ready. Press E to pick up.");
+                host.SandboxNotice(GameStrings.Format("notice.recipe_ready", recipe.readyName, host.BindingDisplay(MissionAction.Interact)));
                 finished = true;
             }
             if (finished) changed();
@@ -153,11 +155,11 @@ namespace MochiGrove.TitanMission.Integration
             string id = (portion.cooked ? recipe.product : recipe.ingredient).Id;
             if (bag.TryExchange(Array.Empty<FoundationStack>(), new[] { new FoundationStack(id, 1) }) != PlayerCommandResult.Ok)
             {
-                host.SandboxNotice("Inventory full. Item left on the ground.");
+                host.SandboxNotice(GameStrings.Get("notice.inventory_full_item"));
                 return false;
             }
             Remove(portion);
-            host.SandboxNotice($"Picked up {(portion.cooked ? recipe.readyName : recipe.rawName)}.");
+            host.SandboxNotice(GameStrings.Format("notice.recipe_picked_up", portion.cooked ? recipe.readyName : recipe.rawName));
             return true;
         }
 

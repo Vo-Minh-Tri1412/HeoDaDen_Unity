@@ -25,7 +25,7 @@ namespace MochiGrove.Environment.Editor
         protected override void Initialize()
         {
             base.Initialize(); simulation = AssetDatabase.LoadAssetAtPath<EnvironmentalSimulationProfile>(EnvironmentAssetFiles.Authoring + "/Simulation.asset");
-            material = EnvironmentCalibrationAssets.LoadMaterial("TestWater"); source = AssetDatabase.LoadAssetAtPath<ThermalSourceProfile>(EnvironmentAssetFiles.Authoring + "/Sources/DrawnCold.asset");
+            material = AssetDatabase.LoadAssetAtPath<EnvironmentalMaterialDefinition>(EnvironmentAssetFiles.Authoring + "/Materials/TestWater.asset"); source = AssetDatabase.LoadAssetAtPath<ThermalSourceProfile>(EnvironmentAssetFiles.Authoring + "/Sources/DrawnCold.asset");
             terrainMapping = AssetDatabase.LoadAssetAtPath<TerrainMaterialBinding>(EnvironmentAssetFiles.Authoring + "/TerrainPhysicalMapping.asset");
         }
         [OnInspectorGUI, PropertyOrder(-100)] private void Status() => EditorGUILayout.HelpBox(message, MessageType.Info);
@@ -41,7 +41,6 @@ namespace MochiGrove.Environment.Editor
             }
             catch (Exception error) { message = error.Message; }
         }
-        [Button("Mở scene kiểm chứng")] public void OpenScene() => EnvironmentSceneBuilder.Open();
         [Button("Lưu asset")] public void Save() => AssetDatabase.SaveAssets();
         [Button("Khôi phục nhiệt world sở hữu"), EnableIf("@runtime != null && runtime.CanResetWorld")]
         public void ResetOwnedWorld() { if (runtime != null) runtime.ResetOwnedWorld(); }

@@ -1,6 +1,0 @@
-{
-  "name": "MochiGrove.NpcReaction.Editor",
-  "rootNamespace": "MochiGrove.NpcReaction.Editor",
-  "includePlatforms": ["Editor"],
-  "references": ["MochiGrove.NpcReaction.Runtime", "MochiGrove.NpcReaction.Demo", "Unity.ugui"]
-}

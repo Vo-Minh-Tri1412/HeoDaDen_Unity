@@ -94,6 +94,8 @@ namespace MochiGrove.PlayerUI
                 };
             }
 
+            var containers = ProjectContainers(source.Containers, source.EquipmentAvailable);
+
             return new PlayerUiState
             {
                 Health = new PlayerUiMeter { Current = source.Health, Maximum = source.MaxHealth },
@@ -104,6 +106,10 @@ namespace MochiGrove.PlayerUI
                 Hotbar = hotbar,
                 QuickItems = quick,
                 Inventory = inventory,
+                Containers = containers,
+                BackpackWorn = source.BackpackWorn,
+                Recovering = source.Recovering,
+                RecoveryProgress = source.RecoveryProgress,
                 Equipment = equipment,
                 Skills = spells,
                 SkillPoints = insight,
@@ -114,6 +120,45 @@ namespace MochiGrove.PlayerUI
                     Need(PlayerUiNeed.Sleepiness, source.Rest), Need(PlayerUiNeed.Cold, source.Warmth)
                 }
             };
+        }
+
+        private PlayerUiContainer[] ProjectContainers(IReadOnlyList<ContainerView> source, bool equipmentAvailable)
+        {
+            if (source == null || source.Count == 0) return Array.Empty<PlayerUiContainer>();
+            var result = new PlayerUiContainer[source.Count];
+            for (int i = 0; i < source.Count; i++)
+            {
+                var container = source[i];
+                var cells = new PlayerUiGridCell[container.Cells.Count];
+                for (int j = 0; j < container.Cells.Count; j++)
+                {
+                    var cell = container.Cells[j];
+                    var entry = Item(cell.Item, equipped: false, equipmentAvailable);
+                    entry.CanUse = cell.Usable;
+                    cells[j] = new PlayerUiGridCell
+                    {
+                        InstanceId = cell.InstanceId,
+                        Item = entry,
+                        X = cell.X,
+                        Y = cell.Y,
+                        Width = cell.Width,
+                        Height = cell.Height,
+                        Rotated = cell.Rotated,
+                        Usable = cell.Usable
+                    };
+                }
+                result[i] = new PlayerUiContainer
+                {
+                    Id = container.Id,
+                    Kind = container.Kind,
+                    Title = container.Title,
+                    Width = container.Width,
+                    Height = container.Height,
+                    Personal = container.Personal,
+                    Cells = cells
+                };
+            }
+            return result;
         }
 
         private static PlayerUiNeedState Need(PlayerUiNeed kind, float fullness) => new PlayerUiNeedState
