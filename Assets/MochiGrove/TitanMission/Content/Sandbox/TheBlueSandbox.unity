@@ -5147,11 +5147,11 @@ AudioSource:
   m_GameObject: {fileID: 75957259}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: 24300008, guid: 800ede129ad541b397ee7cdf8f9fe849, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
-  m_Volume: 1
+  m_Volume: 0
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -8347,11 +8347,11 @@ AudioSource:
   m_GameObject: {fileID: 181924252}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: 24300008, guid: 800ede129ad541b397ee7cdf8f9fe849, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
-  m_Volume: 1
+  m_Volume: 0
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -15878,10 +15878,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 396925065}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6e2ba2c3530af4549b392f633ccf75fc, type: 3}
+  m_Script: {fileID: 11500000, guid: 672ac659926c4cc6bbd062e5dd4688ce, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MochiGrove.TitanMission.Integration::MochiGrove.TitanMission.Integration.TitanSandboxHud
-  host: {fileID: 396925068}
+  m_EditorClassIdentifier: MochiGrove.PlayerUI.Runtime::MochiGrove.PlayerUI.PlayerUiLoadingNotice
+  source: {fileID: 396925068}
+  bodyFont: {fileID: 12800000, guid: a4605dd46c2985745b1196f37e43b497, type: 3}
 --- !u!114 &396925075
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -16947,6 +16948,8 @@ GameObject:
   - component: {fileID: 435882008}
   - component: {fileID: 435882007}
   - component: {fileID: 435882011}
+  - component: {fileID: 700600100}
+  - component: {fileID: 700600101}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -16978,7 +16981,7 @@ MonoBehaviour:
     DefaultMode: 2
   DefaultBlend:
     Style: 1
-    Time: 0.15
+    Time: 0.18
     CustomCurve:
       serializedVersion: 2
       m_Curve: []
@@ -16986,6 +16989,35 @@ MonoBehaviour:
       m_PostInfinity: 2
       m_RotationOrder: 4
   CustomBlends: {fileID: 0}
+--- !u!114 &700600100
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 435882006}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 55dfe6dc2fc2406da8bdcbe2913b86d2, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: MochiGrove.Gameplay.Runtime::MochiGrove.Gameplay.Runtime.Presentation.CombatFeedbackPresenter
+  screenShakeScale: 1
+  floatingDamageNumbers: 1
+  sandboxHurtClip: {fileID: -5193681874456876713, guid: ef95676ca27a27b468c8478f49193ed1, type: 3}
+  effectMaterial: {fileID: 2100000, guid: 92a055aeaa4d49338e228e0d494354a5, type: 2}
+--- !u!114 &700600101
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 435882006}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8166184c9ef147a49a5d14ce2f92c71b, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: MochiGrove.PlayerFoundation.Runtime::MochiGrove.PlayerFoundation.Runtime.FoundationAudioPresenter
+  cues: {fileID: 11400000, guid: 523b8251f0ed4e3eaa35b0ceeaf76b94, type: 2}
 --- !u!81 &435882008
 AudioListener:
   m_ObjectHideFlags: 0
@@ -22657,6 +22689,8 @@ MonoBehaviour:
   mouseDegreesPerUnit: 0.12
   minimumPitch: -70
   maximumPitch: 75
+  baseFieldOfView: 70
+  sandboxFeel: 1
 --- !u!4 &596351596
 Transform:
   m_ObjectHideFlags: 0
@@ -29809,6 +29843,8 @@ GameObject:
   - component: {fileID: 845433564}
   - component: {fileID: 845433562}
   - component: {fileID: 845433563}
+  - component: {fileID: 700600102}
+  - component: {fileID: 700600103}
   m_Layer: 0
   m_Name: AimCamera
   m_TagString: Untagged
@@ -29840,7 +29876,7 @@ MonoBehaviour:
     LookAtTarget: {fileID: 0}
     CustomLookAtTarget: 0
   Lens:
-    FieldOfView: 50
+    FieldOfView: 52
     OrthographicSize: 10
     NearClipPlane: 0.1
     FarClipPlane: 5000
@@ -29871,13 +29907,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 625c14eee3ad46c99df7c7c891ef668a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineThirdPersonFollow
-  Damping: {x: 0.1, y: 0.1, z: 0.1}
-  ShoulderOffset: {x: 0.3, y: 0.2, z: 0}
-  VerticalArmLength: 0.3
+  Damping: {x: 0.05, y: 0.08, z: 0.05}
+  ShoulderOffset: {x: 0.68, y: 0.05, z: 0}
+  VerticalArmLength: 0
   CameraSide: 1
-  CameraDistance: 2.5
+  CameraDistance: 2.35
   AvoidObstacles:
-    Enabled: 1
+    Enabled: 0
     CollisionFilter:
       serializedVersion: 2
       m_Bits: 4294967295
@@ -29885,6 +29921,50 @@ MonoBehaviour:
     CameraRadius: 0.2
     DampingIntoCollision: 0
     DampingFromCollision: 0.1
+--- !u!114 &700600102
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 845433561}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dbe43d662878a7c43bcd44d43c9e2094, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineDeoccluder
+  CollideAgainst:
+    serializedVersion: 2
+    m_Bits: 1
+  IgnoreTag: Player
+  TransparentLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  MinimumDistanceFromTarget: 0.3
+  AvoidObstacles:
+    Enabled: 1
+    CameraRadius: 0.25
+    MaximumEffort: 4
+    Damping: 0.04
+    DampingWhenOccluded: 0.35
+--- !u!114 &700600103
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 845433561}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00b2d199b96b516448144ab30fb26aed, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineImpulseListener
+  ApplyAfter: 3
+  ChannelMask: 8
+  Gain: 1
+  Use2DDistance: 0
+  UseCameraSpace: 0
+  SignalCombinationMode: 0
 --- !u!4 &845433564
 Transform:
   m_ObjectHideFlags: 0
@@ -49734,6 +49814,8 @@ GameObject:
   - component: {fileID: 1485122991}
   - component: {fileID: 1485122989}
   - component: {fileID: 1485122990}
+  - component: {fileID: 700600104}
+  - component: {fileID: 700600105}
   m_Layer: 0
   m_Name: FreeCamera
   m_TagString: Untagged
@@ -49765,7 +49847,7 @@ MonoBehaviour:
     LookAtTarget: {fileID: 0}
     CustomLookAtTarget: 0
   Lens:
-    FieldOfView: 65
+    FieldOfView: 70
     OrthographicSize: 10
     NearClipPlane: 0.1
     FarClipPlane: 5000
@@ -49796,13 +49878,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 625c14eee3ad46c99df7c7c891ef668a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineThirdPersonFollow
-  Damping: {x: 0.1, y: 0.1, z: 0.1}
-  ShoulderOffset: {x: 0.3, y: 0.2, z: 0}
-  VerticalArmLength: 0.3
+  Damping: {x: 0.12, y: 0.18, z: 0.12}
+  ShoulderOffset: {x: 0.35, y: 0.1, z: 0}
+  VerticalArmLength: 0
   CameraSide: 1
-  CameraDistance: 4
+  CameraDistance: 4.4
   AvoidObstacles:
-    Enabled: 1
+    Enabled: 0
     CollisionFilter:
       serializedVersion: 2
       m_Bits: 4294967295
@@ -49810,6 +49892,50 @@ MonoBehaviour:
     CameraRadius: 0.2
     DampingIntoCollision: 0
     DampingFromCollision: 0.1
+--- !u!114 &700600104
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1485122988}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dbe43d662878a7c43bcd44d43c9e2094, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineDeoccluder
+  CollideAgainst:
+    serializedVersion: 2
+    m_Bits: 1
+  IgnoreTag: Player
+  TransparentLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  MinimumDistanceFromTarget: 0.3
+  AvoidObstacles:
+    Enabled: 1
+    CameraRadius: 0.25
+    MaximumEffort: 4
+    Damping: 0.04
+    DampingWhenOccluded: 0.35
+--- !u!114 &700600105
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1485122988}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00b2d199b96b516448144ab30fb26aed, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineImpulseListener
+  ApplyAfter: 3
+  ChannelMask: 8
+  Gain: 1
+  Use2DDistance: 0
+  UseCameraSpace: 0
+  SignalCombinationMode: 0
 --- !u!4 &1485122991
 Transform:
   m_ObjectHideFlags: 0

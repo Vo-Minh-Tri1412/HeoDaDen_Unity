@@ -7,6 +7,7 @@ namespace MochiGrove.Gameplay.Runtime.Presentation
         public FootSide Side { get; }
         public Vector3 Position { get; }
         public Vector3 Normal { get; }
+        public Collider Collider { get; }
         public Vector3 Sole { get; }
         public double SimulationSeconds { get; }
         public float MovementBlend { get; }
@@ -17,6 +18,7 @@ namespace MochiGrove.Gameplay.Runtime.Presentation
             Side = side;
             Position = hit.point;
             Normal = hit.normal;
+            Collider = hit.collider;
             Sole = sole;
             SimulationSeconds = seconds;
             MovementBlend = blend;

@@ -6,6 +6,9 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/MochiGrove/Shell/Scenes/Boot.unity
+    guid: cf20c5374ace4f5a92a6bbdfc7c5e101
+  - enabled: 1
     path: Assets/MochiGrove/TitanMission/Content/Sandbox/TheBlueSandbox.unity
     guid: edf60da9e4b49b6409074fd0a1eb9eb5
   m_configObjects:

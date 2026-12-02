@@ -18,33 +18,41 @@ MonoBehaviour:
   trigger:
     m_Name: Place
     m_Type: 1
-    m_ExpectedControlType: 
+    m_ExpectedControlType:
     m_Id: 573143c4-1741-45b7-b211-eaa2710ffffa
-    m_Processors: 
-    m_Interactions: 
+    m_Processors:
+    m_Interactions:
     m_SingletonActionBindings:
-    - m_Name: OneModifier
-      m_Id: f2c0ba01-9612-4249-abed-43724f58994d
-      m_Path: OneModifier
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
+    - m_Name:
+      m_Id: 8559c972-2652-4a54-9a7e-000000000117
+      m_Path: <Keyboard>/f
+      m_Interactions:
+      m_Processors:
+      m_Groups: KeyboardMouse
+      m_Action: Place
+      m_Flags: 0
+    - m_Name: Unmodified
+      m_Id: 8559c972-2652-4a54-9a7e-000000000118
+      m_Path: MochiUnmodified
+      m_Interactions:
+      m_Processors:
+      m_Groups:
       m_Action: Place
       m_Flags: 4
     - m_Name: Modifier
-      m_Id: ba32ca26-a034-41fa-bbbb-6e3838e19ef1
-      m_Path: <Keyboard>/shift
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
+      m_Id: 8559c972-2652-4a54-9a7e-000000000119
+      m_Path: <Gamepad>/rightShoulder
+      m_Interactions:
+      m_Processors:
+      m_Groups: Gamepad
       m_Action: Place
       m_Flags: 8
     - m_Name: Binding
-      m_Id: c2fc9008-334e-43fe-be27-2ec47ab88657
-      m_Path: <Keyboard>/q
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
+      m_Id: 8559c972-2652-4a54-9a7e-000000000120
+      m_Path: <Gamepad>/buttonWest
+      m_Interactions:
+      m_Processors:
+      m_Groups: Gamepad
       m_Action: Place
       m_Flags: 8
     m_Flags: 0

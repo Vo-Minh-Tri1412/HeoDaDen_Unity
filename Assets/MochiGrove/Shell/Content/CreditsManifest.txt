@@ -1,0 +1,795 @@
+"Birch tree" by evolveduk (https://sketchfab.com/3d-models/birch-tree-aa842dffd9654d33b8b91170ce83c172) is licensed under CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/).
+
+"Cabbage" by Meerschaum Digital (https://sketchfab.com/3d-models/cabbage-654306fc3ae344c7b9e7a9a40faca45b) is licensed under CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/).
+
+"Daisies" by evolveduk (https://sketchfab.com/3d-models/daisies-c914e2eb8bab46e0b60b891aa4b125fe) is licensed under CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/).
+
+"Daisy" by evolveduk (https://sketchfab.com/3d-models/daisy-bb3f6ca7d00a489b9a356fb88f011565) is licensed under CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/).
+
+"Elm tree" by evolveduk (https://sketchfab.com/3d-models/elm-tree-f36443d3e59946bfa38b3f5cb90ea5fa) is licensed under CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/).
+
+"Farm set (part 3)" by NoodlePoodle (https://sketchfab.com/3d-models/farm-set-part-3-2c97667ba1bd41058424b43a5b0d38bc) is licensed under CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/).
+
+"Fern 02" by Rob Tuytel and Rico Cilliers (Poly Haven, https://polyhaven.com/a/fern_02), licensed CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). Changed by Patch: packed the 1K glTF into one GLB, pivot moved to the bottom centre, credit added to the file, alpha maps restored, simplified LODs added.
+
+"Fine Grained Wood" by Rob Tuytel (Poly Haven, https://polyhaven.com/a/fine_grained_wood), licensed CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). Changed by Patch: 1K JPEG maps selected, credit added to each file.
+
+"Forest Ground 06" by Charlotte Baglioni (Poly Haven, https://polyhaven.com/a/forest_ground_06), licensed CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). Changed by Patch: 1K JPEG maps selected, credit added to each file.
+
+"Game Ready Fruit & Vegetable Asset Pack" by Meerschaum Digital (https://sketchfab.com/3d-models/game-ready-fruit-vegetable-asset-pack-9846beef2c6b46caadc4a547a4dcd144) is licensed under CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/).
+
+"Grass Bermuda 01" by Rico Cilliers (Poly Haven, https://polyhaven.com/a/grass_bermuda_01), licensed CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). Changed by Patch: packed the 1K glTF into one GLB, pivot moved to the bottom centre, credit added to the file.
+
+"Grass Ground" by Charlotte Baglioni (Poly Haven, https://polyhaven.com/a/grass_ground), licensed CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). Changed by Patch: 1K JPEG maps selected, credit added to each file.
+
+"Hay bale" by NoodlePoodle (https://sketchfab.com/3d-models/hay-bale-e01a6a0f9ed843279adfac2427c99679) is licensed under CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/).
+
+"Haystack" by ljungman (https://sketchfab.com/3d-models/haystack-f9e0ae0859fa4e71a2d7dbe55810c1a8) is licensed under CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/).
+
+"Ice Cluster (free)" by chrismartin1337 (https://sketchfab.com/3d-models/ice-cluster-free-4d2271f8bf7f400e9a5c8f10812a32de) is licensed under CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/).
+
+"Ice Cluster 4 (Free)" by chrismartin1337 (https://sketchfab.com/3d-models/ice-cluster-4-free-5f4edcd6f22242c197bb58405c6063ac) is licensed under CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/).
+
+"Ice Cluster2 (free)" by chrismartin1337 (https://sketchfab.com/3d-models/ice-cluster2-free-eb83bbed188e47bf9910b08e41e2956b) is licensed under CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/).
+
+"Icicle 01" by Elin (https://sketchfab.com/3d-models/icicle-01-2dc75ae22f1c4d11abbfd32819312a12) is licensed under CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/).
+
+"Japanese Maple Tree" by OliverMatheGames (https://sketchfab.com/3d-models/japanese-maple-tree-b6eb627413ed40fdb8b0a1e1c9038fa9) is licensed under CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/).
+
+"Juniper" by evolveduk (https://sketchfab.com/3d-models/juniper-e74c7156984542c2a4cdf6ce8a0c8e96) is licensed under CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/).
+
+"Leafy Grass" by Charlotte Baglioni (Poly Haven, https://polyhaven.com/a/leafy_grass), licensed CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). Changed by Patch: 1K JPEG maps selected, credit added to each file.
+
+"Medieval wooden cart" by rakutin (https://sketchfab.com/3d-models/medieval-wooden-cart-c4ee19920e9b45aaa6ebe37839b1ad2a) is licensed under CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/).
+
+"Metal Plate 02" by Rob Tuytel (Poly Haven, https://polyhaven.com/a/metal_plate_02), licensed CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). Changed by Patch: 1K JPEG maps selected, credit added to each file.
+
+"Mossy Rock" by Rob Tuytel (Poly Haven, https://polyhaven.com/a/mossy_rock), licensed CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). Changed by Patch: 1K JPEG maps selected, credit added to each file.
+
+"Oak tree" by evolveduk (https://sketchfab.com/3d-models/oak-tree-6468dd4d3eb240ef902b9057d9913606) is licensed under CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/).
+
+"Old tree" by evolveduk (https://sketchfab.com/3d-models/old-tree-3cb4d59eb4844dc4802480e9ee53785e) is licensed under CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/).
+
+"Old Well with Hanging Bucket" by Glowbox 3D (https://sketchfab.com/3d-models/old-well-with-hanging-bucket-7fa29793eff14a7587ee0af15446a675) is licensed under CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/).
+
+"Pine Sapling Small" by Rob Tuytel and Rico Cilliers (Poly Haven, https://polyhaven.com/a/pine_sapling_small), licensed CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). Changed by Patch: packed the 1K glTF into one GLB, pivot moved to the bottom centre, credit added to the file, alpha maps restored, simplified LODs added.
+
+"Rock 06" by Rob Tuytel (Poly Haven, https://polyhaven.com/a/rock_06), licensed CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). Changed by Patch: 1K JPEG maps selected, credit added to each file.
+
+"Rock Moss Set 01" by Kless Gyzen (Poly Haven, https://polyhaven.com/a/rock_moss_set_01), licensed CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). Changed by Patch: packed the 1K glTF into one GLB, pivot moved to the bottom centre, credit added to the file, simplified LODs added.
+
+"Rusted Farm Tools" by FrodoUndead (https://sketchfab.com/3d-models/rusted-farm-tools-b234926bc6c54347ad7f44f03e820d86) is licensed under CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/).
+
+"SnowDrift" by Krauncha (https://sketchfab.com/3d-models/snowdrift-9406ed9ed45c4e07b7381e6becb79631) is licensed under CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/).
+
+"Spruce" by evolveduk (https://sketchfab.com/3d-models/spruce-a50a5df3164246a5af97992cec33a143) is licensed under CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/).
+
+"Thatched rural houses" by massive-graphisme (https://sketchfab.com/3d-models/thatched-rural-houses-2c860d668b0f44689fe4de0cb4dd4af4) is licensed under CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/).
+
+"Tree Small 02" by Rico Cilliers (Poly Haven, https://polyhaven.com/a/tree_small_02), licensed CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). Changed by Patch: packed the 1K glTF into one GLB, pivot moved to the bottom centre, credit added to the file, alpha maps restored, simplified LODs added.
+
+"Willow" by evolveduk (https://sketchfab.com/3d-models/willow-422de2372f3d46dfb314a0cd5da512fe) is licensed under CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/).
+
+100 CC0 Metal and Wood SFX
+rubberduck · CC0-1.0 · https://opengameart.org/content/100-cc0-metal-and-wood-sfx · https://creativecommons.org/publicdomain/zero/1.0/
+
+100 CC0 SFX
+rubberduck · CC0-1.0 · https://opengameart.org/content/100-cc0-sfx · https://creativecommons.org/publicdomain/zero/1.0/
+
+100 CC0 SFX 2
+rubberduck · CC0-1.0 · https://opengameart.org/content/100-cc0-sfx-2 · https://creativecommons.org/publicdomain/zero/1.0/
+
+42 Snow and Gravel Footsteps
+Corsica_S, edited by Iwan Gabovitch (qubodup) · CC0-1.0 · https://opengameart.org/content/42-snow-and-gravel-footsteps · https://creativecommons.org/publicdomain/zero/1.0/
+
+80 CC0 RPG SFX
+rubberduck · CC0-1.0 · https://opengameart.org/content/80-cc0-rpg-sfx · https://creativecommons.org/publicdomain/zero/1.0/
+
+A. Lemasson, K. Remeuf, M. Trabalon, F. Cuir, M. Hausberger. Mares Prefer the Voices of Highly Fertile Stallions, S1 Audio. DOI 10.1371/journal.pone.0118468. Edited for HeoDaDen. CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/) Source 1 (https://commons.wikimedia.org/wiki/File:Mares-Prefer-the-Voices-of-Highly-Fertile-Stallions-pone.0118468.s001.oga) Source 2 (https://doi.org/10.1371/journal.pone.0118468)
+
+Adventure Begins
+Of Far Different Nature · CC-BY-4.0 · https://opengameart.org/content/essentials-pack-for-fantasy-games-loop-box-3-orchestral-soundtracks-for-rpgs-and-adventures · https://creativecommons.org/licenses/by/4.0/
+
+Adventure Begins by Of Far Different Nature (https://fardifferent.carrd.co/). Edited for HeoDaDen. CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/) Source 1 (https://opengameart.org/content/essentials-pack-for-fantasy-games-loop-box-3-orchestral-soundtracks-for-rpgs-and-adventures)
+
+aim_enter.wav
+rubberduck · CC0-1.0 · https://opengameart.org/content/100-cc0-sfx-2 · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+Alan McKinney (alanmcki), loop preparation by AntumDeluge. Edited for HeoDaDen. CC-BY-3.0 (https://creativecommons.org/licenses/by/3.0/) Source 1 (https://opengameart.org/content/horse-gallop-loop) Source 2 (https://freesound.org/s/403025/)
+
+Ambient Bird Sounds
+isaiah658 · CC0-1.0 · https://opengameart.org/content/ambient-bird-sounds · https://creativecommons.org/publicdomain/zero/1.0/
+
+Arched Foot Bridge by Polyfork (https://polyfork.dev/asset/arched-foot-bridge-0da34f), CC BY 4.0. Licence: https://creativecommons.org/licenses/by/4.0/. Changed by Patch: a compressed preview copy added for the viewer (web and src are as published).
+
+Authors: mohamedachrefelouafi / Chiro Visuals (Elemental Sandbox, MIT) & Patch (https://git.patch.gg/patch/abilities.git, commit cf546c57a1df5f32c92e2da93b1347cc299aa8f2, Code MIT / Demo Art CC0-1.0; only MIT shader math used, no Mixamo/unlicensed models included)
+
+Authors: mohamedachrefelouafi / Chiro Visuals (Soil Studio https://github.com/achrefelouafi/GrassSystemThreeJS, MIT) & Patch (https://git.patch.gg/patch/soil-and-grass.git, commit a644e99d1848444d75568b48b33234d957afbdbe, MIT / CC0-1.0)
+
+Azalea Bush by Polyfork (https://polyfork.dev/asset/azalea-bush-7bb14d), CC BY 4.0. Licence: https://creativecommons.org/licenses/by/4.0/. Changed by Patch: a compressed preview copy added for the viewer (web and src are as published).
+
+back.wav
+artisticdude · CC0-1.0 · https://opengameart.org/content/rpg-sound-pack · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+backpack_toggle.wav
+artisticdude / rubberduck · CC0-1.0 · https://opengameart.org/content/rpg-sound-pack · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+Bark Debris 01
+{'Greg Zaal': 'photography', 'Jenelle van Heerden': 'modeling'} · CC0-1.0 · https://polyhaven.com/a/bark_debris_01 · https://creativecommons.org/publicdomain/zero/1.0/
+
+Bear Growls
+U.S. Fish & Wildlife Service, prepared by AntumDeluge · CC0-1.0 · https://opengameart.org/content/bear-growls · https://creativecommons.org/publicdomain/zero/1.0/
+
+bear_growl.wav
+U.S. Fish & Wildlife Service, prepared by AntumDeluge · CC0-1.0 · https://opengameart.org/content/bear-growls · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+Berry Bush by Polyfork (https://polyfork.dev/asset/berry-bush-ee4812), CC BY 4.0. Licence: https://creativecommons.org/licenses/by/4.0/. Changed by Patch: a compressed preview copy added for the viewer (web and src are as published).
+
+bird_call.wav
+isaiah658 · CC0-1.0 · https://opengameart.org/content/ambient-bird-sounds · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+BlueDemon
+Quaternius · CC0-1.0 · https://quaternius.com/packs/ultimatemonsters.html · https://creativecommons.org/publicdomain/zero/1.0/
+
+Boulder 01
+{'Rico Cilliers': 'All'} · CC0-1.0 · https://polyhaven.com/a/boulder_01 · https://creativecommons.org/publicdomain/zero/1.0/
+
+Boulder Field Cluster by Polyfork (https://polyfork.dev/asset/boulder-field-cluster-08e364), CC BY 4.0. Licence: https://creativecommons.org/licenses/by/4.0/. Changed by Patch: a compressed preview copy added for the viewer (web and src are as published).
+
+Broken Stone Column by Polyfork (https://polyfork.dev/asset/broken-stone-column-c91287), CC BY 4.0. Licence: https://creativecommons.org/licenses/by/4.0/. Changed by Patch: a compressed preview copy added for the viewer (web and src are as published).
+
+Brown Mud Leaves 01
+{'Rob Tuytel': 'All'} · CC0-1.0 · https://polyhaven.com/a/brown_mud_leaves_01 · https://creativecommons.org/publicdomain/zero/1.0/
+
+Burned Ground 01
+{'Rob Tuytel': 'All'} · CC0-1.0 · https://polyhaven.com/a/burned_ground_01 · https://creativecommons.org/publicdomain/zero/1.0/
+
+campfire_ignite.wav
+themightyglider, derived from qubodup / AntumDeluge · CC0-1.0 · https://opengameart.org/content/catching-fire · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+campfire_loop.wav
+PagDev · CC0-1.0 · https://opengameart.org/content/fireplace-sound-loop · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+Campground Rail Fence Run by Polyfork (https://polyfork.dev/asset/campground-rail-fence-run-524013), CC BY 4.0. Licence: https://creativecommons.org/licenses/by/4.0/. Changed by Patch: a compressed preview copy added for the viewer (web and src are as published).
+
+cast_earth.wav
+qubodup / rubberduck · CC0-1.0 · https://opengameart.org/content/earth-element-magic-spell · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+cast_fire.wav
+LEGIT Audio / rubberduck · CC0-1.0 · https://opengameart.org/content/fire-staff-sound-effects · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+cast_ice.wav
+artisticdude / rubberduck · CC0-1.0 · https://opengameart.org/content/freeze-spell-0 · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+cast_light.wav
+artisticdude / rubberduck · CC0-1.0 · https://opengameart.org/content/rpg-sound-pack · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+cast_shadow.wav
+artisticdude / rubberduck · CC0-1.0 · https://opengameart.org/content/rpg-sound-pack · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+cast_water.wav
+artisticdude / rubberduck · CC0-1.0 · https://opengameart.org/content/rpg-sound-pack · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+cast_wind.wav
+qubodup / rubberduck · CC0-1.0 · https://opengameart.org/content/wind-hit-time-morph · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+Catching fire
+themightyglider, derived from qubodup · CC0-1.0 · https://opengameart.org/content/catching-fire · https://creativecommons.org/publicdomain/zero/1.0/
+
+Cave Rock Wall by Polyfork (https://polyfork.dev/asset/ruined-lair-wall-176561), CC BY 4.0. Licence: https://creativecommons.org/licenses/by/4.0/. Changed by Patch: a compressed preview copy added for the viewer (web and src are as published).
+
+Celandine 01
+{'Rob Tuytel': 'Photography', 'Rico Cilliers': 'modeling'} · CC0-1.0 · https://polyhaven.com/a/celandine_01 · https://creativecommons.org/publicdomain/zero/1.0/
+
+channel_loop.wav
+rubberduck · CC0-1.0 · https://opengameart.org/content/100-cc0-sfx-2 · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+civilian_alert.wav
+rubberduck / artisticdude · CC0-1.0 · https://opengameart.org/content/80-cc0-rpg-sfx · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+click.wav
+artisticdude · CC0-1.0 · https://opengameart.org/content/rpg-sound-pack · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+Coast Sand 02
+{'Rob Tuytel': 'All'} · CC0-1.0 · https://polyhaven.com/a/coast_sand_02 · https://creativecommons.org/publicdomain/zero/1.0/
+
+confirm.wav
+artisticdude · CC0-1.0 · https://opengameart.org/content/rpg-sound-pack · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+cooking_ready.wav
+rubberduck · CC0-1.0 · https://opengameart.org/content/100-cc0-sfx · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+cooking_sizzle.wav
+AntumDeluge / rubberduck · CC0-1.0 · https://opengameart.org/content/fire-crackling · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+Crickets Ambient Noise - loopable
+Wolfgang_ · CC0-1.0 · https://opengameart.org/content/crickets-ambient-noise-loopable · https://creativecommons.org/publicdomain/zero/1.0/
+
+Dandelion 01
+{'Rob Tuytel': 'Photography', 'Rico Cilliers': 'Modeling'} · CC0-1.0 · https://polyhaven.com/a/dandelion_01 · https://creativecommons.org/publicdomain/zero/1.0/
+
+Dark Rock 02
+{'Amal Kumar': 'All'} · CC0-1.0 · https://polyhaven.com/a/dark_rock_02 · https://creativecommons.org/publicdomain/zero/1.0/
+
+Dead Tree Trunk
+{'Rob Tuytel': 'All'} · CC0-1.0 · https://polyhaven.com/a/dead_tree_trunk · https://creativecommons.org/publicdomain/zero/1.0/
+
+Dead Tree Trunk 02
+{'Jenelle van Heerden': 'Photography', 'Rico Cilliers': 'processing'} · CC0-1.0 · https://polyhaven.com/a/dead_tree_trunk_02 · https://creativecommons.org/publicdomain/zero/1.0/
+
+dirt_01.wav
+Fantozzi, prepared by Iwan Gabovitch (qubodup) · CC0-1.0 · https://opengameart.org/content/fantozzis-footsteps-grasssand-stone · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+dirt_02.wav
+Fantozzi, prepared by Iwan Gabovitch (qubodup) · CC0-1.0 · https://opengameart.org/content/fantozzis-footsteps-grasssand-stone · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+dirt_03.wav
+Fantozzi, prepared by Iwan Gabovitch (qubodup) · CC0-1.0 · https://opengameart.org/content/fantozzis-footsteps-grasssand-stone · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+dirt_04.wav
+Fantozzi, prepared by Iwan Gabovitch (qubodup) · CC0-1.0 · https://opengameart.org/content/fantozzis-footsteps-grasssand-stone · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+dismount.wav
+artisticdude / rubberduck · CC0-1.0 · https://opengameart.org/content/rpg-sound-pack · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+dodge.wav
+artisticdude · CC0-1.0 · https://opengameart.org/content/rpg-sound-pack · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+draw_enter.wav
+artisticdude · CC0-1.0 · https://opengameart.org/content/rpg-sound-pack · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+draw_loop.wav
+rubberduck · CC0-1.0 · https://opengameart.org/content/100-cc0-sfx-2 · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+Dry Branches Medium 01
+{'Rico Cilliers': 'All'} · CC0-1.0 · https://polyhaven.com/a/dry_branches_medium_01 · https://creativecommons.org/publicdomain/zero/1.0/
+
+Earth Element Magic Spell
+qubodup · CC0-1.0 · https://opengameart.org/content/earth-element-magic-spell · https://creativecommons.org/publicdomain/zero/1.0/
+
+egg_pickup.wav
+rubberduck / artisticdude · CC0-1.0 · https://opengameart.org/content/80-cc0-rpg-sfx · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+egg_place.wav
+rubberduck · CC0-1.0 · https://opengameart.org/content/100-cc0-sfx-2 · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+enemy_death.wav
+rubberduck · CC0-1.0 · https://opengameart.org/content/100-cc0-metal-and-wood-sfx · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+equip.wav
+artisticdude · CC0-1.0 · https://opengameart.org/content/rpg-sound-pack · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+Exploration 1 – Grasslands
+Juhani Junkala · CC0-1.0 · https://opengameart.org/content/jrpg-pack-1-exploration · https://creativecommons.org/publicdomain/zero/1.0/
+
+exploration.ogg
+Juhani Junkala · CC0-1.0 · https://opengameart.org/content/jrpg-pack-1-exploration · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+Fantozzi's Footsteps (Grass/Sand & Stone)
+Fantozzi, prepared by Iwan Gabovitch (qubodup) · CC0-1.0 · https://opengameart.org/content/fantozzis-footsteps-grasssand-stone · https://creativecommons.org/publicdomain/zero/1.0/
+
+Fern 02
+{'Rob Tuytel': 'scanning', 'Rico Cilliers': 'modeling'} · CC0-1.0 · https://polyhaven.com/a/fern_02 · https://creativecommons.org/publicdomain/zero/1.0/
+
+Fern-Covered Boulder by Polyfork (https://polyfork.dev/asset/fern-covered-boulder-2e0375), CC BY 4.0. Licence: https://creativecommons.org/licenses/by/4.0/. Changed by Patch: a compressed preview copy added for the viewer (web and src are as published).
+
+Fir Sapling
+{'Rob Tuytel': 'photography', 'Rico Cilliers': 'modeling'} · CC0-1.0 · https://polyhaven.com/a/fir_sapling · https://creativecommons.org/publicdomain/zero/1.0/
+
+Fir Sapling Medium
+{'Rob Tuytel': 'photography', 'Rico Cilliers': 'modeling'} · CC0-1.0 · https://polyhaven.com/a/fir_sapling_medium · https://creativecommons.org/publicdomain/zero/1.0/
+
+Fire Crackling
+AntumDeluge · CC0-1.0 · https://opengameart.org/content/fire-crackling · https://creativecommons.org/publicdomain/zero/1.0/
+
+Fire Staff Sound Effects
+LEGIT Audio · CC0-1.0 · https://opengameart.org/content/fire-staff-sound-effects · https://creativecommons.org/publicdomain/zero/1.0/
+
+Fireplace Sound loop
+PagDev · CC0-1.0 · https://opengameart.org/content/fireplace-sound-loop · https://creativecommons.org/publicdomain/zero/1.0/
+
+Footstep-grass
+swuing, edited by congusbongus · CC-BY-3.0 · https://opengameart.org/content/footsteps-on-different-surfaces · https://creativecommons.org/licenses/by/3.0/
+
+Footstep-grass by swuing, edited by congusbongus. Edited for HeoDaDen. CC-BY-3.0 (https://creativecommons.org/licenses/by/3.0/) Source 1 (https://opengameart.org/content/footsteps-on-different-surfaces) Source 2 (https://freesound.org/people/swuing/sounds/38874/)
+
+Forest Ambience
+TinyWorlds · CC0-1.0 · https://opengameart.org/content/forest-ambience · https://creativecommons.org/publicdomain/zero/1.0/
+
+Forest Floor
+{'eye-candy.xyz': 'All'} · CC0-1.0 · https://polyhaven.com/a/forest_floor · https://creativecommons.org/publicdomain/zero/1.0/
+
+Forest Ground 03
+{'Rob Tuytel': 'All'} · CC0-1.0 · https://polyhaven.com/a/forrest_ground_03 · https://creativecommons.org/publicdomain/zero/1.0/
+
+Forest Leaves 02
+{'Rob Tuytel': 'All'} · CC0-1.0 · https://polyhaven.com/a/forest_leaves_02 · https://creativecommons.org/publicdomain/zero/1.0/
+
+forest.ogg
+TinyWorlds · CC0-1.0 · https://opengameart.org/content/forest-ambience · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+Freeze Spell
+artisticdude · CC0-1.0 · https://opengameart.org/content/freeze-spell-0 · https://creativecommons.org/publicdomain/zero/1.0/
+
+gallop.wav
+Alan McKinney (alanmcki), loop edit by AntumDeluge · CC-BY-3.0 · https://opengameart.org/content/horse-gallop-loop · https://creativecommons.org/licenses/by/3.0/ · Edited for HeoDaDen.
+
+Grass 005
+ambientCG · CC0-1.0 · https://ambientcg.com/a/Grass005 · https://creativecommons.org/publicdomain/zero/1.0/
+
+Grass Bermuda 01
+{'Rico Cilliers': 'All'} · CC0-1.0 · https://polyhaven.com/a/grass_bermuda_01 · https://creativecommons.org/publicdomain/zero/1.0/
+
+Grass Medium 01
+{'Rob Tuytel': 'Photography', 'Rico Cilliers': 'Modeling'} · CC0-1.0 · https://polyhaven.com/a/grass_medium_01 · https://creativecommons.org/publicdomain/zero/1.0/
+
+Grass Medium 02
+{'Rico Cilliers': 'All'} · CC0-1.0 · https://polyhaven.com/a/grass_medium_02 · https://creativecommons.org/publicdomain/zero/1.0/
+
+grass_01.wav
+swuing, edited by congusbongus · CC-BY-3.0 · https://opengameart.org/content/footsteps-on-different-surfaces · https://creativecommons.org/licenses/by/3.0/ · Edited for HeoDaDen.
+
+grass_02.wav
+swuing, edited by congusbongus · CC-BY-3.0 · https://opengameart.org/content/footsteps-on-different-surfaces · https://creativecommons.org/licenses/by/3.0/ · Edited for HeoDaDen.
+
+grass_03.wav
+swuing, edited by congusbongus · CC-BY-3.0 · https://opengameart.org/content/footsteps-on-different-surfaces · https://creativecommons.org/licenses/by/3.0/ · Edited for HeoDaDen.
+
+grass_04.wav
+swuing, edited by congusbongus · CC-BY-3.0 · https://opengameart.org/content/footsteps-on-different-surfaces · https://creativecommons.org/licenses/by/3.0/ · Edited for HeoDaDen.
+
+Ground 068
+ambientCG · CC0-1.0 · https://ambientcg.com/a/Ground068 · https://creativecommons.org/publicdomain/zero/1.0/
+
+guard_horn.wav
+StumpyStrust · CC0-1.0 · https://opengameart.org/content/their-coming-generic-horn-sound · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+Hand-Painted Arrow Sign by Polyfork (https://polyfork.dev/asset/hand-painted-arrow-sign-883df2), CC BY 4.0. Licence: https://creativecommons.org/licenses/by/4.0/. Changed by Patch: a compressed preview copy added for the viewer (web and src are as published).
+
+hit_armor_01.wav
+rubberduck · CC0-1.0 · https://opengameart.org/content/100-cc0-metal-and-wood-sfx · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+hit_armor_02.wav
+rubberduck · CC0-1.0 · https://opengameart.org/content/100-cc0-metal-and-wood-sfx · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+hit_flesh_01.wav
+rubberduck · CC0-1.0 · https://opengameart.org/content/100-cc0-sfx-2 · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+hit_flesh_02.wav
+rubberduck · CC0-1.0 · https://opengameart.org/content/100-cc0-sfx-2 · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+hit_titan.wav
+rubberduck · CC0-1.0 · https://opengameart.org/content/100-cc0-sfx · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+hoof_dirt.wav
+D4XX, adapted by congusbongus · CC0-1.0 · https://opengameart.org/content/horse-gallop-on-different-surfaces · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+hoof_grass.wav
+StephenSaldanha, adapted by congusbongus · CC0-1.0 · https://opengameart.org/content/horse-gallop-on-different-surfaces · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+hoof_snow.wav
+MrFizzywig, adapted by congusbongus / Corsica_S, edited by Iwan Gabovitch (qubodup) · CC0-1.0 · https://opengameart.org/content/horse-gallop-on-different-surfaces · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+hoof_stone.wav
+Twigy233, adapted by congusbongus · CC-BY-4.0 · https://opengameart.org/content/horse-gallop-on-different-surfaces · https://creativecommons.org/licenses/by/4.0/ · Edited for HeoDaDen.
+
+hoof_wood.wav
+Twigy233, adapted by congusbongus / rubberduck · CC-BY-4.0 AND CC0-1.0 · https://opengameart.org/content/horse-gallop-on-different-surfaces · https://creativecommons.org/licenses/by/4.0/ · Edited for HeoDaDen.
+
+Horse Gallop Loop
+Alan McKinney (alanmcki), loop edit by AntumDeluge · CC-BY-3.0 · https://opengameart.org/content/horse-gallop-loop · https://creativecommons.org/licenses/by/3.0/
+
+Horse Galloping Steady Pace SFX.wav
+Twigy233, adapted by congusbongus · CC-BY-4.0 · https://opengameart.org/content/horse-gallop-on-different-surfaces · https://creativecommons.org/licenses/by/4.0/
+
+Horse Galloping Steady Pace SFX.wav by Twigy233, adapted by congusbongus. Edited for HeoDaDen. CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/) Source 1 (https://opengameart.org/content/horse-gallop-on-different-surfaces) Source 2 (https://freesound.org/people/Twigy233/sounds/683471/)
+
+hover.wav
+rubberduck · CC0-1.0 · https://opengameart.org/content/100-cc0-sfx · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+Hurry!
+Of Far Different Nature · CC-BY-4.0 · https://opengameart.org/content/essentials-pack-for-fantasy-games-loop-box-3-orchestral-soundtracks-for-rpgs-and-adventures · https://creativecommons.org/licenses/by/4.0/
+
+Hurry! by Of Far Different Nature (https://fardifferent.carrd.co/). Edited for HeoDaDen. CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/) Source 1 (https://opengameart.org/content/essentials-pack-for-fantasy-games-loop-box-3-orchestral-soundtracks-for-rpgs-and-adventures)
+
+ice_01.wav
+Corsica_S, edited by Iwan Gabovitch (qubodup) / rubberduck · CC0-1.0 · https://opengameart.org/content/42-snow-and-gravel-footsteps · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+ice_02.wav
+Corsica_S, edited by Iwan Gabovitch (qubodup) / rubberduck · CC0-1.0 · https://opengameart.org/content/42-snow-and-gravel-footsteps · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+ice_03.wav
+Corsica_S, edited by Iwan Gabovitch (qubodup) / rubberduck · CC0-1.0 · https://opengameart.org/content/42-snow-and-gravel-footsteps · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+ice_04.wav
+Corsica_S, edited by Iwan Gabovitch (qubodup) / rubberduck · CC0-1.0 · https://opengameart.org/content/42-snow-and-gravel-footsteps · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+impact_earth.wav
+rubberduck · CC0-1.0 · https://opengameart.org/content/80-cc0-rpg-sfx · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+impact_fire.wav
+rubberduck · CC0-1.0 · https://opengameart.org/content/80-cc0-rpg-sfx · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+impact_ice.wav
+rubberduck · CC0-1.0 · https://opengameart.org/content/100-cc0-sfx-2 · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+impact_light.wav
+rubberduck · CC0-1.0 · https://opengameart.org/content/80-cc0-rpg-sfx · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+impact_shadow.wav
+artisticdude / rubberduck · CC0-1.0 · https://opengameart.org/content/rpg-sound-pack · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+impact_water.wav
+rubberduck / artisticdude · CC0-1.0 · https://opengameart.org/content/100-cc0-sfx · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+impact_wind.wav
+rubberduck · CC0-1.0 · https://opengameart.org/content/100-cc0-sfx-2 · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+invalid.wav
+rubberduck · CC0-1.0 · https://opengameart.org/content/100-cc0-sfx · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+item_drop.wav
+rubberduck · CC0-1.0 · https://opengameart.org/content/100-cc0-sfx-2 · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+item_lift.wav
+artisticdude · CC0-1.0 · https://opengameart.org/content/rpg-sound-pack · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+item_pickup.wav
+artisticdude / rubberduck · CC0-1.0 · https://opengameart.org/content/rpg-sound-pack · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+jump.wav
+artisticdude / Fantozzi, prepared by Iwan Gabovitch (qubodup) · CC0-1.0 · https://opengameart.org/content/rpg-sound-pack · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+land_hard.wav
+rubberduck / Fantozzi, prepared by Iwan Gabovitch (qubodup) · CC0-1.0 · https://opengameart.org/content/100-cc0-sfx-2 · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+land_soft.wav
+Fantozzi, prepared by Iwan Gabovitch (qubodup) · CC0-1.0 · https://opengameart.org/content/fantozzis-footsteps-grasssand-stone · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+Large Coastal Boulder by Polyfork (https://polyfork.dev/asset/large-coastal-boulder-a2cab1), CC BY 4.0. Licence: https://creativecommons.org/licenses/by/4.0/. Changed by Patch: a compressed preview copy added for the viewer (web and src are as published).
+
+main_menu.ogg
+Of Far Different Nature · CC-BY-4.0 · https://opengameart.org/content/essentials-pack-for-fantasy-games-loop-box-3-orchestral-soundtracks-for-rpgs-and-adventures · https://creativecommons.org/licenses/by/4.0/ · Edited for HeoDaDen.
+
+Mares Prefer the Voices of Highly Fertile Stallions – S1 Audio
+A. Lemasson, K. Remeuf, M. Trabalon, F. Cuir, M. Hausberger · CC-BY-4.0 · https://commons.wikimedia.org/wiki/File:Mares-Prefer-the-Voices-of-Highly-Fertile-Stallions-pone.0118468.s001.oga · https://creativecommons.org/licenses/by/4.0/
+
+matter_hold_loop.wav
+rubberduck · CC0-1.0 · https://opengameart.org/content/100-cc0-sfx-2 · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+melee_swing_01.wav
+artisticdude · CC0-1.0 · https://opengameart.org/content/rpg-sound-pack · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+melee_swing_02.wav
+artisticdude · CC0-1.0 · https://opengameart.org/content/rpg-sound-pack · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+melee_swing_03.wav
+artisticdude · CC0-1.0 · https://opengameart.org/content/rpg-sound-pack · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+Moss 001
+ambientCG · CC0-1.0 · https://ambientcg.com/a/Moss001 · https://creativecommons.org/publicdomain/zero/1.0/
+
+Moss 01
+{'Rob Tuytel': 'All'} · CC0-1.0 · https://polyhaven.com/a/moss_01 · https://creativecommons.org/publicdomain/zero/1.0/
+
+mount.wav
+artisticdude / rubberduck · CC0-1.0 · https://opengameart.org/content/rpg-sound-pack · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+Mushroom by Polyfork (https://polyfork.dev/asset/mushroom-679e55), CC BY 4.0. Licence: https://creativecommons.org/licenses/by/4.0/. Changed by Patch: a compressed preview copy added for the viewer (web and src are as published).
+
+Namaqualand Boulder 02
+{'Greg Zaal': 'Photography', 'Rico Cilliers': 'modeling'} · CC0-1.0 · https://polyhaven.com/a/namaqualand_boulder_02 · https://creativecommons.org/publicdomain/zero/1.0/
+
+Namaqualand Boulder 03
+{'Jenelle van Heerden': 'modeling', 'Dario Barresi': 'Photography'} · CC0-1.0 · https://polyhaven.com/a/namaqualand_boulder_03 · https://creativecommons.org/publicdomain/zero/1.0/
+
+Namaqualand Boulder 04
+{'Jenelle van Heerden': 'All'} · CC0-1.0 · https://polyhaven.com/a/namaqualand_boulder_04 · https://creativecommons.org/publicdomain/zero/1.0/
+
+Namaqualand Boulder 05
+{'Jenelle van Heerden': 'modeling', 'Dario Barresi': 'Photography'} · CC0-1.0 · https://polyhaven.com/a/namaqualand_boulder_05 · https://creativecommons.org/publicdomain/zero/1.0/
+
+Namaqualand Boulders 01
+{'Greg Zaal': 'Photography', 'Jenelle van Heerden': 'modeling'} · CC0-1.0 · https://polyhaven.com/a/namaqualand_boulders_01 · https://creativecommons.org/publicdomain/zero/1.0/
+
+Namaqualand Stones 01
+{'Greg Zaal': 'Photography', 'Jenelle van Heerden': 'modeling'} · CC0-1.0 · https://polyhaven.com/a/namaqualand_stones_01 · https://creativecommons.org/publicdomain/zero/1.0/
+
+Nettle Plant
+{'Rob Tuytel': 'Photography', 'Rico Cilliers': 'modeling'} · CC0-1.0 · https://polyhaven.com/a/nettle_plant · https://creativecommons.org/publicdomain/zero/1.0/
+
+orb_enter.wav
+artisticdude / qubodup · CC0-1.0 · https://opengameart.org/content/rpg-sound-pack · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+orb_exit.wav
+artisticdude / rubberduck · CC0-1.0 · https://opengameart.org/content/rpg-sound-pack · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+outcome_recorded.ogg
+Of Far Different Nature · CC-BY-4.0 · https://opengameart.org/content/essentials-pack-for-fantasy-games-loop-box-3-orchestral-soundtracks-for-rpgs-and-adventures · https://creativecommons.org/licenses/by/4.0/ · Edited for HeoDaDen.
+
+panel_close.wav
+artisticdude · CC0-1.0 · https://opengameart.org/content/rpg-sound-pack · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+panel_open.wav
+artisticdude · CC0-1.0 · https://opengameart.org/content/rpg-sound-pack · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+perfect_dodge.wav
+rubberduck · CC0-1.0 · https://opengameart.org/content/100-cc0-sfx-2 · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+Periwinkle Plant
+{'Amal Kumar': 'All'} · CC0-1.0 · https://polyhaven.com/a/periwinkle_plant · https://creativecommons.org/publicdomain/zero/1.0/
+
+Pine Sapling Small
+{'Rob Tuytel': 'photography', 'Rico Cilliers': 'modeling'} · CC0-1.0 · https://polyhaven.com/a/pine_sapling_small · https://creativecommons.org/publicdomain/zero/1.0/
+
+place_release.wav
+rubberduck / artisticdude · CC0-1.0 · https://opengameart.org/content/80-cc0-rpg-sfx · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+plains_day.ogg
+isaiah658 / SketchMan3 · CC0-1.0 · https://opengameart.org/content/ambient-bird-sounds · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+plains_night.ogg
+Wolfgang_ / SketchMan3 · CC0-1.0 · https://opengameart.org/content/crickets-ambient-noise-loopable · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+player_collapse.wav
+rubberduck · CC0-1.0 · https://opengameart.org/content/100-cc0-sfx · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+player_hurt.wav
+rubberduck · CC0-1.0 · https://opengameart.org/content/100-cc0-sfx · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+polyfork:arched-foot-bridge-0da34f
+Polyfork · CC-BY-4.0 · https://polyfork.dev/asset/arched-foot-bridge-0da34f · https://creativecommons.org/licenses/by/4.0/
+
+polyfork:azalea-bush-7bb14d
+Polyfork · CC-BY-4.0 · https://polyfork.dev/asset/azalea-bush-7bb14d · https://creativecommons.org/licenses/by/4.0/
+
+polyfork:berry-bush-ee4812
+Polyfork · CC-BY-4.0 · https://polyfork.dev/asset/berry-bush-ee4812 · https://creativecommons.org/licenses/by/4.0/
+
+polyfork:boulder-field-cluster-08e364
+Polyfork · CC-BY-4.0 · https://polyfork.dev/asset/boulder-field-cluster-08e364 · https://creativecommons.org/licenses/by/4.0/
+
+polyfork:broken-stone-column-c91287
+Polyfork · CC-BY-4.0 · https://polyfork.dev/asset/broken-stone-column-c91287 · https://creativecommons.org/licenses/by/4.0/
+
+polyfork:campground-rail-fence-run-524013
+Polyfork · CC-BY-4.0 · https://polyfork.dev/asset/campground-rail-fence-run-524013 · https://creativecommons.org/licenses/by/4.0/
+
+polyfork:fern-covered-boulder-2e0375
+Polyfork · CC-BY-4.0 · https://polyfork.dev/asset/fern-covered-boulder-2e0375 · https://creativecommons.org/licenses/by/4.0/
+
+polyfork:hand-painted-arrow-sign-883df2
+Polyfork · CC-BY-4.0 · https://polyfork.dev/asset/hand-painted-arrow-sign-883df2 · https://creativecommons.org/licenses/by/4.0/
+
+polyfork:large-coastal-boulder-a2cab1
+Polyfork · CC-BY-4.0 · https://polyfork.dev/asset/large-coastal-boulder-a2cab1 · https://creativecommons.org/licenses/by/4.0/
+
+polyfork:mushroom-679e55
+Polyfork · CC-BY-4.0 · https://polyfork.dev/asset/mushroom-679e55 · https://creativecommons.org/licenses/by/4.0/
+
+polyfork:ruined-gable-end-834895
+Polyfork · CC-BY-4.0 · https://polyfork.dev/asset/ruined-gable-end-834895 · https://creativecommons.org/licenses/by/4.0/
+
+polyfork:ruined-lair-wall-176561
+Polyfork · CC-BY-4.0 · https://polyfork.dev/asset/ruined-lair-wall-176561 · https://creativecommons.org/licenses/by/4.0/
+
+polyhaven:leafy_grass
+Poly Haven · CC0-1.0 · https://polyhaven.com/a/leafy_grass · https://creativecommons.org/publicdomain/zero/1.0/
+
+Post Apocalyptic Wastelands
+Juhani Junkala · CC0-1.0 · https://opengameart.org/content/horror-atmosphere · https://creativecommons.org/publicdomain/zero/1.0/
+
+radial_tick.wav
+rubberduck · CC0-1.0 · https://opengameart.org/content/100-cc0-sfx-2 · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+river_freeze.wav
+artisticdude / rubberduck · CC0-1.0 · https://opengameart.org/content/freeze-spell-0 · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+river_water.ogg
+rubberduck · CC0-1.0 · https://opengameart.org/content/100-cc0-sfx-2 · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+roar.wav
+rubberduck / U.S. Fish & Wildlife Service, prepared by AntumDeluge · CC0-1.0 · https://opengameart.org/content/80-cc0-rpg-sfx · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+Rock 07
+{'Jenelle van Heerden': 'All'} · CC0-1.0 · https://polyhaven.com/a/rock_07 · https://creativecommons.org/publicdomain/zero/1.0/
+
+Rock 09
+{'Jenelle van Heerden': 'All'} · CC0-1.0 · https://polyhaven.com/a/rock_09 · https://creativecommons.org/publicdomain/zero/1.0/
+
+Rock Face 01
+{'Dario Barresi': 'All'} · CC0-1.0 · https://polyhaven.com/a/rock_face_01 · https://creativecommons.org/publicdomain/zero/1.0/
+
+Rock Face 02
+{'Dario Barresi': 'All', 'Rico Cilliers': 'processing'} · CC0-1.0 · https://polyhaven.com/a/rock_face_02 · https://creativecommons.org/publicdomain/zero/1.0/
+
+Rock Moss Set 01
+{'Kless Gyzen': 'All'} · CC0-1.0 · https://polyhaven.com/a/rock_moss_set_01 · https://creativecommons.org/publicdomain/zero/1.0/
+
+Rock Moss Set 02
+{'Kless Gyzen': 'All'} · CC0-1.0 · https://polyhaven.com/a/rock_moss_set_02 · https://creativecommons.org/publicdomain/zero/1.0/
+
+Root Cluster 01
+{'Jenelle van Heerden': 'Photography', 'Rico Cilliers': 'photography, processing'} · CC0-1.0 · https://polyhaven.com/a/root_cluster_01 · https://creativecommons.org/publicdomain/zero/1.0/
+
+Root Cluster 02
+{'Jenelle van Heerden': 'All'} · CC0-1.0 · https://polyhaven.com/a/root_cluster_02 · https://creativecommons.org/publicdomain/zero/1.0/
+
+RPG Sound Pack
+artisticdude · CC0-1.0 · https://opengameart.org/content/rpg-sound-pack · https://creativecommons.org/publicdomain/zero/1.0/
+
+Ruined Gable End by Polyfork (https://polyfork.dev/asset/ruined-gable-end-834895), CC BY 4.0. Licence: https://creativecommons.org/licenses/by/4.0/. Changed by Patch: a compressed preview copy added for the viewer (web and src are as published).
+
+SFX - Horse - Trot.wav
+MrFizzywig, adapted by congusbongus · CC0-1.0 · https://opengameart.org/content/horse-gallop-on-different-surfaces · https://creativecommons.org/publicdomain/zero/1.0/
+
+Shrub 01
+{'Rico Cilliers': 'All'} · CC0-1.0 · https://polyhaven.com/a/shrub_01 · https://creativecommons.org/publicdomain/zero/1.0/
+
+Shrub 02
+{'Rico Cilliers': 'All'} · CC0-1.0 · https://polyhaven.com/a/shrub_02 · https://creativecommons.org/publicdomain/zero/1.0/
+
+Shrub 03
+{'Rico Cilliers': 'All'} · CC0-1.0 · https://polyhaven.com/a/shrub_03 · https://creativecommons.org/publicdomain/zero/1.0/
+
+Shrub 04
+{'Rico Cilliers': 'All'} · CC0-1.0 · https://polyhaven.com/a/shrub_04 · https://creativecommons.org/publicdomain/zero/1.0/
+
+Shrub Sorrel 01
+{'Rico Cilliers': 'All'} · CC0-1.0 · https://polyhaven.com/a/shrub_sorrel_01 · https://creativecommons.org/publicdomain/zero/1.0/
+
+Single Horse Galopp
+D4XX, adapted by congusbongus · CC0-1.0 · https://opengameart.org/content/horse-gallop-on-different-surfaces · https://creativecommons.org/publicdomain/zero/1.0/
+
+Single Root
+{'Jenelle van Heerden': 'All'} · CC0-1.0 · https://polyhaven.com/a/single_root · https://creativecommons.org/publicdomain/zero/1.0/
+
+Small Dino Raspy Calls
+CaveboyTup · CC0-1.0 · https://opengameart.org/content/small-dino-raspy-calls · https://creativecommons.org/publicdomain/zero/1.0/
+
+sniff.wav
+CaveboyTup · CC0-1.0 · https://opengameart.org/content/small-dino-raspy-calls · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+Snow 014
+ambientCG · CC0-1.0 · https://ambientcg.com/a/Snow014 · https://creativecommons.org/publicdomain/zero/1.0/
+
+snow_01.wav
+Corsica_S, edited by Iwan Gabovitch (qubodup) · CC0-1.0 · https://opengameart.org/content/42-snow-and-gravel-footsteps · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+snow_02.wav
+Corsica_S, edited by Iwan Gabovitch (qubodup) · CC0-1.0 · https://opengameart.org/content/42-snow-and-gravel-footsteps · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+snow_03.wav
+Corsica_S, edited by Iwan Gabovitch (qubodup) · CC0-1.0 · https://opengameart.org/content/42-snow-and-gravel-footsteps · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+snow_04.wav
+Corsica_S, edited by Iwan Gabovitch (qubodup) · CC0-1.0 · https://opengameart.org/content/42-snow-and-gravel-footsteps · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+snow_wind.ogg
+Jonathan Shaw (InspectorJ), loop edit by AntumDeluge · CC-BY-3.0 · https://opengameart.org/content/wind-loop · https://creativecommons.org/licenses/by/3.0/ · Edited for HeoDaDen.
+
+Source Sans 3 · Adobe · SIL Open Font License 1.1
+https://github.com/adobe-fonts/source-sans
+
+SRS_Foley_Horse_Galloping.wav
+StephenSaldanha, adapted by congusbongus · CC0-1.0 · https://opengameart.org/content/horse-gallop-on-different-surfaces · https://creativecommons.org/publicdomain/zero/1.0/
+
+stomp_01.wav
+rubberduck · CC0-1.0 · https://opengameart.org/content/100-cc0-sfx · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+stomp_02.wav
+rubberduck · CC0-1.0 · https://opengameart.org/content/100-cc0-sfx · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+Stone 01
+{'Dario Barresi': 'Photography', 'Rico Cilliers': 'photography, processing'} · CC0-1.0 · https://polyhaven.com/a/stone_01 · https://creativecommons.org/publicdomain/zero/1.0/
+
+stone_01.wav
+Fantozzi, prepared by Iwan Gabovitch (qubodup) · CC0-1.0 · https://opengameart.org/content/fantozzis-footsteps-grasssand-stone · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+stone_02.wav
+Fantozzi, prepared by Iwan Gabovitch (qubodup) · CC0-1.0 · https://opengameart.org/content/fantozzis-footsteps-grasssand-stone · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+stone_03.wav
+Fantozzi, prepared by Iwan Gabovitch (qubodup) · CC0-1.0 · https://opengameart.org/content/fantozzis-footsteps-grasssand-stone · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+stone_04.wav
+Fantozzi, prepared by Iwan Gabovitch (qubodup) · CC0-1.0 · https://opengameart.org/content/fantozzis-footsteps-grasssand-stone · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+strike_slam.wav
+rubberduck · CC0-1.0 · https://opengameart.org/content/100-cc0-sfx · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+strike_windup.wav
+rubberduck · CC0-1.0 · https://opengameart.org/content/80-cc0-rpg-sfx · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+tab_switch.wav
+rubberduck · CC0-1.0 · https://opengameart.org/content/80-cc0-rpg-sfx · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+Their Coming (generic horn sound)
+StumpyStrust · CC0-1.0 · https://opengameart.org/content/their-coming-generic-horn-sound · https://creativecommons.org/publicdomain/zero/1.0/
+
+titan_presence.ogg
+Juhani Junkala · CC0-1.0 · https://opengameart.org/content/horror-atmosphere · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+titan_pursuit.ogg
+Of Far Different Nature · CC-BY-4.0 · https://opengameart.org/content/essentials-pack-for-fantasy-games-loop-box-3-orchestral-soundtracks-for-rpgs-and-adventures · https://creativecommons.org/licenses/by/4.0/ · Edited for HeoDaDen.
+
+toast_alert.wav
+rubberduck · CC0-1.0 · https://opengameart.org/content/100-cc0-sfx · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+toast_progress.wav
+rubberduck · CC0-1.0 · https://opengameart.org/content/100-cc0-sfx · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+Tree Small 02
+{'Rico Cilliers': 'All'} · CC0-1.0 · https://polyhaven.com/a/tree_small_02 · https://creativecommons.org/publicdomain/zero/1.0/
+
+Tree Stump 01
+{'Rob Tuytel': 'All'} · CC0-1.0 · https://polyhaven.com/a/tree_stump_01 · https://creativecommons.org/publicdomain/zero/1.0/
+
+Tree Stump 02
+{'Rob Tuytel': 'All'} · CC0-1.0 · https://polyhaven.com/a/tree_stump_02 · https://creativecommons.org/publicdomain/zero/1.0/
+
+tree_topple.wav
+rubberduck · CC0-1.0 · https://opengameart.org/content/100-cc0-metal-and-wood-sfx · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+Victory Stats
+Of Far Different Nature · CC-BY-4.0 · https://opengameart.org/content/essentials-pack-for-fantasy-games-loop-box-3-orchestral-soundtracks-for-rpgs-and-adventures · https://creativecommons.org/licenses/by/4.0/
+
+Victory Stats by Of Far Different Nature (https://fardifferent.carrd.co/). Edited for HeoDaDen. CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/) Source 1 (https://opengameart.org/content/essentials-pack-for-fantasy-games-loop-box-3-orchestral-soundtracks-for-rpgs-and-adventures)
+
+vocal_egg_found.wav
+rubberduck / U.S. Fish & Wildlife Service, prepared by AntumDeluge · CC0-1.0 · https://opengameart.org/content/80-cc0-rpg-sfx · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+vocal_search.wav
+U.S. Fish & Wildlife Service, prepared by AntumDeluge / rubberduck · CC0-1.0 · https://opengameart.org/content/bear-growls · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+Water Footsteps / Footstep-concrete
+EminYILDIRIM and swuing, edited by congusbongus · CC-BY-3.0 · https://opengameart.org/content/footsteps-on-different-surfaces · https://creativecommons.org/licenses/by/3.0/
+
+Water Footsteps / Footstep-concrete by EminYILDIRIM and swuing, edited by congusbongus. Edited for HeoDaDen. CC-BY-3.0 (https://creativecommons.org/licenses/by/3.0/) Source 1 (https://opengameart.org/content/footsteps-on-different-surfaces) Source 2 (https://freesound.org/people/EminYILDIRIM/sounds/608663/) Source 3 (https://freesound.org/people/swuing/sounds/38873/)
+
+water_01.wav
+EminYILDIRIM and swuing, edited by congusbongus · CC-BY-3.0 · https://opengameart.org/content/footsteps-on-different-surfaces · https://creativecommons.org/licenses/by/3.0/ · Edited for HeoDaDen.
+
+water_02.wav
+EminYILDIRIM and swuing, edited by congusbongus · CC-BY-3.0 · https://opengameart.org/content/footsteps-on-different-surfaces · https://creativecommons.org/licenses/by/3.0/ · Edited for HeoDaDen.
+
+water_03.wav
+EminYILDIRIM and swuing, edited by congusbongus · CC-BY-3.0 · https://opengameart.org/content/footsteps-on-different-surfaces · https://creativecommons.org/licenses/by/3.0/ · Edited for HeoDaDen.
+
+water_04.wav
+EminYILDIRIM and swuing, edited by congusbongus · CC-BY-3.0 · https://opengameart.org/content/footsteps-on-different-surfaces · https://creativecommons.org/licenses/by/3.0/ · Edited for HeoDaDen.
+
+Weed Plant 02
+{'Rob Tuytel': 'Photography', 'Rico Cilliers': 'Modeling'} · CC0-1.0 · https://polyhaven.com/a/weed_plant_02 · https://creativecommons.org/publicdomain/zero/1.0/
+
+whinny.wav
+A. Lemasson, K. Remeuf, M. Trabalon, F. Cuir, M. Hausberger · CC-BY-4.0 · https://commons.wikimedia.org/wiki/File:Mares-Prefer-the-Voices-of-Highly-Fertile-Stallions-pone.0118468.s001.oga · https://creativecommons.org/licenses/by/4.0/ · Edited for HeoDaDen.
+
+Wind by Jonathan Shaw (InspectorJ), loop preparation by AntumDeluge. Edited for HeoDaDen. CC-BY-3.0 (https://creativecommons.org/licenses/by/3.0/) Source 1 (https://opengameart.org/content/wind-loop) Source 2 (https://freesound.org/people/InspectorJ/sounds/376415/)
+
+Wind Loop
+Jonathan Shaw (InspectorJ), loop edit by AntumDeluge · CC-BY-3.0 · https://opengameart.org/content/wind-loop · https://creativecommons.org/licenses/by/3.0/
+
+wind whoosh loop
+SketchMan3 · CC0-1.0 · https://opengameart.org/content/wind-whoosh-loop · https://creativecommons.org/publicdomain/zero/1.0/
+
+Wind, hit, time morph
+qubodup · CC0-1.0 · https://opengameart.org/content/wind-hit-time-morph · https://creativecommons.org/publicdomain/zero/1.0/
+
+Wolf Monster Sound
+CaveboyTup · CC0-1.0 · https://opengameart.org/content/wolf-monster-sound · https://creativecommons.org/publicdomain/zero/1.0/
+
+wolf_howl.wav
+CaveboyTup · CC0-1.0 · https://opengameart.org/content/wolf-monster-sound · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+wood_01.wav
+rubberduck · CC0-1.0 · https://opengameart.org/content/100-cc0-sfx-2 · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+wood_02.wav
+rubberduck · CC0-1.0 · https://opengameart.org/content/100-cc0-sfx-2 · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+wood_03.wav
+rubberduck · CC0-1.0 · https://opengameart.org/content/100-cc0-sfx-2 · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.
+
+wood_04.wav
+rubberduck · CC0-1.0 · https://opengameart.org/content/100-cc0-sfx-2 · https://creativecommons.org/publicdomain/zero/1.0/ · Edited for HeoDaDen.

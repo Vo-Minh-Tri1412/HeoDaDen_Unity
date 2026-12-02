@@ -39,11 +39,35 @@ namespace MochiGrove.PlayerFoundation.Contracts
         public float RecoveryProgress { get; }
         public IReadOnlyList<PlayerObjectiveView> Objectives { get; }
         public OutcomeRecord Outcome { get; }
+        public string SidePrompt { get; }
+        public float WorldHour { get; }
+        public bool IsFoggy { get; }
+        public bool IsChilled { get; }
+        public bool IsBurning { get; }
+        public bool IsWet { get; }
+        public bool IsExhausted { get; }
+        public float CarryPace { get; }
+        public float CarriedMass { get; }
+        public float MaxCarryMass { get; }
+        public InteractPromptView? InteractPrompt { get; }
+        public TitanHudView? Titan { get; }
+        public MountHudView? Mount { get; }
+        public ScoutOrbHudView? ScoutOrb { get; }
+        public ActiveCastHudView CastHints { get; }
+        public PlayerToastView? LatestToast { get; }
+        public bool IsPaused { get; }
+        public IReadOnlyList<string> CompletedObjectiveIds { get; }
 
         public PlayerViewState(float health, float maxHealth, float mana, float maxMana, float hunger, float thirst, float warmth, float rest, double worldSeconds, Vector3 position, float headingDegrees, PlayerPanel panel, int selectedHotbar, bool sheltered, bool sleeping, string feedback, PlayerStats stats, IReadOnlyList<ItemView> inventory, IReadOnlyList<EquipmentView> equipment, IReadOnlyList<SpellView> spells, IReadOnlyList<HotbarView> hotbar, float coldExposure = 0, Vector3? waypoint = null,
             IReadOnlyList<PlayerMapObservation> observations = null, bool equipmentAvailable = true,
             IReadOnlyList<ContainerView> containers = null, bool backpackWorn = true, bool recovering = false,
-            float recoveryProgress = 0, IReadOnlyList<PlayerObjectiveView> objectives = null, OutcomeRecord outcome = null)
+            float recoveryProgress = 0, IReadOnlyList<PlayerObjectiveView> objectives = null, OutcomeRecord outcome = null,
+            string sidePrompt = null, float worldHour = 0, bool isFoggy = false, bool isChilled = false,
+            bool isBurning = false, bool isWet = false, bool isExhausted = false, float carryPace = 1,
+            float carriedMass = 0, float maxCarryMass = 0, InteractPromptView? interactPrompt = null,
+            TitanHudView? titan = null, MountHudView? mount = null, ScoutOrbHudView? scoutOrb = null,
+            ActiveCastHudView castHints = default, PlayerToastView? latestToast = null, bool isPaused = false,
+            IReadOnlyList<string> completedObjectiveIds = null)
         {
             Health = health;
             MaxHealth = maxHealth;
@@ -76,6 +100,24 @@ namespace MochiGrove.PlayerFoundation.Contracts
             RecoveryProgress = recoveryProgress;
             Objectives = objectives ?? Array.Empty<PlayerObjectiveView>();
             Outcome = outcome;
+            SidePrompt = sidePrompt;
+            WorldHour = worldHour;
+            IsFoggy = isFoggy;
+            IsChilled = isChilled;
+            IsBurning = isBurning;
+            IsWet = isWet;
+            IsExhausted = isExhausted;
+            CarryPace = carryPace;
+            CarriedMass = carriedMass;
+            MaxCarryMass = maxCarryMass;
+            InteractPrompt = interactPrompt;
+            Titan = titan;
+            Mount = mount;
+            ScoutOrb = scoutOrb;
+            CastHints = castHints;
+            LatestToast = latestToast;
+            IsPaused = isPaused;
+            CompletedObjectiveIds = completedObjectiveIds ?? Array.Empty<string>();
         }
     }
 }

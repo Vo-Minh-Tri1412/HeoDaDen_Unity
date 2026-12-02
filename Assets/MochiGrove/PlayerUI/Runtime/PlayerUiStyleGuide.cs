@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -13,7 +14,7 @@ namespace MochiGrove.PlayerUI
         private readonly PlayerUiControl[] _tabs = new PlayerUiControl[3];
         private readonly PlayerUiMinimap _map;
         private readonly PlayerUiItemDetails _details;
-        private readonly Text[] _stats = new Text[5];
+        private readonly TextMeshProUGUI[] _stats = new TextMeshProUGUI[5];
         private readonly Image _portrait;
         private PlayerUiState _state;
         private int _itemIndex;
@@ -25,19 +26,19 @@ namespace MochiGrove.PlayerUI
             PlayerUiLayout.Image(root, "Backplate", 0, 0, PlayerUiLayout.Width, PlayerUiLayout.Height,
                 new Color32(17, 10, 23, 255)).raycastTarget = true;
             ui.Wordmark(root, 35, 7, 282);
-            ui.Label(root, "Title", "│     U I   D E S I G N   S Y S T E M       │       P C   R P G   ·   F A N T A S Y   ·   L I G H T – M A G I C",
-                354, 5, 1109, 58, 19);
+            ui.Label(root, "Title", "|   UI DESIGN SYSTEM   |   PC RPG · FANTASY · LIGHT – MAGIC",
+                354, 5, 1109, 58, 19).characterSpacing = 8;
             PlayerUiLayout.Line(root, 30, 78, 1613, ui.Edge);
-            ui.Heading(root, "V I T A L   B A R S", 36, 98, 496);
+            ui.Heading(root, "VITAL BARS", 36, 98, 496);
             _health = new PlayerUiBar(ui, root, "HP", "stat_hp", "♥", 29, 142, 506, 57, ui.Pink);
             _mana = new PlayerUiBar(ui, root, "MP", "stat_mp", "◆", 29, 218, 506, 57, ui.Cyan);
-            ui.Heading(root, "S U R V I V A L   S T A T U S", 580, 98, 714);
+            ui.Heading(root, "SURVIVAL STATUS", 580, 98, 714);
             _needs = PlayerUiHud.BuildNeeds(ui, root, 581, 141, 357, 56, false);
-            ui.Heading(root, "M I N I M A P   F R A M E", 1358, 73, 290);
+            ui.Heading(root, "MINIMAP FRAME", 1358, 73, 290);
             _map = new PlayerUiMinimap(ui, root, 1378, 99, 247, true);
 
             PlayerUiLayout.Line(root, 29, 306, 1280, ui.Faint);
-            ui.Heading(root, "T A B   B U T T O N S", 28, 319, 430);
+            ui.Heading(root, "TAB BUTTONS", 28, 319, 430);
             string[] tabs = { "Inventory", "Character", "Skills" };
             for (int i = 0; i < tabs.Length; i++)
             {
@@ -47,13 +48,13 @@ namespace MochiGrove.PlayerUI
                     for (int j = 0; j < _tabs.Length; j++) _tabs[j].Present(j == selected, ui.Pink, null);
                 }, true, i == 0);
             }
-            ui.Heading(root, "T O G G L E   B U T T O N S", 28, 439, 430);
+            ui.Heading(root, "TOGGLE BUTTONS", 28, 439, 430);
             AddToggle(ui, root, 71, 128, true);
             AddToggle(ui, root, 275, 332, false);
             AddCheckbox(ui, root, 71, true);
             AddCheckbox(ui, root, 252, false);
 
-            ui.Heading(root, "C H A R A C T E R   S T A T S", 30, 609, 431);
+            ui.Heading(root, "CHARACTER STATS", 30, 609, 431);
             var profile = ui.Frame(root, "CharacterStats", 35, 650, 430, 249).transform;
             _portrait = PlayerUiLayout.Image(profile, "Portrait", 10, 18, 112, 211, Color.white);
             ui.Label(profile, "Character", "Character", 149, 8, 266, 40, 22, bold: true);
@@ -63,7 +64,7 @@ namespace MochiGrove.PlayerUI
                 _stats[i] = ui.Label(profile, "Stat", "", 153, 59 + 33 * i, 254, 31, 16);
             }
 
-            ui.Heading(root, "I N V E N T O R Y   G R I D   ( I T E M   S L O T S )", 496, 319, 408);
+            ui.Heading(root, "INVENTORY GRID ( ITEM SLOTS )", 496, 319, 408);
             var grid = ui.Frame(root, "Grid", 500, 355, 388, 326).transform;
             for (int i = 0; i < _inventory.Length; i++)
             {
@@ -72,7 +73,7 @@ namespace MochiGrove.PlayerUI
                     () => Inspect(index));
             }
 
-            ui.Heading(root, "E Q U I P M E N T   S L O T S", 922, 318, 318);
+            ui.Heading(root, "EQUIPMENT SLOTS", 922, 318, 318);
             var gear = ui.Frame(root, "EquipmentSlots", 922, 352, 323, 329).transform;
             PlayerUiGlyph.Create(gear, "Orbit", 71, 34, 185, 251, PlayerUiGlyph.Shape.Orbit, ui.Violet);
             for (int i = 0; i < _equipment.Length; i++)
@@ -82,9 +83,9 @@ namespace MochiGrove.PlayerUI
                     16 + i % 4 * 77, 65, 65, () => InspectEquipment(index));
             }
 
-            ui.Heading(root, "I T E M   T O O L T I P", 1285, 344, 364);
+            ui.Heading(root, "ITEM TOOLTIP", 1285, 344, 364);
             _details = new PlayerUiItemDetails(ui, root, "Inspection", 1286, 378, 365, 253);
-            ui.Heading(root, "S K I L L   H O T B A R   ( K E Y   1 – 8 )", 500, 723, 684);
+            ui.Heading(root, "SKILL HOTBAR ( KEY 1 – 8 )", 500, 723, 684);
             var tray = ui.Frame(root, "Hotbar", 504, 766, 691, 113, true).transform;
             for (int i = 0; i < _hotbar.Length; i++)
             {
@@ -97,7 +98,7 @@ namespace MochiGrove.PlayerUI
                 }, (i + 1).ToString());
             }
 
-            ui.Heading(root, "U I   C O L O R   P A L E T T E", 1227, 723, 405);
+            ui.Heading(root, "UI COLOR PALETTE", 1227, 723, 405);
             Color[] colors = { Color.white, ui.Pink, new Color32(202, 26, 186, 255), ui.Violet, ui.Cyan, ui.Panel, ui.Cell };
             string[] swatches = { "White", "Hot Pink", "Magenta", "Purple", "Cyan", "Charcoal", "Plum" };
             for (int i = 0; i < swatches.Length; i++)
@@ -106,6 +107,13 @@ namespace MochiGrove.PlayerUI
                 swatch.Style(colors[i], ui.Edge, Color.clear, 4);
                 ui.Label(root, "SwatchLabel", swatches[i], 1229 + i * 60, 832, 60, 26, 12, TextAnchor.MiddleCenter);
             }
+        }
+
+        internal void Tick(float dt)
+        {
+            _health.Tick(dt);
+            _mana.Tick(dt);
+            foreach (var bar in _needs) bar.Tick(dt);
         }
 
         internal void Render(PlayerUiState state)

@@ -1,0 +1,22 @@
+{
+    "name": "MochiGrove.Shell.Tests.EditMode",
+    "rootNamespace": "MochiGrove.Shell.Tests.EditMode",
+    "references": [
+        "MochiGrove.Shell.Runtime",
+        "Unity.InputSystem",
+        "Unity.InputSystem.TestFramework",
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ]
+}

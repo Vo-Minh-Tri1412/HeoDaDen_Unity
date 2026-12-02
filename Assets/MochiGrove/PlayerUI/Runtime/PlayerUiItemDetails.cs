@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -7,10 +8,10 @@ namespace MochiGrove.PlayerUI
     {
         private readonly PlayerUiLayout _ui;
         private readonly Image _icon;
-        private readonly Text _title, _category, _description;
-        private readonly Text[] _names = new Text[5];
-        private readonly Text[] _values = new Text[5];
-        private readonly Text[] _deltas = new Text[5];
+        private readonly TextMeshProUGUI _title, _category, _description;
+        private readonly TextMeshProUGUI[] _names = new TextMeshProUGUI[5];
+        private readonly TextMeshProUGUI[] _values = new TextMeshProUGUI[5];
+        private readonly TextMeshProUGUI[] _deltas = new TextMeshProUGUI[5];
 
         internal PlayerUiItemDetails(PlayerUiLayout ui, Transform parent, string name, float x, float y, float w, float h)
         {
@@ -19,8 +20,11 @@ namespace MochiGrove.PlayerUI
             float size = h > 285 ? 78 : 54;
             var iconFrame = ui.Frame(root, "IconFrame", 13, 11, size, size, true, 8);
             _icon = PlayerUiLayout.Image(iconFrame.transform, "Icon", 3, 3, size - 6, size - 6, Color.white);
-            _title = ui.Label(root, "Title", "", size + 28, 10, w - size - 41, 31, 19, bold: true);
-            _category = ui.Label(root, "Category", "", size + 28, 42, w - size - 41, 24, 14, tint: ui.Muted);
+            _title = ui.Label(root, "Title", "", size + 28, 10, w - size - 41, 38, 19, bold: true);
+            _title.enableAutoSizing = true;
+            _title.fontSizeMin = 14;
+            _title.fontSizeMax = 19;
+            _category = ui.Label(root, "Category", "", size + 28, 48, w - size - 41, 24, 14, tint: ui.Muted);
             float rowTop = size + 22;
             for (int i = 0; i < _names.Length; i++)
             {

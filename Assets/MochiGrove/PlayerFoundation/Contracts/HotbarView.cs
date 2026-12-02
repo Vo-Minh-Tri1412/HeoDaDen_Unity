@@ -12,8 +12,9 @@ namespace MochiGrove.PlayerFoundation.Contracts
         public Sprite Icon { get; }
         public int Quantity { get; }
         public float CooldownRemaining { get; }
+        public float CooldownSeconds { get; }
 
-        public HotbarView(int slot, HotbarKind kind, string id, string name, Sprite icon, int quantity, float cooldownRemaining)
+        public HotbarView(int slot, HotbarKind kind, string id, string name, Sprite icon, int quantity, float cooldownRemaining, float cooldownSeconds = 0)
         {
             Slot = slot;
             Kind = kind;
@@ -22,6 +23,7 @@ namespace MochiGrove.PlayerFoundation.Contracts
             Icon = icon;
             Quantity = quantity;
             CooldownRemaining = cooldownRemaining;
+            CooldownSeconds = cooldownSeconds;
         }
     }
 }

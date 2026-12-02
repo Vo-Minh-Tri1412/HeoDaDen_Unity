@@ -1,0 +1,960 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 15be615f02ea417595b521406292a4c3, type: 3}
+  m_Name: SandboxCues
+  m_EditorClassIdentifier: MochiGrove.PlayerFoundation.Runtime::MochiGrove.PlayerFoundation.Runtime.FoundationAudioCueTable
+  mixer: {fileID: 24100000, guid: 800ede129ad541b397ee7cdf8f9fe849, type: 2}
+  cues:
+  - id: ui.hover
+    bus: UI
+    clips:
+    - {fileID: 8300000, guid: 41778705e73382647b1f4de60684a645, type: 3}
+    gain: 0.126
+    maxPolyphony: 2
+    cooldownSeconds: 0.045
+    pitchVariation: 0
+    volumeVariation: 0
+    maxDistance: 0
+  - id: ui.click
+    bus: UI
+    clips:
+    - {fileID: 8300000, guid: fdcfb3f339f81ba48b0c052d5025ee2a, type: 3}
+    gain: 0.25
+    maxPolyphony: 2
+    cooldownSeconds: 0.04
+    pitchVariation: 0
+    volumeVariation: 0
+    maxDistance: 0
+  - id: ui.back
+    bus: UI
+    clips:
+    - {fileID: 8300000, guid: 0ad1d609dc2271f48b28dbc27ee0d492, type: 3}
+    gain: 0.24
+    maxPolyphony: 1
+    cooldownSeconds: 0.06
+    pitchVariation: 0
+    volumeVariation: 0
+    maxDistance: 0
+  - id: ui.panel_open
+    bus: UI
+    clips:
+    - {fileID: 8300000, guid: 519507d935670274a8471e461bdc9017, type: 3}
+    gain: 0.29
+    maxPolyphony: 1
+    cooldownSeconds: 0.1
+    pitchVariation: 0
+    volumeVariation: 0
+    maxDistance: 0
+  - id: ui.panel_close
+    bus: UI
+    clips:
+    - {fileID: 8300000, guid: 0b00f58135b770d4287160e16250b86e, type: 3}
+    gain: 0.27
+    maxPolyphony: 1
+    cooldownSeconds: 0.1
+    pitchVariation: 0
+    volumeVariation: 0
+    maxDistance: 0
+  - id: ui.tab_switch
+    bus: UI
+    clips:
+    - {fileID: 8300000, guid: 04b07a8d09f8e4f4e9ccfcbf6f86c4d7, type: 3}
+    gain: 0.22
+    maxPolyphony: 1
+    cooldownSeconds: 0.06
+    pitchVariation: 0
+    volumeVariation: 0
+    maxDistance: 0
+  - id: ui.item_lift
+    bus: UI
+    clips:
+    - {fileID: 8300000, guid: ab756c023eb210b4fb8e0b5c987d5207, type: 3}
+    gain: 0.25
+    maxPolyphony: 2
+    cooldownSeconds: 0.05
+    pitchVariation: 0
+    volumeVariation: 0
+    maxDistance: 0
+  - id: ui.item_drop
+    bus: UI
+    clips:
+    - {fileID: 8300000, guid: fb898890c68b0df4fb063c4196c34c88, type: 3}
+    gain: 0.25
+    maxPolyphony: 2
+    cooldownSeconds: 0.05
+    pitchVariation: 0
+    volumeVariation: 0
+    maxDistance: 0
+  - id: ui.invalid
+    bus: UI
+    clips:
+    - {fileID: 8300000, guid: 026e1fc2345eda34588b9c9f4b08b33f, type: 3}
+    gain: 0.3
+    maxPolyphony: 1
+    cooldownSeconds: 0.15
+    pitchVariation: 0
+    volumeVariation: 0
+    maxDistance: 0
+  - id: ui.toast_progress
+    bus: UI
+    clips:
+    - {fileID: 8300000, guid: ba296772322ac32409a2852176642bd2, type: 3}
+    gain: 0.3
+    maxPolyphony: 1
+    cooldownSeconds: 0.25
+    pitchVariation: 0
+    volumeVariation: 0
+    maxDistance: 0
+  - id: ui.toast_alert
+    bus: UI
+    clips:
+    - {fileID: 8300000, guid: c50e797b586ed874db6c32e3d933b1eb, type: 3}
+    gain: 0.36
+    maxPolyphony: 1
+    cooldownSeconds: 0.25
+    pitchVariation: 0
+    volumeVariation: 0
+    maxDistance: 0
+  - id: ui.radial_tick
+    bus: UI
+    clips:
+    - {fileID: 8300000, guid: 916babd005398af47888d47eb1bc00e0, type: 3}
+    gain: 0.2
+    maxPolyphony: 2
+    cooldownSeconds: 0.04
+    pitchVariation: 0
+    volumeVariation: 0
+    maxDistance: 0
+  - id: move.footstep.snow
+    bus: SFX
+    clips:
+    - {fileID: 8300000, guid: e82302418bf948f42986e801118efd07, type: 3}
+    - {fileID: 8300000, guid: a3a867c96dac2e844b0da993da0f871f, type: 3}
+    - {fileID: 8300000, guid: 8e678fb0ba625524cbd629bb9fc5db88, type: 3}
+    - {fileID: 8300000, guid: ade86b54e3f56a74f9605108696740f0, type: 3}
+    gain: 0.42
+    maxPolyphony: 4
+    cooldownSeconds: 0.12
+    pitchVariation: 0.08
+    volumeVariation: 0.1
+    maxDistance: 12
+  - id: move.footstep.grass
+    bus: SFX
+    clips:
+    - {fileID: 8300000, guid: 496844bb63f5b8d40b6f1dca012e6ba3, type: 3}
+    - {fileID: 8300000, guid: 953c66d3327cd444d84f5c994d80c1cf, type: 3}
+    - {fileID: 8300000, guid: 0ad012e389b0d6f45b76edfb51dd0bfd, type: 3}
+    - {fileID: 8300000, guid: 4bda3d57324a38c4395e1e90dcd116d7, type: 3}
+    gain: 0.42
+    maxPolyphony: 4
+    cooldownSeconds: 0.12
+    pitchVariation: 0.08
+    volumeVariation: 0.1
+    maxDistance: 12
+  - id: move.footstep.dirt
+    bus: SFX
+    clips:
+    - {fileID: 8300000, guid: fab200114e14f874fa746da4b65e96b2, type: 3}
+    - {fileID: 8300000, guid: c3acabe82ea06104987fb65cb04419d6, type: 3}
+    - {fileID: 8300000, guid: ba079e907b2726b4fad60b0a959568de, type: 3}
+    - {fileID: 8300000, guid: 5441051f4a3826049bf8c9520e54ad56, type: 3}
+    gain: 0.42
+    maxPolyphony: 4
+    cooldownSeconds: 0.12
+    pitchVariation: 0.08
+    volumeVariation: 0.1
+    maxDistance: 12
+  - id: move.footstep.stone
+    bus: SFX
+    clips:
+    - {fileID: 8300000, guid: eea1a68fbf66b2843ad0e1fe2fbc50f3, type: 3}
+    - {fileID: 8300000, guid: ce997176c7e04b043b5df9bad7008ebd, type: 3}
+    - {fileID: 8300000, guid: c036016d6b8506f4988b1de65bcb7445, type: 3}
+    - {fileID: 8300000, guid: bc96cf7d9ca24684e9214bec9284558c, type: 3}
+    gain: 0.42
+    maxPolyphony: 4
+    cooldownSeconds: 0.12
+    pitchVariation: 0.08
+    volumeVariation: 0.1
+    maxDistance: 12
+  - id: move.footstep.wood
+    bus: SFX
+    clips:
+    - {fileID: 8300000, guid: 2b12ab29307cc044fbdab231edbdeab5, type: 3}
+    - {fileID: 8300000, guid: eda070c091061c24ca34634af1b27e6e, type: 3}
+    - {fileID: 8300000, guid: d69181b39997ae34cac09566fcbf47a3, type: 3}
+    - {fileID: 8300000, guid: 0b4431306ced4c14088822f406d63558, type: 3}
+    gain: 0.42
+    maxPolyphony: 4
+    cooldownSeconds: 0.12
+    pitchVariation: 0.08
+    volumeVariation: 0.1
+    maxDistance: 12
+  - id: move.footstep.ice
+    bus: SFX
+    clips:
+    - {fileID: 8300000, guid: ea18b83e4f7ce924597643bbf3e9f214, type: 3}
+    - {fileID: 8300000, guid: bd8b29760ca22594b8e2d1e58ae6d868, type: 3}
+    - {fileID: 8300000, guid: b18c1bc08aa21764f86ef4084076b8bc, type: 3}
+    - {fileID: 8300000, guid: bb2dc24adbd27a74da6d542e888563c4, type: 3}
+    gain: 0.42
+    maxPolyphony: 4
+    cooldownSeconds: 0.12
+    pitchVariation: 0.08
+    volumeVariation: 0.1
+    maxDistance: 12
+  - id: move.footstep.water
+    bus: SFX
+    clips:
+    - {fileID: 8300000, guid: 00dc2603ce3bdfd41970c5bc64b1e59d, type: 3}
+    - {fileID: 8300000, guid: a7ebc75af7c9c7640877aeba3cea811b, type: 3}
+    - {fileID: 8300000, guid: d280dfe64e911eb49b34c3fcd6f66a54, type: 3}
+    - {fileID: 8300000, guid: 866200187a2b17144824b670cef72a05, type: 3}
+    gain: 0.42
+    maxPolyphony: 4
+    cooldownSeconds: 0.12
+    pitchVariation: 0.08
+    volumeVariation: 0.1
+    maxDistance: 12
+  - id: move.jump
+    bus: SFX
+    clips:
+    - {fileID: 8300000, guid: c4abf0463533e8e42bd4881fc2d7128e, type: 3}
+    gain: 0.55
+    maxPolyphony: 2
+    cooldownSeconds: 0.15
+    pitchVariation: 0
+    volumeVariation: 0
+    maxDistance: 22
+  - id: move.land_soft
+    bus: SFX
+    clips:
+    - {fileID: 8300000, guid: 96f7c09814c16b4409f9bb0bb6ab131b, type: 3}
+    gain: 0.55
+    maxPolyphony: 2
+    cooldownSeconds: 0.15
+    pitchVariation: 0
+    volumeVariation: 0
+    maxDistance: 22
+  - id: move.land_hard
+    bus: SFX
+    clips:
+    - {fileID: 8300000, guid: cfe01d508489fab45bbc29f69a49f778, type: 3}
+    gain: 0.55
+    maxPolyphony: 2
+    cooldownSeconds: 0.15
+    pitchVariation: 0
+    volumeVariation: 0
+    maxDistance: 22
+  - id: move.dodge
+    bus: SFX
+    clips:
+    - {fileID: 8300000, guid: 7792f90a75d2509478aa5d17e643cbdb, type: 3}
+    gain: 0.55
+    maxPolyphony: 2
+    cooldownSeconds: 0.15
+    pitchVariation: 0
+    volumeVariation: 0
+    maxDistance: 22
+  - id: mount.hoof.snow
+    bus: SFX
+    clips:
+    - {fileID: 8300000, guid: 8f9b4a3945cae7a4b9d9fee98f6b07d5, type: 3}
+    gain: 0.5
+    maxPolyphony: 4
+    cooldownSeconds: 0.1
+    pitchVariation: 0.08
+    volumeVariation: 0.1
+    maxDistance: 22
+  - id: mount.hoof.grass
+    bus: SFX
+    clips:
+    - {fileID: 8300000, guid: 2444c6b9c97794840bb0239e01770881, type: 3}
+    gain: 0.5
+    maxPolyphony: 4
+    cooldownSeconds: 0.1
+    pitchVariation: 0.08
+    volumeVariation: 0.1
+    maxDistance: 22
+  - id: mount.hoof.dirt
+    bus: SFX
+    clips:
+    - {fileID: 8300000, guid: 1c0a651d8172cb34490c1866f3e5a578, type: 3}
+    gain: 0.5
+    maxPolyphony: 4
+    cooldownSeconds: 0.1
+    pitchVariation: 0.08
+    volumeVariation: 0.1
+    maxDistance: 22
+  - id: mount.hoof.stone
+    bus: SFX
+    clips:
+    - {fileID: 8300000, guid: 747acdfe327b853448f5a38713748635, type: 3}
+    gain: 0.5
+    maxPolyphony: 4
+    cooldownSeconds: 0.1
+    pitchVariation: 0.08
+    volumeVariation: 0.1
+    maxDistance: 22
+  - id: mount.mount
+    bus: SFX
+    clips:
+    - {fileID: 8300000, guid: a5c1c3aa8089b9c4d9d60a8b200cec41, type: 3}
+    gain: 0.55
+    maxPolyphony: 1
+    cooldownSeconds: 0.3
+    pitchVariation: 0
+    volumeVariation: 0
+    maxDistance: 22
+  - id: mount.dismount
+    bus: SFX
+    clips:
+    - {fileID: 8300000, guid: d9d34d326af959045aecc6539e954e2f, type: 3}
+    gain: 0.55
+    maxPolyphony: 1
+    cooldownSeconds: 0.3
+    pitchVariation: 0
+    volumeVariation: 0
+    maxDistance: 22
+  - id: mount.spook
+    bus: SFX
+    clips:
+    - {fileID: 8300000, guid: 28023692073d8b0438e32f3f3bf0dd14, type: 3}
+    gain: 0.55
+    maxPolyphony: 1
+    cooldownSeconds: 0.3
+    pitchVariation: 0
+    volumeVariation: 0
+    maxDistance: 22
+  - id: combat.melee_swing
+    bus: SFX
+    clips:
+    - {fileID: 8300000, guid: a93a07fd1208df346856fe9d947c96ad, type: 3}
+    - {fileID: 8300000, guid: 3c314d6566a7c404fb182d0f3d472cab, type: 3}
+    - {fileID: 8300000, guid: 445ba9c967a014d419e55dc3b21050d0, type: 3}
+    gain: 0.62
+    maxPolyphony: 2
+    cooldownSeconds: 0.12
+    pitchVariation: 0
+    volumeVariation: 0
+    maxDistance: 22
+  - id: combat.hit_flesh
+    bus: SFX
+    clips:
+    - {fileID: 8300000, guid: f1d8d1688abce7447b816236c8df8f49, type: 3}
+    - {fileID: 8300000, guid: 016b0cacbc7f6c34bbb58676e6243829, type: 3}
+    gain: 0.62
+    maxPolyphony: 4
+    cooldownSeconds: 0.06
+    pitchVariation: 0
+    volumeVariation: 0
+    maxDistance: 22
+  - id: combat.hit_armor
+    bus: SFX
+    clips:
+    - {fileID: 8300000, guid: 51f8738862346fb47a6233e9bd7440b6, type: 3}
+    - {fileID: 8300000, guid: dab6e32299832914f8f3e613f48269b1, type: 3}
+    gain: 0.62
+    maxPolyphony: 4
+    cooldownSeconds: 0.06
+    pitchVariation: 0
+    volumeVariation: 0
+    maxDistance: 22
+  - id: combat.hit_titan
+    bus: SFX
+    clips:
+    - {fileID: 8300000, guid: 15c421f1120a7ec47bf1f2e60c8193ce, type: 3}
+    gain: 0.62
+    maxPolyphony: 4
+    cooldownSeconds: 0.06
+    pitchVariation: 0
+    volumeVariation: 0
+    maxDistance: 22
+  - id: combat.perfect_dodge
+    bus: SFX
+    clips:
+    - {fileID: 8300000, guid: 069e6ba3a127ed349b17243bf8170c78, type: 3}
+    gain: 0.62
+    maxPolyphony: 1
+    cooldownSeconds: 0.25
+    pitchVariation: 0
+    volumeVariation: 0
+    maxDistance: 22
+  - id: combat.player_hurt
+    bus: SFX
+    clips:
+    - {fileID: 8300000, guid: 89cebffe9e35b074c84541312ad20e6a, type: 3}
+    gain: 0.62
+    maxPolyphony: 1
+    cooldownSeconds: 0.25
+    pitchVariation: 0
+    volumeVariation: 0
+    maxDistance: 22
+  - id: combat.player_collapse
+    bus: SFX
+    clips:
+    - {fileID: 8300000, guid: f19d9a0f900b8714daaee33e10582f93, type: 3}
+    gain: 0.62
+    maxPolyphony: 1
+    cooldownSeconds: 0.25
+    pitchVariation: 0
+    volumeVariation: 0
+    maxDistance: 22
+  - id: combat.enemy_death
+    bus: SFX
+    clips:
+    - {fileID: 8300000, guid: d68212c9a77e9b04d9027032430df27e, type: 3}
+    gain: 0.62
+    maxPolyphony: 2
+    cooldownSeconds: 0.15
+    pitchVariation: 0
+    volumeVariation: 0
+    maxDistance: 22
+  - id: magic.cast.ice
+    bus: SFX
+    clips:
+    - {fileID: 8300000, guid: ebf7c385d6a7c2045a198a3768152235, type: 3}
+    gain: 0.55
+    maxPolyphony: 4
+    cooldownSeconds: 0.08
+    pitchVariation: 0
+    volumeVariation: 0
+    maxDistance: 22
+  - id: magic.impact.ice
+    bus: SFX
+    clips:
+    - {fileID: 8300000, guid: 527ac0c3ecd7eb64cb7bf7db10f02b23, type: 3}
+    gain: 0.55
+    maxPolyphony: 4
+    cooldownSeconds: 0.06
+    pitchVariation: 0
+    volumeVariation: 0
+    maxDistance: 22
+  - id: magic.cast.fire
+    bus: SFX
+    clips:
+    - {fileID: 8300000, guid: ebe156edf45258a4e9ed50efd96e0a62, type: 3}
+    gain: 0.55
+    maxPolyphony: 4
+    cooldownSeconds: 0.08
+    pitchVariation: 0
+    volumeVariation: 0
+    maxDistance: 22
+  - id: magic.impact.fire
+    bus: SFX
+    clips:
+    - {fileID: 8300000, guid: 7f13b14ff39d3da4bbeed60d48854971, type: 3}
+    gain: 0.55
+    maxPolyphony: 4
+    cooldownSeconds: 0.06
+    pitchVariation: 0
+    volumeVariation: 0
+    maxDistance: 22
+  - id: magic.cast.shadow
+    bus: SFX
+    clips:
+    - {fileID: 8300000, guid: 23ef982dc8136c14482bc90d5e04303c, type: 3}
+    gain: 0.55
+    maxPolyphony: 4
+    cooldownSeconds: 0.08
+    pitchVariation: 0
+    volumeVariation: 0
+    maxDistance: 22
+  - id: magic.impact.shadow
+    bus: SFX
+    clips:
+    - {fileID: 8300000, guid: 8890c85175b1b6e4d96c03c20d042fad, type: 3}
+    gain: 0.55
+    maxPolyphony: 4
+    cooldownSeconds: 0.06
+    pitchVariation: 0
+    volumeVariation: 0
+    maxDistance: 22
+  - id: magic.cast.earth
+    bus: SFX
+    clips:
+    - {fileID: 8300000, guid: 43717807a4b934747a136687f01cb584, type: 3}
+    gain: 0.55
+    maxPolyphony: 4
+    cooldownSeconds: 0.08
+    pitchVariation: 0
+    volumeVariation: 0
+    maxDistance: 22
+  - id: magic.impact.earth
+    bus: SFX
+    clips:
+    - {fileID: 8300000, guid: 8115ff8975835f64ea2516b6ae7ee742, type: 3}
+    gain: 0.55
+    maxPolyphony: 4
+    cooldownSeconds: 0.06
+    pitchVariation: 0
+    volumeVariation: 0
+    maxDistance: 22
+  - id: magic.cast.wind
+    bus: SFX
+    clips:
+    - {fileID: 8300000, guid: 9cc948eb7e388dc41a2970e8222e7e81, type: 3}
+    gain: 0.55
+    maxPolyphony: 4
+    cooldownSeconds: 0.08
+    pitchVariation: 0
+    volumeVariation: 0
+    maxDistance: 22
+  - id: magic.impact.wind
+    bus: SFX
+    clips:
+    - {fileID: 8300000, guid: e7cd46f9c8a33004e8ad3d5b55b60d2c, type: 3}
+    gain: 0.55
+    maxPolyphony: 4
+    cooldownSeconds: 0.06
+    pitchVariation: 0
+    volumeVariation: 0
+    maxDistance: 22
+  - id: magic.cast.light
+    bus: SFX
+    clips:
+    - {fileID: 8300000, guid: c8c8361fe45bb60409b984dc8434f889, type: 3}
+    gain: 0.55
+    maxPolyphony: 4
+    cooldownSeconds: 0.08
+    pitchVariation: 0
+    volumeVariation: 0
+    maxDistance: 22
+  - id: magic.impact.light
+    bus: SFX
+    clips:
+    - {fileID: 8300000, guid: cec2e55b855588344a2593ef53a27faa, type: 3}
+    gain: 0.55
+    maxPolyphony: 4
+    cooldownSeconds: 0.06
+    pitchVariation: 0
+    volumeVariation: 0
+    maxDistance: 22
+  - id: magic.cast.water
+    bus: SFX
+    clips:
+    - {fileID: 8300000, guid: cb202bac92fdf5748a20d3c0a84b4124, type: 3}
+    gain: 0.55
+    maxPolyphony: 4
+    cooldownSeconds: 0.08
+    pitchVariation: 0
+    volumeVariation: 0
+    maxDistance: 22
+  - id: magic.impact.water
+    bus: SFX
+    clips:
+    - {fileID: 8300000, guid: 05015c04dc488ac47935d5f79cfeb0ce, type: 3}
+    gain: 0.55
+    maxPolyphony: 4
+    cooldownSeconds: 0.06
+    pitchVariation: 0
+    volumeVariation: 0
+    maxDistance: 22
+  - id: magic.draw_enter
+    bus: SFX
+    clips:
+    - {fileID: 8300000, guid: 4951ec8a4b1c29e4d99eaa7de8357d11, type: 3}
+    gain: 0.58
+    maxPolyphony: 1
+    cooldownSeconds: 0
+    pitchVariation: 0
+    volumeVariation: 0
+    maxDistance: 22
+  - id: magic.draw_loop
+    bus: SFX
+    clips:
+    - {fileID: 8300000, guid: 06b73f8ef8ca9e74f837eceab8e7a8d0, type: 3}
+    gain: 0.58
+    maxPolyphony: 1
+    cooldownSeconds: 0
+    pitchVariation: 0
+    volumeVariation: 0
+    maxDistance: 22
+  - id: magic.channel_loop
+    bus: SFX
+    clips:
+    - {fileID: 8300000, guid: d964ab72010cab2488f3ad26691d4f40, type: 3}
+    gain: 0.58
+    maxPolyphony: 1
+    cooldownSeconds: 0
+    pitchVariation: 0
+    volumeVariation: 0
+    maxDistance: 22
+  - id: magic.channel_release
+    bus: SFX
+    clips: []
+    gain: 0.58
+    maxPolyphony: 1
+    cooldownSeconds: 0
+    pitchVariation: 0
+    volumeVariation: 0
+    maxDistance: 22
+  - id: magic.campfire_ignite
+    bus: SFX
+    clips:
+    - {fileID: 8300000, guid: 148d5d6dfc6c20946a369e549b8dd23e, type: 3}
+    gain: 0.58
+    maxPolyphony: 1
+    cooldownSeconds: 0
+    pitchVariation: 0
+    volumeVariation: 0
+    maxDistance: 22
+  - id: magic.campfire_loop
+    bus: SFX
+    clips:
+    - {fileID: 8300000, guid: 29424a8fe550a0940909b28e14852ff9, type: 3}
+    gain: 0.58
+    maxPolyphony: 1
+    cooldownSeconds: 0
+    pitchVariation: 0
+    volumeVariation: 0
+    maxDistance: 22
+  - id: magic.river_freeze
+    bus: SFX
+    clips:
+    - {fileID: 8300000, guid: 1785825d36f067b4cac81982d4d800df, type: 3}
+    gain: 0.58
+    maxPolyphony: 1
+    cooldownSeconds: 0
+    pitchVariation: 0
+    volumeVariation: 0
+    maxDistance: 22
+  - id: magic.orb_enter
+    bus: SFX
+    clips:
+    - {fileID: 8300000, guid: ea6dce0a96ce10946aa5585848bef57b, type: 3}
+    gain: 0.58
+    maxPolyphony: 1
+    cooldownSeconds: 0
+    pitchVariation: 0
+    volumeVariation: 0
+    maxDistance: 22
+  - id: magic.orb_exit
+    bus: SFX
+    clips:
+    - {fileID: 8300000, guid: 30e37711e993113408fd665c2b03c5a5, type: 3}
+    gain: 0.58
+    maxPolyphony: 1
+    cooldownSeconds: 0
+    pitchVariation: 0
+    volumeVariation: 0
+    maxDistance: 22
+  - id: magic.matter_hold_loop
+    bus: SFX
+    clips:
+    - {fileID: 8300000, guid: d6575797ab29fe84ba2b4cff8dd8299b, type: 3}
+    gain: 0.58
+    maxPolyphony: 1
+    cooldownSeconds: 0
+    pitchVariation: 0
+    volumeVariation: 0
+    maxDistance: 22
+  - id: world.item_pickup
+    bus: SFX
+    clips:
+    - {fileID: 8300000, guid: b98ec1c5ab734d44d8fe8d01d484d65e, type: 3}
+    gain: 0.55
+    maxPolyphony: 3
+    cooldownSeconds: 0.08
+    pitchVariation: 0
+    volumeVariation: 0
+    maxDistance: 22
+  - id: world.item_drop
+    bus: SFX
+    clips:
+    - {fileID: 8300000, guid: ed60c0b990e410542a34e935208a73b8, type: 3}
+    gain: 0.55
+    maxPolyphony: 3
+    cooldownSeconds: 0.08
+    pitchVariation: 0
+    volumeVariation: 0
+    maxDistance: 22
+  - id: world.egg_pickup
+    bus: SFX
+    clips:
+    - {fileID: 8300000, guid: f81e7e37e6e18aa49ae42501c9004569, type: 3}
+    gain: 0.65
+    maxPolyphony: 1
+    cooldownSeconds: 0.2
+    pitchVariation: 0
+    volumeVariation: 0
+    maxDistance: 22
+  - id: world.egg_place
+    bus: SFX
+    clips:
+    - {fileID: 8300000, guid: 3ece9ea53ce1e584e902e0d4acd68720, type: 3}
+    gain: 0.65
+    maxPolyphony: 1
+    cooldownSeconds: 0.2
+    pitchVariation: 0
+    volumeVariation: 0
+    maxDistance: 22
+  - id: world.eat
+    bus: SFX
+    clips:
+    - {fileID: 8300000, guid: ce83e236b0b010446a25c4280ab83267, type: 3}
+    gain: 0.6
+    maxPolyphony: 1
+    cooldownSeconds: 0.2
+    pitchVariation: 0
+    volumeVariation: 0
+    maxDistance: 22
+  - id: world.drink
+    bus: SFX
+    clips:
+    - {fileID: 8300000, guid: 4d88a678bcff1604094d1a0593be096f, type: 3}
+    gain: 0.45
+    maxPolyphony: 1
+    cooldownSeconds: 0.2
+    pitchVariation: 0
+    volumeVariation: 0
+    maxDistance: 22
+  - id: world.equip
+    bus: SFX
+    clips:
+    - {fileID: 8300000, guid: 74e043927437cae46840985885cf3054, type: 3}
+    gain: 0.7
+    maxPolyphony: 1
+    cooldownSeconds: 0.2
+    pitchVariation: 0
+    volumeVariation: 0
+    maxDistance: 22
+  - id: world.backpack_toggle
+    bus: SFX
+    clips:
+    - {fileID: 8300000, guid: 4a9c3d9d56ff7664e8fff448e1764f76, type: 3}
+    gain: 0.55
+    maxPolyphony: 1
+    cooldownSeconds: 0.25
+    pitchVariation: 0
+    volumeVariation: 0
+    maxDistance: 22
+  - id: world.cooking_sizzle
+    bus: SFX
+    clips:
+    - {fileID: 8300000, guid: 31c3f822a4c019c48a9ad227ae2eafab, type: 3}
+    gain: 0.55
+    maxPolyphony: 1
+    cooldownSeconds: 0
+    pitchVariation: 0
+    volumeVariation: 0
+    maxDistance: 22
+  - id: world.cooking_ready
+    bus: SFX
+    clips:
+    - {fileID: 8300000, guid: 6adffeb3baec09240a1c5ccdd65c9166, type: 3}
+    gain: 0.55
+    maxPolyphony: 1
+    cooldownSeconds: 0
+    pitchVariation: 0
+    volumeVariation: 0
+    maxDistance: 22
+  - id: world.tree_topple
+    bus: SFX
+    clips:
+    - {fileID: 8300000, guid: bbfeb43c08fff684fbc9e1b6f9cc0d37, type: 3}
+    gain: 0.7
+    maxPolyphony: 2
+    cooldownSeconds: 0.3
+    pitchVariation: 0
+    volumeVariation: 0
+    maxDistance: 22
+  - id: titan.footstep
+    bus: SFX
+    clips:
+    - {fileID: 8300000, guid: a795c8eb1e09d8d49a04803da1db629f, type: 3}
+    - {fileID: 8300000, guid: 755f38bbdf01c714cbfda6f385a89ad2, type: 3}
+    gain: 0.8
+    maxPolyphony: 2
+    cooldownSeconds: 0.35
+    pitchVariation: 0
+    volumeVariation: 0
+    maxDistance: 60
+  - id: titan.strike_windup
+    bus: SFX
+    clips:
+    - {fileID: 8300000, guid: defbef54e72a4314ebb00d206e5662a3, type: 3}
+    gain: 0.8
+    maxPolyphony: 1
+    cooldownSeconds: 0.2
+    pitchVariation: 0
+    volumeVariation: 0
+    maxDistance: 60
+  - id: titan.strike_slam
+    bus: SFX
+    clips:
+    - {fileID: 8300000, guid: 6a0e3eb34e665c347b2fee60a9351bc8, type: 3}
+    gain: 0.8
+    maxPolyphony: 1
+    cooldownSeconds: 0.2
+    pitchVariation: 0
+    volumeVariation: 0
+    maxDistance: 60
+  - id: titan.strike_miss
+    bus: SFX
+    clips: []
+    gain: 0.8
+    maxPolyphony: 1
+    cooldownSeconds: 0.2
+    pitchVariation: 0
+    volumeVariation: 0
+    maxDistance: 60
+  - id: titan.vocal_search
+    bus: Voice
+    clips:
+    - {fileID: 8300000, guid: eea64252a5368aa42ab2e30554215fc9, type: 3}
+    gain: 0.8
+    maxPolyphony: 1
+    cooldownSeconds: 2
+    pitchVariation: 0
+    volumeVariation: 0
+    maxDistance: 60
+  - id: titan.vocal_egg_found
+    bus: Voice
+    clips:
+    - {fileID: 8300000, guid: 0d49ce7ecc91e9b42b9ba4223bf3c05a, type: 3}
+    gain: 0.8
+    maxPolyphony: 1
+    cooldownSeconds: 2
+    pitchVariation: 0
+    volumeVariation: 0
+    maxDistance: 60
+  - id: witness.alert_guard
+    bus: Voice
+    clips:
+    - {fileID: 8300000, guid: 88ae88388e156874380909cb3a9e3f13, type: 3}
+    gain: 0.7
+    maxPolyphony: 2
+    cooldownSeconds: 0.5
+    pitchVariation: 0
+    volumeVariation: 0
+    maxDistance: 40
+  - id: witness.panic_civilian
+    bus: Voice
+    clips:
+    - {fileID: 8300000, guid: cc31d52b85deb9e4ea6599f672095c76, type: 3}
+    gain: 0.7
+    maxPolyphony: 2
+    cooldownSeconds: 0.5
+    pitchVariation: 0
+    volumeVariation: 0
+    maxDistance: 40
+  - id: amb.snow_wind
+    bus: Ambience
+    clips:
+    - {fileID: 8300000, guid: 4f9b4a581b41f9a44917cb682ff787a1, type: 3}
+    gain: 0.65
+    maxPolyphony: 1
+    cooldownSeconds: 0
+    pitchVariation: 0
+    volumeVariation: 0
+    maxDistance: 0
+  - id: amb.plains_day
+    bus: Ambience
+    clips:
+    - {fileID: 8300000, guid: e8cecc80702060d4bafd2524d6426500, type: 3}
+    gain: 0.65
+    maxPolyphony: 1
+    cooldownSeconds: 0
+    pitchVariation: 0
+    volumeVariation: 0
+    maxDistance: 0
+  - id: amb.plains_night
+    bus: Ambience
+    clips:
+    - {fileID: 8300000, guid: 580137dc817604343b34290db499469b, type: 3}
+    gain: 0.65
+    maxPolyphony: 1
+    cooldownSeconds: 0
+    pitchVariation: 0
+    volumeVariation: 0
+    maxDistance: 0
+  - id: amb.river_water
+    bus: Ambience
+    clips:
+    - {fileID: 8300000, guid: 4ea1d8c8728f958459e17bcef9f81ed6, type: 3}
+    gain: 0.65
+    maxPolyphony: 2
+    cooldownSeconds: 0
+    pitchVariation: 0
+    volumeVariation: 0
+    maxDistance: 20
+  - id: mus.main_menu
+    bus: Music
+    clips:
+    - {fileID: 8300000, guid: 68045be117447be4ab74c8dbe9bbe2f8, type: 3}
+    gain: 1
+    maxPolyphony: 1
+    cooldownSeconds: 0
+    pitchVariation: 0
+    volumeVariation: 0
+    maxDistance: 0
+  - id: mus.explore_snow
+    bus: Music
+    clips:
+    - {fileID: 8300000, guid: d4398a55aaf761b4187609c70257f643, type: 3}
+    gain: 1
+    maxPolyphony: 1
+    cooldownSeconds: 0
+    pitchVariation: 0
+    volumeVariation: 0
+    maxDistance: 0
+  - id: mus.explore_plains
+    bus: Music
+    clips:
+    - {fileID: 8300000, guid: d4398a55aaf761b4187609c70257f643, type: 3}
+    gain: 1
+    maxPolyphony: 1
+    cooldownSeconds: 0
+    pitchVariation: 0
+    volumeVariation: 0
+    maxDistance: 0
+  - id: mus.titan_pursuit
+    bus: Music
+    clips:
+    - {fileID: 8300000, guid: 262bec13a88a05a4d9a0dc1e2efe8faa, type: 3}
+    gain: 1
+    maxPolyphony: 1
+    cooldownSeconds: 0
+    pitchVariation: 0
+    volumeVariation: 0
+    maxDistance: 0
+  - id: mus.outcome_recorded
+    bus: Music
+    clips:
+    - {fileID: 8300000, guid: 897ab1ddd4d16ef48bab6eab986ee113, type: 3}
+    gain: 1
+    maxPolyphony: 1
+    cooldownSeconds: 0
+    pitchVariation: 0
+    volumeVariation: 0
+    maxDistance: 0
+  - id: magic.aim_enter
+    bus: SFX
+    clips:
+    - {fileID: 8300000, guid: 43f68fb843f75604686d94cb6db67da7, type: 3}
+    gain: 0.38
+    maxPolyphony: 1
+    cooldownSeconds: 0.16
+    pitchVariation: 0
+    volumeVariation: 0
+    maxDistance: 22
+  - id: magic.place_release
+    bus: SFX
+    clips:
+    - {fileID: 8300000, guid: 7b1b52dfe1f458f41aa60171dc212b3f, type: 3}
+    gain: 0.42
+    maxPolyphony: 1
+    cooldownSeconds: 0.16
+    pitchVariation: 0
+    volumeVariation: 0
+    maxDistance: 22

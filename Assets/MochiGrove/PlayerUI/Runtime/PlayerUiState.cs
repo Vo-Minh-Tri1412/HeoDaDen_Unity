@@ -187,6 +187,7 @@ namespace MochiGrove.PlayerUI
     internal sealed class PlayerUiMapMarker
     {
         public bool Observation;
+        internal float Opacity = 1;
         public string Id;
         public string Name;
         public string Description;

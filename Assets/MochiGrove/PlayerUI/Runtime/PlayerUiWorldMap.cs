@@ -1,3 +1,4 @@
+using TMPro;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -18,14 +19,14 @@ namespace MochiGrove.PlayerUI
         private readonly Action<PlayerUiCommand> _command;
         private readonly RectTransform _viewport, _content, _player, _waypoint, _points;
         private readonly RawImage _terrain, _featureImage, _water;
-        private readonly Text _regionName, _regionContext, _coordinates, _scale, _empty;
+        private readonly TextMeshProUGUI _regionName, _regionContext, _coordinates, _scale, _empty;
         private readonly RectTransform _zoomThumb;
-        private readonly Text[] _facts = new Text[4];
+        private readonly TextMeshProUGUI[] _facts = new TextMeshProUGUI[4];
         private readonly PlayerUiControl _clear;
         private readonly PlayerUiMinimap _overview;
         private readonly bool[] _filters = { true, true, true, true, true, false };
         private readonly PlayerUiControl[] _filterButtons = new PlayerUiControl[6];
-        private readonly Text[] _filterLabels = new Text[6];
+        private readonly TextMeshProUGUI[] _filterLabels = new TextMeshProUGUI[6];
         private readonly List<MapControl> _markers = new List<MapControl>();
         private readonly List<MapControl> _list = new List<MapControl>();
         private PlayerUiMap _map;
@@ -37,7 +38,7 @@ namespace MochiGrove.PlayerUI
         private sealed class MapControl
         {
             internal PlayerUiControl Button;
-            internal Text Text;
+            internal TextMeshProUGUI Text;
             internal Image Icon;
             internal PlayerUiMapMarker Marker;
         }
@@ -46,7 +47,7 @@ namespace MochiGrove.PlayerUI
         {
             _ui = ui;
             _command = command;
-            ui.Heading(root, "M A P   F I L T E R S", 26, 69, 338);
+            ui.Heading(root, "MAP FILTERS", 26, 69, 338);
             var filters = ui.Frame(root, "MapFilters", 26, 104, 343, 250).transform;
             for (int i = 0; i < _filters.Length; i++)
             {
@@ -61,7 +62,7 @@ namespace MochiGrove.PlayerUI
                 _filterLabels[i] = ui.Label(button.transform, "Label", "", 11, 0, 297, 34, 15);
                 PaintFilter(i);
             }
-            ui.Heading(root, "L E G E N D", 26, 376, 338);
+            ui.Heading(root, "LEGEND", 26, 376, 338);
             Legend(ui.Frame(root, "Legend", 26, 412, 343, 231, true).transform);
 
             _viewport = PlayerUiLayout.Rect(root, "MapViewport", 393, 59, 903, 822);
@@ -86,11 +87,11 @@ namespace MochiGrove.PlayerUI
             _content = PlayerUiLayout.Rect(_viewport, "MapContent", 0, 0, MapSize, MapSize);
             _terrain = PlayerUiLayout.Raw(_content, "Terrain", 0, 0, MapSize, MapSize);
             _water = PlayerUiLayout.Raw(_content, "RiverOverlay", 0, 0, MapSize, MapSize);
-            _player = PlayerUiGlyph.Create(_viewport, "Player", 0, 0, 26, 32,
-                PlayerUiGlyph.Shape.Arrow, ui.TextColor).rectTransform;
+            _player = PlayerUiMinimap.MapGlyph(ui, _viewport, "Player", "map_player", 26, 32,
+                PlayerUiGlyph.Shape.Arrow, ui.TextColor);
             _player.pivot = new Vector2(.5f, .5f);
-            _waypoint = PlayerUiGlyph.Create(_viewport, "Waypoint", 0, 0, 20, 28,
-                PlayerUiGlyph.Shape.Diamond, ui.Pink).rectTransform;
+            _waypoint = PlayerUiMinimap.MapGlyph(ui, _viewport, "Waypoint", "map_waypoint", 20, 28,
+                PlayerUiGlyph.Shape.Diamond, ui.Pink);
             _waypoint.pivot = new Vector2(.5f, .5f);
             _empty = ui.Label(_viewport, "MapUnavailable", "Map unavailable", 224, 376, 450, 44, 19, TextAnchor.MiddleCenter);
             ui.Label(root, "North", "N", 407, 767, 49, 22, 15, TextAnchor.MiddleCenter);
@@ -108,18 +109,21 @@ namespace MochiGrove.PlayerUI
             _zoomThumb = PlayerUiGlyph.Create(rail.transform, "ZoomThumb", 14, 37, 13, 12,
                 PlayerUiGlyph.Shape.Disc, ui.Pink).rectTransform;
             ui.Button(root, "ZoomOut", "−", 1240, 748, 41, 42, () => Zoom(.8f));
-            ui.Button(root, "CenterOnPlayer", "⌖", 1240, 802, 41, 38, Recenter);
+            var recenter = ui.Button(root, "CenterOnPlayer", null, 1240, 802, 41, 38, Recenter);
+            PlayerUiGlyph.Create(recenter.transform, "TargetRing", 14, 13, 13, 13, PlayerUiGlyph.Shape.Ring, ui.TextColor);
+            PlayerUiLayout.Line(recenter.transform, 11, 19, 19, ui.TextColor);
+            PlayerUiLayout.Image(recenter.transform, "VerticalTick", 20, 10, 1, 19, ui.TextColor);
 
-            ui.Heading(root, "M I N I M A P   ( I S L A N D )", 1315, 68, 319);
+            ui.Heading(root, "MINIMAP ( ISLAND )", 1315, 68, 319);
             var overview = ui.Frame(root, "IslandOverview", 1317, 95, 334, 195, true);
             _overview = new PlayerUiMinimap(ui, overview.transform, 72, 1, 190, false);
-            ui.Heading(root, "R E G I O N   I N F O R M A T I O N", 1310, 306, 349);
+            ui.Heading(root, "REGION INFORMATION", 1310, 306, 349);
             var region = ui.Frame(root, "RegionInformation", 1310, 334, 348, 352, true).transform;
             _featureImage = PlayerUiLayout.Raw(region, "RegionImage", 10, 9, 328, 148);
             _regionName = ui.Label(region, "RegionName", "", 17, 162, 313, 42, 19, bold: true);
-            _regionName.resizeTextForBestFit = true;
-            _regionName.resizeTextMinSize = 15;
-            _regionName.resizeTextMaxSize = 19;
+            _regionName.enableAutoSizing = true;
+            _regionName.fontSizeMin = 15;
+            _regionName.fontSizeMax = 19;
             _regionContext = ui.Label(region, "RegionContext", "", 17, 206, 313, 29, 14, tint: ui.Muted);
             PlayerUiLayout.Line(region, 15, 236, 318, ui.Edge);
             for (int i = 0; i < _facts.Length; i++)
@@ -127,12 +131,12 @@ namespace MochiGrove.PlayerUI
                 PlayerUiLayout.Line(region, 15, 243 + i * 24, 318, ui.Faint);
                 _facts[i] = ui.Label(region, "RegionFact", "", 17, 244 + i * 24, 314, 23, 14);
             }
-            ui.Heading(root, "P O I N T S   O F   I N T E R E S T", 1316, 696, 339);
+            ui.Heading(root, "POINTS OF INTEREST", 1316, 696, 339);
             _points = ui.Frame(root, "RegionPoints", 1316, 723, 341, 126).rectTransform;
             _clear = ui.Button(root, "ClearWaypoint", "Clear marker", 1516, 852, 140, 24,
                 () => command(new PlayerUiCommand(PlayerUiCommandKind.ClearWaypoint)));
             PlayerUiLayout.Line(root, 16, 889, 1640, ui.Edge);
-            ui.Label(root, "Controls", "W A S D   Pan          Scroll   Zoom          Drag   Move          R   Set marker          F   Filters          G   Center on player",
+            ui.Label(root, "Controls", "WASD Pan    Scroll Zoom    Drag Move    R Set marker    F Filters    G Center on player",
                 30, 891, 1612, 48, 14, TextAnchor.MiddleCenter);
         }
 
@@ -142,15 +146,23 @@ namespace MochiGrove.PlayerUI
             Color32[] colors = { new Color32(217, 232, 244, 255), new Color32(166, 117, 70, 255),
                 new Color32(32, 103, 60, 255), new Color32(130, 166, 68, 255), new Color32(210, 197, 169, 255),
                 new Color32(161, 150, 122, 255), new Color32(99, 90, 88, 255) };
-            string[] symbols = { "▲", "◈", "◇", "□", "∿", "◎", "﹏" };
+            string[] markerKeys = { "map_player", "map_camp", "map_waypoint" };
             string[] layers = { "Player", "Settlement", "Landmark", "Region border", "River", "Contour (major)", "Contour (minor)" };
             for (int i = 0; i < biomes.Length; i++)
             {
                 float y = 10 + 30 * i;
                 PlayerUiLayout.Image(root, "BiomeColor", 18, y + 6, 38, 16, colors[i]);
                 _ui.Label(root, "Biome", biomes[i], 70, y, 86, 27, 14);
-                _ui.Label(root, "LegendIcon", symbols[i], 173, y, 34, 27, 22, TextAnchor.MiddleCenter,
-                    i == 4 ? _ui.Cyan : _ui.TextColor);
+                if (i < markerKeys.Length)
+                {
+                    var mark = PlayerUiMinimap.MapGlyph(_ui, root, "LegendIcon", markerKeys[i], 17, 17,
+                        PlayerUiGlyph.Shape.Diamond, _ui.TextColor);
+                    PlayerUiLayout.Place(mark, 181, y + 4, 17, 17);
+                }
+                else if (i == 3 || i == 5)
+                    PlayerUiGlyph.Create(root, "LegendOutline", 183, y + 6, 14, 14, PlayerUiGlyph.Shape.Ring, _ui.TextColor);
+                else
+                    PlayerUiLayout.Line(root, 182, y + 13, 16, i == 4 ? _ui.Cyan : _ui.Muted);
                 _ui.Label(root, "LegendLabel", layers[i], 214, y, 125, 27, 13);
             }
         }
@@ -370,8 +382,14 @@ namespace MochiGrove.PlayerUI
             row.Button.gameObject.SetActive(true);
             PlayerUiLayout.Place((RectTransform)row.Button.transform, x, y, list ? 325 : 36, 35);
             row.Icon.sprite = owner.Icon;
+            row.Icon.color = PlayerUiFrame.WithAlpha(Color.white, owner.Opacity);
             row.Icon.enabled = owner.Icon != null;
-            row.Text.text = list ? $"{owner.Name}   {owner.Distance}" : owner.Icon != null ? "" : "◇";
+            row.Text.text = list ? $"{owner.Name}   {owner.Distance}" : "";
+            if (!list && owner.Icon == null)
+            {
+                row.Icon.sprite = _ui.Icon("map_waypoint");
+                row.Icon.enabled = row.Icon.sprite != null;
+            }
             row.Button.Present(picked, _ui.Pink, owner.Name + (string.IsNullOrWhiteSpace(owner.Description) ? "" : "\n" + owner.Description), owner.Icon);
         }
     }

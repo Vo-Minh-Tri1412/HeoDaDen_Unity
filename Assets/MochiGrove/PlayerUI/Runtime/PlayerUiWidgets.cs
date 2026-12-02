@@ -1,65 +1,21 @@
+using TMPro;
 using System;
 using UnityEngine;
 using UnityEngine.UI;
 
 namespace MochiGrove.PlayerUI
 {
-    internal sealed class PlayerUiBar
-    {
-        private readonly Text _value;
-        private readonly RectTransform _root;
-        private readonly RectTransform _fill;
-        private readonly float _width;
-        private readonly float _height;
-
-        internal PlayerUiBar(PlayerUiLayout ui, Transform parent, string name, string icon, string glyph,
-            float x, float y, float width, float height, Color accent, bool standalone = true)
-        {
-            var root = standalone
-                ? ui.Frame(parent, name, x, y, width, height, cut: height * .33f).rectTransform
-                : PlayerUiLayout.Rect(parent, name, x, y, width, height);
-            _root = root;
-            float inset = height + 8;
-            var sprite = ui.Icon(icon);
-            if (sprite != null)
-                PlayerUiLayout.Image(root, "Icon", 10, 4, height - 8, height - 8, Color.white).sprite = sprite;
-            else
-                ui.Label(root, "Icon", glyph, 8, 0, height - 8, height, 23, TextAnchor.MiddleCenter, accent);
-            int font = height >= 46 ? 17 : 15;
-            ui.Label(root, "Name", name, inset, 1, width - inset - 15, height * .51f, font);
-            _value = ui.Label(root, "Value", "", inset, 1, width - inset - 13, height * .51f, font,
-                TextAnchor.MiddleRight);
-            _width = width - inset - 15;
-            _height = Mathf.Clamp(height * .22f, 8, 12);
-            float barY = height * .59f;
-            var track = ui.Frame(root, "Track", inset, barY, _width, _height, cut: _height * .5f);
-            track.Style(ui.Cell, ui.Faint, Color.clear, _height * .5f);
-            var fill = ui.Frame(track.transform, "Fill", 0, 0, _width, _height, cut: _height * .5f);
-            fill.Style(accent, Color.Lerp(accent, Color.white, .51f), PlayerUiFrame.WithAlpha(accent, .55f), _height * .5f);
-            _fill = fill.rectTransform;
-        }
-
-        internal void SetVisible(bool visible) => _root.gameObject.SetActive(visible);
-
-        internal void Render(string value, float fraction)
-        {
-            if (_value.text != value) _value.text = value;
-            float width = Mathf.Clamp01(fraction) * _width;
-            _fill.gameObject.SetActive(width > 0);
-            if (!Mathf.Approximately(_fill.sizeDelta.x, width))
-                _fill.sizeDelta = new Vector2(width, _height);
-        }
-    }
-
     internal sealed class PlayerUiSlot
     {
         private readonly PlayerUiLayout _ui;
         private readonly Image _icon;
-        private readonly Text _quantity;
-        private readonly Text _description;
+        private readonly TextMeshProUGUI _quantity;
+        private readonly TextMeshProUGUI _description;
         private readonly Image _cooldownShade;
-        private readonly Text _cooldown;
+        private readonly TextMeshProUGUI _cooldown;
         private readonly string _fallbackDescription;
+        private float _cooldownSeconds, _cooldownMaximum, _lastCooldown;
+        private bool _animateCooldown;
         internal PlayerUiControl Button { get; }
 
         internal PlayerUiSlot(PlayerUiLayout ui, Transform parent, string name, float x, float y,
@@ -68,13 +24,16 @@ namespace MochiGrove.PlayerUI
             _ui = ui;
             _fallbackDescription = description;
             Button = ui.Button(parent, name, null, x, y, width, height, action);
+            Button.LiftWhenPicked = name.StartsWith("Hotbar", StringComparison.Ordinal);
             var root = Button.transform;
             float bottom = description == null ? 6 : 26;
             _icon = PlayerUiLayout.Image(root, "Icon", 6, 7, width - 12, height - 7 - bottom, Color.white);
             _icon.enabled = false;
             _cooldownShade = PlayerUiLayout.Image(root, "CooldownShade", 2, 2, width - 4, height - 4, new Color(0, 0, 0, .72f));
-            _cooldownShade.rectTransform.pivot = new Vector2(0, 0);
-            _cooldownShade.rectTransform.anchoredPosition = new Vector2(2, -height + 2);
+            _cooldownShade.sprite = ui.WhiteSprite;
+            _cooldownShade.type = Image.Type.Filled;
+            _cooldownShade.fillMethod = Image.FillMethod.Radial360;
+            _cooldownShade.fillClockwise = false;
             _cooldownShade.enabled = false;
             _cooldown = ui.Label(root, "Cooldown", "", 0, 0, width, height, 20, TextAnchor.MiddleCenter, bold: true);
             _quantity = ui.Label(root, "Quantity", "", 1, height - 26, width - 6, 24, 17, TextAnchor.MiddleRight);
@@ -92,15 +51,34 @@ namespace MochiGrove.PlayerUI
             _quantity.text = value != null && value.Quantity > 1 ? value.Quantity.ToString() : "";
             if (_description != null)
                 _description.text = _fallbackDescription;
-            float fraction = value != null && value.CooldownRemaining > 0 ? Mathf.Clamp01(value.CooldownFraction) : 0;
-            _cooldownShade.enabled = fraction > 0;
-            _cooldownShade.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical,
-                (((RectTransform)Button.transform).rect.height - 4) * fraction);
-            _cooldown.text = value != null && value.CooldownRemaining > 0 ? value.CooldownRemaining.ToString("0.0") : "";
+            _animateCooldown = Button.LiftWhenPicked;
+            float remaining = value?.CooldownRemaining ?? 0;
+            _cooldownSeconds = remaining;
+            _cooldownMaximum = value?.CooldownFraction > 0 ? remaining / value.CooldownFraction : 0;
+            DrawCooldown();
             Button.interactable = interactable;
             string tooltip = value == null ? _fallbackDescription : string.Join("\n", value.Name, value.Category,
                 value.Description, value.DisabledReason).TrimEnd();
             Button.Present(selected || value?.Selected == true, value?.Accent ?? _ui.Pink, tooltip, _icon.sprite);
+        }
+
+        internal void Tick(float dt, bool simulationRunning)
+        {
+            if (!_animateCooldown || !simulationRunning || _cooldownSeconds <= 0) return;
+            _cooldownSeconds = Mathf.Max(0, _cooldownSeconds - dt);
+            DrawCooldown();
+        }
+
+        private void DrawCooldown()
+        {
+            float fraction = _cooldownMaximum > 0 ? Mathf.Clamp01(_cooldownSeconds / _cooldownMaximum) : 0;
+            _cooldownShade.enabled = fraction > 0;
+            _cooldownShade.fillAmount = fraction;
+            float shown = Mathf.Ceil(_cooldownSeconds * 10) * .1f;
+            if (_lastCooldown == shown) return;
+            _lastCooldown = shown;
+            if (shown > 0) _cooldown.SetText("{0:1}", shown);
+            else _cooldown.text = "";
         }
     }
 }

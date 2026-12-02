@@ -15,7 +15,18 @@ namespace MochiGrove.Gameplay.Runtime.Presentation
         [SerializeField] private Transform leftSole, rightSole;
         private PlayableGraph graph;
         private AnimationMixerPlayable mixer;
-        private readonly AnimationClipPlayable[] motions = new AnimationClipPlayable[7];
+        private readonly AnimationClipPlayable[] motions = new AnimationClipPlayable[9];
+        private readonly float[] actionWeights = new float[3];
+        private float airWeight;
+        private Transform reactionBone;
+        private Quaternion lastReactionRotation;
+        private Quaternion originalReactionRotation;
+        private bool appliedReaction;
+        private float reactionStart = float.NegativeInfinity, reactionDuration;
+        private Vector3 reactionDirection;
+        private bool killed;
+        private AnimationClip hurtOverride;
+        private AnimationClip HurtClip => hurtOverride ? hurtOverride : clips.Hurt;
         private double airborneStart;
         private bool wasGrounded = true;
         private ActorPhysicsQuery contactQuery;
@@ -52,6 +63,10 @@ namespace MochiGrove.Gameplay.Runtime.Presentation
             Add(0, clips.Idle); Add(1, clips.Walk); Add(2, clips.Run);
             Add(3, clips.Jump); Add(4, clips.Melee); Add(5, clips.Cast);
             Add(6, clips.Dodge);
+            if (HurtClip) Add(7, HurtClip);
+            if (clips.Death) Add(8, clips.Death);
+            reactionBone = animator.isHuman ? animator.GetBoneTransform(HumanBodyBones.Spine) : ModelRoot;
+            if (!reactionBone) reactionBone = ModelRoot;
             var output = AnimationPlayableOutput.Create(graph, "Character", animator);
             output.SetSourcePlayable(mixer);
             graph.Play();
@@ -70,6 +85,7 @@ namespace MochiGrove.Gameplay.Runtime.Presentation
         public void Evaluate(CharacterPose pose, double seconds)
         {
             if (!graph.IsValid()) return;
+            RestoreReactionRotation();
             if (seconds < lastPoseSeconds) gait.Reset();
             double elapsed = Math.Max(0, seconds - lastPoseSeconds);
             lastPoseSeconds = seconds;
@@ -80,8 +96,28 @@ namespace MochiGrove.Gameplay.Runtime.Presentation
             motions[4].SetTime(Math.Min(clips.Melee.length - 0.00001, Mathf.Clamp01(pose.MotionProgress) * clips.Melee.length));
             motions[5].SetTime(Math.Min(clips.Cast.length - 0.00001, Mathf.Clamp01(pose.MotionProgress) * clips.Cast.length));
             motions[6].SetTime(Math.Min(clips.Dodge.length - 0.00001, Mathf.Clamp01(pose.MotionProgress) * clips.Dodge.length));
-            ActionWeight = pose.Action == ActionKind.None ? 0 : 1 - Mathf.Clamp01(pose.ExitBlend);
-            float locomotion = 1 - ActionWeight;
+            float wantedAction = pose.Action == ActionKind.None ? 0 : 1 - Mathf.Clamp01(pose.ExitBlend);
+            float actionMix = Mathf.Clamp01((float)elapsed / .075f);
+            ActionWeight = 0;
+            for (int i = 0; i < actionWeights.Length; i++)
+            {
+                var kind = i == 0 ? ActionKind.Melee : i == 1 ? ActionKind.Ability : ActionKind.Dodge;
+                actionWeights[i] = Mathf.Lerp(actionWeights[i], pose.Action == kind ? wantedAction : 0, actionMix);
+                ActionWeight += actionWeights[i];
+            }
+            airWeight = Mathf.MoveTowards(airWeight, pose.Grounded ? 0 : 1, (float)elapsed / .10f);
+            float reactionTime = Time.unscaledTime - reactionStart;
+            float progress = reactionDuration > 0 ? Mathf.Clamp01(reactionTime / reactionDuration) : 1;
+            float reactionWeight = killed ? Mathf.SmoothStep(0, 1, progress) :
+                Mathf.Clamp01(reactionTime / .055f) * (1 - progress);
+            int reactionSlot = killed ? 8 : 7;
+            var reactionClip = killed ? clips.Death : HurtClip;
+            float clipWeight = reactionClip ? reactionWeight : 0;
+            if (reactionClip)
+                motions[reactionSlot].SetTime(Mathf.Clamp(reactionTime, 0, reactionClip.length - .00001f));
+            mixer.SetInputWeight(7, killed ? 0 : clipWeight);
+            mixer.SetInputWeight(8, killed ? clipWeight : 0);
+            float locomotion = (1 - ActionWeight) * (1 - clipWeight);
             float movement = Mathf.Clamp01(pose.Movement);
             float walk = 1 - Mathf.Abs(movement * 2 - 1);
             float run = Mathf.Max(0, movement * 2 - 1);
@@ -106,15 +142,26 @@ namespace MochiGrove.Gameplay.Runtime.Presentation
                 motions[1].SetTime(seconds % clips.Walk.length);
                 motions[2].SetTime(seconds % clips.Run.length);
             }
-            mixer.SetInputWeight(0, pose.Grounded ? Mathf.Max(0, 1 - movement * 2) * locomotion : 0);
-            mixer.SetInputWeight(1, pose.Grounded ? walk * locomotion : 0);
-            mixer.SetInputWeight(2, pose.Grounded ? run * locomotion : 0);
-            mixer.SetInputWeight(3, pose.Grounded ? 0 : locomotion);
-            mixer.SetInputWeight(4, pose.Action == ActionKind.Melee ? ActionWeight : 0);
-            mixer.SetInputWeight(5, pose.Action == ActionKind.Ability ? ActionWeight : 0);
-            mixer.SetInputWeight(6, pose.Action == ActionKind.Dodge ? ActionWeight : 0);
+            float groundWeight = (1 - airWeight) * locomotion;
+            mixer.SetInputWeight(0, Mathf.Max(0, 1 - movement * 2) * groundWeight);
+            mixer.SetInputWeight(1, walk * groundWeight);
+            mixer.SetInputWeight(2, run * groundWeight);
+            mixer.SetInputWeight(3, airWeight * locomotion);
+            for (int i = 0; i < actionWeights.Length; i++)
+                mixer.SetInputWeight(i + 4, actionWeights[i] * (1 - clipWeight));
             // The same tick-derived timeline drives clip position and action ownership.
             graph.Evaluate(0);
+            float recoil = reactionClip ? 0 : reactionWeight;
+            float dodgeLean = !clips.HasDodge && pose.Action == ActionKind.Dodge
+                ? Mathf.Sin(Mathf.PI * Mathf.Clamp01(pose.MotionProgress)) * actionWeights[2] : 0;
+            if (reactionBone && (recoil > 0 || dodgeLean > 0))
+            {
+                originalReactionRotation = reactionBone.localRotation;
+                float pitch = killed ? 72 * recoil : (-18 * reactionDirection.z * recoil + 25 * dodgeLean);
+                lastReactionRotation = originalReactionRotation * Quaternion.Euler(pitch, 0, -22 * reactionDirection.x * recoil);
+                reactionBone.localRotation = lastReactionRotation;
+                appliedReaction = true;
+            }
             if (planted && contactQuery != null)
             {
                 Vector3 sole = (side == FootSide.Left ? leftSole : rightSole).position +
@@ -125,9 +172,49 @@ namespace MochiGrove.Gameplay.Runtime.Presentation
             }
         }
 
+        public void ReactToHit(Vector3 direction, bool heavy, bool lethal)
+        {
+            killed = lethal;
+            reactionDirection = transform.InverseTransformDirection(direction);
+            reactionStart = Time.unscaledTime;
+            reactionDuration = lethal ? (clips.Death ? Mathf.Min(.22f, clips.Death.length) : .35f) : heavy ? .42f : .24f;
+        }
+
+        public void BindHurtOverride(AnimationClip clip)
+        {
+            if (!clip || clip == hurtOverride || clips.Hurt) return;
+            if (clip.legacy || clip.length <= 0) throw new ArgumentException("A non-legacy hurt clip is required.", nameof(clip));
+            hurtOverride = clip;
+            if (!graph.IsValid()) return;
+            if (motions[7].IsValid())
+            {
+                mixer.DisconnectInput(7);
+                graph.DestroyPlayable(motions[7]);
+            }
+            Add(7, clip);
+        }
+
+        public void ClearReaction()
+        {
+            killed = false;
+            reactionStart = float.NegativeInfinity;
+            RestoreReactionRotation();
+        }
+
+        private void RestoreReactionRotation()
+        {
+            if (appliedReaction && reactionBone && reactionBone.localRotation == lastReactionRotation)
+                reactionBone.localRotation = originalReactionRotation;
+            appliedReaction = false;
+        }
+
         private void OnDisable()
         {
             contactQuery = null;
+            ClearReaction();
+            Array.Clear(actionWeights, 0, actionWeights.Length);
+            airWeight = 0;
+            wasGrounded = true;
             gait.Reset();
             lastPoseSeconds = 0;
             if (graph.IsValid()) graph.Destroy();

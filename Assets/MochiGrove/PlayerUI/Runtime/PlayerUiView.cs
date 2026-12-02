@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
+using MochiGrove.Gameplay.Runtime.Localization;
 using MochiGrove.PlayerFoundation.Contracts;
+using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -15,6 +17,7 @@ namespace MochiGrove.PlayerUI
         [SerializeField] private Font textFont;
         [SerializeField] private Texture wordmark;
         [SerializeField] private Texture riverOverlay;
+        [SerializeField] private Texture2D[] approvedIcons;
         [SerializeField] private InputActionReference quickWheelAction;
         [SerializeField, Min(.01f)] private float transitionSeconds = .18f;
         private readonly Dictionary<PlayerUiScreen, ScreenView> _screens = new Dictionary<PlayerUiScreen, ScreenView>();
@@ -44,11 +47,12 @@ namespace MochiGrove.PlayerUI
         private PlayerUiScreen _active = PlayerUiScreen.Hud;
         private CanvasGroup _menuBackdrop, _menuChrome;
         private float _modalProgress, _chromeProgress;
-        private Text _menuFeedback;
-        private RectTransform _menuFeedbackRoot;
-        private string _commandError, _lastFeedback;
-        private float _errorUntil, _feedbackUntil;
-        private bool _feedbackVisible;
+        private PlayerUiToasts _toasts;
+        private CanvasGroup _loadingGroup;
+        private TextMeshProUGUI _loadingMessage;
+        private TextMeshProUGUI _menuNotice;
+        private IPlayerUiFeedback _feedback;
+        private string _fallbackNotice;
 
         private sealed class ScreenView
         {
@@ -66,7 +70,7 @@ namespace MochiGrove.PlayerUI
         }
         private void OnDisable()
         {
-            _radialWheel?.Close();
+            _radialWheel?.Hide();
             _gear?.CancelDrag();
             if (quickWheelAction != null && quickWheelAction.action != null)
                 quickWheelAction.action.Disable();
@@ -74,7 +78,7 @@ namespace MochiGrove.PlayerUI
         private void OnDestroy()
         {
             Unbind();
-            if (_layout?.MinimapMaterial != null) Destroy(_layout.MinimapMaterial);
+            _layout?.Dispose();
         }
 
         public void Bind(IPlayerFoundation session)
@@ -85,6 +89,12 @@ namespace MochiGrove.PlayerUI
             Unbind();
             _session = session;
             _session.Changed += Refresh;
+            if (session is IPlayerUiFeedback feedback)
+            {
+                _feedback = feedback;
+                _layout.PlayCue = feedback.PlayUiCue;
+                feedback.CastRejected += _hud.RejectCast;
+            }
             Refresh();
         }
 
@@ -94,9 +104,15 @@ namespace MochiGrove.PlayerUI
             _session.Changed -= Refresh;
             _session = null;
             _projection.Reset();
-            _commandError = _lastFeedback = null;
-            _feedbackVisible = false;
-            _menuFeedbackRoot.gameObject.SetActive(false);
+            if (_feedback != null) _feedback.CastRejected -= _hud.RejectCast;
+            _feedback = null;
+            _layout.PlayCue = null;
+            _fallbackNotice = null;
+            _toasts.Reset();
+            _menuNotice.text = "";
+            _hud.Reset();
+            _loadingGroup.alpha = 0;
+            _loadingGroup.gameObject.SetActive(false);
             _modalProgress = _chromeProgress = 0;
             _menuBackdrop.alpha = _menuChrome.alpha = 0;
             _menuBackdrop.blocksRaycasts = false;
@@ -105,7 +121,7 @@ namespace MochiGrove.PlayerUI
             _layout.HideTooltip();
             _spellbook.CancelDrag();
             _gear.CancelDrag();
-            _radialWheel.Close();
+            _radialWheel.Hide();
             _recoveryOverlay.Hide();
             ClearFocus(_screens[_active].Root);
             foreach (var screen in _screens.Values) SetVisibility(screen, false);
@@ -126,7 +142,7 @@ namespace MochiGrove.PlayerUI
             var root = PlayerUiLayout.Rect(transform, "PlayerUiLayout", 0, 0, PlayerUiLayout.Width, PlayerUiLayout.Height);
             root.anchorMin = root.anchorMax = root.pivot = new Vector2(.5f, .5f);
             root.anchoredPosition = Vector2.zero;
-            _layout = new PlayerUiLayout(root, null, textFont, wordmark);
+            _layout = new PlayerUiLayout(root, null, textFont, wordmark, approvedIcons);
             _projection = new PlayerUiProjection(_layout, riverOverlay);
             var backdrop = PlayerUiLayout.Rect(root, "MenuBackdrop", 0, 0, PlayerUiLayout.Width, PlayerUiLayout.Height);
             backdrop.anchorMin = Vector2.zero;
@@ -140,23 +156,37 @@ namespace MochiGrove.PlayerUI
             _menuBackdrop.blocksRaycasts = false;
             _menuChrome = BuildMenuChrome(root);
 
-            _hud = new PlayerUiHud(_layout, AddScreen(PlayerUiScreen.Hud), Command, () => Open(PlayerUiScreen.WorldMap));
+            var overlay = PlayerUiLayout.Rect(transform, "PlayerOverlays", 0, 0, 0, 0);
+            PlayerUiLayout.Stretch(overlay);
+            _toasts = new PlayerUiToasts(_layout, overlay);
+            _hud = new PlayerUiHud(_layout, AddScreen(PlayerUiScreen.Hud), Command, () => Open(PlayerUiScreen.WorldMap), _toasts);
             _gear = new PlayerUiGear(_layout, AddScreen(PlayerUiScreen.Equipment), Command,
                 id => PlayerUiProjection.Comparison(_session, id), value => _session?.RotateEquipmentPreview(value),
                 value => _session?.SetEquipmentPreviewZoom(value), () => _session?.ResetEquipmentPreview());
             _spellbook = new PlayerUiSpellbook(_layout, AddScreen(PlayerUiScreen.Spellbook), Command);
             _map = new PlayerUiWorldMap(_layout, AddScreen(PlayerUiScreen.WorldMap), Command);
             _radialWheel = new PlayerUiRadialWheel(_layout, root, Command);
-            _recoveryOverlay = new PlayerUiRecoveryOverlay(_layout, root);
-            _menuFeedbackRoot = _layout.Frame(root, "CommandFeedback", 609, 865, 454, 35).rectTransform;
-            _menuFeedback = _layout.Label(_menuFeedbackRoot, "Feedback", "", 8, 0, 438, 35, 15, TextAnchor.MiddleCenter);
-            _menuFeedbackRoot.gameObject.SetActive(false);
+            _recoveryOverlay = new PlayerUiRecoveryOverlay(_layout, overlay);
+            var loading = PlayerUiLayout.Dock(overlay, "StandaloneLoading", Vector2.up, new Vector2(36, -32), 590, 60);
+            _loadingGroup = loading.gameObject.AddComponent<CanvasGroup>();
+            _loadingGroup.alpha = 0;
+            _loadingGroup.blocksRaycasts = false;
+            var card = _layout.Frame(loading, "LoadingCard", 0, 0, 590, 60, true);
+            _loadingMessage = _layout.Label(card.transform, "Status", "", 18, 2, 554, 56, 20);
+            loading.gameObject.SetActive(false);
         }
 
         private RectTransform AddScreen(PlayerUiScreen screen)
         {
             var rect = PlayerUiLayout.Rect(_layout.Root, screen.ToString(), 0, 0, PlayerUiLayout.Width, PlayerUiLayout.Height);
             var body = PlayerUiLayout.Rect(rect, "Content", 0, 0, PlayerUiLayout.Width, PlayerUiLayout.Height);
+            if (screen == PlayerUiScreen.Hud)
+            {
+                rect.SetParent(transform, false);
+                rect.SetAsFirstSibling();
+                PlayerUiLayout.Stretch(rect);
+                PlayerUiLayout.Stretch(body);
+            }
             var view = new ScreenView { Root = rect, Body = body, Canvas = rect.gameObject.AddComponent<CanvasGroup>() };
             _screens.Add(screen, view);
             SetVisibility(view, false);
@@ -179,8 +209,8 @@ namespace MochiGrove.PlayerUI
             header.raycastTarget = true;
             _layout.Wordmark(header.transform, 25, 3, 213);
             _layout.Label(header.transform, "DesignTitle",
-                "│      H E O   D A   D E N      │      T H E   B L U E   ·   S Y S T E M I C   W O R L D",
-                263, 0, 940, 50, 15);
+                "|  HEO DA DEN  |  THE BLUE · SYSTEMIC WORLD",
+                263, 0, 940, 50, 15).characterSpacing = 12;
             PlayerUiLayout.Line(header.transform, 7, 51, 1630, PlayerUiFrame.WithAlpha(_layout.Pink, .63f));
             var flourish = PlayerUiLayout.Image(header.transform, "HeaderFlourish", 1634, 47, 59, 2, _layout.Pink);
             flourish.rectTransform.pivot = new Vector2(0, .5f);
@@ -193,6 +223,8 @@ namespace MochiGrove.PlayerUI
             AddTab(bar.transform, "Equipment & Bag", PlayerUiScreen.Equipment, 58, 220);
             AddTab(bar.transform, "Spellbook", PlayerUiScreen.Spellbook, 288, 170);
             AddTab(bar.transform, "World Map", PlayerUiScreen.WorldMap, 468, 170);
+            _menuNotice = _layout.Label(bar.transform, "MenuNotice", "", 656, 2, 855, 45, 16,
+                TextAnchor.MiddleCenter, _layout.Muted);
             _layout.Button(bar.transform, "Back", "Esc   Close", 1527, 6, 123, 40,
                 () => Open(PlayerUiScreen.Hud), true);
             group.alpha = 0;
@@ -240,6 +272,10 @@ namespace MochiGrove.PlayerUI
             bool preserveNavFocus = IsMainMenu(_active) && IsMainMenu(next) && CurrentFocusIsInChrome();
             if (changed)
             {
+                bool wasMenu = IsMainMenu(_active);
+                bool nextMenu = IsMainMenu(next);
+                if (wasMenu || nextMenu)
+                    _layout.PlayCue?.Invoke(wasMenu && nextMenu ? "ui.tab_switch" : nextMenu ? "ui.panel_open" : "ui.panel_close");
                 ClearFocus(_screens[_active].Root);
                 if (!IsMainMenu(next)) ClearFocus(_menuChrome.transform);
                 _spellbook.CancelDrag();
@@ -247,14 +283,14 @@ namespace MochiGrove.PlayerUI
                 if (next != PlayerUiScreen.Hud) _radialWheel.Close();
                 _layout.HideTooltip();
                 _active = next;
+                _toasts.SetVisible(!nextMenu);
                 _menuBackdrop.blocksRaycasts = next != PlayerUiScreen.Hud;
                 if (next == PlayerUiScreen.Equipment) _gear.ResetZoom();
                 var active = _screens[next];
                 active.Root.gameObject.SetActive(true);
-                active.Root.SetAsLastSibling();
+                if (next != PlayerUiScreen.Hud) active.Root.SetAsLastSibling();
                 _menuChrome.transform.SetAsLastSibling();
                 _menuChrome.blocksRaycasts = _menuChrome.interactable = IsMainMenu(next);
-                if (_menuFeedbackRoot.gameObject.activeSelf) _menuFeedbackRoot.SetAsLastSibling();
                 foreach (var pair in _screens)
                 {
                     pair.Value.Canvas.blocksRaycasts = pair.Key == next;
@@ -262,45 +298,32 @@ namespace MochiGrove.PlayerUI
                 }
             }
             var data = _projection.Read(_session, state, includeMapDetails: next == PlayerUiScreen.WorldMap);
-            float now = Time.unscaledTime;
-            if (!string.Equals(_lastFeedback, data.Feedback, StringComparison.Ordinal))
+            _toasts.Render(state.LatestToast);
+            if (!state.LatestToast.HasValue && !string.Equals(_fallbackNotice, data.Feedback, StringComparison.Ordinal))
             {
-                _lastFeedback = data.Feedback;
-                _feedbackUntil = now + 2.6f;
+                _fallbackNotice = data.Feedback;
+                _toasts.Push(data.Feedback);
             }
-            data.Feedback = !string.IsNullOrEmpty(_commandError) && now < _errorUntil ? _commandError :
-                now < _feedbackUntil || state.Sleeping ? _lastFeedback : null;
-            _feedbackVisible = !string.IsNullOrWhiteSpace(data.Feedback);
-            UpdateFeedback(data);
+            _hud.Render(data, state, _projection.ElementAccent(state.CastHints.ElementId));
             switch (next)
             {
                 case PlayerUiScreen.Equipment: _gear.Render(data); break;
                 case PlayerUiScreen.Spellbook: _spellbook.Render(data); break;
                 case PlayerUiScreen.WorldMap: _map.Render(data); break;
                 case PlayerUiScreen.StyleGuide: _styleGuide.Render(data); break;
-                default: _hud.Render(data); break;
             }
             _radialWheel.Render(data);
             if (data.Recovering || next != PlayerUiScreen.Hud) _radialWheel.Close();
-            _recoveryOverlay.Render(data.Recovering, data.RecoveryProgress);
+            _recoveryOverlay.Render(state);
 
             foreach (var tab in _navTabs) tab.Value.Present(tab.Key == next, _layout.Pink, null);
             if (changed && next != PlayerUiScreen.Hud && !preserveNavFocus) FocusActiveTab(next);
-        }
-
-        private void UpdateFeedback(PlayerUiState state)
-        {
-            _menuFeedback.text = state.Feedback;
-            _menuFeedbackRoot.gameObject.SetActive(_active != PlayerUiScreen.Hud && _active != PlayerUiScreen.StyleGuide &&
-                _commandError != null && _feedbackVisible);
-            if (_menuFeedbackRoot.gameObject.activeSelf) _menuFeedbackRoot.SetAsLastSibling();
         }
 
         private void Command(PlayerUiCommand command)
         {
             if (_session == null) return;
             int slot = command.Slot + 1;
-            _commandError = null;
             PlayerCommandResult result = command.Kind switch
             {
                 PlayerUiCommandKind.ActivateHotbar => _session.ActivateHotbar(slot),
@@ -323,28 +346,46 @@ namespace MochiGrove.PlayerUI
                 _ => PlayerCommandResult.Invalid
             };
             Result(result);
+            if (result == PlayerCommandResult.Ok)
+            {
+                if (command.Kind is PlayerUiCommandKind.MoveItem or PlayerUiCommandKind.DropItem)
+                    _layout.PlayCue?.Invoke("ui.item_drop");
+                else if (command.Kind is PlayerUiCommandKind.UpgradeSkill or PlayerUiCommandKind.UseInstance or PlayerUiCommandKind.QuickUse or
+                    PlayerUiCommandKind.AssignHotbar or PlayerUiCommandKind.AssignItem or PlayerUiCommandKind.SetWaypoint)
+                    _layout.PlayCue?.Invoke("ui.confirm");
+            }
         }
 
         private void Result(PlayerCommandResult result)
         {
-            _commandError = result switch
+            if (result == PlayerCommandResult.Ok) return;
+            string key = result switch
             {
-                PlayerCommandResult.Ok => null,
-                PlayerCommandResult.Missing => "The item is no longer available.",
-                PlayerCommandResult.Locked => "The requirements are not met.",
-                PlayerCommandResult.Full => "Inventory is full.",
-                PlayerCommandResult.Unsafe => "This action needs a safe place.",
-                PlayerCommandResult.Busy => "Finish the current action first.",
-                _ => "This action is unavailable."
+                PlayerCommandResult.Missing => "hud.command_missing",
+                PlayerCommandResult.Locked => "hud.command_locked",
+                PlayerCommandResult.Full => "hud.command_full",
+                PlayerCommandResult.Unsafe => "hud.command_unsafe",
+                PlayerCommandResult.Busy => "hud.command_busy",
+                _ => "hud.command_invalid"
             };
-            _errorUntil = Time.unscaledTime + 2.6f;
-            Refresh();
+            _layout.PlayCue?.Invoke("ui.invalid");
+            _toasts.Push(GameStrings.Get(key));
         }
 
         private void Update()
         {
             if (_session == null) return;
-            float step = Time.unscaledDeltaTime / Mathf.Max(.01f, transitionSeconds);
+            float dt = Time.unscaledDeltaTime;
+            TickLoading(dt);
+            if (_session.State == null) return;
+            _layout.Tick(dt);
+            _hud.Tick(dt);
+            if (_active == PlayerUiScreen.StyleGuide) _styleGuide?.Tick(dt);
+            _radialWheel.Tick(dt);
+            _toasts.Tick(dt);
+            _menuNotice.text = _toasts.LatestMessage;
+            _recoveryOverlay.Tick(dt);
+            float step = dt / Mathf.Max(.01f, transitionSeconds);
             _modalProgress = Mathf.MoveTowards(_modalProgress, _active == PlayerUiScreen.Hud ? 0 : 1, step);
             _chromeProgress = Mathf.MoveTowards(_chromeProgress, IsMainMenu(_active) ? 1 : 0, step);
             _menuBackdrop.alpha = Mathf.SmoothStep(0, 1, _modalProgress);
@@ -355,29 +396,27 @@ namespace MochiGrove.PlayerUI
                 if (!screen.Root.gameObject.activeSelf) continue;
                 bool current = pair.Key == _active;
                 float target = current ? 1 : 0;
-                screen.Progress = Mathf.MoveTowards(screen.Progress, target, step);
-                float alpha = Mathf.SmoothStep(0, 1, screen.Progress);
+                screen.Progress = Mathf.MoveTowards(screen.Progress, target, dt / (current ? .16f : .12f));
+                float remaining = 1 - screen.Progress;
+                float alpha = current ? 1 - remaining * remaining * remaining : screen.Progress * screen.Progress * screen.Progress;
                 screen.Canvas.alpha = alpha;
                 if (pair.Key != PlayerUiScreen.Hud)
-                    screen.Body.anchoredPosition = new Vector2(0, -10 * (1 - alpha));
+                {
+                    screen.Body.anchoredPosition = new Vector2(0, -14 * (1 - alpha));
+                    screen.Body.localScale = Vector3.one * Mathf.Lerp(.99f, 1, alpha);
+                }
                 if (!current && alpha <= 0) SetVisibility(screen, false);
             }
-
-            float now = Time.unscaledTime;
-            bool errorExpired = _commandError != null && now >= _errorUntil;
-            if (errorExpired) _commandError = null;
-            if (errorExpired || _feedbackVisible && _commandError == null && now >= _feedbackUntil && !_session.State.Sleeping)
-                Refresh();
 
             var keyboard = Keyboard.current;
             if (_active == PlayerUiScreen.Hud)
             {
-                bool canWheel = !_session.State.Recovering && !_showStyleGuide && Time.timeScale > 0f;
+                bool canWheel = !_session.State.Recovering && !_session.State.IsPaused && !_showStyleGuide && Time.timeScale > 0f;
                 bool wheelHeld = canWheel && IsQuickWheelHeld(keyboard);
                 if (wheelHeld)
                 {
                     if (!_radialWheel.IsOpen) _radialWheel.Open();
-                    _radialWheel.UpdatePointer();
+                    _radialWheel.UpdatePointer(quickWheelAction?.action?.activeControl?.device as Gamepad);
                 }
                 else if (_radialWheel.IsOpen)
                 {
@@ -405,6 +444,20 @@ namespace MochiGrove.PlayerUI
                 else _gear.Assign(i);
                 break;
             }
+        }
+
+        private void TickLoading(float dt)
+        {
+            string message = (_session as IPlayerHudLoading)?.LoadingMessage;
+            bool visible = !string.IsNullOrEmpty(message);
+            if (visible)
+            {
+                _loadingGroup.gameObject.SetActive(true);
+                _loadingMessage.text = message;
+            }
+            _loadingGroup.alpha = Mathf.MoveTowards(_loadingGroup.alpha, visible ? 1 : 0, dt / (visible ? .16f : .3f));
+            if (!visible && _loadingGroup.alpha == 0 && _loadingGroup.gameObject.activeSelf)
+                _loadingGroup.gameObject.SetActive(false);
         }
 
         private bool IsQuickWheelHeld(Keyboard keyboard)

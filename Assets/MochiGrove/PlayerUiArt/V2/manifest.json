@@ -1,0 +1,738 @@
+{
+  "schemaVersion": 1,
+  "basePath": "Assets/MochiGrove/PlayerUiArt/V2",
+  "pixelOrigin": "top left except 9-slice border order",
+  "imageMethod": "Original geometric raster sprites; no image generation model was used.",
+  "files": [
+    {
+      "path": "Brand/emblem.png",
+      "purpose": "Compact expedition emblem with a snow pass and egg-like gold facet.",
+      "pixelSize": [128, 128],
+      "bordersLeftBottomRightTop": null,
+      "tintNotes": "Color baked. Use white tint."
+    },
+    {
+      "path": "Brand/wordmark.png",
+      "purpose": "Two-line wordmark for HeoDaDen — The Blue.",
+      "pixelSize": [1024, 256],
+      "bordersLeftBottomRightTop": null,
+      "tintNotes": "Color baked. Use white tint."
+    },
+    {
+      "path": "Fonts/OFL.md",
+      "purpose": "Unmodified upstream SIL Open Font License 1.1 text.",
+      "pixelSize": null,
+      "bordersLeftBottomRightTop": null,
+      "tintNotes": null,
+      "sourceUrl": "https://raw.githubusercontent.com/adobe-fonts/source-sans/87b37a2daaed80fcb8e8ccb0085c4d72ddade12e/LICENSE.md",
+      "sha256": "56af9b9c6715597e458284a474dc118a50a4150e9d547c70f7b4a33c3e6a9328",
+      "copyright": "Copyright 2010-2024 Adobe",
+      "license": "OFL-1.1",
+      "gitCommit": "87b37a2daaed80fcb8e8ccb0085c4d72ddade12e"
+    },
+    {
+      "path": "Fonts/SourceSans3-Regular.ttf",
+      "purpose": "Source Sans 3 Regular UI font, with Vietnamese glyphs.",
+      "pixelSize": null,
+      "bordersLeftBottomRightTop": null,
+      "tintNotes": null,
+      "sourceUrl": "https://raw.githubusercontent.com/adobe-fonts/source-sans/87b37a2daaed80fcb8e8ccb0085c4d72ddade12e/TTF/SourceSans3-Regular.ttf",
+      "sha256": "4644c81b86ec9caaa76b634889968ed3c4f4f52f054855933acc7c2b21e53b0f",
+      "copyright": "Copyright 2010-2024 Adobe",
+      "license": "OFL-1.1",
+      "gitCommit": "87b37a2daaed80fcb8e8ccb0085c4d72ddade12e"
+    },
+    {
+      "path": "GENERATION.md",
+      "purpose": "A2b Firefly attempt log, pending prompts and PNG acceptance checks.",
+      "pixelSize": null,
+      "bordersLeftBottomRightTop": null,
+      "tintNotes": null
+    },
+    {
+      "path": "Icons/cast_aim.png",
+      "purpose": "Cast icon for aim.",
+      "pixelSize": [256, 256],
+      "bordersLeftBottomRightTop": null,
+      "tintNotes": "Color baked. Use white tint."
+    },
+    {
+      "path": "Icons/cast_channel.png",
+      "purpose": "Cast icon for channel.",
+      "pixelSize": [256, 256],
+      "bordersLeftBottomRightTop": null,
+      "tintNotes": "Color baked. Use white tint."
+    },
+    {
+      "path": "Icons/cast_draw.png",
+      "purpose": "Cast icon for draw.",
+      "pixelSize": [256, 256],
+      "bordersLeftBottomRightTop": null,
+      "tintNotes": "Color baked. Use white tint."
+    },
+    {
+      "path": "Icons/cast_place.png",
+      "purpose": "Cast icon for place.",
+      "pixelSize": [256, 256],
+      "bordersLeftBottomRightTop": null,
+      "tintNotes": "Color baked. Use white tint."
+    },
+    {
+      "path": "Icons/element_earth.png",
+      "purpose": "Element icon for earth.",
+      "pixelSize": [256, 256],
+      "bordersLeftBottomRightTop": null,
+      "tintNotes": "Color baked. Use white tint."
+    },
+    {
+      "path": "Icons/element_fire.png",
+      "purpose": "Element icon for fire.",
+      "pixelSize": [256, 256],
+      "bordersLeftBottomRightTop": null,
+      "tintNotes": "Color baked. Use white tint."
+    },
+    {
+      "path": "Icons/element_ice.png",
+      "purpose": "Element icon for ice.",
+      "pixelSize": [256, 256],
+      "bordersLeftBottomRightTop": null,
+      "tintNotes": "Color baked. Use white tint."
+    },
+    {
+      "path": "Icons/element_light.png",
+      "purpose": "Element icon for light.",
+      "pixelSize": [256, 256],
+      "bordersLeftBottomRightTop": null,
+      "tintNotes": "Color baked. Use white tint."
+    },
+    {
+      "path": "Icons/element_shadow.png",
+      "purpose": "Element icon for shadow.",
+      "pixelSize": [256, 256],
+      "bordersLeftBottomRightTop": null,
+      "tintNotes": "Color baked. Use white tint."
+    },
+    {
+      "path": "Icons/element_water.png",
+      "purpose": "Element icon for water.",
+      "pixelSize": [256, 256],
+      "bordersLeftBottomRightTop": null,
+      "tintNotes": "Color baked. Use white tint."
+    },
+    {
+      "path": "Icons/element_wind.png",
+      "purpose": "Element icon for wind.",
+      "pixelSize": [256, 256],
+      "bordersLeftBottomRightTop": null,
+      "tintNotes": "Color baked. Use white tint."
+    },
+    {
+      "path": "Icons/item_backpack.png",
+      "purpose": "Backpack pictogram. Supplemental brief request outside the catalog's items list.",
+      "pixelSize": [256, 256],
+      "bordersLeftBottomRightTop": null,
+      "tintNotes": "Color baked. Use white tint."
+    },
+    {
+      "path": "Icons/item_beast_hide.png",
+      "purpose": "Beast Hide inventory pictogram.",
+      "pixelSize": [256, 256],
+      "bordersLeftBottomRightTop": null,
+      "tintNotes": "Color baked. Use white tint.",
+      "foundationItemId": "mission.hide",
+      "assetPath": "Assets/MochiGrove/TitanMission/Content/mission.hide.asset",
+      "assetGuid": "3a48872e15cfa324eb2407c863d4e268"
+    },
+    {
+      "path": "Icons/item_boiled_water.png",
+      "purpose": "Boiled Water inventory pictogram.",
+      "pixelSize": [256, 256],
+      "bordersLeftBottomRightTop": null,
+      "tintNotes": "Color baked. Use white tint.",
+      "foundationItemId": "sandbox.boiled-water",
+      "assetPath": "Assets/MochiGrove/TitanMission/Content/Sandbox/BoiledWaterItem.asset",
+      "assetGuid": "52fccd3951f142dbb40ebd7e97399c15"
+    },
+    {
+      "path": "Icons/item_cooked_meat.png",
+      "purpose": "Cooked Meat inventory pictogram.",
+      "pixelSize": [256, 256],
+      "bordersLeftBottomRightTop": null,
+      "tintNotes": "Color baked. Use white tint.",
+      "foundationItemId": "mission.cooked-meat",
+      "assetPath": "Assets/MochiGrove/TitanMission/Content/mission.cooked-meat.asset",
+      "assetGuid": "4ad36f2e343455042b75e1be7249091a"
+    },
+    {
+      "path": "Icons/item_field_coat.png",
+      "purpose": "Field Coat inventory pictogram.",
+      "pixelSize": [256, 256],
+      "bordersLeftBottomRightTop": null,
+      "tintNotes": "Color baked. Use white tint.",
+      "foundationItemId": "armor.field-coat",
+      "assetPath": "Assets/MochiGrove/PlayerFoundation/Authoring/armor.field-coat.asset",
+      "assetGuid": "5413af4370fd68245a5f2b09cbcbd782"
+    },
+    {
+      "path": "Icons/item_frost_shard.png",
+      "purpose": "Frost Shard inventory pictogram.",
+      "pixelSize": [256, 256],
+      "bordersLeftBottomRightTop": null,
+      "tintNotes": "Color baked. Use white tint.",
+      "foundationItemId": "material.frost-shard",
+      "assetPath": "Assets/MochiGrove/PlayerFoundation/Authoring/material.frost-shard.asset",
+      "assetGuid": "dbe249929e602ca4ca7e8103d9ffd41f"
+    },
+    {
+      "path": "Icons/item_insight_shard.png",
+      "purpose": "Insight Shard inventory pictogram.",
+      "pixelSize": [256, 256],
+      "bordersLeftBottomRightTop": null,
+      "tintNotes": "Color baked. Use white tint.",
+      "foundationItemId": "skill.insight",
+      "assetPath": "Assets/MochiGrove/PlayerFoundation/Authoring/skill.insight.asset",
+      "assetGuid": "dc522c2f587e3f4448af1451d0ac0b4e"
+    },
+    {
+      "path": "Icons/item_raw_meat.png",
+      "purpose": "Raw Meat inventory pictogram.",
+      "pixelSize": [256, 256],
+      "bordersLeftBottomRightTop": null,
+      "tintNotes": "Color baked. Use white tint.",
+      "foundationItemId": "mission.raw-meat",
+      "assetPath": "Assets/MochiGrove/TitanMission/Content/mission.raw-meat.asset",
+      "assetGuid": "abe145004f798904cae7237af6851f16"
+    },
+    {
+      "path": "Icons/item_titan_egg.png",
+      "purpose": "Titan Egg inventory pictogram.",
+      "pixelSize": [256, 256],
+      "bordersLeftBottomRightTop": null,
+      "tintNotes": "Color baked. Use white tint.",
+      "foundationItemId": "sandbox.lure-egg",
+      "assetPath": "Assets/MochiGrove/TitanMission/Content/Sandbox/LureEgg.asset",
+      "assetGuid": "ee2a539d219ac7f49acd38c0017f2f58"
+    },
+    {
+      "path": "Icons/item_training_blade.png",
+      "purpose": "Training Blade inventory pictogram.",
+      "pixelSize": [256, 256],
+      "bordersLeftBottomRightTop": null,
+      "tintNotes": "Color baked. Use white tint.",
+      "foundationItemId": "weapon.training-blade",
+      "assetPath": "Assets/MochiGrove/PlayerFoundation/Authoring/weapon.training-blade.asset",
+      "assetGuid": "bb0565637c716324bb3286ff67fd1867"
+    },
+    {
+      "path": "Icons/item_travel_ration.png",
+      "purpose": "Travel Ration inventory pictogram.",
+      "pixelSize": [256, 256],
+      "bordersLeftBottomRightTop": null,
+      "tintNotes": "Color baked. Use white tint.",
+      "foundationItemId": "food.travel-ration",
+      "assetPath": "Assets/MochiGrove/PlayerFoundation/Authoring/food.travel-ration.asset",
+      "assetGuid": "ffd08c172bb40c943872aafa52acf564"
+    },
+    {
+      "path": "Icons/item_water_flask.png",
+      "purpose": "Water Flask inventory pictogram.",
+      "pixelSize": [256, 256],
+      "bordersLeftBottomRightTop": null,
+      "tintNotes": "Color baked. Use white tint.",
+      "foundationItemId": "drink.water-flask",
+      "assetPath": "Assets/MochiGrove/PlayerFoundation/Authoring/drink.water-flask.asset",
+      "assetGuid": "83ddfab34879e904aa46b6bb7b60a8db"
+    },
+    {
+      "path": "Icons/item_wool_cap.png",
+      "purpose": "Wool Cap inventory pictogram.",
+      "pixelSize": [256, 256],
+      "bordersLeftBottomRightTop": null,
+      "tintNotes": "Color baked. Use white tint.",
+      "foundationItemId": "armor.wool-cap",
+      "assetPath": "Assets/MochiGrove/PlayerFoundation/Authoring/armor.wool-cap.asset",
+      "assetGuid": "55eb2fa2f44cfd14da715c7e1f7dd69a"
+    },
+    {
+      "path": "Icons/map_camp.png",
+      "purpose": "Map icon for camp.",
+      "pixelSize": [256, 256],
+      "bordersLeftBottomRightTop": null,
+      "tintNotes": "Color baked. Use white tint."
+    },
+    {
+      "path": "Icons/map_civilian_group.png",
+      "purpose": "Map icon for civilian group.",
+      "pixelSize": [256, 256],
+      "bordersLeftBottomRightTop": null,
+      "tintNotes": "Color baked. Use white tint."
+    },
+    {
+      "path": "Icons/map_egg.png",
+      "purpose": "Map icon for egg.",
+      "pixelSize": [256, 256],
+      "bordersLeftBottomRightTop": null,
+      "tintNotes": "Color baked. Use white tint."
+    },
+    {
+      "path": "Icons/map_guard.png",
+      "purpose": "Map icon for guard.",
+      "pixelSize": [256, 256],
+      "bordersLeftBottomRightTop": null,
+      "tintNotes": "Color baked. Use white tint."
+    },
+    {
+      "path": "Icons/map_horse.png",
+      "purpose": "Map icon for horse.",
+      "pixelSize": [256, 256],
+      "bordersLeftBottomRightTop": null,
+      "tintNotes": "Color baked. Use white tint."
+    },
+    {
+      "path": "Icons/map_nest.png",
+      "purpose": "Map icon for nest.",
+      "pixelSize": [256, 256],
+      "bordersLeftBottomRightTop": null,
+      "tintNotes": "Color baked. Use white tint."
+    },
+    {
+      "path": "Icons/map_player.png",
+      "purpose": "Map icon for player.",
+      "pixelSize": [256, 256],
+      "bordersLeftBottomRightTop": null,
+      "tintNotes": "Color baked. Use white tint."
+    },
+    {
+      "path": "Icons/map_stale_observation.png",
+      "purpose": "Map icon for stale observation.",
+      "pixelSize": [256, 256],
+      "bordersLeftBottomRightTop": null,
+      "tintNotes": "Color baked. Use white tint."
+    },
+    {
+      "path": "Icons/map_the_blue.png",
+      "purpose": "Map icon for the blue.",
+      "pixelSize": [256, 256],
+      "bordersLeftBottomRightTop": null,
+      "tintNotes": "Color baked. Use white tint."
+    },
+    {
+      "path": "Icons/map_waypoint.png",
+      "purpose": "Map icon for waypoint.",
+      "pixelSize": [256, 256],
+      "bordersLeftBottomRightTop": null,
+      "tintNotes": "Color baked. Use white tint."
+    },
+    {
+      "path": "Icons/need_health.png",
+      "purpose": "Need icon for health.",
+      "pixelSize": [256, 256],
+      "bordersLeftBottomRightTop": null,
+      "tintNotes": "Color baked. Use white tint."
+    },
+    {
+      "path": "Icons/need_hunger.png",
+      "purpose": "Need icon for hunger.",
+      "pixelSize": [256, 256],
+      "bordersLeftBottomRightTop": null,
+      "tintNotes": "Color baked. Use white tint."
+    },
+    {
+      "path": "Icons/need_mana.png",
+      "purpose": "Need icon for mana.",
+      "pixelSize": [256, 256],
+      "bordersLeftBottomRightTop": null,
+      "tintNotes": "Color baked. Use white tint."
+    },
+    {
+      "path": "Icons/need_rest.png",
+      "purpose": "Need icon for rest.",
+      "pixelSize": [256, 256],
+      "bordersLeftBottomRightTop": null,
+      "tintNotes": "Color baked. Use white tint."
+    },
+    {
+      "path": "Icons/need_thirst.png",
+      "purpose": "Need icon for thirst.",
+      "pixelSize": [256, 256],
+      "bordersLeftBottomRightTop": null,
+      "tintNotes": "Color baked. Use white tint."
+    },
+    {
+      "path": "Icons/need_warmth.png",
+      "purpose": "Need icon for warmth.",
+      "pixelSize": [256, 256],
+      "bordersLeftBottomRightTop": null,
+      "tintNotes": "Color baked. Use white tint."
+    },
+    {
+      "path": "Icons/status_burning.png",
+      "purpose": "Status icon for burning.",
+      "pixelSize": [256, 256],
+      "bordersLeftBottomRightTop": null,
+      "tintNotes": "Color baked. Use white tint."
+    },
+    {
+      "path": "Icons/status_chilled.png",
+      "purpose": "Status icon for chilled.",
+      "pixelSize": [256, 256],
+      "bordersLeftBottomRightTop": null,
+      "tintNotes": "Color baked. Use white tint."
+    },
+    {
+      "path": "Icons/status_exhausted.png",
+      "purpose": "Status icon for exhausted.",
+      "pixelSize": [256, 256],
+      "bordersLeftBottomRightTop": null,
+      "tintNotes": "Color baked. Use white tint."
+    },
+    {
+      "path": "Icons/status_heavy_load.png",
+      "purpose": "Status icon for heavy load.",
+      "pixelSize": [256, 256],
+      "bordersLeftBottomRightTop": null,
+      "tintNotes": "Color baked. Use white tint."
+    },
+    {
+      "path": "Icons/status_wet.png",
+      "purpose": "Status icon for wet.",
+      "pixelSize": [256, 256],
+      "bordersLeftBottomRightTop": null,
+      "tintNotes": "Color baked. Use white tint."
+    },
+    {
+      "path": "Kit/boss_bar_frame.png",
+      "purpose": "Boss meter with gold nodes and a continuous inset rail.",
+      "pixelSize": [512, 64],
+      "bordersLeftBottomRightTop": [43, 17, 43, 17],
+      "tintNotes": "Color baked. Use white tint.",
+      "fillRectInsetLTRB": [43, 17, 43, 17]
+    },
+    {
+      "path": "Kit/button_disabled.png",
+      "purpose": "Text-free button in disabled state.",
+      "pixelSize": [256, 64],
+      "bordersLeftBottomRightTop": [38, 17, 38, 29],
+      "tintNotes": "Color baked. Use white tint."
+    },
+    {
+      "path": "Kit/button_hover.png",
+      "purpose": "Text-free button in hover state.",
+      "pixelSize": [256, 64],
+      "bordersLeftBottomRightTop": [38, 17, 38, 29],
+      "tintNotes": "Color baked. Use white tint."
+    },
+    {
+      "path": "Kit/button_normal.png",
+      "purpose": "Text-free button in normal state.",
+      "pixelSize": [256, 64],
+      "bordersLeftBottomRightTop": [38, 17, 38, 29],
+      "tintNotes": "Color baked. Use white tint."
+    },
+    {
+      "path": "Kit/button_pressed.png",
+      "purpose": "Text-free button in pressed state.",
+      "pixelSize": [256, 64],
+      "bordersLeftBottomRightTop": [38, 17, 38, 29],
+      "tintNotes": "Color baked. Use white tint."
+    },
+    {
+      "path": "Kit/checkbox_checked.png",
+      "purpose": "On checkbox.",
+      "pixelSize": [64, 64],
+      "bordersLeftBottomRightTop": null,
+      "tintNotes": "Color baked. Use white tint."
+    },
+    {
+      "path": "Kit/checkbox_unchecked.png",
+      "purpose": "Off checkbox.",
+      "pixelSize": [64, 64],
+      "bordersLeftBottomRightTop": null,
+      "tintNotes": "Color baked. Use white tint."
+    },
+    {
+      "path": "Kit/close_button.png",
+      "purpose": "Dismiss control.",
+      "pixelSize": [64, 64],
+      "bordersLeftBottomRightTop": null,
+      "tintNotes": "Color baked. Use white tint."
+    },
+    {
+      "path": "Kit/crosshair_aim.png",
+      "purpose": "Crosshair for aim state with dark keyline.",
+      "pixelSize": [64, 64],
+      "bordersLeftBottomRightTop": null,
+      "tintNotes": "Color baked. Use white tint."
+    },
+    {
+      "path": "Kit/crosshair_blocked.png",
+      "purpose": "Crosshair for blocked state with dark keyline.",
+      "pixelSize": [64, 64],
+      "bordersLeftBottomRightTop": null,
+      "tintNotes": "Color baked. Use white tint."
+    },
+    {
+      "path": "Kit/crosshair_default.png",
+      "purpose": "Crosshair for default state with dark keyline.",
+      "pixelSize": [64, 64],
+      "bordersLeftBottomRightTop": null,
+      "tintNotes": "Color baked. Use white tint."
+    },
+    {
+      "path": "Kit/crosshair_interact.png",
+      "purpose": "Crosshair for interact state with dark keyline.",
+      "pixelSize": [64, 64],
+      "bordersLeftBottomRightTop": null,
+      "tintNotes": "Color baked. Use white tint."
+    },
+    {
+      "path": "Kit/cursor.png",
+      "purpose": "Pointer cursor.",
+      "pixelSize": [64, 64],
+      "bordersLeftBottomRightTop": null,
+      "tintNotes": "Color baked. Use white tint.",
+      "hotspotPxTopLeft": [8, 7]
+    },
+    {
+      "path": "Kit/divider.png",
+      "purpose": "Ornamental rule. Keep its center ornament at native aspect.",
+      "pixelSize": [256, 32],
+      "bordersLeftBottomRightTop": null,
+      "tintNotes": "Color baked. Use white tint."
+    },
+    {
+      "path": "Kit/dropdown.png",
+      "purpose": "Closed dropdown surface with chevron in the right cap.",
+      "pixelSize": [256, 64],
+      "bordersLeftBottomRightTop": [18, 13, 38, 13],
+      "tintNotes": "Color baked. Use white tint."
+    },
+    {
+      "path": "Kit/key_cap.png",
+      "purpose": "Key prompt cap. Add the binding label on a text layer.",
+      "pixelSize": [64, 64],
+      "bordersLeftBottomRightTop": [16, 17, 16, 16],
+      "tintNotes": "Color baked. Use white tint."
+    },
+    {
+      "path": "Kit/minimap_frame.png",
+      "purpose": "Circular minimap rim with a gold north notch. Aperture radius 102 px.",
+      "pixelSize": [256, 256],
+      "bordersLeftBottomRightTop": null,
+      "tintNotes": "Color baked. Use white tint.",
+      "centerPx": [127.5, 127.5],
+      "viewportRadiusPx": 102
+    },
+    {
+      "path": "Kit/objective_card.png",
+      "purpose": "Objective surface. Keep copy clear of the left rail.",
+      "pixelSize": [256, 128],
+      "bordersLeftBottomRightTop": [33, 53, 30, 31],
+      "tintNotes": "Color baked. Use white tint."
+    },
+    {
+      "path": "Kit/panel_frame.png",
+      "purpose": "Parchment-backed content panel.",
+      "pixelSize": [128, 128],
+      "bordersLeftBottomRightTop": [27, 27, 27, 27],
+      "tintNotes": "Color baked. Use white tint."
+    },
+    {
+      "path": "Kit/panel_header.png",
+      "purpose": "Panel title backing. Center free for a UI text layer.",
+      "pixelSize": [256, 64],
+      "bordersLeftBottomRightTop": [31, 16, 31, 29],
+      "tintNotes": "Color baked. Use white tint."
+    },
+    {
+      "path": "Kit/progress_fill_generic.png",
+      "purpose": "Left-anchored progress fill for generic. Mask horizontally over the backing.",
+      "pixelSize": [256, 16],
+      "bordersLeftBottomRightTop": null,
+      "tintNotes": "Color baked. Use white tint.",
+      "fillDirection": "left to right"
+    },
+    {
+      "path": "Kit/progress_fill_health.png",
+      "purpose": "Left-anchored progress fill for health. Mask horizontally over the backing.",
+      "pixelSize": [256, 16],
+      "bordersLeftBottomRightTop": null,
+      "tintNotes": "Color baked. Use white tint.",
+      "fillDirection": "left to right"
+    },
+    {
+      "path": "Kit/progress_fill_mana.png",
+      "purpose": "Left-anchored progress fill for mana. Mask horizontally over the backing.",
+      "pixelSize": [256, 16],
+      "bordersLeftBottomRightTop": null,
+      "tintNotes": "Color baked. Use white tint.",
+      "fillDirection": "left to right"
+    },
+    {
+      "path": "Kit/progress_frame.png",
+      "purpose": "Horizontal progress backing.",
+      "pixelSize": [256, 32],
+      "bordersLeftBottomRightTop": [21, 13, 21, 13],
+      "tintNotes": "Color baked. Use white tint.",
+      "fillRectInsetLTRB": [12, 10, 12, 10]
+    },
+    {
+      "path": "Kit/radial_segment_hover.png",
+      "purpose": "45-degree wheel slot with 38-degree art. Rotate in 45-degree steps about the texture center.",
+      "pixelSize": [256, 256],
+      "bordersLeftBottomRightTop": null,
+      "tintNotes": "Color baked. Use white tint.",
+      "pivotNormalized": [0.5, 0.5],
+      "iconCenterPx": [128, 46]
+    },
+    {
+      "path": "Kit/radial_segment_normal.png",
+      "purpose": "45-degree wheel slot with 38-degree art. Rotate in 45-degree steps about the texture center.",
+      "pixelSize": [256, 256],
+      "bordersLeftBottomRightTop": null,
+      "tintNotes": "Color baked. Use white tint.",
+      "pivotNormalized": [0.5, 0.5],
+      "iconCenterPx": [128, 46]
+    },
+    {
+      "path": "Kit/scrollbar_thumb.png",
+      "purpose": "Vertical scrollbar thumb.",
+      "pixelSize": [16, 64],
+      "bordersLeftBottomRightTop": [0, 12, 0, 12],
+      "tintNotes": "Color baked. Use white tint."
+    },
+    {
+      "path": "Kit/scrollbar_track.png",
+      "purpose": "Vertical scrollbar track.",
+      "pixelSize": [16, 64],
+      "bordersLeftBottomRightTop": [0, 12, 0, 12],
+      "tintNotes": "Color baked. Use white tint."
+    },
+    {
+      "path": "Kit/slider_handle.png",
+      "purpose": "Diamond slider knob.",
+      "pixelSize": [32, 32],
+      "bordersLeftBottomRightTop": null,
+      "tintNotes": "Color baked. Use white tint."
+    },
+    {
+      "path": "Kit/slider_track.png",
+      "purpose": "Horizontal slider rail.",
+      "pixelSize": [128, 32],
+      "bordersLeftBottomRightTop": [14, 0, 14, 0],
+      "tintNotes": "Color baked. Use white tint."
+    },
+    {
+      "path": "Kit/slot_large_locked.png",
+      "purpose": "Large slot frame for locked state.",
+      "pixelSize": [128, 128],
+      "bordersLeftBottomRightTop": null,
+      "tintNotes": "Color baked. Use white tint.",
+      "contentSafeInsetPx": 21
+    },
+    {
+      "path": "Kit/slot_large_normal.png",
+      "purpose": "Large slot frame for normal state.",
+      "pixelSize": [128, 128],
+      "bordersLeftBottomRightTop": null,
+      "tintNotes": "Color baked. Use white tint.",
+      "contentSafeInsetPx": 21
+    },
+    {
+      "path": "Kit/slot_large_selected.png",
+      "purpose": "Large slot frame for selected state.",
+      "pixelSize": [128, 128],
+      "bordersLeftBottomRightTop": null,
+      "tintNotes": "Color baked. Use white tint.",
+      "contentSafeInsetPx": 21
+    },
+    {
+      "path": "Kit/slot_small_locked.png",
+      "purpose": "Small slot frame for locked state.",
+      "pixelSize": [64, 64],
+      "bordersLeftBottomRightTop": null,
+      "tintNotes": "Color baked. Use white tint.",
+      "contentSafeInsetPx": 15
+    },
+    {
+      "path": "Kit/slot_small_normal.png",
+      "purpose": "Small slot frame for normal state.",
+      "pixelSize": [64, 64],
+      "bordersLeftBottomRightTop": null,
+      "tintNotes": "Color baked. Use white tint.",
+      "contentSafeInsetPx": 15
+    },
+    {
+      "path": "Kit/slot_small_selected.png",
+      "purpose": "Small slot frame for selected state.",
+      "pixelSize": [64, 64],
+      "bordersLeftBottomRightTop": null,
+      "tintNotes": "Color baked. Use white tint.",
+      "contentSafeInsetPx": 15
+    },
+    {
+      "path": "Kit/tab_selected.png",
+      "purpose": "Selected category tab.",
+      "pixelSize": [128, 64],
+      "bordersLeftBottomRightTop": [24, 17, 24, 17],
+      "tintNotes": "Color baked. Use white tint."
+    },
+    {
+      "path": "Kit/tab.png",
+      "purpose": "Unselected category tab.",
+      "pixelSize": [128, 64],
+      "bordersLeftBottomRightTop": [24, 17, 24, 17],
+      "tintNotes": "Color baked. Use white tint."
+    },
+    {
+      "path": "Kit/toast_card.png",
+      "purpose": "Toast notification surface with left rail.",
+      "pixelSize": [256, 128],
+      "bordersLeftBottomRightTop": [29, 43, 27, 43],
+      "tintNotes": "Color baked. Use white tint."
+    },
+    {
+      "path": "Kit/toggle_off.png",
+      "purpose": "Binary toggle, distinguished by knob position and shape.",
+      "pixelSize": [64, 32],
+      "bordersLeftBottomRightTop": null,
+      "tintNotes": "Color baked. Use white tint."
+    },
+    {
+      "path": "Kit/toggle_on.png",
+      "purpose": "Binary toggle, distinguished by knob position and shape.",
+      "pixelSize": [64, 32],
+      "bordersLeftBottomRightTop": null,
+      "tintNotes": "Color baked. Use white tint."
+    },
+    {
+      "path": "Kit/tooltip.png",
+      "purpose": "High-contrast tooltip backing.",
+      "pixelSize": [128, 128],
+      "bordersLeftBottomRightTop": [23, 23, 23, 23],
+      "tintNotes": "Color baked. Use white tint."
+    },
+    {
+      "path": "manifest.json",
+      "purpose": "Inventory of files delivered in the V2 directory.",
+      "pixelSize": null,
+      "bordersLeftBottomRightTop": null,
+      "tintNotes": null
+    },
+    {
+      "path": "Screens/world_map_overlay.png",
+      "purpose": "16:9 map overlay with a transparent viewport and lower rail. Fit to screen without nonuniform stretch.",
+      "pixelSize": [1920, 1080],
+      "bordersLeftBottomRightTop": null,
+      "tintNotes": "Color baked. Use white tint.",
+      "viewportBoundsPxTopLeft": [50, 63, 1869, 993]
+    },
+    {
+      "path": "STYLE.md",
+      "purpose": "Style, integration notes and outstanding art specifications.",
+      "pixelSize": null,
+      "bordersLeftBottomRightTop": null,
+      "tintNotes": null
+    }
+  ]
+}

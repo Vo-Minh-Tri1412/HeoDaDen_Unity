@@ -22,7 +22,7 @@ namespace MochiGrove.TitanMission.Integration
         private readonly InputActionMap map;
         private readonly bool ownsMap;
         private readonly InputAction[] actions;
-        private readonly InputAction shift, drawHeld;
+        internal InputActionAsset Asset => ownedAsset;
 
         internal MissionInput(InputActionAsset asset = null)
         {
@@ -49,34 +49,23 @@ namespace MochiGrove.TitanMission.Integration
             for (int i = 0; i < names.Length; ++i)
             {
                 string actionName = names[i].ToString();
-                actions[i] = map.FindAction(actionName, throwIfNotFound: false)
-                    ?? map.AddAction(actionName, InputActionType.Button, DefaultPaths[i]);
+                actions[i] = map.FindAction(actionName, throwIfNotFound: false);
+                if (actions[i] == null && ownsMap)
+                    actions[i] = map.AddAction(actionName, InputActionType.Button, DefaultPaths[i]);
             }
-
-            shift = map.FindAction("AlternateModifier", throwIfNotFound: false)
-                ?? map.FindAction("Alternate modifier", throwIfNotFound: false);
-            if (shift == null)
-            {
-                shift = map.AddAction("AlternateModifier", InputActionType.Button, "<Keyboard>/leftShift");
-                shift.AddBinding("<Keyboard>/rightShift");
-            }
-
-            drawHeld = map.FindAction("AlternateCastHold", throwIfNotFound: false)
-                ?? map.FindAction("Alternate cast hold", throwIfNotFound: false)
-                ?? map.AddAction("AlternateCastHold", InputActionType.Button, "<Keyboard>/q");
-
             map.Enable();
         }
 
-        internal bool Pressed(MissionAction action) => actions[(int)action].WasPressedThisFrame();
-        internal bool Held(MissionAction action) => actions[(int)action].IsPressed();
-        internal bool AlternateModifier => shift.IsPressed();
-        internal bool AlternateCast => AlternateModifier && drawHeld.IsPressed() && Pressed(MissionAction.Interact);
+        internal bool Pressed(MissionAction action) => actions[(int)action]?.WasPerformedThisFrame() == true;
+        internal bool Held(MissionAction action) => actions[(int)action]?.IsPressed() == true;
+        // The old Shift+Q and Shift+Q+E chords have no replacement modifier on keyboard.
+        internal bool AlternateModifier => false;
+        internal bool AlternateCast => false;
 
         internal string BindingDisplay(MissionAction action)
         {
             var input = actions[(int)action];
-            string display = input.GetBindingDisplayString(InputBinding.DisplayStringOptions.DontIncludeInteractions);
+            string display = input?.GetBindingDisplayString(InputBinding.DisplayStringOptions.DontIncludeInteractions);
             return string.IsNullOrWhiteSpace(display) ? action.ToString() : display;
         }
 
@@ -94,8 +83,7 @@ namespace MochiGrove.TitanMission.Integration
             return 0;
         }
 
-        internal float OrbVertical => (actions[(int)MissionAction.Rise].IsPressed() ? 1 : 0) -
-            (actions[(int)MissionAction.Descend].IsPressed() ? 1 : 0);
+        internal float OrbVertical => (Held(MissionAction.Rise) ? 1 : 0) - (Held(MissionAction.Descend) ? 1 : 0);
 
         public void Dispose()
         {

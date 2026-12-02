@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1000
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1001}
+  - component: {fileID: 1002}
+  m_Layer: 0
+  m_Name: Game Shell
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!4 &1001
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1000}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 0}
+--- !u!114 &1002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1000}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: cf20c5374ace4f5a92a6bbdfc7c5e102, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  strings: {fileID: 4900000, guid: 2233da978a8ad024d876d2f373692591, type: 3}
+  credits: {fileID: 4900000, guid: cf20c5374ace4f5a92a6bbdfc7c5e103, type: 3}
+  training: {fileID: -944628639613478452, guid: 8fa6c4dc92793584eb6b014f3b448ca9, type: 3}
+  mission: {fileID: -944628639613478452, guid: 867483c469ac0e1409017b9aca73c6b0, type: 3}
+  place: {fileID: 11400000, guid: 67f7df62d81daea439c2d62560b331e9, type: 2}
+  channel: {fileID: 11400000, guid: 7d86096bf4357754c88396a075a818fc, type: 2}
+  mixer: {fileID: 24100000, guid: 800ede129ad541b397ee7cdf8f9fe849, type: 2}
+  bodyFont: {fileID: 12800000, guid: a4605dd46c2985745b1196f37e43b497, type: 3}
+  titleTexture: {fileID: 0}
+  loadingTexture: {fileID: 0}
+  gameplayScene: Assets/MochiGrove/TitanMission/Content/Sandbox/TheBlueSandbox.unity
+--- !u!1660057539 &9223372036854775807
+SceneRoots:
+  m_ObjectHideFlags: 0
+  m_Roots:
+  - {fileID: 1001}

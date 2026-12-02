@@ -4,6 +4,7 @@ using UnityEngine.UI;
 namespace MochiGrove.PlayerUI
 {
     [AddComponentMenu("")]
+    [RequireComponent(typeof(CanvasRenderer))]
     public sealed class PlayerUiFrame : MaskableGraphic
     {
         private Color _edge;

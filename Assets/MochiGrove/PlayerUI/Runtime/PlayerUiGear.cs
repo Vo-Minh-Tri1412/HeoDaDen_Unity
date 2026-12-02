@@ -1,3 +1,4 @@
+using TMPro;
 using System;
 using UnityEngine;
 using UnityEngine.UI;
@@ -25,8 +26,8 @@ namespace MochiGrove.PlayerUI
         private readonly PlayerUiSlot[] _gearSlots = new PlayerUiSlot[ActiveSlots.Length];
         private readonly PlayerUiGearSlot[] _visibleGear = new PlayerUiGearSlot[ActiveSlots.Length];
         private readonly PlayerUiGridInventory _grid;
-        private readonly Text[] _stats = new Text[5];
-        private readonly Text _bagSummary, _compareHeading;
+        private readonly TextMeshProUGUI[] _stats = new TextMeshProUGUI[5];
+        private readonly TextMeshProUGUI _bagSummary, _compareHeading;
         private readonly PlayerUiItemDetails _details, _compare;
         private readonly PlayerUiControl _use, _equip, _unequip;
         private PlayerUiState _state;
@@ -61,7 +62,7 @@ namespace MochiGrove.PlayerUI
             _previewStats = previewStats;
 
             // Left zone: 3D character + 7 real equipment slots + compact stats.
-            ui.Heading(root, "E Q U I P M E N T", 24, 112, 512, 18);
+            ui.Heading(root, "EQUIPMENT", 24, 112, 512, 18);
             var equipPanel = ui.Frame(root, "EquipmentZone", 24, 144, 512, 542, true).transform;
             PlayerUiGlyph.Create(equipPanel, "PreviewSideLight", 112, 30, 288, 430, PlayerUiGlyph.Shape.SoftLight,
                 new Color32(135, 68, 181, 86));
@@ -113,7 +114,7 @@ namespace MochiGrove.PlayerUI
             });
 
             var statsPanel = ui.Frame(root, "CharacterStats", 24, 698, 512, 148).transform;
-            ui.Heading(statsPanel, "C H A R A C T E R   S T A T S", 14, 6, 480, 15);
+            ui.Heading(statsPanel, "CHARACTER STATS", 14, 6, 480, 15);
             for (int i = 0; i < _stats.Length; i++)
             {
                 float colX = i < 3 ? 16 : 264;
@@ -123,12 +124,12 @@ namespace MochiGrove.PlayerUI
             }
 
             // Center zone: Multi-container 2D grid inventory.
-            ui.Heading(root, "I N V E N T O R Y", 552, 112, 300, 18);
+            ui.Heading(root, "INVENTORY", 552, 112, 300, 18);
             _bagSummary = ui.Label(root, "BagSummary", "", 860, 112, 326, 26, 15, TextAnchor.MiddleRight, ui.Muted);
             _grid = new PlayerUiGridInventory(ui, root, 552, 144, command, OnSelectGridCell, RefreshInspection);
 
             // Right zone: Item Details + Direct Equip / Unequip / Use + Live Stat Comparison.
-            ui.Heading(root, "I T E M   D E T A I L S", 1202, 112, 446, 18);
+            ui.Heading(root, "ITEM DETAILS", 1202, 112, 446, 18);
             _details = new PlayerUiItemDetails(ui, root, "ItemDetails", 1202, 144, 446, 344);
             _equip = ui.Button(root, "EquipItem", "Equip", 1482, 442, 146, 34,
                 () => command(new PlayerUiCommand(PlayerUiCommandKind.Equip, _selectedItemId)));
@@ -137,7 +138,7 @@ namespace MochiGrove.PlayerUI
             _use = ui.Button(root, "UseItem", "Use", 1482, 442, 146, 34,
                 () => command(new PlayerUiCommand(PlayerUiCommandKind.UseInstance, _selectedInstanceId)));
 
-            _compareHeading = ui.Label(root, "CompareHeading", "G E A R   C O M P A R I S O N", 1226, 502, 418, 25, 16);
+            _compareHeading = ui.Label(root, "CompareHeading", "GEAR COMPARISON", 1226, 502, 418, 25, 16);
             ui.Heading(root, "", 1202, 502, 24);
             _compare = new PlayerUiItemDetails(ui, root, "Comparison", 1202, 536, 446, 310);
 
@@ -232,14 +233,14 @@ namespace MochiGrove.PlayerUI
 
                 if (entry.CanEquip)
                 {
-                    _compareHeading.text = "G E A R   C O M P A R I S O N";
+                    _compareHeading.text = "GEAR COMPARISON";
                     var currentInSlot = FindEquippedForSlot(_state, entry.EquipmentSlotId);
                     _compare.Render(currentInSlot?.Equipped, "Selected equipment slot is empty",
                         _previewStats(entry.Id));
                 }
                 else
                 {
-                    _compareHeading.text = "N O T E";
+                    _compareHeading.text = "NOTE";
                     string hint = inspectedCell.Usable
                         ? "Click to select and press Use, drag to Pockets for the Tab wheel, or press 8 to assign hotbar."
                         : "Drag to rearrange (R to rotate, Shift+Drag to split) or drop outside to place on the ground.";
@@ -252,7 +253,7 @@ namespace MochiGrove.PlayerUI
                 _unequip.gameObject.SetActive(selectedGear.Equipped?.CanUnequip == true);
                 _equip.gameObject.SetActive(false);
                 _use.gameObject.SetActive(false);
-                _compareHeading.text = "T I P";
+                _compareHeading.text = "TIP";
                 _compare.Render(null, "Hover or select gear in a container to compare stats and equip.");
             }
             else
@@ -261,8 +262,8 @@ namespace MochiGrove.PlayerUI
                 _equip.gameObject.SetActive(false);
                 _unequip.gameObject.SetActive(false);
                 _use.gameObject.SetActive(false);
-                _compareHeading.text = "G E A R   C O M P A R I S O N";
-                _compare.Render(null, "Drag items between grids · R to rotate · Shift+Drag to split · Drop outside to drop on ground.");
+                _compareHeading.text = "GEAR COMPARISON";
+                _compare.Render(null, "Drag items between grids.");
             }
         }
 

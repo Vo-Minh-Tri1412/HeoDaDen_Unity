@@ -1,4 +1,6 @@
 using System;
+using MochiGrove.Gameplay.Runtime.Localization;
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
@@ -23,17 +25,20 @@ namespace MochiGrove.PlayerUI
         private readonly RectTransform _root;
         private readonly RectTransform _wheel;
         private readonly SectorView[] _sectors = new SectorView[SectorCount];
-        private readonly Text _centerTitle, _centerCategory, _centerDescription, _centerAction;
+        private readonly TextMeshProUGUI _centerTitle, _centerCategory, _centerDescription, _centerAction;
         private readonly PlayerUiGridCell[] _cells = new PlayerUiGridCell[SectorCount];
         private int _hovered = -1;
         private bool _open;
+        private float _progress;
+        private readonly CanvasGroup _canvas;
+        private readonly float[] _hover = new float[SectorCount];
 
         private sealed class SectorView
         {
             internal PlayerUiFrame Frame;
             internal Image Icon;
-            internal Text ShortName;
-            internal Text Quantity;
+            internal TextMeshProUGUI ShortName;
+            internal TextMeshProUGUI Quantity;
         }
 
         internal bool IsOpen => _open;
@@ -52,6 +57,11 @@ namespace MochiGrove.PlayerUI
             float wheelX = (PlayerUiLayout.Width - WheelDiameter) * .5f;
             float wheelY = (PlayerUiLayout.Height - WheelDiameter) * .5f;
             _wheel = PlayerUiLayout.Rect(_root, "Wheel", wheelX, wheelY, WheelDiameter, WheelDiameter);
+            _wheel.anchorMin = _wheel.anchorMax = _wheel.pivot = Vector2.one * .5f;
+            _wheel.anchoredPosition = Vector2.zero;
+            _canvas = _root.gameObject.AddComponent<CanvasGroup>();
+            _canvas.alpha = 0;
+            _canvas.blocksRaycasts = false;
 
             PlayerUiGlyph.Create(_wheel, "OuterFill", 0, 0, WheelDiameter, WheelDiameter,
                 PlayerUiGlyph.Shape.Disc, new Color32(18, 11, 25, 224));
@@ -77,9 +87,9 @@ namespace MochiGrove.PlayerUI
                 icon.enabled = false;
                 var shortName = ui.Label(frame.transform, "Name", "", 6, 10, CardSize - 12, CardSize - 24, 13,
                     TextAnchor.MiddleCenter, ui.TextColor);
-                shortName.resizeTextForBestFit = true;
-                shortName.resizeTextMinSize = 10;
-                shortName.resizeTextMaxSize = 13;
+                shortName.enableAutoSizing = true;
+                shortName.fontSizeMin = 10;
+                shortName.fontSizeMax = 13;
                 var quantity = ui.Label(frame.transform, "Qty", "", 6, CardSize - 26, CardSize - 10, 22, 15,
                     TextAnchor.MiddleRight, ui.TextColor, bold: true);
                 _sectors[i] = new SectorView { Frame = frame, Icon = icon, ShortName = shortName, Quantity = quantity };
@@ -93,11 +103,11 @@ namespace MochiGrove.PlayerUI
 
             float textLeft = hubInset + 18f;
             float textWidth = HubDiameter - 36f;
-            _centerTitle = ui.Label(_wheel, "CenterTitle", "Pockets", textLeft, hubInset + 24f, textWidth, 30f, 17,
+            _centerTitle = ui.Label(_wheel, "CenterTitle", GameStrings.Get("hud.pockets"), textLeft, hubInset + 24f, textWidth, 30f, 17,
                 TextAnchor.MiddleCenter, ui.TextColor, bold: true);
-            _centerTitle.resizeTextForBestFit = true;
-            _centerTitle.resizeTextMinSize = 13;
-            _centerTitle.resizeTextMaxSize = 17;
+            _centerTitle.enableAutoSizing = true;
+            _centerTitle.fontSizeMin = 13;
+            _centerTitle.fontSizeMax = 17;
             _centerCategory = ui.Label(_wheel, "CenterCategory", "", textLeft, hubInset + 54f, textWidth, 20f, 12,
                 TextAnchor.MiddleCenter, ui.Muted);
             _centerDescription = ui.Label(_wheel, "CenterDesc", "", textLeft, hubInset + 76f, textWidth, 64f, 12,
@@ -154,17 +164,22 @@ namespace MochiGrove.PlayerUI
             _hovered = -1;
             _root.gameObject.SetActive(true);
             _root.SetAsLastSibling();
+            _ui.PlayCue?.Invoke("ui.panel_open");
             Paint();
         }
 
-        internal void UpdatePointer()
+        internal void UpdatePointer(Gamepad pad)
         {
             if (!_open) return;
-            var mouse = Mouse.current;
-            if (mouse == null) return;
-            if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(_wheel, mouse.position.ReadValue(), _ui.Camera, out var local))
-                return;
-            Vector2 delta = local - _wheel.rect.center;
+            Vector2 delta = Vector2.zero;
+            if (pad != null)
+            {
+                Vector2 stick = pad.rightStick.ReadValue();
+                if (stick.sqrMagnitude > .09f) delta = stick * WheelDiameter;
+            }
+            else if (Mouse.current != null && RectTransformUtility.ScreenPointToLocalPointInRectangle(
+                _wheel, Mouse.current.position.ReadValue(), _ui.Camera, out var local))
+                delta = local - _wheel.rect.center;
             int next = -1;
             if (delta.magnitude >= DeadzoneRadius)
             {
@@ -178,6 +193,7 @@ namespace MochiGrove.PlayerUI
             if (next != _hovered)
             {
                 _hovered = next;
+                if (next >= 0) _ui.PlayCue?.Invoke("ui.radial_tick");
                 Paint();
             }
         }
@@ -191,6 +207,7 @@ namespace MochiGrove.PlayerUI
             var cell = _cells[chosen];
             if (cell != null && cell.Usable && !string.IsNullOrEmpty(cell.InstanceId))
                 _command(new PlayerUiCommand(PlayerUiCommandKind.QuickUse, cell.InstanceId));
+            else if (cell != null) _ui.PlayCue?.Invoke("ui.invalid");
         }
 
         internal void Close()
@@ -198,7 +215,37 @@ namespace MochiGrove.PlayerUI
             if (!_open) return;
             _open = false;
             _hovered = -1;
+            _ui.PlayCue?.Invoke("ui.panel_close");
+        }
+
+        internal void Hide()
+        {
+            _open = false;
+            _hovered = -1;
+            _progress = 0;
+            _canvas.alpha = 0;
+            Array.Clear(_hover, 0, _hover.Length);
             _root.gameObject.SetActive(false);
+        }
+
+        internal void Tick(float dt)
+        {
+            if (!_root.gameObject.activeSelf) return;
+            _progress = Mathf.MoveTowards(_progress, _open ? 1 : 0, dt / (_open ? .11f : .09f));
+            float tail = _progress - 1;
+            float scale = _open ? 1 + 2.1f * tail * tail * tail + 1.1f * tail * tail : _progress * _progress * _progress;
+            _wheel.localScale = Vector3.one * Mathf.LerpUnclamped(.86f, 1, scale);
+            _canvas.alpha = _open ? 1 + tail * tail * tail : scale;
+            if (!_open && _progress == 0)
+            {
+                Hide();
+                return;
+            }
+            for (int i = 0; i < _sectors.Length; i++)
+            {
+                _hover[i] = Mathf.MoveTowards(_hover[i], i == _hovered ? 1 : 0, dt / .10f);
+                _sectors[i].Frame.rectTransform.localScale = Vector3.one * (1 + .06f * _hover[i]);
+            }
         }
 
         private void Paint()
@@ -239,10 +286,10 @@ namespace MochiGrove.PlayerUI
 
             if (_hovered < 0)
             {
-                _centerTitle.text = "Pockets";
-                _centerCategory.text = "Quick Wheel";
-                _centerDescription.text = "Hover a pocket with the mouse";
-                _centerAction.text = "Release Tab to use";
+                _centerTitle.text = GameStrings.Get("hud.pockets");
+                _centerCategory.text = GameStrings.Get("hud.quick_wheel");
+                _centerDescription.text = GameStrings.Get("hud.hover_pocket");
+                _centerAction.text = GameStrings.Get("hud.release_tab");
                 _centerAction.color = _ui.Muted;
                 return;
             }
@@ -250,9 +297,9 @@ namespace MochiGrove.PlayerUI
             var hovered = _cells[_hovered];
             if (hovered?.Item == null)
             {
-                _centerTitle.text = "Empty Pocket";
+                _centerTitle.text = GameStrings.Get("hud.empty_pocket");
                 _centerCategory.text = "";
-                _centerDescription.text = "Move items into Pockets to quick-use.";
+                _centerDescription.text = GameStrings.Get("hud.empty_pocket_help");
                 _centerAction.text = "";
                 return;
             }
@@ -260,7 +307,7 @@ namespace MochiGrove.PlayerUI
             _centerTitle.text = hovered.Item.Name;
             _centerCategory.text = hovered.Item.Category ?? "";
             _centerDescription.text = hovered.Item.Description ?? "";
-            _centerAction.text = hovered.Usable ? "Release Tab to use" : "Not quick-usable";
+            _centerAction.text = hovered.Usable ? GameStrings.Get("hud.release_tab") : GameStrings.Get("hud.not_usable");
             _centerAction.color = hovered.Usable ? _ui.Cyan : _ui.Muted;
         }
 

@@ -22,6 +22,9 @@ namespace MochiGrove.PlayerUI
         private bool _pointerOver, _focused, _tipRequested;
         private float _tipAt;
         private Vector2 _tipPosition;
+        internal bool LiftWhenPicked;
+        internal RectTransform MotionTarget;
+        private Vector2 _slotPosition;
         internal Action BeginDrag;
         internal Action EndDrag;
         internal Action Drop;
@@ -34,6 +37,7 @@ namespace MochiGrove.PlayerUI
             _accent = layout.Pink;
             transition = Transition.None;
             targetGraphic = frame;
+            _slotPosition = frame.rectTransform.anchoredPosition;
             Paint();
         }
 
@@ -46,6 +50,13 @@ namespace MochiGrove.PlayerUI
             _picked = picked;
             _accent = next;
             Paint();
+        }
+
+        internal void UseTransparentFrame(RectTransform motionTarget)
+        {
+            _frame.Style(Color.clear, Color.clear, Color.clear, 0);
+            _frame = null;
+            MotionTarget = motionTarget;
         }
 
         internal void SetLitRim(bool value)
@@ -67,11 +78,15 @@ namespace MochiGrove.PlayerUI
             if (_layout == null) return;
             bool interactive = IsInteractable();
             float delta = Time.unscaledDeltaTime;
-            bool changed = Advance(ref _hoverProgress, interactive && _pointerOver && !_dragging, delta, .16f);
+            bool changed = Advance(ref _hoverProgress, interactive && _pointerOver && !_dragging, delta, .1f);
             changed |= Advance(ref _focusProgress, interactive && _focused, delta, .14f);
-            changed |= Advance(ref _pickProgress, interactive && _picked, delta, .19f);
-            changed |= Advance(ref _pressProgress, interactive && _state == SelectionState.Pressed, delta, .075f);
+            changed |= Advance(ref _pickProgress, interactive && _picked, delta, .14f);
+            changed |= Advance(ref _pressProgress, interactive && _state == SelectionState.Pressed, delta, .06f);
             if (changed) Paint();
+            var target = MotionTarget != null ? MotionTarget : targetGraphic.rectTransform;
+            if (LiftWhenPicked) target.anchoredPosition = _slotPosition + Vector2.up * (4 * _pickProgress);
+            target.localScale = Vector3.one * (1 + .02f * Mathf.Max(_hoverProgress, _focusProgress) -
+                .03f * _pressProgress + (LiftWhenPicked ? .06f * _pickProgress : 0));
             if (_tipRequested && Time.unscaledTime >= _tipAt)
             {
                 _tipRequested = false;
@@ -121,6 +136,7 @@ namespace MochiGrove.PlayerUI
         {
             base.OnPointerEnter(data);
             _pointerOver = true;
+            if (IsInteractable()) _layout?.HoverCue();
             if (!_dragging) QueueTooltip(data.position);
         }
 
@@ -148,6 +164,7 @@ namespace MochiGrove.PlayerUI
             base.OnSelect(data);
             _focused = data is not PointerEventData;
             if (!_focused || _layout == null) return;
+            if (IsInteractable()) _layout.HoverCue();
             var rect = (RectTransform)transform;
             QueueTooltip(RectTransformUtility.WorldToScreenPoint(_layout.Camera, rect.TransformPoint(rect.rect.max)));
         }
@@ -163,7 +180,7 @@ namespace MochiGrove.PlayerUI
         {
             if (string.IsNullOrWhiteSpace(_tip) || !IsInteractable()) return;
             _tipPosition = position;
-            _tipAt = Time.unscaledTime + .32f;
+            _tipAt = Time.unscaledTime + .28f;
             _tipRequested = true;
         }
 
@@ -173,6 +190,7 @@ namespace MochiGrove.PlayerUI
             _dragging = true;
             _tipRequested = false;
             _layout.HideTooltip(this);
+            _layout.PlayCue?.Invoke("ui.item_lift");
             BeginDrag.Invoke();
         }
 

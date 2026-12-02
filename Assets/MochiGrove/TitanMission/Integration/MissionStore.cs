@@ -25,7 +25,8 @@ namespace MochiGrove.TitanMission.Integration
             lease = new FileStream(primary + ".lock", FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None);
         }
 
-        internal MissionSession Load(MissionTuning tuning, Vector3 titan, Vector3 player, Action<MissionSession> validatePayload = null)
+        internal MissionSession Load(MissionTuning tuning, Vector3 titan, Vector3 player,
+            Action<MissionSession> validatePayload = null, bool requireCheckpoint = false)
         {
             try
             {
@@ -42,6 +43,7 @@ namespace MochiGrove.TitanMission.Integration
                 return LoadFile(primary + ".bak", tuning, titan, player, validatePayload);
             }
             if (File.Exists(primary + ".tmp")) throw new InvalidDataException("Interrupted first save requires recovery.");
+            if (requireCheckpoint) throw new FileNotFoundException("The selected checkpoint is missing.", primary);
             var fresh = new MissionSession(tuning, titan, player);
             validatePayload?.Invoke(fresh);
             return fresh;

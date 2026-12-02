@@ -18,19 +18,51 @@ MonoBehaviour:
   trigger:
     m_Name: Channel
     m_Type: 1
-    m_ExpectedControlType: 
+    m_ExpectedControlType:
     m_Id: 05ead662-2c81-4388-81b5-ea26648b72bf
-    m_Processors: 
-    m_Interactions: 
+    m_Processors:
+    m_Interactions:
     m_SingletonActionBindings:
-    - m_Name: 
-      m_Id: 81e4932f-843b-4214-ba2d-6f075d460c6e
-      m_Path: <Mouse>/middleButton
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
+    - m_Name:
+      m_Id: 8559c972-2652-4a54-9a7e-000000000121
+      m_Path: <Keyboard>/r
+      m_Interactions:
+      m_Processors:
+      m_Groups: KeyboardMouse
       m_Action: Channel
       m_Flags: 0
+    - m_Name:
+      m_Id: 8559c972-2652-4a54-9a7e-000000000122
+      m_Path: <Mouse>/middleButton
+      m_Interactions:
+      m_Processors:
+      m_Groups: KeyboardMouse
+      m_Action: Channel
+      m_Flags: 0
+    - m_Name: OneModifier
+      m_Id: 8559c972-2652-4a54-9a7e-000000000123
+      m_Path: MochiUnmodified(shifted=true)
+      m_Interactions:
+      m_Processors:
+      m_Groups:
+      m_Action: Channel
+      m_Flags: 4
+    - m_Name: Modifier
+      m_Id: 8559c972-2652-4a54-9a7e-000000000124
+      m_Path: <Gamepad>/rightShoulder
+      m_Interactions:
+      m_Processors:
+      m_Groups: Gamepad
+      m_Action: Channel
+      m_Flags: 8
+    - m_Name: Binding
+      m_Id: 8559c972-2652-4a54-9a7e-000000000125
+      m_Path: <Gamepad>/buttonWest
+      m_Interactions:
+      m_Processors:
+      m_Groups: Gamepad
+      m_Action: Channel
+      m_Flags: 8
     m_Flags: 0
     m_Priority: 0
   baseMana: 4

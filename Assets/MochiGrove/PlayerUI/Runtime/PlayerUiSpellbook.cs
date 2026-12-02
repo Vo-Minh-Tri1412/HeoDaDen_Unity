@@ -1,5 +1,7 @@
+using TMPro;
 using System;
 using System.Collections.Generic;
+using MochiGrove.Gameplay.Runtime.Localization;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -14,13 +16,13 @@ namespace MochiGrove.PlayerUI
         private readonly PlayerUiLayout _ui;
         private readonly Action<PlayerUiCommand> _command;
         private readonly RectTransform _tree, _links;
-        private readonly Text _name, _category, _description, _cost, _points, _cooldown, _mana, _area;
-        private readonly Text[] _effects, _requirements;
+        private readonly TextMeshProUGUI _name, _category, _description, _cost, _points, _cooldown, _mana, _area;
+        private readonly TextMeshProUGUI[] _effects, _requirements;
         private readonly Image _icon;
         private readonly PlayerUiControl _upgrade, _clear;
-        private readonly Text _upgradeText;
+        private readonly TextMeshProUGUI _upgradeText;
         private readonly PlayerUiControl[] _filters = new PlayerUiControl[3];
-        private readonly Text[] _filterTexts = new Text[3];
+        private readonly TextMeshProUGUI[] _filterTexts = new TextMeshProUGUI[3];
         private readonly PlayerUiSlot[] _hotbar = new PlayerUiSlot[8];
         private readonly List<Node> _nodes = new List<Node>();
         private readonly List<RectTransform> _lines = new List<RectTransform>();
@@ -35,25 +37,25 @@ namespace MochiGrove.PlayerUI
             internal PlayerUiControl Button;
             internal RectTransform Rect;
             internal Image Icon;
-            internal Text Name;
-            internal Text Rank;
+            internal TextMeshProUGUI Name;
+            internal TextMeshProUGUI Rank;
         }
 
         internal PlayerUiSpellbook(PlayerUiLayout ui, RectTransform root, Action<PlayerUiCommand> command)
         {
             _ui = ui;
             _command = command;
-            ui.Heading(root, "S P E L L B O O K   &   E L E M E N T S", 48, 111, 460, 22);
+            ui.Heading(root, "SPELLBOOK & ELEMENTS", 48, 111, 460, 22);
             PlayerUiLayout.Image(root, "TitleDivider", 516, 119, 1, 26, ui.Edge);
-            ui.Label(root, "Context", "Keys 1–7 select an element · Hold Q to draw, release to cast · Shift+Q+E Scout Orb",
+            ui.Label(root, "Context", GameStrings.Get("hud.spellbook_context"),
                 542, 111, 740, 36, 15, tint: ui.Muted);
 
             var summary = ui.Frame(root, "SpellSummary", 38, 167, 279, 250).transform;
-            ui.Heading(summary, "O V E R V I E W", 11, 6, 254, 15);
+            ui.Heading(summary, "OVERVIEW", 11, 6, 254, 15);
             _cost = ui.Label(summary, "SummaryValues", "", 18, 44, 244, 192, 15, TextAnchor.UpperLeft);
 
             var filters = ui.Frame(root, "Filters", 38, 432, 279, 352).transform;
-            ui.Heading(filters, "F I L T E R", 11, 6, 254, 15);
+            ui.Heading(filters, "FILTER", 11, 6, 254, 15);
             string[] filterNames = { "All Spells", "Unlocked", "Locked" };
             for (int i = 0; i < _filters.Length; i++)
             {
@@ -70,13 +72,13 @@ namespace MochiGrove.PlayerUI
             ui.Label(filters, "Tip", "Spend Skill Points here to unlock additional abilities.", 16, 200, 246, 120, 14, TextAnchor.UpperLeft, ui.Muted);
 
             _tree = ui.Frame(root, "SkillTree", 337, 167, 804, 617).rectTransform;
-            ui.Heading(_tree, "E L E M E N T S   &   S K I L L S", 15, 7, 560, 16);
+            ui.Heading(_tree, "ELEMENTS & SKILLS", 15, 7, 560, 16);
             _points = ui.Label(_tree, "SkillPoints", "", 609, 6, 178, 33, 15, TextAnchor.MiddleRight);
             PlayerUiLayout.Line(_tree, 17, 41, 770, ui.Faint);
             _links = PlayerUiLayout.Rect(_tree, "DependencyLinks", 0, 0, 804, 617);
 
             var detail = ui.Frame(root, "SkillDetails", 1162, 167, 478, 617, true).transform;
-            ui.Heading(detail, "S P E L L   D E T A I L S", 11, 6, 452, 15);
+            ui.Heading(detail, "SPELL DETAILS", 11, 6, 452, 15);
             var icon = ui.Frame(detail, "IconFrame", 23, 44, 90, 88, true);
             _icon = PlayerUiLayout.Image(icon.transform, "Icon", 5, 4, 80, 80, Color.white);
             _name = ui.Label(detail, "SkillName", "", 133, 43, 321, 39, 24, bold: true);
@@ -86,15 +88,15 @@ namespace MochiGrove.PlayerUI
             _cooldown = Fact(detail, "Cooldown", 23);
             _mana = Fact(detail, "MP Cost", 174);
             _area = Fact(detail, "Range", 324);
-            _effects = DetailRows(detail, "E F F E C T S", 258, 3);
-            _requirements = DetailRows(detail, "R E Q U I R E M E N T S", 395, 2);
-            ui.Heading(detail, "U N L O C K", 21, 507, 430);
+            _effects = DetailRows(detail, "EFFECTS", 258, 3);
+            _requirements = DetailRows(detail, "REQUIREMENTS", 395, 2);
+            ui.Heading(detail, "UNLOCK", 21, 507, 430);
             _upgrade = ui.Button(detail, "Upgrade", null, 28, 548, 428, 43, () =>
                 command(new PlayerUiCommand(PlayerUiCommandKind.UpgradeSkill, _selection)));
             _upgradeText = ui.Label(_upgrade.transform, "UpgradeLabel", "", 7, 0, 414, 43, 16, TextAnchor.MiddleCenter);
 
             var tray = ui.Frame(root, "HotbarAssignment", 44, 812, 1587, 100, true, 16).transform;
-            ui.Heading(tray, "H O T B A R   ( 1 – 8 )", 18, 20, 378, 15);
+            ui.Heading(tray, "HOTBAR ( 1 – 8 )", 18, 20, 378, 15);
             ui.Label(tray, "Hint", "Slots 1–7 correspond to the seven core elements.", 47, 47, 348, 31, 14, tint: ui.Muted);
             for (int i = 0; i < _hotbar.Length; i++)
             {
@@ -113,17 +115,17 @@ namespace MochiGrove.PlayerUI
             });
         }
 
-        private Text Fact(Transform root, string name, float x)
+        private TextMeshProUGUI Fact(Transform root, string name, float x)
         {
             var box = _ui.Frame(root, name, x, 195, 132, 47, cut: 8).transform;
-            _ui.Label(box, "Caption", name, 7, 3, 118, 17, 13, TextAnchor.MiddleCenter, _ui.Muted);
-            return _ui.Label(box, "Value", "", 7, 18, 118, 25, 15, TextAnchor.MiddleCenter);
+            _ui.Label(box, "Caption", name, 7, 0, 118, 21, 13, TextAnchor.MiddleCenter, _ui.Muted);
+            return _ui.Label(box, "Value", "", 7, 20, 118, 25, 15, TextAnchor.MiddleCenter);
         }
 
-        private Text[] DetailRows(Transform parent, string title, int y, int count)
+        private TextMeshProUGUI[] DetailRows(Transform parent, string title, int y, int count)
         {
             _ui.Heading(parent, title, 21, y, 433);
-            var rows = new Text[count];
+            var rows = new TextMeshProUGUI[count];
             for (int i = 0; i < count; i++)
             {
                 float rowY = y + 33 + i * 29;
@@ -218,9 +220,9 @@ namespace MochiGrove.PlayerUI
             var cell = _ui.Frame(node.Rect, "SkillIconFrame", 4, 4, 66, 66, true, 8);
             node.Icon = PlayerUiLayout.Image(cell.transform, "SkillIcon", 4, 4, 58, 58, Color.white);
             node.Name = _ui.Label(node.Rect, "SkillName", "", 80, 6, 148, 38, 16, bold: true);
-            node.Name.resizeTextForBestFit = true;
-            node.Name.resizeTextMinSize = 12;
-            node.Name.resizeTextMaxSize = 16;
+            node.Name.enableAutoSizing = true;
+            node.Name.fontSizeMin = 12;
+            node.Name.fontSizeMax = 16;
             node.Rank = _ui.Label(node.Rect, "SkillLevel", "", 80, 46, 148, 22, 13, tint: _ui.Muted);
             _nodes.Add(node);
             return node;
@@ -287,7 +289,7 @@ namespace MochiGrove.PlayerUI
             _upgrade.Present(false, _ui.Pink, skill?.DisabledReason);
         }
 
-        private static void Fill(Text[] rows, PlayerUiStat[] data)
+        private static void Fill(TextMeshProUGUI[] rows, PlayerUiStat[] data)
         {
             for (int i = 0; i < rows.Length; i++)
                 rows[i].text = data != null && i < data.Length ? data[i].Name + "    " + data[i].Value : i == 0 ? "—" : "";

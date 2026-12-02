@@ -48,8 +48,8 @@ namespace MochiGrove.PlayerUI
                 var spell = Array.Find(spells, candidate => candidate.Id == binding.Id);
                 var item = Array.Find(inventory, candidate => candidate.Id == binding.Id);
                 var details = (PlayerUiEntry)spell ?? item;
-                float maximum = 0;
-                if (spell != null)
+                float maximum = binding.CooldownSeconds;
+                if (maximum <= 0 && spell != null)
                 {
                     foreach (var data in source.Spells)
                         if (data.Id == spell.Id) { maximum = data.CooldownSeconds; break; }
@@ -60,8 +60,8 @@ namespace MochiGrove.PlayerUI
                     Name = binding.Name,
                     Category = details?.Category,
                     Description = details?.Description,
-                    Icon = binding.Icon != null ? binding.Icon : details?.Icon,
-                    Accent = spell?.Accent ?? default,
+                    Icon = binding.Kind == HotbarKind.Item ? ItemIcon(binding.Id, binding.Icon) : ElementIcon(binding.Id, binding.Icon),
+                    Accent = binding.Kind == HotbarKind.Spell ? ElementAccent(binding.Id) : default,
                     Quantity = binding.Quantity,
                     CooldownRemaining = binding.CooldownRemaining,
                     CooldownFraction = maximum > 0 ? binding.CooldownRemaining / maximum : 0,
@@ -198,7 +198,7 @@ namespace MochiGrove.PlayerUI
             Category = item.Kind == ItemKind.Equipment ? item.Slot.ToString() : item.Kind.ToString(),
             EquipmentSlotId = item.Slot.ToString(),
             Quantity = item.Quantity,
-            Icon = item.Icon,
+            Icon = ItemIcon(item.Id, item.Icon),
             CanUse = !equipped && (item.Kind == ItemKind.Food || item.Kind == ItemKind.Drink),
             CanEquip = equipmentAvailable && !equipped && item.Kind == ItemKind.Equipment,
             CanUnequip = equipped,
@@ -234,7 +234,7 @@ namespace MochiGrove.PlayerUI
                     Id = spell.Id,
                     Name = spell.Name,
                     Description = spell.Description,
-                    Icon = spell.Icon,
+                    Icon = ElementIcon(spell.Id, spell.Icon),
                     Accent = ElementAccent(spell.Id),
                     Category = ElementCategory(spell.Id),
                     School = PlayerUiSkillSchool.Utility,
@@ -259,10 +259,37 @@ namespace MochiGrove.PlayerUI
             return result;
         }
 
-        private Color ElementAccent(string id)
+        private Sprite ItemIcon(string id, Sprite fallback)
+        {
+            if (string.IsNullOrEmpty(id)) return fallback;
+            var key = id.Substring(id.LastIndexOf('.') + 1).Replace('-', '_');
+            return _ui.Icon(key switch
+            {
+                "insight" => "item_insight_shard",
+                "lure_egg" => "item_titan_egg",
+                "hide" => "item_beast_hide",
+                _ => "item_" + key
+            }) ?? fallback;
+        }
+
+        private Sprite ElementIcon(string id, Sprite fallback)
+        {
+            if (string.IsNullOrEmpty(id)) return fallback;
+            if (id.Contains("cold") || id.Contains("ice")) return _ui.Icon("element_ice") ?? fallback;
+            if (id == "sandbox.ignite") return _ui.Icon("element_fire") ?? fallback;
+            if (id == "tuxedo-scout-orb-v1") return _ui.Icon("element_light") ?? fallback;
+            if (id.Contains("dark")) return _ui.Icon("element_shadow") ?? fallback;
+            foreach (string element in ElementIconIds)
+                if (id.Contains(element)) return _ui.Icon("element_" + element) ?? fallback;
+            return fallback;
+        }
+
+        private static readonly string[] ElementIconIds = { "fire", "earth", "wind", "light", "water" };
+
+        internal Color ElementAccent(string id)
         {
             if (string.IsNullOrEmpty(id)) return _ui.Cyan;
-            if (id.Contains("fire", StringComparison.OrdinalIgnoreCase)) return new Color32(255, 118, 72, 255);
+            if (id.Contains("fire", StringComparison.OrdinalIgnoreCase) || id == "sandbox.ignite") return new Color32(255, 118, 72, 255);
             if (id.Contains("dark", StringComparison.OrdinalIgnoreCase)) return new Color32(186, 114, 255, 255);
             if (id.Contains("earth", StringComparison.OrdinalIgnoreCase)) return new Color32(214, 152, 74, 255);
             if (id.Contains("wind", StringComparison.OrdinalIgnoreCase)) return new Color32(118, 236, 178, 255);
@@ -343,18 +370,28 @@ namespace MochiGrove.PlayerUI
                     float distance = new Vector2(delta.x, delta.z).magnitude;
                     string direction = observation.HasHeading ? $" · Heading {observation.Heading:0}°" : "";
                     var position = source.WorldToUv(observation.Position);
+                    double age = Math.Max(0, view.WorldSeconds - observation.ObservedAt);
+                    string ageLabel = age < 60 ? $"{age:0}s ago" : $"{Math.Floor(age / 60):0}m ago";
+                    string icon = observation.Name switch
+                    {
+                        "The Blue" => "map_the_blue",
+                        "Scout Guard" => "map_guard",
+                        "Titan Egg" => "map_egg",
+                        _ => "map_landmark"
+                    };
                     markers[_markers.Length + i] = new PlayerUiMapMarker
                     {
                         Id = observation.Id,
-                        Name = $"{observation.Name} · {observation.ObservedAt:0}s",
+                        Name = $"{observation.Name} · {ageLabel}",
                         Position = position,
                         Category = PlayerUiMapCategory.Landmark,
-                        Icon = _ui.Icon("map_landmark"),
+                        Icon = _ui.Icon(age >= 300 ? "map_stale_observation" : icon) ?? _ui.Icon(icon),
                         Region = Region(source, observation.Position),
                         DistanceMetres = distance,
                         Description = observation.Detail + direction,
                         Distance = $"≈ {distance:0} m",
-                        Observation = true
+                        Observation = true,
+                        Opacity = age >= 300 ? .45f : age >= 60 ? .7f : 1
                     };
                 }
             }

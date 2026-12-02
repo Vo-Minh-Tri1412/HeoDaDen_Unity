@@ -34,7 +34,9 @@ param(
     [string]$WorkDir,
     [string[]]$AddDir = @(),
     [int]$TimeoutMinutes = 90,
-    [string]$CodexProfile = 'delegate'
+    [string]$CodexProfile = 'delegate',
+    # Codex only: enable Desktop apps/plugins (e.g. the Adobe image generation connector) for art tasks.
+    [switch]$CodexApps
 )
 $ErrorActionPreference = 'Stop'
 $utf8 = New-Object System.Text.UTF8Encoding($false)
@@ -88,13 +90,18 @@ $meta = [ordered]@{
 
 if ($Agent -eq 'codex') {
     & (Join-Path $PSScriptRoot 'Start-CliProxy.ps1') | Out-Host
-    $exe = (Get-Command codex.exe -ErrorAction Stop).Source
+    # Prefer the newest Codex bundled with Codex Desktop (has image_gen); the PATH codex can be an older CLI.
+    $desktop = Get-ChildItem -Path (Join-Path $env:LOCALAPPDATA 'OpenAI\Codex\bin') -Filter codex.exe -Recurse -ErrorAction SilentlyContinue |
+        Sort-Object LastWriteTime -Descending | Select-Object -First 1
+    #'OpenAI\Codexin') -Filter codex.exe -Recurse -ErrorAction SilentlyContinue |
+    $exe = if ($desktop) { $desktop.FullName } else { (Get-Command codex.exe -ErrorAction Stop).Source }
     $sandbox = @{ read = 'read-only'; edit = 'workspace-write'; full = 'danger-full-access' }[$Access]
     # exec-level options must precede the optional `resume <id>` subcommand (resume has no -p/-C/-s of its own).
     $args_ = @('exec', '-p', $CodexProfile, '--json', '-o', $resultPath, '-C', $WorkDir, '-c', "sandbox_mode=`"$sandbox`"")
     foreach ($d in $AddDir) { $args_ += @('--add-dir', $d) }
     if ($Model) { $args_ += @('-m', $Model) }
     if ($Effort) { $args_ += @('-c', "model_reasoning_effort=`"$Effort`"") }
+    if ($CodexApps) { $args_ += @('-c', 'features.apps=true', '-c', 'features.plugins=true') }
     if ($Resume) { $args_ += @('resume', $Resume) }
     $args_ += $prompt
     $stdout = Join-Path $runDir 'events.jsonl'
@@ -145,8 +152,14 @@ if ($timedOut) { try { & taskkill.exe /PID $proc.Id /T /F | Out-Null } catch {} 
 $proc.WaitForExit()
 
 $status = 'unknown'; $session = $null; $errorText = $null; $denied = @()
-$out = if (Test-Path -LiteralPath $stdout) { [IO.File]::ReadAllText($stdout, $utf8) } else { '' }
-$err = if (Test-Path -LiteralPath $stderr) { [IO.File]::ReadAllText($stderr, $utf8) } else { '' }
+# Child processes (e.g. Unity started by the agent) can keep the redirected streams open; read them shared.
+function Read-Shared([string]$path) {
+    if (-not (Test-Path -LiteralPath $path)) { return '' }
+    $fs = [IO.File]::Open($path, [IO.FileMode]::Open, [IO.FileAccess]::Read, [IO.FileShare]::ReadWrite -bor [IO.FileShare]::Delete)
+    try { $reader = New-Object IO.StreamReader($fs, $utf8); return $reader.ReadToEnd() } finally { $fs.Dispose() }
+}
+$out = Read-Shared $stdout
+$err = Read-Shared $stderr
 
 if ($Agent -eq 'codex') {
     foreach ($line in ($out -split "`r?`n")) {

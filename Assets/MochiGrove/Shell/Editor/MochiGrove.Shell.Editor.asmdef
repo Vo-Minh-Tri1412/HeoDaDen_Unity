@@ -1,0 +1,11 @@
+{
+    "name": "MochiGrove.Shell.Editor",
+    "rootNamespace": "MochiGrove.Shell.Editor",
+    "references": [
+        "MochiGrove.Shell.Runtime",
+        "Unity.InputSystem"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ]
+}

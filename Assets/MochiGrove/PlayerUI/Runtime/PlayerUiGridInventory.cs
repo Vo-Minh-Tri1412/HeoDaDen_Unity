@@ -1,3 +1,4 @@
+using TMPro;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -31,16 +32,16 @@ namespace MochiGrove.PlayerUI
         private readonly Action _onInspectionChanged;
         private readonly RectTransform _viewport;
         private readonly RectTransform _content;
-        private readonly Text _emptyLabel;
+        private readonly TextMeshProUGUI _emptyLabel;
         private readonly List<ContainerSection> _sections = new List<ContainerSection>();
 
         // Drag ghost (parented to root canvas so it renders above scroll mask)
         private readonly RectTransform _ghostRoot;
         private readonly PlayerUiFrame _ghostFrame;
         private readonly Image _ghostIcon;
-        private readonly Text _ghostName;
-        private readonly Text _ghostQty;
-        private readonly Text _ghostHint;
+        private readonly TextMeshProUGUI _ghostName;
+        private readonly TextMeshProUGUI _ghostQty;
+        private readonly TextMeshProUGUI _ghostHint;
 
         // Drop preview highlight (re-parented into hovered container grid)
         private readonly RectTransform _previewRoot;
@@ -121,9 +122,9 @@ namespace MochiGrove.PlayerUI
             _ghostFrame.raycastTarget = false;
             _ghostIcon = PlayerUiLayout.Image(_ghostRoot, "Icon", 6, 6, 52, 52, Color.white);
             _ghostName = ui.Label(_ghostRoot, "Name", "", 4, 4, 56, 36, 12, TextAnchor.MiddleCenter, ui.TextColor);
-            _ghostName.resizeTextForBestFit = true;
-            _ghostName.resizeTextMinSize = 9;
-            _ghostName.resizeTextMaxSize = 12;
+            _ghostName.enableAutoSizing = true;
+            _ghostName.fontSizeMin = 9;
+            _ghostName.fontSizeMax = 12;
             _ghostQty = ui.Label(_ghostRoot, "Qty", "", 4, 40, 56, 20, 14, TextAnchor.MiddleRight, ui.TextColor, bold: true);
             _ghostHint = ui.Label(_ghostRoot, "Hint", "", -36, -24, 136, 20, 12, TextAnchor.MiddleCenter, ui.Cyan, bold: true);
             _ghostRoot.gameObject.SetActive(false);
@@ -331,9 +332,9 @@ namespace MochiGrove.PlayerUI
             {
                 var label = _ui.Label(frame.transform, "ShortName", item.Name, 4f, 4f, tileW - 8f, tileH - 18f, 12,
                     TextAnchor.MiddleCenter, _ui.TextColor);
-                label.resizeTextForBestFit = true;
-                label.resizeTextMinSize = 9;
-                label.resizeTextMaxSize = 13;
+                label.enableAutoSizing = true;
+                label.fontSizeMin = 9;
+                label.fontSizeMax = 13;
             }
 
             if (item != null && item.Quantity > 1)
@@ -353,6 +354,7 @@ namespace MochiGrove.PlayerUI
             input.PointerEnter = () =>
             {
                 if (_dragging) return;
+                _ui.HoverCue();
                 _hoveredCell = capturedCell;
                 PaintTileStates();
                 _onInspectionChanged?.Invoke();
@@ -369,6 +371,7 @@ namespace MochiGrove.PlayerUI
             input.Click = data =>
             {
                 if (data.button != PointerEventData.InputButton.Left || _dragging) return;
+                _ui.PlayCue?.Invoke("ui.click");
                 _selectedInstanceId = capturedCell.InstanceId;
                 PaintTileStates();
                 _onSelect?.Invoke(capturedCell);
@@ -389,6 +392,7 @@ namespace MochiGrove.PlayerUI
         {
             if (data.button != PointerEventData.InputButton.Left || cell?.Item == null) return;
             bool shift = Keyboard.current != null && Keyboard.current.shiftKey.isPressed;
+            _ui.PlayCue?.Invoke("ui.item_lift");
             _dragging = true;
             _pendingRebuild = false;
             _dragCell = cell;

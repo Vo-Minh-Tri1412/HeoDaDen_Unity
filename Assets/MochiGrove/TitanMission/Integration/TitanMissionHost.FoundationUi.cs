@@ -1,8 +1,13 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using MochiGrove.Gameplay.Runtime.Abilities;
+using MochiGrove.Gameplay.Runtime.Actions;
+using MochiGrove.Gameplay.Runtime.Feedback;
+using MochiGrove.Gameplay.Runtime.Interaction;
+using MochiGrove.Gameplay.Runtime.Trajectory;
 using MochiGrove.Gameplay.Runtime.Input;
 using MochiGrove.Gameplay.Runtime.Localization;
 using MochiGrove.Gameplay.Runtime.Timing;
@@ -11,11 +16,12 @@ using MochiGrove.PlayerFoundation.Runtime;
 using MochiGrove.TitanMission.Runtime;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.UI;
 
 namespace MochiGrove.TitanMission.Integration
 {
-    public sealed partial class TitanMissionHost : IPlayerFoundation
+    public sealed partial class TitanMissionHost : IPlayerFoundation, IPlayerHudLoading, IPlayerUiFeedback
     {
         [SerializeField] private GameObject foundationUiPrefab;
         [SerializeField] private InputSystemUIInputModule foundationUiInput;
@@ -35,6 +41,40 @@ namespace MochiGrove.TitanMission.Integration
         private EquipmentView[] equipped = Array.Empty<EquipmentView>();
         private readonly HotbarView[] hotbarViews = new HotbarView[8];
         private readonly List<PlayerMapObservation> observationViews = new();
+
+        private double presentedNoticeExpiry;
+        private long toastSequence;
+        private PlayerToastView? latestToast;
+        private float orbDuration;
+        private string[] completedHudObjectives = Array.Empty<string>();
+        public string LoadingMessage => Ready || shellBack != null ? null :
+            ShellLoadingError ?? (string.IsNullOrEmpty(Message) ? GameStrings.Get("notice.loading_terrain") : Message);
+
+        public void PlayUiCue(string cue) => Feedback.Publish(new CombatFeedbackEvent(FeedbackKind.Ui, cueId: cue));
+
+        public event Action CastRejected;
+
+        private void ForwardUiFeedback(CombatFeedbackEvent cue)
+        {
+            if (cue.Kind == FeedbackKind.CastRejected) CastRejected?.Invoke();
+        }
+
+        // The gameplay view is also the standalone loading overlay. Shell-owned launches already have one.
+        private IEnumerator BindStandaloneLoading()
+        {
+            yield return null;
+            if (!Ready && shellBack == null && foundationUiPrefab && foundationView == null)
+            {
+                CreateFoundationView();
+                foundationView.Bind(this);
+            }
+        }
+
+        private void OnEnable()
+        {
+            Feedback.Received += ForwardUiFeedback;
+            StartCoroutine(BindStandaloneLoading());
+        }
 
         public PlayerViewState State { get; private set; }
         public IPlayerMapSource Map => islandMap as IPlayerMapSource;
@@ -59,6 +99,13 @@ namespace MochiGrove.TitanMission.Integration
             equipmentAvatar?.Bind(actor.ModelRoot, inventory.Items);
             RefreshEquipment();
             if (saved?.hasWaypoint == true) waypoint = saved.waypointUv;
+            if (foundationView == null) CreateFoundationView();
+            PublishFoundationView();
+            foundationView.Bind(this);
+        }
+
+        private void CreateFoundationView()
+        {
             foundationUiInstance = Instantiate(foundationUiPrefab);
             foreach (var view in foundationUiInstance.GetComponents<MonoBehaviour>())
             {
@@ -67,13 +114,11 @@ namespace MochiGrove.TitanMission.Integration
                 foundationView = contract;
             }
             if (foundationView == null) throw new InvalidOperationException("PlayerUi has no IPlayerFoundationView.");
-            PublishFoundationView();
-            foundationView.Bind(this);
         }
 
         private void TickFoundationView()
         {
-            if (Time.unscaledTimeAsDouble < nextViewUpdate) return;
+            if (Time.unscaledTimeAsDouble < nextViewUpdate && presentedNoticeExpiry == messageUntil && State?.IsPaused == (ShellPaused && shellBack == null)) return;
             nextViewUpdate = Time.unscaledTimeAsDouble + .125;
             PublishFoundationView();
         }
@@ -100,7 +145,11 @@ namespace MochiGrove.TitanMission.Integration
                 if (element)
                 {
                     float cooldown = element.Drawing ? Cooldown(element.Drawing.Id) : 0;
-                    hotbarViews[i] = new HotbarView(slot, HotbarKind.Spell, element.Id, element.DisplayName, element.Icon, 0, cooldown);
+                    float duration = 0;
+                    if (element.Drawing)
+                        duration = (float)(element.Drawing.Ability.Snapshot().CooldownTicks * SimulationClock.StepSeconds);
+                    hotbarViews[i] = new HotbarView(slot, HotbarKind.Spell, element.Id, element.DisplayName,
+                        element.Icon, 0, cooldown, duration);
                     continue;
                 }
                 var binding = inventory.Binding(slot);
@@ -125,6 +174,12 @@ namespace MochiGrove.TitanMission.Integration
             }
             PlayerStats stats = inventory.Stats;
             Vector3 point = actor.transform.position;
+            actor.TryGetComponent<ElementalActorState>(out var status);
+            var objectives = BuildObjectiveViews();
+            var completions = Session.Data.completedObjectives;
+            if (completions.Count != completedHudObjectives.Length)
+                completedHudObjectives = completions.ToArray();
+            ReadToast();
             if (Session.Data.stage == MissionStage.Recorded) outcome ??= BuildOutcome();
             State = new PlayerViewState(vitals.Health, stats.MaxHealth, actor.Mana, stats.MaxMana,
                 vitals.Hunger, vitals.Thirst, vitals.Warmth, vitals.Rest, Session.Data.clock, point,
@@ -135,8 +190,121 @@ namespace MochiGrove.TitanMission.Integration
                 observationViews.ToArray(), equipmentAvailable: equipmentAvatar != null,
                 containers: BuildContainerViews(), backpackWorn: inventory.Bag.WearingBackpack,
                 recovering: recovering, recoveryProgress: RecoveryProgress,
-                objectives: BuildObjectiveViews(), outcome: outcome);
+                objectives: objectives, outcome: outcome,
+                sidePrompt: JoinSidePrompts(sandbox.RiverJob?.Prompt, sandbox.DeliveryPrompt),
+                worldHour: sandbox.WorldHour, isFoggy: sandbox.IsFoggy,
+                isChilled: sandbox.IsChilled || status && status.IsChilled,
+                isBurning: status && status.IsBurning, isWet: status && status.IsWet,
+                isExhausted: Exhausted, carryPace: CarryPace, carriedMass: inventory.Bag.CarriedMass,
+                interactPrompt: BuildHudPrompt(), titan: BuildTitanHud(point), mount: BuildMountHud(),
+                scoutOrb: BuildOrbHud(point), castHints: BuildCastHud(), latestToast: latestToast, isPaused: ShellPaused && shellBack == null,
+                completedObjectiveIds: completedHudObjectives);
             Changed?.Invoke();
+        }
+
+        private static string JoinSidePrompts(string river, string delivery) =>
+            string.IsNullOrEmpty(river) ? delivery : string.IsNullOrEmpty(delivery) ? river : river + "\n" + delivery;
+
+        private void ReadToast()
+        {
+            if (presentedNoticeExpiry == messageUntil || string.IsNullOrWhiteSpace(Message)) return;
+            presentedNoticeExpiry = messageUntil;
+            string message = Message;
+            if (message == GameStrings.Get("notice.loading_terrain")) return;
+            ToastPriority priority =
+                message == GameStrings.Get("notice.rest_interrupted_titan") || message == GameStrings.Get("notice.horse_spooked")
+                    ? ToastPriority.Critical
+                    : message == GameStrings.Get("notice.save_succeeded") || message == GameStrings.Get("notice.egg_placed") ||
+                      message == GameStrings.Get("notice.egg_picked_up") || message == GameStrings.Get("notice.mission_recorded")
+                        ? ToastPriority.Progress : ToastPriority.Standard;
+            latestToast = new PlayerToastView(++toastSequence, priority, message);
+        }
+
+        private InteractPromptView? BuildHudPrompt()
+        {
+            string prompt = sandbox.PickupPrompt;
+            if (string.IsNullOrWhiteSpace(prompt)) return null;
+            if (sandbox.IsControllingMatter)
+            {
+                string releaseKey = BindingDisplay(MissionAction.ControlMatter);
+                return new InteractPromptView(releaseKey, GameStrings.Get("hud.release_matter"), null, default, true);
+            }
+            string key = BindingDisplay(MissionAction.Interact);
+            string label = prompt.StartsWith(key + " ", StringComparison.Ordinal) ? prompt.Substring(key.Length + 1) : prompt;
+            var eggLabel = GameStrings.Get("interact.pickup_egg");
+            Vector3 anchor = label.StartsWith(eggLabel, StringComparison.Ordinal) && EggCarrierPosition() is Vector3 eggPosition
+                ? eggPosition + Vector3.up * .30f : default;
+            return new InteractPromptView(key, label, null, anchor, anchor == default);
+        }
+
+        private TitanHudView BuildTitanHud(Vector3 point)
+        {
+            var data = Session.Data;
+            float distance = Vector3.Distance(point, data.titan);
+            bool visible = Session.ShowingField && (distance <= 55 || data.sandbox.titanPursuing || data.titanHp < tuning.titanHp);
+            bool winding = TitanStrikePhase == ActionPhase.Windup;
+            bool danger = visible && winding && distance <= tuning.sandboxStrikeRange &&
+                !Physics.Linecast(data.titan + Vector3.up * 2.25f, point + Vector3.up, blockers, QueryTriggerInteraction.Ignore);
+            float windup = winding ? 1 - (float)TitanStrikeTicksUntilContact / Mathf.Max(1, titan.Strike.Timing.ActiveStart) : 0;
+            return new TitanHudView(visible, data.titanHp, tuning.titanHp, titan.Activity, windup, danger,
+                visible && distance <= 10 && TitanStrikePhase == ActionPhase.Recovery);
+        }
+
+        private MountHudView BuildMountHud()
+        {
+            var mount = Session.Expedition.State;
+            string cargo = CargoOpen ? GameStrings.Format("hud.cargo", BindingDisplay(MissionAction.Deposit),
+                BindingDisplay(MissionAction.Withdraw)) : null;
+            return new MountHudView(Mounted, mount.mountStamina, mount.mountAlarmUntil > Session.Data.clock,
+                AutoRiding, NearHorse, BindingDisplay(MissionAction.AutoRide), BindingDisplay(MissionAction.Mount), cargo);
+        }
+
+        private ScoutOrbHudView BuildOrbHud(Vector3 point)
+        {
+            var orb = sandbox.Orb;
+            if (!orb.Active) { orbDuration = 0; return default; }
+            float remaining = (float)orb.RemainingSeconds;
+            orbDuration = Mathf.Max(orbDuration, remaining);
+            return new ScoutOrbHudView(true, remaining, orbDuration, Vector3.Distance(point + Vector3.up * 1.75f, orb.Position),
+                orb.SightRange, GameStrings.Format("hud.orb_controls", BindingDisplay(MissionAction.Rise), BindingDisplay(MissionAction.Descend)));
+        }
+
+        private ActiveCastHudView BuildCastHud()
+        {
+            var element = CurrentElement;
+            var draw = actor.Interaction as DrawnAbilityInteraction;
+            var placed = FirstMethod(CastDelivery.Placed);
+            var aimed = FirstMethod(CastDelivery.Aimed);
+            var channelled = FirstMethod(CastDelivery.Channelled);
+            var drawing = element ? element.Drawing : null;
+            string placeAction = placed ? placed.DisplayName : null;
+            if (element && placed && SpellComposer.TryOverride(element, placed, HasProgressFlag, out var special) &&
+                inventory.Unlocked(special.Id)) placeAction = special.DisplayName;
+            var keys = LiveGameplayBindings;
+            string Hint(string binding, string label) => string.IsNullOrEmpty(binding) || string.IsNullOrEmpty(label)
+                ? null : $"[{binding}] {label}";
+            string aimKey = HudBinding(keys?.FindAction("Aim"));
+            string attackKey = HudBinding(keys?.FindAction("Attack"));
+            var projectile = drawing && aimed ? SpellComposer.Projectile(element, aimed) : default;
+            return new ActiveCastHudView(element ? element.Id : null, element ? element.DisplayName : null,
+                Hint(HudBinding(keys?.FindAction("Draw")), GameStrings.Get("hud.draw")),
+                Hint(string.IsNullOrEmpty(aimKey) ? null : aimKey + "+" + attackKey, GameStrings.Get("hud.aim")),
+                placed ? Hint(HudBinding(placed.Trigger), placeAction) : null,
+                channelled ? Hint(HudBinding(channelled.Trigger), channelled.DisplayName) : null,
+                draw?.IsCapturing == true, draw?.RemainingFraction ?? 0, draw != null &&
+                    (draw.PreviewHasContact || draw.LastTrajectoryError != TrajectoryError.None), view.IsAiming,
+                drawing && projectile is { } shot && inventory.Unlocked(drawing.Id) &&
+                    actor.Mana >= shot.ManaCost && Cooldown(shot.Id) <= 0,
+                channel != null);
+        }
+
+        private static string HudBinding(InputAction action)
+        {
+            if (action == null) return null;
+            const InputBinding.DisplayStringOptions options = InputBinding.DisplayStringOptions.DontIncludeInteractions;
+            string group = Gamepad.current != null && Keyboard.current == null ? "Gamepad" : "KeyboardMouse";
+            string text = action.GetBindingDisplayString(options, group);
+            return string.IsNullOrEmpty(text) ? action.GetBindingDisplayString(options) : text;
         }
 
         private float Cooldown(string id) => (float)(actor.RemainingCooldownTicks(id) * SimulationClock.StepSeconds);
@@ -325,6 +493,7 @@ namespace MochiGrove.TitanMission.Integration
 
         private void UnbindFoundationView()
         {
+            Feedback.Received -= ForwardUiFeedback;
             if (foundationUiInput) foundationUiInput.enabled = false;
             equipmentAvatar?.Unbind();
             equipmentAvatar = null;

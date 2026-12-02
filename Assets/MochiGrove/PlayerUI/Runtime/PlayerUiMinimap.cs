@@ -13,13 +13,15 @@ namespace MochiGrove.PlayerUI
         private readonly RectTransform _waypoint;
         private readonly RectTransform _crop;
         private readonly Color _poiTint;
-        private readonly List<RectTransform> _markers = new List<RectTransform>();
+        private readonly List<Image> _markers = new();
+        private readonly PlayerUiLayout _ui;
         private readonly float _size;
         private readonly bool _round;
 
         internal PlayerUiMinimap(PlayerUiLayout ui, Transform parent, float x, float y, float size,
             bool round, Action open = null)
         {
+            _ui = ui;
             _size = size;
             _round = round;
             var root = PlayerUiLayout.Rect(parent, "Minimap", x, y, size, size);
@@ -54,18 +56,13 @@ namespace MochiGrove.PlayerUI
                 frame.Style(new Color32(255, 79, 191, 15), Color.Lerp(ui.Pink, Color.white, .37f), ui.Pink, 0);
                 _extent = frame.rectTransform;
             }
-            _player = PlayerUiGlyph.Create(root, "Player", 0, 0, size * .09f, size * .10f,
-                PlayerUiGlyph.Shape.Arrow, ui.TextColor).rectTransform;
+            _player = MapGlyph(ui, root, "Player", "map_player", size * .09f, size * .10f, PlayerUiGlyph.Shape.Arrow, ui.TextColor);
             _player.pivot = new Vector2(.5f, .5f);
-            _waypoint = PlayerUiGlyph.Create(root, "Waypoint", 0, 0, 12, 16,
-                PlayerUiGlyph.Shape.Diamond, ui.Pink).rectTransform;
+            _waypoint = MapGlyph(ui, root, "Waypoint", "map_waypoint", 12, 16, PlayerUiGlyph.Shape.Diamond, ui.Pink);
             _waypoint.pivot = new Vector2(.5f, .5f);
             if (open == null) return;
-            var hit = PlayerUiLayout.Image(root, "OpenWorldMap", 0, 0, size, size, Color.clear);
-            hit.raycastTarget = true;
-            var button = hit.gameObject.AddComponent<Button>();
-            button.targetGraphic = hit;
-            button.onClick.AddListener(() => open());
+            var hit = ui.Button(root, "OpenWorldMap", null, 0, 0, size, size, open);
+            hit.UseTransparentFrame(root);
         }
 
         internal void Render(PlayerUiMap map, bool overview, Rect? visibleUv = null)
@@ -128,16 +125,27 @@ namespace MochiGrove.PlayerUI
                     var p = Rect.PointToNormalized(crop, marker.Position);
                     if ((p - new Vector2(.5f, .5f)).sqrMagnitude > .22f) continue;
                     if (count == _markers.Count)
-                        _markers.Add(PlayerUiGlyph.Create(_crop, "MapPoint", 0, 0, 11, 13,
-                            PlayerUiGlyph.Shape.Diamond, _poiTint).rectTransform);
+                        _markers.Add(PlayerUiLayout.Image(_crop, "MapPoint", 0, 0, 16, 16, _poiTint));
                     var entry = _markers[count++];
-                    entry.GetComponent<PlayerUiGlyph>().color = marker.Observation ? new Color32(108, 234, 255, 255) : _poiTint;
+                    entry.sprite = marker.Icon ?? _ui.Icon("map_waypoint") ?? _ui.WhiteSprite;
+                    Color tint = marker.Observation ? _ui.Cyan : _poiTint;
+                    entry.color = PlayerUiFrame.WithAlpha(tint, marker.Observation ? marker.Opacity : 1);
                     float width = _size * .88f;
-                    PlayerUiLayout.Place(entry, p.x * width - 5.5f, (1 - p.y) * width - 6.5f, 11, 13);
+                    PlayerUiLayout.Place(entry.rectTransform, p.x * width - 8, (1 - p.y) * width - 8, 16, 16);
                     entry.gameObject.SetActive(true);
                 }
             }
             for (int i = count; i < _markers.Count; i++) _markers[i].gameObject.SetActive(false);
+        }
+
+        internal static RectTransform MapGlyph(PlayerUiLayout ui, Transform parent, string name, string key,
+            float width, float height, PlayerUiGlyph.Shape fallback, Color tint)
+        {
+            var sprite = ui.Icon(key);
+            if (!sprite) return PlayerUiGlyph.Create(parent, name, 0, 0, width, height, fallback, tint).rectTransform;
+            var image = PlayerUiLayout.Image(parent, name, 0, 0, width, height, tint);
+            image.sprite = sprite;
+            return image.rectTransform;
         }
 
         private Vector2 Point(Vector2 p) => new Vector2(_size * (.06f + p.x * .88f),

@@ -1,0 +1,741 @@
+{
+  "schema_version": 1,
+  "path_base": "Assets/MochiGrove/Audio/",
+  "description": "Authoring inventory for A6. Keys marked as supplemental are proposed additions to UX spec section 7.",
+  "supplemental_cue_ids": [
+    "ui.confirm",
+    "mount.hoof.wood",
+    "mount.whinny",
+    "mount.gallop",
+    "magic.aim_enter",
+    "magic.place_release",
+    "titan.roar",
+    "titan.sniff",
+    "wildlife.bird",
+    "wildlife.growl",
+    "wildlife.howl",
+    "amb.forest",
+    "amb.campfire",
+    "mus.titan_presence"
+  ],
+  "cast_methods": {
+    "notes": "Use the method cue for its gesture/state and the selected element for release and impact where the method produces those events. Loop cues require stop on release or cancellation.",
+    "element_release_pattern": "magic.cast.{element}",
+    "element_impact_pattern": "magic.impact.{element}",
+    "draw": {
+      "enter": "magic.draw_enter",
+      "loop": "magic.draw_loop"
+    },
+    "aim": {
+      "enter": "magic.aim_enter"
+    },
+    "place": {
+      "release_accent": "magic.place_release"
+    },
+    "channel": {
+      "loop": "magic.channel_loop"
+    }
+  },
+  "cues": {
+    "amb.campfire": {
+      "clips": [
+        "Clips/Magic/campfire_loop.wav"
+      ],
+      "playback": "loop",
+      "notes": "Shared recording. Route only one playback for each fire."
+    },
+    "amb.forest": {
+      "clips": [
+        "Clips/Ambience/forest.ogg"
+      ],
+      "playback": "loop"
+    },
+    "amb.plains_day": {
+      "clips": [
+        "Clips/Ambience/plains_day.ogg"
+      ],
+      "playback": "loop"
+    },
+    "amb.plains_night": {
+      "clips": [
+        "Clips/Ambience/plains_night.ogg"
+      ],
+      "playback": "loop"
+    },
+    "amb.river_water": {
+      "clips": [
+        "Clips/Ambience/river_water.ogg"
+      ],
+      "playback": "loop"
+    },
+    "amb.snow_wind": {
+      "clips": [
+        "Clips/Ambience/snow_wind.ogg"
+      ],
+      "playback": "loop"
+    },
+    "combat.enemy_death": {
+      "clips": [
+        "Clips/Combat/enemy_death.wav"
+      ],
+      "playback": "one_shot"
+    },
+    "combat.hit_armor": {
+      "clips": [
+        "Clips/Combat/hit_armor_01.wav",
+        "Clips/Combat/hit_armor_02.wav"
+      ],
+      "playback": "one_shot"
+    },
+    "combat.hit_flesh": {
+      "clips": [
+        "Clips/Combat/hit_flesh_01.wav",
+        "Clips/Combat/hit_flesh_02.wav"
+      ],
+      "playback": "one_shot"
+    },
+    "combat.hit_titan": {
+      "clips": [
+        "Clips/Combat/hit_titan.wav"
+      ],
+      "playback": "one_shot"
+    },
+    "combat.melee_swing": {
+      "clips": [
+        "Clips/Combat/melee_swing_01.wav",
+        "Clips/Combat/melee_swing_02.wav",
+        "Clips/Combat/melee_swing_03.wav"
+      ],
+      "playback": "one_shot"
+    },
+    "combat.perfect_dodge": {
+      "clips": [
+        "Clips/Combat/perfect_dodge.wav"
+      ],
+      "playback": "one_shot"
+    },
+    "combat.player_collapse": {
+      "clips": [
+        "Clips/Combat/player_collapse.wav"
+      ],
+      "playback": "one_shot"
+    },
+    "combat.player_hurt": {
+      "clips": [
+        "Clips/Combat/player_hurt.wav"
+      ],
+      "playback": "one_shot"
+    },
+    "magic.aim_enter": {
+      "clips": [
+        "Clips/Magic/aim_enter.wav"
+      ],
+      "playback": "one_shot"
+    },
+    "magic.campfire_ignite": {
+      "clips": [
+        "Clips/Magic/campfire_ignite.wav"
+      ],
+      "playback": "one_shot"
+    },
+    "magic.campfire_loop": {
+      "clips": [
+        "Clips/Magic/campfire_loop.wav"
+      ],
+      "playback": "loop"
+    },
+    "magic.cast.earth": {
+      "clips": [
+        "Clips/Magic/cast_earth.wav"
+      ],
+      "playback": "one_shot"
+    },
+    "magic.cast.fire": {
+      "clips": [
+        "Clips/Magic/cast_fire.wav"
+      ],
+      "playback": "one_shot"
+    },
+    "magic.cast.ice": {
+      "clips": [
+        "Clips/Magic/cast_ice.wav"
+      ],
+      "playback": "one_shot"
+    },
+    "magic.cast.light": {
+      "clips": [
+        "Clips/Magic/cast_light.wav"
+      ],
+      "playback": "one_shot"
+    },
+    "magic.cast.shadow": {
+      "clips": [
+        "Clips/Magic/cast_shadow.wav"
+      ],
+      "playback": "one_shot"
+    },
+    "magic.cast.water": {
+      "clips": [
+        "Clips/Magic/cast_water.wav"
+      ],
+      "playback": "one_shot"
+    },
+    "magic.cast.wind": {
+      "clips": [
+        "Clips/Magic/cast_wind.wav"
+      ],
+      "playback": "one_shot"
+    },
+    "magic.channel_loop": {
+      "clips": [
+        "Clips/Magic/channel_loop.wav"
+      ],
+      "playback": "loop"
+    },
+    "magic.draw_enter": {
+      "clips": [
+        "Clips/Magic/draw_enter.wav"
+      ],
+      "playback": "one_shot"
+    },
+    "magic.draw_loop": {
+      "clips": [
+        "Clips/Magic/draw_loop.wav"
+      ],
+      "playback": "loop"
+    },
+    "magic.impact.earth": {
+      "clips": [
+        "Clips/Magic/impact_earth.wav"
+      ],
+      "playback": "one_shot"
+    },
+    "magic.impact.fire": {
+      "clips": [
+        "Clips/Magic/impact_fire.wav"
+      ],
+      "playback": "one_shot"
+    },
+    "magic.impact.ice": {
+      "clips": [
+        "Clips/Magic/impact_ice.wav"
+      ],
+      "playback": "one_shot"
+    },
+    "magic.impact.light": {
+      "clips": [
+        "Clips/Magic/impact_light.wav"
+      ],
+      "playback": "one_shot"
+    },
+    "magic.impact.shadow": {
+      "clips": [
+        "Clips/Magic/impact_shadow.wav"
+      ],
+      "playback": "one_shot"
+    },
+    "magic.impact.water": {
+      "clips": [
+        "Clips/Magic/impact_water.wav"
+      ],
+      "playback": "one_shot"
+    },
+    "magic.impact.wind": {
+      "clips": [
+        "Clips/Magic/impact_wind.wav"
+      ],
+      "playback": "one_shot"
+    },
+    "magic.matter_hold_loop": {
+      "clips": [
+        "Clips/Magic/matter_hold_loop.wav"
+      ],
+      "playback": "loop"
+    },
+    "magic.orb_enter": {
+      "clips": [
+        "Clips/Magic/orb_enter.wav"
+      ],
+      "playback": "one_shot",
+      "notes": "Candidate for existing scout-orb binding. Confirm wiring in scene."
+    },
+    "magic.orb_exit": {
+      "clips": [
+        "Clips/Magic/orb_exit.wav"
+      ],
+      "playback": "one_shot",
+      "notes": "Candidate for existing scout-orb binding. Confirm wiring in scene."
+    },
+    "magic.place_release": {
+      "clips": [
+        "Clips/Magic/place_release.wav"
+      ],
+      "playback": "one_shot"
+    },
+    "magic.river_freeze": {
+      "clips": [
+        "Clips/Magic/river_freeze.wav"
+      ],
+      "playback": "one_shot"
+    },
+    "mount.dismount": {
+      "clips": [
+        "Clips/Mount/dismount.wav"
+      ],
+      "playback": "one_shot"
+    },
+    "mount.gallop": {
+      "clips": [
+        "Clips/Mount/gallop.wav"
+      ],
+      "playback": "loop",
+      "notes": "Continuous cadence option. Use hoof clips instead when driven by individual foot contacts."
+    },
+    "mount.hoof.dirt": {
+      "clips": [
+        "Clips/Mount/hoof_dirt.wav"
+      ],
+      "playback": "one_shot",
+      "pitch_range": [
+        0.94,
+        1.06
+      ]
+    },
+    "mount.hoof.grass": {
+      "clips": [
+        "Clips/Mount/hoof_grass.wav"
+      ],
+      "playback": "one_shot",
+      "pitch_range": [
+        0.94,
+        1.06
+      ]
+    },
+    "mount.hoof.snow": {
+      "clips": [
+        "Clips/Mount/hoof_snow.wav"
+      ],
+      "playback": "one_shot",
+      "pitch_range": [
+        0.94,
+        1.06
+      ],
+      "notes": "Snow/wood are surface Foley composites."
+    },
+    "mount.hoof.stone": {
+      "clips": [
+        "Clips/Mount/hoof_stone.wav"
+      ],
+      "playback": "one_shot",
+      "pitch_range": [
+        0.94,
+        1.06
+      ]
+    },
+    "mount.hoof.wood": {
+      "clips": [
+        "Clips/Mount/hoof_wood.wav"
+      ],
+      "playback": "one_shot",
+      "pitch_range": [
+        0.94,
+        1.06
+      ],
+      "notes": "Snow/wood are surface Foley composites."
+    },
+    "mount.mount": {
+      "clips": [
+        "Clips/Mount/mount.wav"
+      ],
+      "playback": "one_shot"
+    },
+    "mount.spook": {
+      "clips": [
+        "Clips/Mount/whinny.wav"
+      ],
+      "playback": "one_shot"
+    },
+    "mount.whinny": {
+      "clips": [
+        "Clips/Mount/whinny.wav"
+      ],
+      "playback": "one_shot"
+    },
+    "move.dodge": {
+      "clips": [
+        "Clips/Movement/dodge.wav"
+      ],
+      "playback": "one_shot"
+    },
+    "move.footstep.dirt": {
+      "clips": [
+        "Clips/Footsteps/dirt_01.wav",
+        "Clips/Footsteps/dirt_02.wav",
+        "Clips/Footsteps/dirt_03.wav",
+        "Clips/Footsteps/dirt_04.wav"
+      ],
+      "playback": "one_shot",
+      "pitch_range": [
+        0.92,
+        1.08
+      ],
+      "notes": "Dry sand/soil foliage proxy."
+    },
+    "move.footstep.grass": {
+      "clips": [
+        "Clips/Footsteps/grass_01.wav",
+        "Clips/Footsteps/grass_02.wav",
+        "Clips/Footsteps/grass_03.wav",
+        "Clips/Footsteps/grass_04.wav"
+      ],
+      "playback": "one_shot",
+      "pitch_range": [
+        0.92,
+        1.08
+      ]
+    },
+    "move.footstep.ice": {
+      "clips": [
+        "Clips/Footsteps/ice_01.wav",
+        "Clips/Footsteps/ice_02.wav",
+        "Clips/Footsteps/ice_03.wav",
+        "Clips/Footsteps/ice_04.wav"
+      ],
+      "playback": "one_shot",
+      "pitch_range": [
+        0.92,
+        1.08
+      ],
+      "notes": "Icy gravel layered with short pitched cracks for hard ice."
+    },
+    "move.footstep.snow": {
+      "clips": [
+        "Clips/Footsteps/snow_01.wav",
+        "Clips/Footsteps/snow_02.wav",
+        "Clips/Footsteps/snow_03.wav",
+        "Clips/Footsteps/snow_04.wav"
+      ],
+      "playback": "one_shot",
+      "pitch_range": [
+        0.92,
+        1.08
+      ]
+    },
+    "move.footstep.stone": {
+      "clips": [
+        "Clips/Footsteps/stone_01.wav",
+        "Clips/Footsteps/stone_02.wav",
+        "Clips/Footsteps/stone_03.wav",
+        "Clips/Footsteps/stone_04.wav"
+      ],
+      "playback": "one_shot",
+      "pitch_range": [
+        0.92,
+        1.08
+      ]
+    },
+    "move.footstep.water": {
+      "clips": [
+        "Clips/Footsteps/water_01.wav",
+        "Clips/Footsteps/water_02.wav",
+        "Clips/Footsteps/water_03.wav",
+        "Clips/Footsteps/water_04.wav"
+      ],
+      "playback": "one_shot",
+      "pitch_range": [
+        0.92,
+        1.08
+      ]
+    },
+    "move.footstep.wood": {
+      "clips": [
+        "Clips/Footsteps/wood_01.wav",
+        "Clips/Footsteps/wood_02.wav",
+        "Clips/Footsteps/wood_03.wav",
+        "Clips/Footsteps/wood_04.wav"
+      ],
+      "playback": "one_shot",
+      "pitch_range": [
+        0.92,
+        1.08
+      ]
+    },
+    "move.jump": {
+      "clips": [
+        "Clips/Movement/jump.wav"
+      ],
+      "playback": "one_shot"
+    },
+    "move.land_hard": {
+      "clips": [
+        "Clips/Movement/land_hard.wav"
+      ],
+      "playback": "one_shot"
+    },
+    "move.land_soft": {
+      "clips": [
+        "Clips/Movement/land_soft.wav"
+      ],
+      "playback": "one_shot"
+    },
+    "mus.explore_plains": {
+      "clips": [
+        "Clips/Music/exploration.ogg"
+      ],
+      "playback": "loop"
+    },
+    "mus.explore_snow": {
+      "clips": [
+        "Clips/Music/exploration.ogg"
+      ],
+      "playback": "loop",
+      "notes": "Shared exploration music with plains. Snow wind is the biome distinction."
+    },
+    "mus.main_menu": {
+      "clips": [
+        "Clips/Music/main_menu.ogg"
+      ],
+      "playback": "loop"
+    },
+    "mus.outcome_recorded": {
+      "clips": [
+        "Clips/Music/outcome_recorded.ogg"
+      ],
+      "playback": "one_shot"
+    },
+    "mus.titan_presence": {
+      "clips": [
+        "Clips/Music/titan_presence.ogg"
+      ],
+      "playback": "loop"
+    },
+    "mus.titan_pursuit": {
+      "clips": [
+        "Clips/Music/titan_pursuit.ogg"
+      ],
+      "playback": "loop"
+    },
+    "titan.footstep": {
+      "clips": [
+        "Clips/Titan/stomp_01.wav",
+        "Clips/Titan/stomp_02.wav"
+      ],
+      "playback": "one_shot"
+    },
+    "titan.roar": {
+      "clips": [
+        "Clips/Titan/roar.wav"
+      ],
+      "playback": "one_shot"
+    },
+    "titan.sniff": {
+      "clips": [
+        "Clips/Titan/sniff.wav"
+      ],
+      "playback": "one_shot"
+    },
+    "titan.strike_slam": {
+      "clips": [
+        "Clips/Titan/strike_slam.wav"
+      ],
+      "playback": "one_shot"
+    },
+    "titan.strike_windup": {
+      "clips": [
+        "Clips/Titan/strike_windup.wav"
+      ],
+      "playback": "one_shot"
+    },
+    "titan.vocal_egg_found": {
+      "clips": [
+        "Clips/Titan/vocal_egg_found.wav"
+      ],
+      "playback": "one_shot"
+    },
+    "titan.vocal_search": {
+      "clips": [
+        "Clips/Titan/vocal_search.wav"
+      ],
+      "playback": "one_shot"
+    },
+    "ui.back": {
+      "clips": [
+        "Clips/UI/back.wav"
+      ],
+      "playback": "one_shot"
+    },
+    "ui.click": {
+      "clips": [
+        "Clips/UI/click.wav"
+      ],
+      "playback": "one_shot"
+    },
+    "ui.confirm": {
+      "clips": [
+        "Clips/UI/confirm.wav"
+      ],
+      "playback": "one_shot"
+    },
+    "ui.hover": {
+      "clips": [
+        "Clips/UI/hover.wav"
+      ],
+      "playback": "one_shot"
+    },
+    "ui.invalid": {
+      "clips": [
+        "Clips/UI/invalid.wav"
+      ],
+      "playback": "one_shot"
+    },
+    "ui.item_drop": {
+      "clips": [
+        "Clips/UI/item_drop.wav"
+      ],
+      "playback": "one_shot"
+    },
+    "ui.item_lift": {
+      "clips": [
+        "Clips/UI/item_lift.wav"
+      ],
+      "playback": "one_shot"
+    },
+    "ui.panel_close": {
+      "clips": [
+        "Clips/UI/panel_close.wav"
+      ],
+      "playback": "one_shot"
+    },
+    "ui.panel_open": {
+      "clips": [
+        "Clips/UI/panel_open.wav"
+      ],
+      "playback": "one_shot"
+    },
+    "ui.radial_tick": {
+      "clips": [
+        "Clips/UI/radial_tick.wav"
+      ],
+      "playback": "one_shot"
+    },
+    "ui.tab_switch": {
+      "clips": [
+        "Clips/UI/tab_switch.wav"
+      ],
+      "playback": "one_shot"
+    },
+    "ui.toast_alert": {
+      "clips": [
+        "Clips/UI/toast_alert.wav"
+      ],
+      "playback": "one_shot"
+    },
+    "ui.toast_progress": {
+      "clips": [
+        "Clips/UI/toast_progress.wav"
+      ],
+      "playback": "one_shot"
+    },
+    "wildlife.bird": {
+      "clips": [
+        "Clips/Wildlife/bird_call.wav"
+      ],
+      "playback": "one_shot"
+    },
+    "wildlife.growl": {
+      "clips": [
+        "Clips/Wildlife/bear_growl.wav"
+      ],
+      "playback": "one_shot"
+    },
+    "wildlife.howl": {
+      "clips": [
+        "Clips/Wildlife/wolf_howl.wav"
+      ],
+      "playback": "one_shot",
+      "notes": "Designed wolf call."
+    },
+    "witness.alert_guard": {
+      "clips": [
+        "Clips/NPC/guard_horn.wav"
+      ],
+      "playback": "one_shot"
+    },
+    "witness.panic_civilian": {
+      "clips": [
+        "Clips/NPC/civilian_alert.wav"
+      ],
+      "playback": "one_shot",
+      "notes": "Nonverbal placeholder for civilian panic."
+    },
+    "world.backpack_toggle": {
+      "clips": [
+        "Clips/World/backpack_toggle.wav"
+      ],
+      "playback": "one_shot"
+    },
+    "world.cooking_ready": {
+      "clips": [
+        "Clips/World/cooking_ready.wav"
+      ],
+      "playback": "one_shot"
+    },
+    "world.cooking_sizzle": {
+      "clips": [
+        "Clips/World/cooking_sizzle.wav"
+      ],
+      "playback": "loop",
+      "notes": "Sizzle Foley composite from filtered crackle and water."
+    },
+    "world.drink": {
+      "clips": [
+        "Clips/World/drink.wav"
+      ],
+      "playback": "one_shot"
+    },
+    "world.eat": {
+      "clips": [
+        "Clips/World/eat.wav"
+      ],
+      "playback": "one_shot"
+    },
+    "world.egg_pickup": {
+      "clips": [
+        "Clips/World/egg_pickup.wav"
+      ],
+      "playback": "one_shot",
+      "notes": "Candidate for legacy eggCue."
+    },
+    "world.egg_place": {
+      "clips": [
+        "Clips/World/egg_place.wav"
+      ],
+      "playback": "one_shot",
+      "notes": "Candidate for legacy eggCue."
+    },
+    "world.equip": {
+      "clips": [
+        "Clips/World/equip.wav"
+      ],
+      "playback": "one_shot"
+    },
+    "world.item_drop": {
+      "clips": [
+        "Clips/World/item_drop.wav"
+      ],
+      "playback": "one_shot"
+    },
+    "world.item_pickup": {
+      "clips": [
+        "Clips/World/item_pickup.wav"
+      ],
+      "playback": "one_shot"
+    },
+    "world.tree_topple": {
+      "clips": [
+        "Clips/World/tree_topple.wav"
+      ],
+      "playback": "one_shot"
+    }
+  }
+}

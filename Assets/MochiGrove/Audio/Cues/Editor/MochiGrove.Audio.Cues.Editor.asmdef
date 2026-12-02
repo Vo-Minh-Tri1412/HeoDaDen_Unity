@@ -1,0 +1,8 @@
+{
+  "name": "MochiGrove.Audio.Cues.Editor",
+  "rootNamespace": "MochiGrove.Audio.Cues.Editor",
+  "references": ["MochiGrove.PlayerFoundation.Runtime"],
+  "includePlatforms": ["Editor"],
+  "overrideReferences": true,
+  "precompiledReferences": ["Newtonsoft.Json.dll"]
+}

@@ -73,6 +73,68 @@ namespace MochiGrove.TitanMission.Integration
         internal void SandboxNotice(string message) => Say(message);
         internal string BindingDisplay(MissionAction action) => commands != null ? commands.BindingDisplay(action) : action.ToString();
 
+        public bool ShellReady => Ready;
+        public bool ShellPaused => IsPaused && panel == PlayerPanel.None && !recovering;
+        public string ShellLoadingError => !ready ? loadingError : null;
+        public float ShellLoadingProgress
+        {
+            get
+            {
+                if (ShellReady) return 1;
+                if (!field || !field.World) return 0;
+                var world = field.World;
+                int cells = world.ActiveCellCount;
+                return cells == 0 ? 0 : Mathf.Clamp01(1f - (float)world.OutstandingOperations / cells);
+            }
+        }
+        private string loadingError;
+        private Action<string, float, int> shellCheckpointSaved;
+        private Action shellBack;
+        private Action<TitanMissionHost> shellInputsReady;
+        private bool shellRequireCheckpoint;
+
+        // SceneManager.sceneLoaded is raised before Start, so a shell can select a slot before the store opens.
+        public void ConfigureShell(string directory, bool requireCheckpoint, Action<string, float, int> checkpointSaved, Action back,
+            Action<TitanMissionHost> inputsReady)
+        {
+            if (store != null) throw new InvalidOperationException("The mission store has already opened.");
+            SaveDirectoryOverride = directory;
+            shellRequireCheckpoint = requireCheckpoint;
+            shellCheckpointSaved = checkpointSaved;
+            shellBack = back;
+            shellInputsReady = inputsReady;
+        }
+
+        public bool SaveFromShell() => Save();
+
+        public void ResumeFromShell()
+        {
+            if (ShellPaused) TogglePause();
+        }
+
+        public IEnumerator CloseForShell()
+        {
+            ready = false;
+            Application.wantsToQuit -= SaveBeforeQuit;
+            // Give presentation a chance to release its scene-owned renderers before the scene destroys them.
+            if (combatFeedback) combatFeedback.enabled = false;
+            if (feedbackAudio) feedbackAudio.enabled = false;
+            if (sandbox) sandbox.Close();
+            if (field && field.World)
+            {
+                field.World.enabled = false;
+                while (field.World.OutstandingOperations != 0) yield return null;
+            }
+        }
+
+        public InputActionAsset LiveGameplayBindings => controls?.Actions;
+        public InputActionAsset LiveMissionBindings => commands?.Asset;
+        public UnityEngine.InputSystem.UI.InputSystemUIInputModule ShellUiInput => foundationUiInput;
+        public void ApplyShellFieldOfView(float degrees) => view.SetBaseFieldOfView(degrees);
+
+        public InputAction LiveCastBinding(string id) =>
+            Array.Find(castMethods, method => method && method.Id == id)?.Trigger;
+
         private void Awake()
         {
             if (localizedStrings != null) GameStrings.Load(localizedStrings);
@@ -83,7 +145,11 @@ namespace MochiGrove.TitanMission.Integration
         private IEnumerator Start()
         {
             if (!sandbox || !field || !elements)
-                throw new InvalidOperationException("TitanMissionHost requires sandbox, field and elements to be assigned.");
+            {
+                loadingError = GameStrings.Get("shell.load_failed");
+                Debug.LogError("[Titan Mission] Sandbox, field and elements must be assigned.", this);
+                yield break;
+            }
             if (!LoadSession()) yield break;
             Say(GameStrings.Get("notice.loading_terrain"));
             double deadline = Time.realtimeSinceStartupAsDouble + 110;
@@ -94,7 +160,8 @@ namespace MochiGrove.TitanMission.Integration
                 !field.TrySurface(Session.Data.player, out var support))
             {
                 Debug.LogError("[Titan Mission] Terrain and collider were not ready for the route.", this);
-                Say(GameStrings.Get("notice.terrain_not_ready"));
+                loadingError = GameStrings.Get("notice.terrain_not_ready");
+                Say(loadingError);
                 yield break;
             }
             Session.Data.player = support.point + Vector3.up * .11f;
@@ -110,7 +177,7 @@ namespace MochiGrove.TitanMission.Integration
                 bool sharedWorld = sandbox.HasReactiveWorld;
                 string slot = sharedWorld ? "TheBlue-unified-v1" : "TitanMission-Sandbox-v2";
                 store = new MissionStore(SaveDirectoryOverride ?? Path.Combine(Application.persistentDataPath, "MochiGrove", slot), sharedWorld);
-                Session = store.Load(tuning, titan.transform.position, fieldSpawn.position, ValidatePayload);
+                Session = store.Load(tuning, titan.transform.position, fieldSpawn.position, ValidatePayload, shellRequireCheckpoint);
                 if (Session.Data.stage == MissionStage.Hub) Session.StartRouteSlice();
                 if (sandbox.UsesThermalCrossing)
                 {
@@ -123,6 +190,7 @@ namespace MochiGrove.TitanMission.Integration
             catch (Exception problem)
             {
                 Debug.LogError("[Titan Mission] " + problem, this);
+                loadingError = GameStrings.Get("shell.load_failed");
                 Say(problem.Message);
                 return false;
             }
@@ -178,6 +246,7 @@ namespace MochiGrove.TitanMission.Integration
                 dryPlayer = actor.transform.position;
                 dryTitan = Session.Data.titan;
                 BindFoundationView(saved);
+                shellInputsReady?.Invoke(this);
                 ready = true;
                 ApplyWorld();
                 Application.wantsToQuit += SaveBeforeQuit;
@@ -186,6 +255,7 @@ namespace MochiGrove.TitanMission.Integration
             catch (Exception problem)
             {
                 Debug.LogError("[Titan Mission] " + problem, this);
+                loadingError = GameStrings.Get("shell.load_failed");
                 Say(problem.Message);
                 enabled = false; // Release partially acquired actor, world and input resources through OnDisable.
             }
@@ -243,6 +313,11 @@ namespace MochiGrove.TitanMission.Integration
             if (!ready) return;
             var frame = controls.Read();
             TickFoundationView();
+            if (ShellPaused && shellBack != null)
+            {
+                if (frame.Pause) shellBack();
+                return;
+            }
             if (sandbox.Orb.Active)
             {
                 ReleaseQuickWheelLease();
@@ -450,7 +525,11 @@ namespace MochiGrove.TitanMission.Integration
             if (pause == null)
             {
                 sandbox.ReleaseMatter();
-                actor.Interaction.Cancel(); ui = modes.Acquire(InputMode.UI); pause = time.Acquire(0);
+                actor.Interaction.Cancel();
+                actor.SuppressInput();
+                EndChannel();
+                ui = modes.Acquire(InputMode.UI);
+                pause = time.Acquire(0);
             }
             else { ui?.Dispose(); ui = null; pause.Dispose(); pause = null; }
         }
@@ -488,6 +567,8 @@ namespace MochiGrove.TitanMission.Integration
                 stats.waypointUv = waypoint.GetValueOrDefault();
                 Session.Data.playerData = JsonUtility.ToJson(stats);
                 store.Save(Session, sandbox.CaptureWorldChanges());
+                try { shellCheckpointSaved?.Invoke(Session.Data.stage.ToString(), sandbox.WorldHour, Session.Data.deaths); }
+                catch (Exception problem) { Debug.LogWarning("[Titan save] Slot metadata: " + problem.Message, this); }
                 if (feedback) Say(GameStrings.Get("notice.save_succeeded"));
                 return true;
             }

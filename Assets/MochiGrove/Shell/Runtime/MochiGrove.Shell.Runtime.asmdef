@@ -1,0 +1,16 @@
+{
+    "name": "MochiGrove.Shell.Runtime",
+    "rootNamespace": "MochiGrove.Shell.Runtime",
+    "references": [
+        "MochiGrove.Gameplay.Runtime",
+        "MochiGrove.TitanMission.Integration",
+        "MochiGrove.PlayerFoundation.Runtime",
+        "MochiGrove.PlayerFoundation.Contracts",
+        "MochiGrove.PlayerUI.Runtime",
+        "Unity.InputSystem",
+        "Unity.TextMeshPro",
+        "Unity.ugui",
+        "Unity.RenderPipelines.Universal.Runtime",
+        "Unity.RenderPipelines.Core.Runtime"
+    ]
+}

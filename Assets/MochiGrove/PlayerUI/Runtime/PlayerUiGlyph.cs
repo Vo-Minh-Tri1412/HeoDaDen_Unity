@@ -4,6 +4,7 @@ using UnityEngine.UI;
 namespace MochiGrove.PlayerUI
 {
     [AddComponentMenu("")]
+    [RequireComponent(typeof(CanvasRenderer))]
     public sealed class PlayerUiGlyph : MaskableGraphic
     {
         internal enum Shape { Ring, Diamond, Arrow, Orbit, Disc, Capsule, SoftLight }

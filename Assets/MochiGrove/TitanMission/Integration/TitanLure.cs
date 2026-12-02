@@ -22,6 +22,18 @@ namespace MochiGrove.TitanMission.Integration
         public bool Blocked { get; private set; }
         internal string Activity { get; private set; }
 
+        internal bool BeginTelegraphedStrike(ActionTiming timing)
+        {
+            if (!Strike.TryBegin(timing)) return false;
+            Activity = "Winding up";
+            if (sandboxAnimator)
+            {
+                sandboxAnimator.CrossFadeInFixedTime(Punch, .12f, 0, 0);
+                previousAnimation = Punch;
+            }
+            return true;
+        }
+
         internal void Step(MissionSession session, Vector3 player, float delta, TitanV004Field field)
         {
             if (!elemental)
@@ -71,7 +83,12 @@ namespace MochiGrove.TitanMission.Integration
             if (behavior.titanHasScent) behavior.titanSearchUntil += dt;
             if (Strike.IsRunning)
             {
-                Activity = Strike.Phase == ActionPhase.Recovery ? "Recovering" : "Swinging strike";
+                Activity = Strike.Phase switch
+                {
+                    ActionPhase.Windup => "Winding up",
+                    ActionPhase.Recovery => "Recovering",
+                    _ => "Swinging strike"
+                };
                 return true;
             }
             Activity = "Pursuing";
