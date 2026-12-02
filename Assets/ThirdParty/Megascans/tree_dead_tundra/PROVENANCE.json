@@ -1,0 +1,11 @@
+{
+ "provider": "Fab (Quixel Megascans)",
+ "listing_uid": "fa4ffc0b-a3c7-403c-8dcb-7fac2049788d",
+ "source_url": "https://www.fab.com/listings/fa4ffc0b-a3c7-403c-8dcb-7fac2049788d",
+ "license": "Fab Standard License (https://www.fab.com/eula); free Personal and Professional tiers",
+ "original_archive": "tree_dead_tundra.glb",
+ "archive_sha256": "ab0e87e0107c185f6b2fb10da37aaee24d8f95f1fe1823b2c6e5f2ab989e5484",
+ "model": "tree_dead_tundra.glb",
+ "retrieved_utc": "2026-12-02T18:26:59.215399+00:00",
+ "intended_use": "HeoDaDen v005 island vegetation and ground cover"
+}

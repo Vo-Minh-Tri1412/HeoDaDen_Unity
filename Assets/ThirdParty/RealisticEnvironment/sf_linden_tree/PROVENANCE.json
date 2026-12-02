@@ -1,0 +1,28 @@
+{
+ "provider": "Sketchfab",
+ "uid": "c0c3aa73cc9945d2a36c01a0d8d6d4bb",
+ "name": "Linden tree",
+ "author": "Georgeous",
+ "author_username": "intice184",
+ "author_url": "https://sketchfab.com/intice184",
+ "source_url": "https://sketchfab.com/3d-models/linden-tree-c0c3aa73cc9945d2a36c01a0d8d6d4bb",
+ "license": {
+  "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+  "label": "CC Attribution",
+  "fullName": "Creative Commons Attribution",
+  "requirements": "Author must be credited. Commercial use is allowed.",
+  "url": "http://creativecommons.org/licenses/by/4.0/",
+  "slug": "by"
+ },
+ "faces": 46236,
+ "vertices": 42996,
+ "format": "glb",
+ "retrieved_utc": "2026-12-02T00:45:31.511004Z",
+ "files": [
+  {
+   "path": "sf_linden_tree.glb",
+   "sha256": "e6c037d375aa9f93a06277b19e6037625441af233b91e52e61747b8d82e8335a"
+  }
+ ],
+ "intended_use": "HeoDaDen v005 Eastern Forest ecosystem scatter"
+}

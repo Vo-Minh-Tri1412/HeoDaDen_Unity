@@ -1,0 +1,23 @@
+{
+ "provider": "Fab (Quixel Megascans)",
+ "listing_uid": "d93eb74c-04f6-4561-930c-91e931139124",
+ "title": "Icelandic Rock Formation",
+ "author": "Quixel Megascans",
+ "source_url": "https://www.fab.com/listings/d93eb74c-04f6-4561-930c-91e931139124",
+ "license": "Fab Standard License (EULA https://www.fab.com/eula); free Personal and Professional tiers",
+ "license_tiers": [
+  "personal",
+  "professional"
+ ],
+ "file": "icelandic_rock_formation_2.glb",
+ "quality": "medium (converted glb)",
+ "sha256": "f7668ad7d191e0fb92de4ca0234719c6140085f4b7c04bdc02cfbb0701f3c7ce",
+ "bytes": 12370948,
+ "approx_bounds_m": [
+  624.0,
+  73.75,
+  212.49
+ ],
+ "retrieved_utc": "2026-12-02T18:09:06.133583+00:00",
+ "intended_use": "HeoDaDen v005 island landforms (snow, forest, plains)"
+}

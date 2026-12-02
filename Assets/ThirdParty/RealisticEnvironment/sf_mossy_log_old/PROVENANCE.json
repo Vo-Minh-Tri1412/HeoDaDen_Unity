@@ -1,0 +1,28 @@
+{
+ "provider": "Sketchfab",
+ "uid": "c65a00ca4a174653beb4c59cb42b9143",
+ "name": "Mossy old tree log",
+ "author": "Julian Malik",
+ "author_username": "julianmalik",
+ "author_url": "https://sketchfab.com/julianmalik",
+ "source_url": "https://sketchfab.com/3d-models/mossy-old-tree-log-c65a00ca4a174653beb4c59cb42b9143",
+ "license": {
+  "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+  "label": "CC Attribution",
+  "fullName": "Creative Commons Attribution",
+  "requirements": "Author must be credited. Commercial use is allowed.",
+  "url": "http://creativecommons.org/licenses/by/4.0/",
+  "slug": "by"
+ },
+ "faces": 20390,
+ "vertices": 10237,
+ "format": "glb",
+ "retrieved_utc": "2026-12-02T00:45:51.872255Z",
+ "files": [
+  {
+   "path": "sf_mossy_log_old.glb",
+   "sha256": "87b258b15e09b2a39350801f9db4194f13d667fe3df7ceb07aafe95bd2497ea6"
+  }
+ ],
+ "intended_use": "HeoDaDen v005 Eastern Forest ecosystem scatter"
+}

@@ -1,0 +1,11 @@
+{
+ "provider": "Fab (Quixel Megascans)",
+ "listing_uid": "d72dd7bb-d514-4a14-8b4b-3333c99057fb",
+ "source_url": "https://www.fab.com/listings/d72dd7bb-d514-4a14-8b4b-3333c99057fb",
+ "license": "Fab Standard License (https://www.fab.com/eula); free Personal and Professional tiers",
+ "original_archive": "shrub_elderberry.zip",
+ "archive_sha256": "091a681acf8ec4ed98169e90050b91e9fa6ef167d12cf3bf459e430fc9c58a26",
+ "model": "standard/wfzobb2ia_tier_2_nonUE.gltf",
+ "retrieved_utc": "2026-12-02T18:26:49.079893+00:00",
+ "intended_use": "HeoDaDen v005 island vegetation and ground cover"
+}

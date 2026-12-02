@@ -1,0 +1,24 @@
+{
+ "provider": "Fab (Quixel Megascans)",
+ "listing_uid": "da9190e9-43a5-4823-95b9-e11a44878206",
+ "title": "Granite Rocks",
+ "author": "Quixel Megascans",
+ "source_url": "https://www.fab.com/listings/da9190e9-43a5-4823-95b9-e11a44878206",
+ "license": "Fab Standard License (EULA https://www.fab.com/eula); free Personal and Professional tiers",
+ "license_tiers": [
+  "uefn-reference-only",
+  "personal",
+  "professional"
+ ],
+ "file": "granite_rocks.glb",
+ "quality": "medium (converted glb)",
+ "sha256": "8b0229f9988f0501aa9fe9199948b91a1e9942e61b7d174613d4edcc9d74b910",
+ "bytes": 9166652,
+ "approx_bounds_m": [
+  67.0,
+  31.11,
+  63.75
+ ],
+ "retrieved_utc": "2026-12-02T18:09:17.776512+00:00",
+ "intended_use": "HeoDaDen v005 island landforms (snow, forest, plains)"
+}

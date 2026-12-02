@@ -1,0 +1,28 @@
+{
+ "provider": "Sketchfab",
+ "uid": "40024be7853c4a0981309c30f1b3369e",
+ "name": "Purple Flower Patch",
+ "author": "Lindsay132",
+ "author_username": "Lindsay132",
+ "author_url": "https://sketchfab.com/Lindsay132",
+ "source_url": "https://sketchfab.com/3d-models/purple-flower-patch-40024be7853c4a0981309c30f1b3369e",
+ "license": {
+  "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+  "label": "CC Attribution",
+  "fullName": "Creative Commons Attribution",
+  "requirements": "Author must be credited. Commercial use is allowed.",
+  "url": "http://creativecommons.org/licenses/by/4.0/",
+  "slug": "by"
+ },
+ "faces": 47853,
+ "vertices": 24946,
+ "format": "glb",
+ "retrieved_utc": "2026-12-02T14:36:15.792710Z",
+ "files": [
+  {
+   "path": "sf_flower_purple_patch.glb",
+   "sha256": "62ec616a4d689fab905750fb2c54bdf7e483dff7946b930505519661a54f8033"
+  }
+ ],
+ "intended_use": "HeoDaDen v005 Eastern Forest ecosystem scatter"
+}

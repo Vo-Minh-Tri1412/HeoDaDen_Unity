@@ -1,0 +1,28 @@
+{
+ "provider": "Sketchfab",
+ "uid": "eca72dd7e85941eb8ecb9907df8aa560",
+ "name": "Pine Tree Fallen Trunk Scan 01",
+ "author": "Pers Scans",
+ "author_username": "perz_scans",
+ "author_url": "https://sketchfab.com/perz_scans",
+ "source_url": "https://sketchfab.com/3d-models/pine-tree-fallen-trunk-scan-01-eca72dd7e85941eb8ecb9907df8aa560",
+ "license": {
+  "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+  "label": "CC Attribution",
+  "fullName": "Creative Commons Attribution",
+  "requirements": "Author must be credited. Commercial use is allowed.",
+  "url": "http://creativecommons.org/licenses/by/4.0/",
+  "slug": "by"
+ },
+ "faces": 49538,
+ "vertices": 24769,
+ "format": "glb",
+ "retrieved_utc": "2026-12-02T13:40:14.287278Z",
+ "files": [
+  {
+   "path": "sf_fallen_pine_a.glb",
+   "sha256": "348148da1d07266ffa774be438586dc5b2f44dc37f1d97f430c3bd09cc2b5049"
+  }
+ ],
+ "intended_use": "HeoDaDen v005 Eastern Forest ecosystem scatter"
+}

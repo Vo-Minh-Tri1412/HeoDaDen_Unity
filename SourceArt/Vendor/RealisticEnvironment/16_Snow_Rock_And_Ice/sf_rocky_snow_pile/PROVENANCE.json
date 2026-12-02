@@ -1,0 +1,28 @@
+{
+ "provider": "Sketchfab",
+ "uid": "ec1bd62ca9c64d65960e48d36bb91cfe",
+ "name": "Rocky Snow Pile",
+ "author": "Creates 3D",
+ "author_username": "creatoragency2023",
+ "author_url": "https://sketchfab.com/creatoragency2023",
+ "source_url": "https://sketchfab.com/3d-models/rocky-snow-pile-ec1bd62ca9c64d65960e48d36bb91cfe",
+ "license": {
+  "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+  "label": "CC Attribution",
+  "fullName": "Creative Commons Attribution",
+  "requirements": "Author must be credited. Commercial use is allowed.",
+  "url": "http://creativecommons.org/licenses/by/4.0/",
+  "slug": "by"
+ },
+ "faces": 12537,
+ "vertices": 6365,
+ "format": "glb",
+ "retrieved_utc": "2026-12-02T17:26:37.236189Z",
+ "files": [
+  {
+   "path": "sf_rocky_snow_pile.glb",
+   "sha256": "8810076cf34ce4550f59a5c37635ce3658235fd654068eda9ca0e0259af6182e"
+  }
+ ],
+ "intended_use": "HeoDaDen v005 Eastern Forest ecosystem scatter"
+}

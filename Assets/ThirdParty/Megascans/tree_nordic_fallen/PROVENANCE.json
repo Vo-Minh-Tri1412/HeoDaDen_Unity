@@ -1,0 +1,11 @@
+{
+ "provider": "Fab (Quixel Megascans)",
+ "listing_uid": "e33b932c-2ee5-48cd-9417-5dc320f46d20",
+ "source_url": "https://www.fab.com/listings/e33b932c-2ee5-48cd-9417-5dc320f46d20",
+ "license": "Fab Standard License (https://www.fab.com/eula); free Personal and Professional tiers",
+ "original_archive": "tree_nordic_fallen.glb",
+ "archive_sha256": "4b0eb76526e66d6d1150bfd998aa966859d5b4511736971326e44dea94e8ad01",
+ "model": "tree_nordic_fallen.glb",
+ "retrieved_utc": "2026-12-02T18:27:01.151002+00:00",
+ "intended_use": "HeoDaDen v005 island vegetation and ground cover"
+}

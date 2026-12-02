@@ -1,0 +1,28 @@
+{
+ "provider": "Sketchfab",
+ "uid": "55bb84704c42412f809c5f2a93a00bc4",
+ "name": "Mossy Log MEDPOLY",
+ "author": "sixonetwo",
+ "author_username": "evan4129",
+ "author_url": "https://sketchfab.com/evan4129",
+ "source_url": "https://sketchfab.com/3d-models/mossy-log-medpoly-55bb84704c42412f809c5f2a93a00bc4",
+ "license": {
+  "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+  "label": "CC Attribution",
+  "fullName": "Creative Commons Attribution",
+  "requirements": "Author must be credited. Commercial use is allowed.",
+  "url": "http://creativecommons.org/licenses/by/4.0/",
+  "slug": "by"
+ },
+ "faces": 23020,
+ "vertices": 11700,
+ "format": "glb",
+ "retrieved_utc": "2026-12-02T00:45:56.434911Z",
+ "files": [
+  {
+   "path": "sf_mossy_log_med.glb",
+   "sha256": "b0b5ac2ce7bfa305b31b2af6f1414d75fdbab1735a4118b72adf7909caede804"
+  }
+ ],
+ "intended_use": "HeoDaDen v005 Eastern Forest ecosystem scatter"
+}

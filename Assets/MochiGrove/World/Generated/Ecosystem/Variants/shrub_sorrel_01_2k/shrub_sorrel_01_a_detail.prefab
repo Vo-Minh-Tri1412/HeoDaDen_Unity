@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &1816871573398144058
+--- !u!1 &6335833941533366342
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -8,9 +8,9 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 6551878886620228433}
-  - component: {fileID: 9214527666652137669}
-  - component: {fileID: 3064643462506152223}
+  - component: {fileID: 8870460978885747907}
+  - component: {fileID: 331123407497461121}
+  - component: {fileID: 3614530099687378307}
   m_Layer: 0
   m_Name: shrub_sorrel_01_a_detail
   m_TagString: Untagged
@@ -18,13 +18,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &6551878886620228433
+--- !u!4 &8870460978885747907
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1816871573398144058}
+  m_GameObject: {fileID: 6335833941533366342}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
@@ -33,21 +33,21 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!33 &9214527666652137669
+--- !u!33 &331123407497461121
 MeshFilter:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1816871573398144058}
+  m_GameObject: {fileID: 6335833941533366342}
   m_Mesh: {fileID: 4300000, guid: 511ea1f924277a2409ad540bed0cf476, type: 2}
---- !u!23 &3064643462506152223
+--- !u!23 &3614530099687378307
 MeshRenderer:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1816871573398144058}
+  m_GameObject: {fileID: 6335833941533366342}
   m_Enabled: 1
   m_CastShadows: 1
   m_ReceiveShadows: 1

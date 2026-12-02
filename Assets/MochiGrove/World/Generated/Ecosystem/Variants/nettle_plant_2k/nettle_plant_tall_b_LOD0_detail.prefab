@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &555024303979603948
+--- !u!1 &5031777727712971983
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -8,9 +8,9 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 7599690194270953934}
-  - component: {fileID: 1809779550628229857}
-  - component: {fileID: 8213232790656682005}
+  - component: {fileID: 7244820898466229807}
+  - component: {fileID: 1507740793534173093}
+  - component: {fileID: 6481242693818803299}
   m_Layer: 0
   m_Name: nettle_plant_tall_b_LOD0_detail
   m_TagString: Untagged
@@ -18,13 +18,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &7599690194270953934
+--- !u!4 &7244820898466229807
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 555024303979603948}
+  m_GameObject: {fileID: 5031777727712971983}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
@@ -33,21 +33,21 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!33 &1809779550628229857
+--- !u!33 &1507740793534173093
 MeshFilter:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 555024303979603948}
+  m_GameObject: {fileID: 5031777727712971983}
   m_Mesh: {fileID: 4300000, guid: d2f5e66f2f0ad344c89067ad3ca862a1, type: 2}
---- !u!23 &8213232790656682005
+--- !u!23 &6481242693818803299
 MeshRenderer:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 555024303979603948}
+  m_GameObject: {fileID: 5031777727712971983}
   m_Enabled: 1
   m_CastShadows: 1
   m_ReceiveShadows: 1

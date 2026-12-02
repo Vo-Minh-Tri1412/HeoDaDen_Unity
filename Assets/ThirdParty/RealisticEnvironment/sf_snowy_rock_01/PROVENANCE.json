@@ -1,0 +1,28 @@
+{
+ "provider": "Sketchfab",
+ "uid": "d97d4f6d5b6d45a2aa77000eb1234118",
+ "name": "[Free Asset] Snowy Rock 01",
+ "author": "scrampunk",
+ "author_username": "scrampunk",
+ "author_url": "https://sketchfab.com/scrampunk",
+ "source_url": "https://sketchfab.com/3d-models/free-asset-snowy-rock-01-d97d4f6d5b6d45a2aa77000eb1234118",
+ "license": {
+  "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+  "label": "CC Attribution",
+  "fullName": "Creative Commons Attribution",
+  "requirements": "Author must be credited. Commercial use is allowed.",
+  "url": "http://creativecommons.org/licenses/by/4.0/",
+  "slug": "by"
+ },
+ "faces": 614,
+ "vertices": 309,
+ "format": "glb",
+ "retrieved_utc": "2026-12-02T17:25:10.475012Z",
+ "files": [
+  {
+   "path": "sf_snowy_rock_01.glb",
+   "sha256": "423f7ed76ca3f83658cf5e9e5659c162b3606196eec5c1da44bc1c4249ab6371"
+  }
+ ],
+ "intended_use": "HeoDaDen v005 Eastern Forest ecosystem scatter"
+}

@@ -1,0 +1,28 @@
+{
+ "provider": "Sketchfab",
+ "uid": "0561204a1fa14c17939300ee1108948b",
+ "name": "Grass (pack of 9 vars, lowpoly, game ready)",
+ "author": "LOLIPOP",
+ "author_username": "lolipop_1707",
+ "author_url": "https://sketchfab.com/lolipop_1707",
+ "source_url": "https://sketchfab.com/3d-models/grass-pack-of-9-vars-lowpoly-game-ready-0561204a1fa14c17939300ee1108948b",
+ "license": {
+  "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+  "label": "CC Attribution",
+  "fullName": "Creative Commons Attribution",
+  "requirements": "Author must be credited. Commercial use is allowed.",
+  "url": "http://creativecommons.org/licenses/by/4.0/",
+  "slug": "by"
+ },
+ "faces": 92,
+ "vertices": 184,
+ "format": "glb",
+ "retrieved_utc": "2026-12-02T14:36:01.342085Z",
+ "files": [
+  {
+   "path": "sf_grass_clumps.glb",
+   "sha256": "c6e9c3dbb27ff632a6f2fb353faee482af035100eb084d3d2d1912c73a8b974e"
+  }
+ ],
+ "intended_use": "HeoDaDen v005 Eastern Forest ecosystem scatter"
+}

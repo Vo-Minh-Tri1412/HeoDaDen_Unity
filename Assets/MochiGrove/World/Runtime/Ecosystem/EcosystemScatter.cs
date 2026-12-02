@@ -15,6 +15,8 @@ namespace MochiGrove.World.Runtime.Ecosystem
         float TrailDistance(float x, float z);
         /// <summary>0 = dry ridge, 1 = moist hollow (topographic wetness proxy).</summary>
         float Moisture(float x, float z);
+        /// <summary>0..1 weight of a named biome surface (Forest, Meadow, Snow, Tundra, Rock...).</summary>
+        float Surface(string surfaceId, float x, float z);
     }
 
     public readonly struct EcosystemPlacement
@@ -26,11 +28,14 @@ namespace MochiGrove.World.Runtime.Ecosystem
         public readonly Quaternion Rotation;
         public readonly float Scale;
         public readonly float Sink;
+        /// <summary>Horizontal scale relative to <see cref="Scale"/> (1 = uniform).</summary>
+        public readonly float Width;
 
-        public EcosystemPlacement(int layer, int species, uint variantSeed, Vector3 position, Quaternion rotation, float scale, float sink)
+        public EcosystemPlacement(int layer, int species, uint variantSeed, Vector3 position, Quaternion rotation, float scale, float sink,
+            float width = 1f)
         {
             Layer = layer; Species = species; VariantSeed = variantSeed;
-            Position = position; Rotation = rotation; Scale = scale; Sink = sink;
+            Position = position; Rotation = rotation; Scale = scale; Sink = sink; Width = width;
         }
     }
 
@@ -49,6 +54,7 @@ namespace MochiGrove.World.Runtime.Ecosystem
         private SpatialHash solids = new SpatialHash(4f);
         private SpatialHash crowns = new SpatialHash(6f);
         private readonly Dictionary<string, SpatialHash> byLayer = new Dictionary<string, SpatialHash>(StringComparer.Ordinal);
+        private readonly Dictionary<EcosystemLayer, string[]> gates = new Dictionary<EcosystemLayer, string[]>();
 
         public EcosystemScatter(EcosystemProfile profile, IEcosystemField field, int seed)
         {
@@ -56,6 +62,8 @@ namespace MochiGrove.World.Runtime.Ecosystem
             this.field = field ?? throw new ArgumentNullException(nameof(field));
             this.seed = seed;
             profile.Validate();
+            foreach (var layer in profile.Layers)
+                gates[layer] = SplitSurfaces(string.IsNullOrWhiteSpace(layer.requiredSurfaces) ? profile.RequiredSurfaces : layer.requiredSurfaces);
             var random = new Rng(Hash(seed, 0x5EED, 0, 0));
             noiseOffset = new Vector2(random.Range(-5000f, 5000f), random.Range(-5000f, 5000f));
         }
@@ -142,9 +150,18 @@ namespace MochiGrove.World.Runtime.Ecosystem
                         var normal = field.Normal(x, z);
                         var up = Vector3.Slerp(Vector3.up, normal, layer.alignToSlope);
                         var rotation = Quaternion.FromToRotation(Vector3.up, up) * Quaternion.Euler(0, yaw, 0);
+                        uint shape = rng.NextUInt();
+                        if (layer.leanDegrees > 0)
+                        {
+                            float leanAngle = (shape & 0xFFFF) / 65535f * Mathf.PI * 2f;
+                            float leanAmount = ((shape >> 16) & 0xFF) / 255f;
+                            var axis = new Vector3(Mathf.Cos(leanAngle), 0, Mathf.Sin(leanAngle));
+                            rotation = Quaternion.AngleAxis(layer.leanDegrees * leanAmount * leanAmount, axis) * rotation;
+                        }
+                        float width = 1f + ((shape >> 24) / 255f - 0.5f) * 2f * layer.crownSpread;
                         var position = new Vector3(x, field.Height(x, z), z);
                         float sink = Mathf.Lerp(layer.sinkFraction.x, layer.sinkFraction.y, sinkRoll);
-                        result.Add(new EcosystemPlacement(layerIndex, speciesIndex, variant, position, rotation, scale, sink));
+                        result.Add(new EcosystemPlacement(layerIndex, speciesIndex, variant, position, rotation, scale, sink, width));
                         own.Add(x, z, 0f);
                         placed.Add(x, z, 0f);
                         if (layer.footprintRadius > 0) solids.Add(x, z, layer.footprintRadius * scale);
@@ -173,11 +190,36 @@ namespace MochiGrove.World.Runtime.Ecosystem
             return 1f - Vector2.Distance(p, new Vector2(x, z)) / radius;
         }
 
+        /// <summary>
+        /// Biome membership of a layer at a point: smooth step on the summed source masks, so an ecosystem is fully
+        /// present where its biome dominates and fades out across the transition into the neighbouring one.
+        /// </summary>
+        public float Gate(EcosystemLayer layer, float x, float z)
+        {
+            var surfaces = gates[layer];
+            if (surfaces.Length == 0) return 1f;
+            float sum = 0;
+            foreach (string id in surfaces) sum += field.Surface(id, x, z);
+            return SmoothStep(0.12f, 0.4f, sum);
+        }
+
+        private static string[] SplitSurfaces(string value)
+        {
+            if (string.IsNullOrWhiteSpace(value)) return Array.Empty<string>();
+            var parts = value.Split(',');
+            var result = new List<string>(parts.Length);
+            foreach (string part in parts)
+                if (part.Trim().Length > 0) result.Add(part.Trim());
+            return result.ToArray();
+        }
+
         private Vector2 ClusterOffset(int layerIndex) =>
             new Vector2((layerIndex + 1) * 173.31f, (layerIndex + 1) * -91.7f) + noiseOffset;
 
         private float Suitability(EcosystemLayer layer, float x, float z, Vector2 clusterOffset, SpatialHash crowns)
         {
+            float gate = Gate(layer, x, z);
+            if (gate <= 0.001f) return 0;
             float trail = field.TrailDistance(x, z);
             if (trail < layer.trailClearanceMetres) return 0;
             var normal = field.Normal(x, z);
@@ -227,7 +269,7 @@ namespace MochiGrove.World.Runtime.Ecosystem
                 float band = 1f - SmoothStep(layer.trailClearanceMetres + 1f, layer.trailClearanceMetres + 6f, trail);
                 trailEdge = 1f + layer.trailEdgeAffinity * 3f * band;
             }
-            return Mathf.Clamp01(habitat * slopeFade * cluster * shadeFactor * moistureFactor * association * trailEdge);
+            return Mathf.Clamp01(gate * habitat * slopeFade * cluster * shadeFactor * moistureFactor * association * trailEdge);
         }
 
         private static float Fbm(float x, float z, int octaves)

@@ -1,0 +1,28 @@
+{
+ "provider": "Sketchfab",
+ "uid": "ae8763ecb80b49979e50ceb10837fd19",
+ "name": "Realistic HD Common polypody fern (36/55)",
+ "author": "PlantCatalog",
+ "author_username": "PlantCatalog",
+ "author_url": "https://sketchfab.com/PlantCatalog",
+ "source_url": "https://sketchfab.com/3d-models/realistic-hd-common-polypody-fern-3655-ae8763ecb80b49979e50ceb10837fd19",
+ "license": {
+  "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+  "label": "CC Attribution",
+  "fullName": "Creative Commons Attribution",
+  "requirements": "Author must be credited. Commercial use is allowed.",
+  "url": "http://creativecommons.org/licenses/by/4.0/",
+  "slug": "by"
+ },
+ "faces": 192,
+ "vertices": 156,
+ "format": "glb",
+ "retrieved_utc": "2026-12-02T00:46:14.608519Z",
+ "files": [
+  {
+   "path": "pc_polypody_fern_c.glb",
+   "sha256": "62bab99c0a48db0050de9def473c4970f6c17609004f5b860520e42e33ac4d54"
+  }
+ ],
+ "intended_use": "HeoDaDen v005 Eastern Forest ecosystem scatter"
+}

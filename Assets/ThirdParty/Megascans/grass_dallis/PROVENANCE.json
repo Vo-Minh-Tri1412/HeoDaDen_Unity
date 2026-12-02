@@ -1,0 +1,11 @@
+{
+ "provider": "Fab (Quixel Megascans)",
+ "listing_uid": "d8eb9357-7d31-471c-873a-fd03227ea539",
+ "source_url": "https://www.fab.com/listings/d8eb9357-7d31-471c-873a-fd03227ea539",
+ "license": "Fab Standard License (https://www.fab.com/eula); free Personal and Professional tiers",
+ "original_archive": "grass_dallis.zip",
+ "archive_sha256": "f9d4c1d903cf90e66ce983944f8f7b34521d04901f8a765aff3b813e3bc27b2e",
+ "model": "standard/tcepfcfr_tier_2_nonUE.gltf",
+ "retrieved_utc": "2026-12-02T18:26:46.310093+00:00",
+ "intended_use": "HeoDaDen v005 island vegetation and ground cover"
+}

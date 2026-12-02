@@ -1,0 +1,28 @@
+{
+ "provider": "Sketchfab",
+ "uid": "4f637654bdea448caa3e9503caca338d",
+ "name": "Clover (game ready, lowpoly)",
+ "author": "LOLIPOP",
+ "author_username": "lolipop_1707",
+ "author_url": "https://sketchfab.com/lolipop_1707",
+ "source_url": "https://sketchfab.com/3d-models/clover-game-ready-lowpoly-4f637654bdea448caa3e9503caca338d",
+ "license": {
+  "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+  "label": "CC Attribution",
+  "fullName": "Creative Commons Attribution",
+  "requirements": "Author must be credited. Commercial use is allowed.",
+  "url": "http://creativecommons.org/licenses/by/4.0/",
+  "slug": "by"
+ },
+ "faces": 1111,
+ "vertices": 2241,
+ "format": "glb",
+ "retrieved_utc": "2026-12-02T14:36:42.714389Z",
+ "files": [
+  {
+   "path": "sf_clover.glb",
+   "sha256": "88186ee362f358543e2da70b3a32249fb6133cb6b47e8c745d0e203338cd88fa"
+  }
+ ],
+ "intended_use": "HeoDaDen v005 Eastern Forest ecosystem scatter"
+}

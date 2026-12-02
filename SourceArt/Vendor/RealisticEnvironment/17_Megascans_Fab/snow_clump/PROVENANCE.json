@@ -1,0 +1,23 @@
+{
+ "provider": "Fab (Quixel Megascans)",
+ "listing_uid": "7671b700-ce1a-4b49-9d1b-3add4a6a33c3",
+ "title": "Snow Clump",
+ "author": "Quixel Megascans",
+ "source_url": "https://www.fab.com/listings/7671b700-ce1a-4b49-9d1b-3add4a6a33c3",
+ "license": "Fab Standard License (EULA https://www.fab.com/eula); free Personal and Professional tiers",
+ "license_tiers": [
+  "personal",
+  "professional"
+ ],
+ "file": "snow_clump.glb",
+ "quality": "medium (converted glb)",
+ "sha256": "9a1b562847531f897dc8304e1a3408c2bec2924c8c7e069f26e157f20e31074c",
+ "bytes": 12705824,
+ "approx_bounds_m": [
+  26.77,
+  13.81,
+  31.04
+ ],
+ "retrieved_utc": "2026-12-02T18:09:04.401180+00:00",
+ "intended_use": "HeoDaDen v005 island landforms (snow, forest, plains)"
+}

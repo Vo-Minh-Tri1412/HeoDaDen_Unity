@@ -1,0 +1,28 @@
+{
+ "provider": "Sketchfab",
+ "uid": "9b19bdfd55384652a1121e46979e2c3e",
+ "name": "Foxglove (Digitalis Purpurea)",
+ "author": "Arkikon",
+ "author_username": "ragnar",
+ "author_url": "https://sketchfab.com/ragnar",
+ "source_url": "https://sketchfab.com/3d-models/foxglove-digitalis-purpurea-9b19bdfd55384652a1121e46979e2c3e",
+ "license": {
+  "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+  "label": "CC Attribution",
+  "fullName": "Creative Commons Attribution",
+  "requirements": "Author must be credited. Commercial use is allowed.",
+  "url": "http://creativecommons.org/licenses/by/4.0/",
+  "slug": "by"
+ },
+ "faces": 35292,
+ "vertices": 22822,
+ "format": "glb",
+ "retrieved_utc": "2026-12-02T00:45:35.775688Z",
+ "files": [
+  {
+   "path": "sf_foxglove.glb",
+   "sha256": "b62d6a45b32eb5f1b41edb8da838f4e46c88b0fea4cb342c962d6dcc4198dd74"
+  }
+ ],
+ "intended_use": "HeoDaDen v005 Eastern Forest ecosystem scatter"
+}

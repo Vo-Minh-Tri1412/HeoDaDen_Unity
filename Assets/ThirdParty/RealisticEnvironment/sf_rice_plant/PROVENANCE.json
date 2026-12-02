@@ -1,0 +1,28 @@
+{
+ "provider": "Sketchfab",
+ "uid": "be6aa4ac9adc4f558cc789a0baed8ae3",
+ "name": "Rice Plant",
+ "author": "eskastefani",
+ "author_username": "eskastefani",
+ "author_url": "https://sketchfab.com/eskastefani",
+ "source_url": "https://sketchfab.com/3d-models/rice-plant-be6aa4ac9adc4f558cc789a0baed8ae3",
+ "license": {
+  "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+  "label": "CC Attribution",
+  "fullName": "Creative Commons Attribution",
+  "requirements": "Author must be credited. Commercial use is allowed.",
+  "url": "http://creativecommons.org/licenses/by/4.0/",
+  "slug": "by"
+ },
+ "faces": 3876,
+ "vertices": 1184,
+ "format": "glb",
+ "retrieved_utc": "2026-12-02T14:36:55.557942Z",
+ "files": [
+  {
+   "path": "sf_rice_plant.glb",
+   "sha256": "95b4e7237f6ac8f620a730bb4da08e60b223577031f62b667f1236a6c9e774b3"
+  }
+ ],
+ "intended_use": "HeoDaDen v005 Eastern Forest ecosystem scatter"
+}

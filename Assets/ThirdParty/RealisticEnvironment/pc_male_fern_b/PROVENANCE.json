@@ -1,0 +1,28 @@
+{
+ "provider": "Sketchfab",
+ "uid": "cee6711d4c384898a778b15645549ce7",
+ "name": "Realistic HD Male fern (7/50)",
+ "author": "PlantCatalog",
+ "author_username": "PlantCatalog",
+ "author_url": "https://sketchfab.com/PlantCatalog",
+ "source_url": "https://sketchfab.com/3d-models/realistic-hd-male-fern-750-cee6711d4c384898a778b15645549ce7",
+ "license": {
+  "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+  "label": "CC Attribution",
+  "fullName": "Creative Commons Attribution",
+  "requirements": "Author must be credited. Commercial use is allowed.",
+  "url": "http://creativecommons.org/licenses/by/4.0/",
+  "slug": "by"
+ },
+ "faces": 66490,
+ "vertices": 54347,
+ "format": "glb",
+ "retrieved_utc": "2026-12-02T00:46:50.547791Z",
+ "files": [
+  {
+   "path": "pc_male_fern_b.glb",
+   "sha256": "921df151d43481fae5613e8d59e8226108b942d3167123cb89211c428a9721e2"
+  }
+ ],
+ "intended_use": "HeoDaDen v005 Eastern Forest ecosystem scatter"
+}

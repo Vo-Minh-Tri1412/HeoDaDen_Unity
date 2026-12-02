@@ -1,0 +1,28 @@
+{
+ "provider": "Sketchfab",
+ "uid": "295db3e6392049909b1e1029292c80f0",
+ "name": "Snowy Stump",
+ "author": "serhii_rieznik",
+ "author_username": "sergeyreznik",
+ "author_url": "https://sketchfab.com/sergeyreznik",
+ "source_url": "https://sketchfab.com/3d-models/snowy-stump-295db3e6392049909b1e1029292c80f0",
+ "license": {
+  "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+  "label": "CC Attribution",
+  "fullName": "Creative Commons Attribution",
+  "requirements": "Author must be credited. Commercial use is allowed.",
+  "url": "http://creativecommons.org/licenses/by/4.0/",
+  "slug": "by"
+ },
+ "faces": 74831,
+ "vertices": 37803,
+ "format": "glb",
+ "retrieved_utc": "2026-12-02T17:26:15.656295Z",
+ "files": [
+  {
+   "path": "sf_snowy_stump_a.glb",
+   "sha256": "40eb7a1edebb13e662aefa361557ffae96d6fe2af7244537b960067f53dc49bc"
+  }
+ ],
+ "intended_use": "HeoDaDen v005 Eastern Forest ecosystem scatter"
+}

@@ -1,0 +1,28 @@
+{
+ "provider": "Sketchfab",
+ "uid": "155b0d74385347a0ada78e8b3492fe87",
+ "name": "Mushroom (Game Ready / 2K PBR)",
+ "author": "Meerschaum Digital",
+ "author_username": "meerschaumdigital",
+ "author_url": "https://sketchfab.com/meerschaumdigital",
+ "source_url": "https://sketchfab.com/3d-models/mushroom-game-ready-2k-pbr-155b0d74385347a0ada78e8b3492fe87",
+ "license": {
+  "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+  "label": "CC Attribution",
+  "fullName": "Creative Commons Attribution",
+  "requirements": "Author must be credited. Commercial use is allowed.",
+  "url": "http://creativecommons.org/licenses/by/4.0/",
+  "slug": "by"
+ },
+ "faces": 672,
+ "vertices": 338,
+ "format": "glb",
+ "retrieved_utc": "2026-12-02T00:45:42.160333Z",
+ "files": [
+  {
+   "path": "sf_mushroom_cep.glb",
+   "sha256": "1b496a5f710ac4dfc4b30b502e1fb812e6f9e00771c8e8d7ea056ac279c2d292"
+  }
+ ],
+ "intended_use": "HeoDaDen v005 Eastern Forest ecosystem scatter"
+}

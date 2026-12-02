@@ -1,0 +1,68 @@
+{
+  "provider": "Poly Haven",
+  "asset_id": "mountainside",
+  "name": "Mountainside",
+  "type": "models",
+  "resolution": "2k",
+  "authors": {
+    "Dario Barresi": "Photography",
+    "Rico Cilliers": "processing"
+  },
+  "categories": [
+    "nature",
+    "rocks",
+    "collection: verdant_trail"
+  ],
+  "tags": [
+    "cliff",
+    "rock face",
+    "formation",
+    "landscape",
+    "geology",
+    "rock",
+    "weathered",
+    "lichen",
+    "rocky surface",
+    "boulder",
+    "terrain",
+    "mountain"
+  ],
+  "source_url": "https://polyhaven.com/a/mountainside",
+  "api_url": "https://api.polyhaven.com/info/mountainside",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "downloaded_at_utc": "2026-12-01T14:09:27.394876+00:00",
+  "files": [
+    {
+      "path": "mountainside_2k.gltf",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/mountainside/mountainside_2k.gltf",
+      "bytes": 2776,
+      "sha256": "ccdbbb75744b764b19c8868e5f47b6a85e62961fa2f7fe3dc9b73b219c89834d"
+    },
+    {
+      "path": "textures/mountainside_nor_gl_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/mountainside/mountainside_nor_gl_2k.jpg",
+      "bytes": 4568125,
+      "sha256": "dbfd022b4dad44a2d6fb30b7bd68d44a7349a22c06a9701bcfbedc8e73400a87"
+    },
+    {
+      "path": "textures/mountainside_diff_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/mountainside/mountainside_diff_2k.jpg",
+      "bytes": 3557566,
+      "sha256": "3fe1a61dc38423b07a757fc74e1dce5d02a5ea0b4fbab52b5bcddece052df811"
+    },
+    {
+      "path": "mountainside.bin",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/mountainside/mountainside.bin",
+      "bytes": 4409280,
+      "sha256": "08e4ca60e050045de8224d12d23af84f9406bc558943038114d81e184158d953"
+    },
+    {
+      "path": "textures/mountainside_arm_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/mountainside/mountainside_arm_2k.jpg",
+      "bytes": 2829509,
+      "sha256": "a494e404df96eb43df11ae7b4c14901461d129af0ae6b3ecc8f75390c3b41c35"
+    }
+  ],
+  "total_bytes": 15367256
+}

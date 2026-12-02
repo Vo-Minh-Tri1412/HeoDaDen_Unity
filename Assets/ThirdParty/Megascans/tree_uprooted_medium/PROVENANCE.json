@@ -1,0 +1,11 @@
+{
+ "provider": "Fab (Quixel Megascans)",
+ "listing_uid": "7bb8c160-19ad-48a1-ae21-8205f1cf412c",
+ "source_url": "https://www.fab.com/listings/7bb8c160-19ad-48a1-ae21-8205f1cf412c",
+ "license": "Fab Standard License (https://www.fab.com/eula); free Personal and Professional tiers",
+ "original_archive": "tree_uprooted_medium.glb",
+ "archive_sha256": "cec1ee95a9fab7530ce25c1ead18d8289eaf863fabd0364f90f14d815cee48b0",
+ "model": "tree_uprooted_medium.glb",
+ "retrieved_utc": "2026-12-02T18:26:58.311227+00:00",
+ "intended_use": "HeoDaDen v005 island vegetation and ground cover"
+}

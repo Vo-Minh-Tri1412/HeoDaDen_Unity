@@ -1,0 +1,11 @@
+{
+ "provider": "Fab (Quixel Megascans)",
+ "listing_uid": "e52ee219-ce21-4e6e-a539-22362ecf73c1",
+ "source_url": "https://www.fab.com/listings/e52ee219-ce21-4e6e-a539-22362ecf73c1",
+ "license": "Fab Standard License (https://www.fab.com/eula); free Personal and Professional tiers",
+ "original_archive": "weed_hemp_nettle.zip",
+ "archive_sha256": "a910f056ef495227342ca285f5e1ac05d5948a25372010d343430381f0485b0a",
+ "model": "standard/xh1kdfbqx_tier_2_nonUE.gltf",
+ "retrieved_utc": "2026-12-02T18:26:48.023975+00:00",
+ "intended_use": "HeoDaDen v005 island vegetation and ground cover"
+}

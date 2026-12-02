@@ -1,0 +1,28 @@
+{
+ "provider": "Sketchfab",
+ "uid": "bc77ea5218e44f2dbc23b2a4aef0c898",
+ "name": "Reed Plants Pack",
+ "author": "Nicholas-3D",
+ "author_username": "Nicholas01",
+ "author_url": "https://sketchfab.com/Nicholas01",
+ "source_url": "https://sketchfab.com/3d-models/reed-plants-pack-bc77ea5218e44f2dbc23b2a4aef0c898",
+ "license": {
+  "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+  "label": "CC Attribution",
+  "fullName": "Creative Commons Attribution",
+  "requirements": "Author must be credited. Commercial use is allowed.",
+  "url": "http://creativecommons.org/licenses/by/4.0/",
+  "slug": "by"
+ },
+ "faces": 1619,
+ "vertices": 1295,
+ "format": "glb",
+ "retrieved_utc": "2026-12-02T14:36:28.110495Z",
+ "files": [
+  {
+   "path": "sf_reed_pack.glb",
+   "sha256": "2db2233a209add60abc76a0bcc8bf0b52456496cbf6ca75304667ffa149d8cd9"
+  }
+ ],
+ "intended_use": "HeoDaDen v005 Eastern Forest ecosystem scatter"
+}

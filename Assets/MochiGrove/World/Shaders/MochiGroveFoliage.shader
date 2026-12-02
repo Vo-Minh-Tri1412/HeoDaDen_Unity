@@ -14,8 +14,10 @@ Shader "MochiGrove/Foliage"
         _Cutoff("Alpha cutoff", Range(0, 1)) = 0.5
         _Wrap("Wrap lighting", Range(0, 1)) = 0.4
         _Translucency("Sun transmission", Range(0, 3)) = 1.1
-        _TranslucencyColor("Transmission tint", Color) = (0.85, 1.0, 0.4, 1)
+        _TranslucencyColor("Transmission tint", Color) = (1, 0.95, 0.78, 1)
         _AmbientBoost("Ambient boost", Range(0.5, 2)) = 1.15
+        _SnowAmount("Snow cover", Range(0, 1)) = 0
+        _SnowColor("Snow colour", Color) = (0.93, 0.96, 1, 1)
     }
 
     SubShader
@@ -38,6 +40,8 @@ Shader "MochiGrove/Foliage"
             half _Translucency;
             half4 _TranslucencyColor;
             half _AmbientBoost;
+            half _SnowAmount;
+            half4 _SnowColor;
         CBUFFER_END
 
         half SampleAlpha(float2 uv)
@@ -106,12 +110,19 @@ Shader "MochiGrove/Foliage"
                 half4 albedo = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, input.uv) * _BaseColor;
                 clip(albedo.a - _Cutoff);
 
-                half3 normalTS = UnpackNormalScale(SAMPLE_TEXTURE2D(_BumpMap, sampler_BumpMap, input.uv), _BumpScale);
                 float3 normalWS = normalize(input.normalWS);
-                float3 tangentWS = normalize(input.tangentWS.xyz);
-                float3 bitangentWS = input.tangentWS.w * cross(normalWS, tangentWS);
-                normalWS = normalize(mul(normalTS, float3x3(tangentWS, bitangentWS, normalWS)));
+                // Some vendor meshes ship without tangents: keep the vertex normal instead of producing NaNs.
+                if (dot(input.tangentWS.xyz, input.tangentWS.xyz) > 1e-6)
+                {
+                    half3 normalTS = UnpackNormalScale(SAMPLE_TEXTURE2D(_BumpMap, sampler_BumpMap, input.uv), _BumpScale);
+                    float3 tangentWS = normalize(input.tangentWS.xyz);
+                    float3 bitangentWS = input.tangentWS.w * cross(normalWS, tangentWS);
+                    normalWS = normalize(mul(normalTS, float3x3(tangentWS, bitangentWS, normalWS)));
+                }
                 normalWS = frontFace ? normalWS : -normalWS;
+                // Snow settles on upward-facing needles and leaves.
+                half snow = _SnowAmount * smoothstep(0.1h, 0.55h, normalWS.y);
+                albedo.rgb = lerp(albedo.rgb, _SnowColor.rgb, snow);
 
                 Light light = GetMainLight(TransformWorldToShadowCoord(input.positionWS));
                 half attenuation = light.shadowAttenuation * light.distanceAttenuation;

@@ -1,0 +1,24 @@
+{
+ "provider": "Fab (Quixel Megascans)",
+ "listing_uid": "9a498ae1-8ef6-4c0e-9239-38a03297e3d9",
+ "title": "Lichened Forest Boulder",
+ "author": "Quixel Megascans",
+ "source_url": "https://www.fab.com/listings/9a498ae1-8ef6-4c0e-9239-38a03297e3d9",
+ "license": "Fab Standard License (EULA https://www.fab.com/eula); free Personal and Professional tiers",
+ "license_tiers": [
+  "uefn-reference-only",
+  "personal",
+  "professional"
+ ],
+ "file": "lichened_forest_boulder_2.glb",
+ "quality": "medium (converted glb)",
+ "sha256": "1f8a9e789f8e6aa9064f3a11dd385a1c4a94c0cb3ada8b3c7afd6e22371e8d7d",
+ "bytes": 14616192,
+ "approx_bounds_m": [
+  149.12,
+  102.08,
+  112.16
+ ],
+ "retrieved_utc": "2026-12-02T18:09:19.399793+00:00",
+ "intended_use": "HeoDaDen v005 island landforms (snow, forest, plains)"
+}

@@ -1,0 +1,11 @@
+{
+ "provider": "Fab (Quixel Megascans)",
+ "listing_uid": "220f8573-5f22-455b-bf65-76565c499357",
+ "source_url": "https://www.fab.com/listings/220f8573-5f22-455b-bf65-76565c499357",
+ "license": "Fab Standard License (https://www.fab.com/eula); free Personal and Professional tiers",
+ "original_archive": "willow_silver_downy.zip",
+ "archive_sha256": "c630575d3d785043307ea196b33d7871bf290c3a3b72b299522e6c1a72a68870",
+ "model": "standard/wloiebaqx_tier_2_nonUE.gltf",
+ "retrieved_utc": "2026-12-02T18:26:51.952628+00:00",
+ "intended_use": "HeoDaDen v005 island vegetation and ground cover"
+}

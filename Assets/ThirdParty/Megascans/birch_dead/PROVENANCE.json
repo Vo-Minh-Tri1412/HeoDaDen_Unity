@@ -1,0 +1,11 @@
+{
+ "provider": "Fab (Quixel Megascans)",
+ "listing_uid": "112d9dd1-a447-4340-825f-31b532b6220f",
+ "source_url": "https://www.fab.com/listings/112d9dd1-a447-4340-825f-31b532b6220f",
+ "license": "Fab Standard License (https://www.fab.com/eula); free Personal and Professional tiers",
+ "original_archive": "birch_dead.glb",
+ "archive_sha256": "9d9e04c391fec99c3eaee1c2a142e70da8c76ad1d521dac46358f08032fee765",
+ "model": "birch_dead.glb",
+ "retrieved_utc": "2026-12-02T18:26:59.249095+00:00",
+ "intended_use": "HeoDaDen v005 island vegetation and ground cover"
+}

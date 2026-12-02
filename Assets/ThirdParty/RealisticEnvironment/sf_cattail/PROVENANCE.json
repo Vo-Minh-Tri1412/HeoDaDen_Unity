@@ -1,0 +1,28 @@
+{
+ "provider": "Sketchfab",
+ "uid": "c50630051edd4a7daa9708f6b31c021f",
+ "name": "Cattail Plant",
+ "author": "SXuno",
+ "author_username": "sxuno",
+ "author_url": "https://sketchfab.com/sxuno",
+ "source_url": "https://sketchfab.com/3d-models/cattail-plant-c50630051edd4a7daa9708f6b31c021f",
+ "license": {
+  "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+  "label": "CC Attribution",
+  "fullName": "Creative Commons Attribution",
+  "requirements": "Author must be credited. Commercial use is allowed.",
+  "url": "http://creativecommons.org/licenses/by/4.0/",
+  "slug": "by"
+ },
+ "faces": 1314,
+ "vertices": 727,
+ "format": "glb",
+ "retrieved_utc": "2026-12-02T14:36:37.907604Z",
+ "files": [
+  {
+   "path": "sf_cattail.glb",
+   "sha256": "b39b897a3d10b27459d5e9f83243867b4cd30f103ba93f1b18f27686d962a6e3"
+  }
+ ],
+ "intended_use": "HeoDaDen v005 Eastern Forest ecosystem scatter"
+}

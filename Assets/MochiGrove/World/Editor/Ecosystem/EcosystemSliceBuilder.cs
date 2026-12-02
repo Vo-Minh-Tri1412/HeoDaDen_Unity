@@ -50,7 +50,10 @@ namespace MochiGrove.World.Editor.Ecosystem
                 bool reset = Environment.GetEnvironmentVariable("MOCHI_ECOSYSTEM_RESET") == "1";
                 string output = Environment.GetEnvironmentVariable("MOCHI_ECOSYSTEM_OUT");
                 if (string.IsNullOrWhiteSpace(output)) output = DefaultCaptureFolder();
-                var slice = EcosystemDefaults.EnsureSlice(reset);
+                string kind = Environment.GetEnvironmentVariable("MOCHI_ECOSYSTEM_SLICE");
+                var slice = string.IsNullOrWhiteSpace(kind) || kind == "Forest"
+                    ? EcosystemDefaults.EnsureSlice(reset)
+                    : EcosystemDefaults.EnsureBiomeSlice(kind, reset);
                 Build(slice, output);
             }
             catch (Exception exception)
@@ -89,9 +92,10 @@ namespace MochiGrove.World.Editor.Ecosystem
             var core = new Rect(slice.centerXZ - Vector2.one * slice.coreSizeMetres * 0.5f, Vector2.one * slice.coreSizeMetres);
             var margin = new Rect(origin2 + Vector2.one * 4, Vector2.one * (extent - 8));
             var placements = scatter.Generate(core, margin);
-            PaintGround(data, origin, scatter, field, slice.trailWidthMetres);
+            if (slice.groundFromSource) PaintGroundFromSource(data, origin, sourceField, field, slice.trailWidthMetres);
+            else PaintGround(data, origin, scatter, field, slice.trailWidthMetres);
             var library = new EcosystemVariantLibrary();
-            var detailCounts = PaintDetails(data, origin, scatter, slice.profile, library, slice.detailCellMetres, slice.seed);
+            var detailCounts = PaintDetails(data, origin, new[] { (scatter, slice.profile) }, library, slice.detailCellMetres, slice.seed);
             double scatterSeconds = clock.Elapsed.TotalSeconds;
 
             var terrainObject = Terrain.CreateTerrainGameObject(data);
@@ -111,6 +115,16 @@ namespace MochiGrove.World.Editor.Ecosystem
             foreach (var pair in detailCounts) counts[pair.Key] = pair.Value;
             SetupLighting(folder);
             string scenePath = folder + "/" + slice.name + ".unity";
+            // Import and variant building leave gigabytes of source meshes/textures loaded; free them before the
+            // save and the captures (the forest slice crashed out of memory on a 16 GB machine).
+            library = null;
+            // Assets this method still uses are only held by locals, which the unloader does not count as references.
+            var keep = new Object[] { slice, slice.profile, EcosystemDefaults.EnsureRelief() };
+            var flags = keep.Select(o => o.hideFlags).ToArray();
+            foreach (var o in keep) o.hideFlags |= HideFlags.DontUnloadUnusedAsset;
+            GC.Collect();
+            EditorUtility.UnloadUnusedAssetsImmediate(true);
+            for (int i = 0; i < keep.Length; i++) keep[i].hideFlags = flags[i];
             if (!EditorSceneManager.SaveScene(scene, scenePath)) throw new IOException("Could not save " + scenePath);
 
             var report = new StringBuilder();
@@ -139,6 +153,7 @@ namespace MochiGrove.World.Editor.Ecosystem
         private static TerrainData BuildTerrainData(EcosystemSlice slice, string folder, Vector2 origin, float extent,
             SourceField source, List<Vector2> trail, out float baseHeight)
         {
+            var relief = EcosystemDefaults.EnsureRelief().relief;
             int n = slice.heightmapResolution;
             var raw = new float[n, n];
             float min = float.MaxValue, max = float.MinValue;
@@ -150,7 +165,7 @@ namespace MochiGrove.World.Editor.Ecosystem
                 float trailFade = EcosystemScatter.SmoothStep(slice.trailWidthMetres * 0.5f, slice.trailWidthMetres * 0.5f + 3f, TrailDistance(trail, x, z));
                 float micro = (Mathf.PerlinNoise(x / 23f + 11.3f, z / 23f - 4.1f) - 0.5f) * 2f * slice.microReliefMetres
                               + (Mathf.PerlinNoise(x / 6.5f - 7.7f, z / 6.5f + 2.9f) - 0.5f) * 0.6f * slice.microReliefMetres;
-                float h = source.Elevation(x, z) + micro * Mathf.Lerp(0.25f, 1f, trailFade) - (1f - trailFade) * 0.06f;
+                float h = source.ReliefElevation(x, z, relief) + micro * Mathf.Lerp(0.25f, 1f, trailFade) - (1f - trailFade) * 0.06f;
                 raw[j, i] = h;
                 min = Mathf.Min(min, h);
                 max = Mathf.Max(max, h);
@@ -174,7 +189,9 @@ namespace MochiGrove.World.Editor.Ecosystem
             data.alphamapResolution = slice.alphamapResolution;
             data.baseMapResolution = 1024;
             var ground = EcosystemDefaults.EnsureGroundLayers();
-            data.terrainLayers = new[] { LoadLayer("Meadow"), ground.litter, ground.moss, ground.path, LoadLayer("Rock") };
+            data.terrainLayers = slice.groundFromSource
+                ? SourceSurfaces.Select(LoadLayer).Append(LoadLayer("Tundra")).ToArray()
+                : new[] { LoadLayer("Meadow"), ground.litter, ground.moss, ground.path, LoadLayer("Rock") };
             EditorUtility.SetDirty(data);
             return data;
         }
@@ -194,7 +211,8 @@ namespace MochiGrove.World.Editor.Ecosystem
             for (int j = 0; j < n; j++)
             for (int i = 0; i < n; i++)
             {
-                float h = source.Elevation(origin.x + i * size / (n - 1), origin.y + j * size / (n - 1)) - 0.8f;
+                float bx = origin.x + i * size / (n - 1), bz = origin.y + j * size / (n - 1);
+                float h = source.ReliefElevation(bx, bz, EcosystemDefaults.EnsureRelief().relief) - 0.8f;
                 raw[j, i] = h;
                 min = Mathf.Min(min, h);
                 max = Mathf.Max(max, h);
@@ -215,15 +233,31 @@ namespace MochiGrove.World.Editor.Ecosystem
             data.size = new Vector3(size, range, size);
             data.SetHeights(0, 0, raw);
             data.alphamapResolution = 256;
-            data.terrainLayers = new[] { LoadLayer("Meadow"), EcosystemDefaults.EnsureGroundLayers().litter };
-            var maps = new float[256, 256, 2];
-            for (int j = 0; j < 256; j++)
-            for (int i = 0; i < 256; i++)
+            float[,,] maps;
+            if (slice.groundFromSource)
             {
-                float forest = EcosystemScatter.SmoothStep(0.3f, 0.7f,
-                    scatter.Forestness(origin.x + (i + 0.5f) * size / 256f, origin.y + (j + 0.5f) * size / 256f));
-                maps[j, i, 0] = 1f - forest;
-                maps[j, i, 1] = forest;
+                data.terrainLayers = SourceSurfaces.Select(LoadLayer).ToArray();
+                maps = new float[256, 256, SourceSurfaces.Length];
+                for (int j = 0; j < 256; j++)
+                for (int i = 0; i < 256; i++)
+                {
+                    float x = origin.x + (i + 0.5f) * size / 256f, z = origin.y + (j + 0.5f) * size / 256f, total = 0;
+                    for (int k = 0; k < SourceSurfaces.Length; k++) total += maps[j, i, k] = source.Surface(SourceSurfaces[k], x, z);
+                    for (int k = 0; k < SourceSurfaces.Length; k++) maps[j, i, k] = total > 0 ? maps[j, i, k] / total : (k == 4 ? 1 : 0);
+                }
+            }
+            else
+            {
+                data.terrainLayers = new[] { LoadLayer("Meadow"), EcosystemDefaults.EnsureGroundLayers().litter };
+                maps = new float[256, 256, 2];
+                for (int j = 0; j < 256; j++)
+                for (int i = 0; i < 256; i++)
+                {
+                    float forest = EcosystemScatter.SmoothStep(0.3f, 0.7f,
+                        scatter.Forestness(origin.x + (i + 0.5f) * size / 256f, origin.y + (j + 0.5f) * size / 256f));
+                    maps[j, i, 0] = 1f - forest;
+                    maps[j, i, 1] = forest;
+                }
             }
             data.SetAlphamaps(0, 0, maps);
             EditorUtility.SetDirty(data);
@@ -239,6 +273,36 @@ namespace MochiGrove.World.Editor.Ecosystem
         private static TerrainLayer LoadLayer(string id) =>
             AssetDatabase.LoadAssetAtPath<TerrainLayer>(Authoring + "/Surfaces/" + id + ".terrainlayer")
             ?? throw new FileNotFoundException("Missing v005 terrain layer " + id);
+
+        /// <summary>v005 source surfaces in the order used by the cell terrains' palette.</summary>
+        private static readonly string[] SourceSurfaces = { "Snow", "Rock", "Arid", "Forest", "Meadow", "Sand", "Tundra" };
+
+        /// <summary>Ground painted the way the real island cells are: from the source surface masks, plus the trail.</summary>
+        private static void PaintGroundFromSource(TerrainData data, Vector3 origin, SourceField source, TerrainField field, float trailWidth)
+        {
+            int n = data.alphamapResolution, layers = SourceSurfaces.Length + 1;
+            var maps = new float[n, n, layers];
+            for (int j = 0; j < n; j++)
+            for (int i = 0; i < n; i++)
+            {
+                float x = origin.x + (i + 0.5f) / n * data.size.x, z = origin.z + (j + 0.5f) / n * data.size.z;
+                float breakup = Mathf.PerlinNoise(x / 3.1f + 5.3f, z / 3.1f - 1.7f) - 0.5f;
+                float trail = 1f - EcosystemScatter.SmoothStep(trailWidth * 0.45f, trailWidth * 0.45f + 1.3f, field.TrailDistance(x, z) + breakup * 0.9f);
+                float total = 0;
+                for (int k = 0; k < SourceSurfaces.Length; k++)
+                    total += maps[j, i, k] = Mathf.Max(0f, source.Surface(SourceSurfaces[k], x, z) * (1f + breakup * 0.6f));
+                // Steep ground is bare rock whatever the biome: cliff bands and gully walls read as stone.
+                float slope = Vector3.Angle(Vector3.up, field.Normal(x, z));
+                float rock = EcosystemScatter.SmoothStep(32f, 44f, slope + breakup * 8f);
+                for (int k = 0; k < SourceSurfaces.Length; k++) maps[j, i, k] *= 1f - rock;
+                maps[j, i, 1] += total * rock;
+                for (int k = 0; k < SourceSurfaces.Length; k++)
+                    maps[j, i, k] = (total > 0 ? maps[j, i, k] / total : (k == 4 ? 1f : 0f)) * (1f - trail);
+                maps[j, i, SourceSurfaces.Length] = trail;
+            }
+            data.SetAlphamaps(0, 0, maps);
+            EditorUtility.SetDirty(data);
+        }
 
         private static void PaintGround(TerrainData data, Vector3 origin, EcosystemScatter scatter, TerrainField field, float trailWidth)
         {
@@ -290,12 +354,12 @@ namespace MochiGrove.World.Editor.Ecosystem
             {
                 var layer = layers[placement.Layer];
                 var species = layer.species[placement.Species];
-                var variants = library.Get(species);
+                var variants = library.Get(species, profile.SnowCover);
                 var variant = variants[(int)(placement.VariantSeed % (uint)variants.Length)];
                 float normalise = species.targetHeightMetres > 0 ? species.targetHeightMetres / variant.Height : 1f;
                 float scale = normalise * placement.Scale;
                 var instance = (GameObject)PrefabUtility.InstantiatePrefab(variant.Prefab, parents[placement.Layer]);
-                instance.transform.localScale = Vector3.one * scale;
+                instance.transform.localScale = new Vector3(scale * placement.Width, scale, scale * placement.Width);
                 var up = placement.Rotation * Vector3.up;
                 instance.transform.SetPositionAndRotation(placement.Position - up * (placement.Sink * variant.Height * scale), placement.Rotation);
                 counts[layer.Id]++;
@@ -307,12 +371,20 @@ namespace MochiGrove.World.Editor.Ecosystem
         /// Paints TerrainDetail layers into instance-count detail maps (GPU-instanced meshes). Returns the total
         /// instance count per layer.
         /// </summary>
-        private static Dictionary<string, int> PaintDetails(TerrainData data, Vector3 origin, EcosystemScatter scatter,
-            EcosystemProfile profile, EcosystemVariantLibrary library, float cellMetres, int seed)
+        /// <summary>
+        /// Paints the TerrainDetail layers of one or more ecosystems into instance-count detail maps (GPU-instanced
+        /// meshes). Prototypes are shared across ecosystems, so a species used by two biomes is one prototype whose
+        /// counts add up across the transition. Returns the total instance count per profile/layer.
+        /// </summary>
+        internal static Dictionary<string, int> PaintDetails(TerrainData data, Vector3 origin,
+            IReadOnlyList<(EcosystemScatter scatter, EcosystemProfile profile)> sources,
+            EcosystemVariantLibrary library, float cellMetres, int seed)
         {
             const int maxVariantsPerSpecies = 6;
             var prototypes = new List<DetailPrototype>();
-            var layerPrototypes = new List<(int layer, List<(int prototype, float share)> entries)>();
+            var prototypeIndex = new Dictionary<GameObject, int>();
+            var layerPrototypes = new List<(EcosystemScatter scatter, string key, int layer, List<(int prototype, float share)> entries)>();
+            foreach (var (scatter, profile) in sources)
             for (int layerIndex = 0; layerIndex < profile.Layers.Count; layerIndex++)
             {
                 var layer = profile.Layers[layerIndex];
@@ -321,30 +393,39 @@ namespace MochiGrove.World.Editor.Ecosystem
                 float total = layer.species.Sum(s => s.weight);
                 foreach (var species in layer.species)
                 {
-                    var all = library.Get(species);
+                    var all = library.Get(species, profile.SnowCover);
                     // Tiny, dead and flattened variants read as noise at eye level; keep them only if nothing else exists.
                     var preferred = all.Where(v => !IsWeakGroundCover(v.Prefab.name)).ToArray();
-                    var prefabs = (preferred.Length > 0 ? preferred : all).Take(maxVariantsPerSpecies)
-                        .Select(library.DetailPrefab).Where(p => p).ToList();
+                    var chosen = (preferred.Length > 0 ? preferred : all).Take(maxVariantsPerSpecies).ToArray();
+                    var prefabs = chosen.Select(library.DetailPrefab).Where(p => p).ToList();
+                    // Detail meshes are in source size; the prototype scale brings them to the species height.
+                    float tallest = chosen.Length > 0 ? chosen.Max(v => v.Height) : 1f;
+                    float normalise = species.targetHeightMetres > 0 && tallest > 0.001f ? species.targetHeightMetres / tallest : 1f;
                     if (prefabs.Count == 0) throw new InvalidDataException("No single-mesh detail variant for " + species.model.name);
                     foreach (var prefab in prefabs)
                     {
-                        var prototype = new DetailPrototype
+                        if (!prototypeIndex.TryGetValue(prefab, out int index))
                         {
-                            usePrototypeMesh = true, prototype = prefab, useInstancing = true,
-                            renderMode = DetailRenderMode.VertexLit,
-                            minWidth = layer.scaleRange.x, maxWidth = layer.scaleRange.y,
-                            minHeight = layer.scaleRange.x, maxHeight = layer.scaleRange.y,
-                            noiseSpread = 0.35f, healthyColor = Color.white, dryColor = new Color(0.86f, 0.84f, 0.7f),
-                            alignToGround = layer.alignToSlope, positionJitter = 1f
-                        };
-                        if (!prototype.Validate(out string message))
-                            throw new InvalidDataException("Invalid detail prototype " + prefab.name + ": " + message);
-                        entries.Add((prototypes.Count, species.weight / total / prefabs.Count));
-                        prototypes.Add(prototype);
+                            var prototype = new DetailPrototype
+                            {
+                                usePrototypeMesh = true, prototype = prefab, useInstancing = true,
+                                renderMode = DetailRenderMode.VertexLit,
+                                minWidth = layer.scaleRange.x * normalise, maxWidth = layer.scaleRange.y * normalise,
+                                minHeight = layer.scaleRange.x * normalise, maxHeight = layer.scaleRange.y * normalise,
+                                noiseSpread = 0.35f, healthyColor = Color.white, dryColor = new Color(0.86f, 0.84f, 0.7f),
+                                alignToGround = layer.alignToSlope, positionJitter = 1f
+                            };
+                            if (!prototype.Validate(out string message))
+                                throw new InvalidDataException("Invalid detail prototype " + prefab.name + ": " + message);
+                            index = prototypes.Count;
+                            prototypes.Add(prototype);
+                            prototypeIndex.Add(prefab, index);
+                        }
+                        entries.Add((index, species.weight / total / prefabs.Count));
                     }
                 }
-                layerPrototypes.Add((layerIndex, entries));
+                string key = sources.Count > 1 ? profile.name + "/" + layer.Id : layer.Id;
+                layerPrototypes.Add((scatter, key, layerIndex, entries));
             }
             var counts = new Dictionary<string, int>(StringComparer.Ordinal);
             if (prototypes.Count == 0) return counts;
@@ -356,22 +437,22 @@ namespace MochiGrove.World.Editor.Ecosystem
             float cell = data.size.x / resolution, area = cell * cell;
             var maps = prototypes.Select(_ => new int[resolution, resolution]).ToArray();
             var random = new System.Random(seed);
-            foreach (var entry in layerPrototypes) counts[profile.Layers[entry.layer].Id] = 0;
+            foreach (var entry in layerPrototypes) counts[entry.key] = 0;
             for (int j = 0; j < resolution; j++)
             for (int i = 0; i < resolution; i++)
             {
                 float x = origin.x + (i + 0.5f) * cell, z = origin.z + (j + 0.5f) * cell;
                 foreach (var entry in layerPrototypes)
                 {
-                    float expected = scatter.DetailDensity(entry.layer, x, z) * area;
+                    float expected = entry.scatter.DetailDensity(entry.layer, x, z) * area;
                     if (expected <= 0) continue;
                     foreach (var (prototype, share) in entry.entries)
                     {
                         float e = expected * share;
                         int n = (int)e + (random.NextDouble() < e - (int)e ? 1 : 0);
                         if (n <= 0) continue;
-                        maps[prototype][j, i] = Mathf.Min(255, n);
-                        counts[profile.Layers[entry.layer].Id] += n;
+                        maps[prototype][j, i] = Mathf.Min(255, maps[prototype][j, i] + n);
+                        counts[entry.key] += n;
                     }
                 }
             }
@@ -379,6 +460,7 @@ namespace MochiGrove.World.Editor.Ecosystem
             EditorUtility.SetDirty(data);
             return counts;
         }
+
 
         private static bool IsWeakGroundCover(string name)
         {
@@ -460,6 +542,15 @@ namespace MochiGrove.World.Editor.Ecosystem
 
         private static void CaptureViews(EcosystemSlice slice, EcosystemScatter scatter, TerrainField field, List<Vector2> trail, string folder)
         {
+            // QualitySettings is a project asset: restore it, or batchmode saves the capture value into ProjectSettings.
+            int textureMipmapLimit = QualitySettings.globalTextureMipmapLimit;
+            if (Application.isBatchMode && Environment.GetEnvironmentVariable("MOCHI_ECOSYSTEM_FULL_TEXTURES") != "1")
+            {
+                // Quarter-resolution textures and a shorter grass/shadow range: the forest capture crashed the
+                // 16 GB / 4 GB VRAM machine. Review shots only; the saved scene keeps its own settings.
+                QualitySettings.globalTextureMipmapLimit = 2;
+                foreach (var t in Object.FindObjectsByType<Terrain>(FindObjectsSortMode.None)) t.detailObjectDistance = 90;
+            }
             var camera = new GameObject("Review camera").AddComponent<Camera>();
             camera.nearClipPlane = 0.1f;
             camera.farClipPlane = 4000f;
@@ -472,7 +563,7 @@ namespace MochiGrove.World.Editor.Ecosystem
             float shadowDistance = pipeline ? pipeline.shadowDistance : 0;
             try
             {
-                if (pipeline) pipeline.shadowDistance = 220f;
+                if (pipeline) pipeline.shadowDistance = Application.isBatchMode ? 150f : 220f;
                 Vector3 Ground(Vector2 p, float lift) => new Vector3(p.x, field.Height(p.x, p.y) + lift, p.y);
 
                 // 1. On the trail in the open, looking along it toward the forest.
@@ -509,6 +600,7 @@ namespace MochiGrove.World.Editor.Ecosystem
             finally
             {
                 if (pipeline) pipeline.shadowDistance = shadowDistance;
+                QualitySettings.globalTextureMipmapLimit = textureMipmapLimit;
                 Object.DestroyImmediate(camera.gameObject);
             }
         }
@@ -569,6 +661,9 @@ namespace MochiGrove.World.Editor.Ecosystem
                 var p = slice.centerXZ + new Vector2(x, z);
                 if (field.TrailDistance(p.x, p.y) < trailAvoid) continue;
                 float s = score(scatter.Forestness(p.x, p.y)) - (p - slice.centerXZ).magnitude * 0.0015f;
+                // Keep review cameras out of logs, boulders and trunks.
+                if (scatter.Proximity("deadwood", p.x, p.y, 5f) > 0 || scatter.Proximity("boulders", p.x, p.y, 5f) > 0 ||
+                    scatter.Proximity("canopy", p.x, p.y, 2.5f) > 0) s -= 10f;
                 if (s > bestScore) { bestScore = s; best = p; }
             }
             return best;
@@ -636,108 +731,5 @@ namespace MochiGrove.World.Editor.Ecosystem
         }
 
         private static string F(float value) => value.ToString("0.###", CultureInfo.InvariantCulture);
-
-        // ---------------------------------------------------------------- fields
-
-        /// <summary>Bilinear reads of the v005 source heightfield and biome masks in island world coordinates.</summary>
-        private sealed class SourceField
-        {
-            private readonly SourceRasterSet source;
-            private readonly int forest, open;
-            private readonly double half;
-
-            public SourceField(SourceRasterSet source, string forestSurface, string openSurface)
-            {
-                this.source = source;
-                forest = Array.IndexOf(source.Surfaces, forestSurface);
-                open = Array.IndexOf(source.Surfaces, openSurface);
-                if (forest < 0 || open < 0) throw new InvalidDataException("Source has no surface " + forestSurface + "/" + openSurface);
-                half = source.CellsPerAxis * (source.CellResolution - 1) * source.Spacing * 0.5;
-            }
-
-            public float Elevation(float x, float z)
-            {
-                double rx = (x + half) / source.Spacing, rz = (z + half) / source.Spacing;
-                int last = source.Resolution - 1;
-                int x0 = Math.Clamp((int)Math.Floor(rx), 0, last), z0 = Math.Clamp((int)Math.Floor(rz), 0, last);
-                int x1 = Math.Min(x0 + 1, last), z1 = Math.Min(z0 + 1, last);
-                float tx = (float)(rx - x0), tz = (float)(rz - z0);
-                return Mathf.Lerp(Mathf.Lerp(source.Elevation(x0, z0), source.Elevation(x1, z0), tx),
-                    Mathf.Lerp(source.Elevation(x0, z1), source.Elevation(x1, z1), tx), tz);
-            }
-
-            public float ForestBiome(float x, float z)
-            {
-                double rx = (x + half) / source.Spacing, rz = (z + half) / source.Spacing;
-                float f = source.SampleMask(forest, rx, rz), o = source.SampleMask(open, rx, rz);
-                return f + o <= 0.001f ? 0f : f / (f + o);
-            }
-        }
-
-        /// <summary>The generated terrain is the ground truth for placement heights and normals.</summary>
-        private sealed class TerrainField : IEcosystemField
-        {
-            private readonly TerrainData data;
-            private readonly Vector3 origin;
-            private readonly SourceField source;
-            private readonly List<Vector2> trail;
-
-            private const float MoistureCell = 2f;
-            private readonly float[,] moisture;
-
-            public TerrainField(TerrainData data, Vector3 origin, SourceField source, List<Vector2> trail)
-            {
-                this.data = data; this.origin = origin; this.source = source; this.trail = trail;
-                moisture = BuildMoisture();
-            }
-
-            /// <summary>
-            /// Topographic wetness proxy: hollows (lower than their surroundings at 16 m and 40 m) and gentle slopes
-            /// hold water; ridges and steep ground drain. A broad noise term stands in for soil variation.
-            /// </summary>
-            private float[,] BuildMoisture()
-            {
-                int n = Mathf.CeilToInt(data.size.x / MoistureCell) + 1;
-                var grid = new float[n, n];
-                for (int j = 0; j < n; j++)
-                for (int i = 0; i < n; i++)
-                {
-                    float x = origin.x + i * MoistureCell, z = origin.z + j * MoistureCell;
-                    float h = Height(x, z), ring = 0;
-                    for (int k = 0; k < 8; k++)
-                    {
-                        float a = k * Mathf.PI / 4f;
-                        ring += Height(x + Mathf.Cos(a) * 16f, z + Mathf.Sin(a) * 16f) * 0.6f
-                              + Height(x + Mathf.Cos(a) * 40f, z + Mathf.Sin(a) * 40f) * 0.4f;
-                    }
-                    float concavity = ring / 8f - h;
-                    float slope = Vector3.Angle(Vector3.up, Normal(x, z));
-                    float soil = Mathf.PerlinNoise(x / 70f + 41.2f, z / 70f - 13.7f) - 0.5f;
-                    grid[j, i] = Mathf.Clamp01(EcosystemScatter.SmoothStep(-1.5f, 2.5f, concavity)
-                        * (1f - 0.5f * EcosystemScatter.SmoothStep(16f, 34f, slope)) + soil * 0.35f);
-                }
-                return grid;
-            }
-
-            public float Moisture(float x, float z)
-            {
-                int n = moisture.GetLength(0);
-                float gx = Mathf.Clamp((x - origin.x) / MoistureCell, 0, n - 1.001f);
-                float gz = Mathf.Clamp((z - origin.z) / MoistureCell, 0, n - 1.001f);
-                int x0 = (int)gx, z0 = (int)gz;
-                float tx = gx - x0, tz = gz - z0;
-                return Mathf.Lerp(Mathf.Lerp(moisture[z0, x0], moisture[z0, x0 + 1], tx),
-                    Mathf.Lerp(moisture[z0 + 1, x0], moisture[z0 + 1, x0 + 1], tx), tz);
-            }
-
-            public float Height(float x, float z) =>
-                origin.y + data.GetInterpolatedHeight((x - origin.x) / data.size.x, (z - origin.z) / data.size.z);
-
-            public Vector3 Normal(float x, float z) =>
-                data.GetInterpolatedNormal((x - origin.x) / data.size.x, (z - origin.z) / data.size.z);
-
-            public float ForestBiome(float x, float z) => source.ForestBiome(x, z);
-            public float TrailDistance(float x, float z) => EcosystemSliceBuilder.TrailDistance(trail, x, z);
-        }
     }
 }

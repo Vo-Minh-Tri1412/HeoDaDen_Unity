@@ -1,0 +1,23 @@
+{
+ "provider": "Fab (Quixel Megascans)",
+ "listing_uid": "61882812-0d2e-4b2a-a43b-9f2d019973a1",
+ "title": "Snow Hill",
+ "author": "Quixel Megascans",
+ "source_url": "https://www.fab.com/listings/61882812-0d2e-4b2a-a43b-9f2d019973a1",
+ "license": "Fab Standard License (EULA https://www.fab.com/eula); free Personal and Professional tiers",
+ "license_tiers": [
+  "personal",
+  "professional"
+ ],
+ "file": "snow_hill.glb",
+ "quality": "medium (converted glb)",
+ "sha256": "05073d218ba8d67741287b32d63d9322f2e64e3f2a468a5911d9a6ae11f77302",
+ "bytes": 9533120,
+ "approx_bounds_m": [
+  2054.91,
+  292.51,
+  1368.87
+ ],
+ "retrieved_utc": "2026-12-02T18:08:59.655141+00:00",
+ "intended_use": "HeoDaDen v005 island landforms (snow, forest, plains)"
+}

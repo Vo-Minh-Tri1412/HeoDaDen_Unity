@@ -1,0 +1,11 @@
+{
+ "provider": "Fab (Quixel Megascans)",
+ "listing_uid": "a70d2cf8-fddd-4615-8e4b-0fb78961f2f9",
+ "source_url": "https://www.fab.com/listings/a70d2cf8-fddd-4615-8e4b-0fb78961f2f9",
+ "license": "Fab Standard License (https://www.fab.com/eula); free Personal and Professional tiers",
+ "original_archive": "flower_white_everlasting.zip",
+ "archive_sha256": "0a1e644ed7c8011afdaa35d08776774d03c51b36bd7d1705a71e72429c3d5518",
+ "model": "standard/ucvobbbia_tier_2_nonUE.gltf",
+ "retrieved_utc": "2026-12-02T18:26:47.005761+00:00",
+ "intended_use": "HeoDaDen v005 island vegetation and ground cover"
+}

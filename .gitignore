@@ -118,3 +118,12 @@ InitTestScene*.unity*
 
 # Python bytecode from Tools scripts
 __pycache__/
+
+# Ecosystem pipeline output (slices, variant prefabs, generated materials/textures/landforms):
+# rebuilt by MochiGrove.World.Editor.Ecosystem tools. Files tracked before this rule stay tracked.
+/Assets/MochiGrove/World/Generated/Ecosystem/
+
+# Fab Megascans raw downloads: byte-identical to Assets/ThirdParty/Megascans (glb) and re-downloadable
+# with Tools/AssetMcp/fab (hashes in each PROVENANCE json). Provenance/licence files stay tracked.
+/SourceArt/Vendor/RealisticEnvironment/17_Megascans_Fab/**/*.glb
+/SourceArt/Vendor/RealisticEnvironment/18_Megascans_Plants_Fab/**/*.zip

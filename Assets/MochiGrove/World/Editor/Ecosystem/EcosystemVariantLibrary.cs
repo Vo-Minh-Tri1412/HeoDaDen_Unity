@@ -27,31 +27,51 @@ namespace MochiGrove.World.Editor.Ecosystem
             public Variant(GameObject prefab, float height) { Prefab = prefab; Height = height; }
         }
 
-        private readonly Dictionary<(GameObject, bool), Variant[]> cache = new Dictionary<(GameObject, bool), Variant[]>();
+        private readonly Dictionary<(GameObject, bool, string, bool), Variant[]> cache =
+            new Dictionary<(GameObject, bool, string, bool), Variant[]>();
 
-        public Variant[] Get(EcosystemSpecies species)
+        private static readonly string[] HelperNodes = { "Back", "Ref_plane", "Ground", "Man ref", "Plane", "Plane.004", "Sun" };
+
+        /// <param name="snow">0..1 snow cover baked into the variant's materials (a separate cached set when above 0).</param>
+        public Variant[] Get(EcosystemSpecies species, float snow = 0f)
         {
-            var key = (species.model, species.splitVariants);
+            bool snowy = snow > 0.001f;
+            var key = (species.model, species.splitVariants, (species.variantGroup ?? "") + "|" + (species.variantFilter ?? ""), snowy);
             if (cache.TryGetValue(key, out var variants)) return variants;
             string modelPath = AssetDatabase.GetAssetPath(species.model);
             if (string.IsNullOrEmpty(modelPath)) throw new InvalidDataException("Species model is not an asset: " + species.model.name);
-            string folder = Root + "/" + Sanitize(Path.GetFileNameWithoutExtension(modelPath));
+            string folder = Root + "/" + Sanitize(Path.GetFileNameWithoutExtension(modelPath)) +
+                            (string.IsNullOrWhiteSpace(species.variantGroup) ? "" : "_" + Sanitize(species.variantGroup)) + (snowy ? "_snow" : "");
             WorldAssetFiles.EnsureFolder(folder);
 
             var sources = new List<Transform>();
             if (species.splitVariants)
-                foreach (Transform child in species.model.transform)
-                    if (IsLod0OrPlain(child.name) && child.GetComponentInChildren<Renderer>(true))
+            {
+                // Packs nest their variants under single-child wrappers (Sketchfab_model / file.fbx / RootNode).
+                var parent = species.model.transform;
+                while (parent.childCount == 1 && parent.GetChild(0).childCount > 0) parent = parent.GetChild(0);
+                if (!string.IsNullOrWhiteSpace(species.variantGroup))
+                    parent = parent.Find(species.variantGroup)
+                             ?? throw new InvalidDataException($"{species.model.name} has no variant group '{species.variantGroup}'.");
+                var filters = (species.variantFilter ?? "").Split(',').Select(f => f.Trim()).Where(f => f.Length > 0).ToArray();
+                foreach (Transform child in parent)
+                    if (IsLod0OrPlain(child.name) && !HelperNodes.Contains(child.name) &&
+                        child.GetComponentInChildren<Renderer>(true) &&
+                        (filters.Length == 0 || filters.Any(f => child.name.IndexOf(f, StringComparison.OrdinalIgnoreCase) >= 0)))
                         sources.Add(child);
+                if (sources.Count == 0 && filters.Length > 0)
+                    throw new InvalidDataException($"No variant of {species.model.name} matches '{species.variantFilter}'.");
+            }
             // A single-variant file is imported with that variant as the model root: keep the whole model.
-            bool split = sources.Count > 1;
+            bool split = sources.Count > 1 || (sources.Count == 1 &&
+                (!string.IsNullOrWhiteSpace(species.variantFilter) || !string.IsNullOrWhiteSpace(species.variantGroup)));
             if (!split)
             {
                 sources.Clear();
                 sources.Add(species.model.transform);
             }
 
-            variants = sources.Select(source => Build(source, folder, split)).ToArray();
+            variants = sources.Select(source => Build(source, folder, split, snow)).ToArray();
             cache.Add(key, variants);
             return variants;
         }
@@ -62,20 +82,36 @@ namespace MochiGrove.World.Editor.Ecosystem
         /// </summary>
         public GameObject DetailPrefab(Variant variant)
         {
-            string path = AssetDatabase.GetAssetPath(variant.Prefab).Replace(".prefab", "_detail.prefab");
+            // "_detail2": meshes are baked in the variant's space (v1 copied the raw mesh and lost source unit scale,
+            // e.g. Megascans centimetre meshes rendered 100x too large).
+            string path = AssetDatabase.GetAssetPath(variant.Prefab).Replace(".prefab", "_detail2.prefab");
             var existing = AssetDatabase.LoadAssetAtPath<GameObject>(path);
             if (existing) return existing;
             var filters = variant.Prefab.GetComponentsInChildren<MeshFilter>(true);
+            var lodGroup = variant.Prefab.GetComponent<LODGroup>();
+            if (lodGroup)
+            {
+                // Ground cover is dense: use the LOD2 mesh (about 1k triangles for scanned grass) or the last available.
+                var lods = lodGroup.GetLODs();
+                var level = lods[Mathf.Min(2, lods.Length - 1)].renderers.Where(r => r).ToArray();
+                filters = level.Select(r => r.GetComponent<MeshFilter>()).Where(f => f).ToArray();
+            }
             if (filters.Length != 1 || !filters[0].sharedMesh) return null;
             var source = filters[0].GetComponent<MeshRenderer>();
             if (!source) return null;
             // Ground-cover cards are lit like the ground: normals point up, so back faces of thin blades do not go black.
-            string meshPath = path.Replace("_detail.prefab", "_detail_mesh.asset");
+            string meshPath = path.Replace("_detail2.prefab", "_detail2_mesh.asset");
             var mesh = AssetDatabase.LoadAssetAtPath<Mesh>(meshPath);
             if (!mesh)
             {
                 mesh = Object.Instantiate(filters[0].sharedMesh);
                 mesh.name = Path.GetFileNameWithoutExtension(meshPath);
+                // Bake the node transform (unit scale, axis rotation, offset) relative to the variant root.
+                var toRoot = variant.Prefab.transform.worldToLocalMatrix * filters[0].transform.localToWorldMatrix;
+                var vertices = mesh.vertices;
+                for (int v = 0; v < vertices.Length; v++) vertices[v] = toRoot.MultiplyPoint3x4(vertices[v]);
+                mesh.vertices = vertices;
+                mesh.RecalculateBounds();
                 mesh.normals = Enumerable.Repeat(Vector3.up, mesh.vertexCount).ToArray();
                 AssetDatabase.CreateAsset(mesh, meshPath);
             }
@@ -94,7 +130,48 @@ namespace MochiGrove.World.Editor.Ecosystem
             }
         }
 
-        private static Variant Build(Transform source, string folder, bool split)
+        /// <summary>
+        /// Terrain tree prototypes need an LODGroup (or a mesh) on the prefab root. Wraps a variant in an LODGroup that
+        /// culls small objects early (ground clutter) and large ones late (trees). Returns the cached prefab.
+        /// </summary>
+        public GameObject TreePrefab(Variant variant)
+        {
+            string path = AssetDatabase.GetAssetPath(variant.Prefab).Replace(".prefab", "_tree.prefab");
+            var existing = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+            if (existing) return existing;
+            var root = new GameObject(Path.GetFileNameWithoutExtension(path));
+            try
+            {
+                var body = (GameObject)PrefabUtility.InstantiatePrefab(variant.Prefab, root.transform);
+                body.transform.localPosition = Vector3.zero;
+                var renderers = root.GetComponentsInChildren<Renderer>(true);
+                float cull = variant.Height < 0.6f ? 0.06f : variant.Height < 3f ? 0.025f : 0.006f;
+                var inner = body.GetComponent<LODGroup>();
+                if (inner) PrefabUtility.UnpackPrefabInstance(body, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction);
+                LOD[] lods;
+                if (inner)
+                {
+                    // Terrain trees take one LODGroup on the root: lift the variant's levels up and end at the cull height.
+                    lods = inner.GetLODs().Where(l => l.screenRelativeTransitionHeight > cull).ToArray();
+                    if (lods.Length == 0) lods = new[] { inner.GetLODs()[0] };
+                    lods[lods.Length - 1].screenRelativeTransitionHeight = cull;
+                    Object.DestroyImmediate(inner);
+                }
+                else lods = new[] { new LOD(cull, renderers) };
+                var group = root.AddComponent<LODGroup>();
+                group.SetLODs(lods);
+                group.RecalculateBounds();
+                var prefab = PrefabUtility.SaveAsPrefabAsset(root, path, out bool success);
+                if (!success) throw new IOException("Could not save tree prototype " + path);
+                return prefab;
+            }
+            finally
+            {
+                Object.DestroyImmediate(root);
+            }
+        }
+
+        private static Variant Build(Transform source, string folder, bool split, float snow)
         {
             string path = folder + "/" + Sanitize(split ? source.name : "whole") + ".prefab";
             var existing = AssetDatabase.LoadAssetAtPath<GameObject>(path);
@@ -107,16 +184,51 @@ namespace MochiGrove.World.Editor.Ecosystem
                 body.name = source.name;
                 if (split)
                 {
+                    // Keep the orientation and scale the wrappers above this variant gave it (e.g. -90° and 0.01 from FBX).
                     body.transform.localPosition = Vector3.zero;
-                    body.transform.localRotation = source.localRotation;
-                    body.transform.localScale = source.localScale;
+                    body.transform.localRotation = source.rotation;
+                    body.transform.localScale = source.lossyScale;
                 }
                 else body.transform.localPosition = Vector3.zero;
+                // Packs ship their own LOD1+/billboard children: the variant keeps LOD0 only.
+                // Keep the lowest LOD present among siblings (some scans ship only LOD2).
+                foreach (var child in body.GetComponentsInChildren<Transform>(true).Where(t => t != body.transform).ToArray())
+                {
+                    if (!child || child.parent == null) continue;
+                    int lod = LodIndex(child.name);
+                    bool billboard = child.name.IndexOf("Billboard", StringComparison.OrdinalIgnoreCase) >= 0;
+                    int lowest = child.parent.Cast<Transform>().Select(t => LodIndex(t.name)).Where(i => i >= 0).DefaultIfEmpty(-1).Min();
+                    if (billboard || (lod > 0 && lod > lowest)) Object.DestroyImmediate(child.gameObject);
+                }
+                RemoveGroundPlates(wrapper);
                 var bounds = Bounds(wrapper);
-                body.transform.localPosition -= new Vector3(bounds.center.x, bounds.min.y, bounds.center.z);
+                var levels = new List<GameObject> { body };
+                if (split) levels.AddRange(LodSiblings(source).Select(sibling =>
+                {
+                    var level = Object.Instantiate(sibling.gameObject, wrapper.transform);
+                    level.name = sibling.name;
+                    level.transform.localPosition = sibling.position - source.position;
+                    level.transform.localRotation = sibling.rotation;
+                    level.transform.localScale = sibling.lossyScale;
+                    return level;
+                }));
+                foreach (var level in levels)
+                    level.transform.localPosition -= new Vector3(bounds.center.x, bounds.min.y, bounds.center.z);
+                if (levels.Count > 1)
+                {
+                    // Scanned plants ship LOD0 at 20-80k triangles; thousands of LOD0 instances exhaust memory.
+                    var heights = new[] { 0.3f, 0.12f, 0.04f, 0.012f, 0.004f };
+                    var lods = levels.Select((level, i) => new LOD(
+                        i == levels.Count - 1 ? Mathf.Min(0.008f, heights[Mathf.Min(i, heights.Length - 1)]) : heights[Mathf.Min(i, heights.Length - 1)],
+                        level.GetComponentsInChildren<Renderer>(true))).ToArray();
+                    var group = wrapper.AddComponent<LODGroup>();
+                    group.SetLODs(lods);
+                    group.RecalculateBounds();
+                }
                 foreach (var collider in wrapper.GetComponentsInChildren<Collider>(true)) Object.DestroyImmediate(collider);
                 foreach (var renderer in wrapper.GetComponentsInChildren<Renderer>(true))
-                    renderer.sharedMaterials = renderer.sharedMaterials.Select(FoliageMaterial).ToArray();
+                    renderer.sharedMaterials = renderer.sharedMaterials
+                        .Select(m => snow > 0.001f ? SnowMaterial(m, snow) : FoliageMaterial(m)).ToArray();
                 var prefab = PrefabUtility.SaveAsPrefabAsset(wrapper, path, out bool success);
                 if (!success || !prefab) throw new IOException("Could not save ecosystem variant " + path);
                 return new Variant(prefab, bounds.size.y);
@@ -139,14 +251,17 @@ namespace MochiGrove.World.Editor.Ecosystem
             if (!source) return source;
             bool coverage = source.HasFloat("_AlphaToMask") && source.GetFloat("_AlphaToMask") > 0.5f;
             bool blended = source.HasFloat("_Surface") && source.GetFloat("_Surface") > 0.5f;
-            var albedo = Texture(source, "baseColorTexture", "_BaseMap", "_MainTex");
+            var albedo = Texture(source, "baseColorTexture", "diffuseTexture", "_BaseMap", "_MainTex");
             // Opaque-declared cards (e.g. grass_bermuda) need a much higher black share than mossy rock atlases.
+            // Some exports declare leaf cards OPAQUE although the texture carries an alpha mask (white squares in game).
+            if (!coverage && !blended && LooksLikeFoliage(source.name + " " + (albedo ? albedo.name : "")) && HasTransparency(albedo))
+                coverage = true;
             var cutout = CutoutFromBlackBackground(albedo, coverage || blended ? 0.3f : 0.6f);
             if (!coverage && !blended && !cutout) return source;
 
             string folder = MaterialsRoot;
             WorldAssetFiles.EnsureFolder(folder);
-            string path = folder + "/" + Sanitize(source.name) + "_" + Hash(AssetDatabase.GetAssetPath(source)) + "_lit.mat";
+            string path = folder + "/" + Sanitize(source.name) + "_" + Identity(source) + "_lit.mat";
             var lit = Shader.Find("MochiGrove/Foliage") ?? Shader.Find("Universal Render Pipeline/Lit")
                       ?? throw new InvalidOperationException("No foliage shader found.");
             var copy = AssetDatabase.LoadAssetAtPath<Material>(path);
@@ -178,10 +293,10 @@ namespace MochiGrove.World.Editor.Ecosystem
             copy.SetFloat("_EnvironmentReflections", 0f);
             if (copy.HasFloat("_Translucency"))
             {
-                copy.SetFloat("_Wrap", 0.4f);
-                copy.SetFloat("_Translucency", 0.55f);
-                copy.SetColor("_TranslucencyColor", new Color(0.85f, 1f, 0.4f));
-                copy.SetFloat("_AmbientBoost", 1.15f);
+                copy.SetFloat("_Wrap", 0.55f);
+                copy.SetFloat("_Translucency", 1.0f);
+                copy.SetColor("_TranslucencyColor", new Color(1f, 0.95f, 0.78f));
+                copy.SetFloat("_AmbientBoost", 1.35f);
             }
             copy.EnableKeyword("_ALPHATEST_ON");
             copy.EnableKeyword("_SPECULARHIGHLIGHTS_OFF");
@@ -201,6 +316,55 @@ namespace MochiGrove.World.Editor.Ecosystem
         /// background, rebuild a cut-out PNG: alpha from brightness, colour dilated into the transparent area so
         /// mip-maps do not fringe dark. Returns null for textures that already carry their shape in the mesh.
         /// </summary>
+        /// <summary>
+        /// Showcase exports often bake a ground disc or grass plate under the model (a green square on the terrain).
+        /// Removes renderers that are flat, wide and sit at the base, when the model has other renderers.
+        /// </summary>
+        private static void RemoveGroundPlates(GameObject root)
+        {
+            var renderers = root.GetComponentsInChildren<Renderer>(true);
+            if (renderers.Length < 2) return;
+            var all = Bounds(root);
+            float width = Mathf.Max(all.size.x, all.size.z);
+            foreach (var renderer in renderers)
+            {
+                var b = renderer.bounds;
+                bool flat = b.size.y < all.size.y * 0.03f;
+                bool atBase = b.min.y < all.min.y + all.size.y * 0.05f;
+                bool wide = Mathf.Max(b.size.x, b.size.z) > width * 0.25f;
+                if (flat && atBase && wide) Object.DestroyImmediate(renderer.gameObject);
+            }
+        }
+
+        private static bool LooksLikeFoliage(string name) =>
+            System.Text.RegularExpressions.Regex.IsMatch(name, "leaf|leaves|foliage|needle|grass|frond|twig|card|plant|fern|flower|petal|bush|shrub",
+                System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+
+        /// <summary>True when at least 5% of the texture is transparent (alpha below 0.5). Works for unreadable sub-assets.</summary>
+        private static bool HasTransparency(Texture source)
+        {
+            if (!(source is Texture2D texture) ||
+                !UnityEngine.Experimental.Rendering.GraphicsFormatUtility.HasAlphaChannel(texture.graphicsFormat)) return false;
+            const int size = 64;
+            var target = RenderTexture.GetTemporary(size, size, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.Linear);
+            var previous = RenderTexture.active;
+            var probe = new Texture2D(size, size, TextureFormat.RGBA32, false, true);
+            try
+            {
+                Graphics.Blit(texture, target);
+                RenderTexture.active = target;
+                probe.ReadPixels(new Rect(0, 0, size, size), 0, 0);
+                int transparent = probe.GetPixels32().Count(p => p.a < 128);
+                return transparent > size * size * 0.05f;
+            }
+            finally
+            {
+                RenderTexture.active = previous;
+                RenderTexture.ReleaseTemporary(target);
+                Object.DestroyImmediate(probe);
+            }
+        }
+
         private static Texture2D CutoutFromBlackBackground(Texture source, float minimumBlackShare)
         {
             string sourcePath = source ? AssetDatabase.GetAssetPath(source) : null;
@@ -259,6 +423,56 @@ namespace MochiGrove.World.Editor.Ecosystem
             return null;
         }
 
+        /// <summary>Asset path plus local file id: two sub-materials with the same name in one model stay distinct.</summary>
+        private static string Identity(Material material)
+        {
+            AssetDatabase.TryGetGUIDAndLocalFileIdentifier(material, out string guid, out long local);
+            return Hash(AssetDatabase.GetAssetPath(material) + "#" + local);
+        }
+
+        /// <summary>
+        /// Snow-covered copy of a material: foliage keeps the foliage shader with snow on upward-facing needles and
+        /// leaves; opaque bark, wood and rock move to the SnowLit shader with snow on their upper surfaces.
+        /// </summary>
+        private static Material SnowMaterial(Material source, float snow)
+        {
+            if (!source) return source;
+            // Ice carries its own snow on top; never convert it to snow-lit rock.
+            if (source.shader && source.shader.name == "MochiGrove/Ice") return source;
+            var foliage = FoliageMaterial(source);
+            string folder = MaterialsRoot;
+            WorldAssetFiles.EnsureFolder(folder);
+            bool isFoliage = foliage != source;
+            string path = folder + "/" + Sanitize(source.name) + "_" + Identity(source) + (isFoliage ? "_snowleaf.mat" : "_snowlit.mat");
+            var copy = AssetDatabase.LoadAssetAtPath<Material>(path);
+            bool created = !copy;
+            if (isFoliage)
+            {
+                if (created) copy = new Material(foliage);
+                else copy.CopyPropertiesFromMaterial(foliage);
+                copy.shader = foliage.shader;
+            }
+            else
+            {
+                var shader = Shader.Find("MochiGrove/SnowLit") ?? throw new InvalidOperationException("SnowLit shader not found.");
+                if (created) copy = new Material(shader);
+                copy.shader = shader;
+                copy.SetTexture("_BaseMap", Texture(source, "baseColorTexture", "diffuseTexture", "_BaseMap", "_MainTex"));
+                var tint = source.HasColor("baseColorFactor") ? source.GetColor("baseColorFactor")
+                    : source.HasColor("diffuseFactor") ? source.GetColor("diffuseFactor") : Color.white;
+                copy.SetColor("_BaseColor", new Color(tint.r, tint.g, tint.b, 1f));
+                var normal = Texture(source, "normalTexture", "_BumpMap");
+                copy.SetTexture("_BumpMap", normal);
+                copy.SetFloat("_BumpScale", normal ? 1f : 0f);
+            }
+            copy.name = source.name + " (snow)";
+            copy.enableInstancing = true;
+            copy.SetFloat("_SnowAmount", snow);
+            if (created) AssetDatabase.CreateAsset(copy, path);
+            else EditorUtility.SetDirty(copy);
+            return copy;
+        }
+
         private static string Hash(string text)
         {
             unchecked
@@ -286,10 +500,30 @@ namespace MochiGrove.World.Editor.Ecosystem
             return bounds;
         }
 
-        private static bool IsLod0OrPlain(string name)
+        /// <summary>LOD1+ or billboard nodes (e.g. "Pine_big_1_LOD2", "..._Billboard_LOD3"); "_LOD0_Mat_0" or "_LOD0.fbx" are kept.</summary>
+        private static bool IsSecondaryLod(string name) =>
+            name.IndexOf("Billboard", StringComparison.OrdinalIgnoreCase) >= 0 ||
+            System.Text.RegularExpressions.Regex.IsMatch(name, @"_LOD[1-9]", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+
+        private static bool IsLod0OrPlain(string name) => !IsSecondaryLod(name);
+
+        /// <summary>"X_LOD1", "X_LOD2"... next to node "X" (Megascans style: LOD0 carries no suffix), ordered by level.</summary>
+        private static IEnumerable<Transform> LodSiblings(Transform source)
         {
-            int lod = name.LastIndexOf("_LOD", StringComparison.OrdinalIgnoreCase);
-            return lod < 0 || name.EndsWith("_LOD0", StringComparison.OrdinalIgnoreCase);
+            if (!source.parent || LodIndex(source.name) > 0) return Enumerable.Empty<Transform>();
+            string stem = System.Text.RegularExpressions.Regex.Replace(source.name, @"_LOD0$", "", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+            return source.parent.Cast<Transform>()
+                .Where(t => t != source && t.name.StartsWith(stem + "_LOD", StringComparison.OrdinalIgnoreCase) &&
+                            LodIndex(t.name) > 0 && t.name.Length <= stem.Length + 6 &&
+                            t.name.IndexOf("Billboard", StringComparison.OrdinalIgnoreCase) < 0 &&
+                            t.GetComponentInChildren<Renderer>(true))
+                .OrderBy(t => LodIndex(t.name));
+        }
+
+        private static int LodIndex(string name)
+        {
+            var match = System.Text.RegularExpressions.Regex.Match(name, @"_LOD(\d)", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+            return match.Success ? match.Groups[1].Value[0] - '0' : -1;
         }
 
         private static string Sanitize(string name)

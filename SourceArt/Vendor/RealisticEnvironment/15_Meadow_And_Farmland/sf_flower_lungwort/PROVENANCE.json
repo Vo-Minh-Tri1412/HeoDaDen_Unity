@@ -1,0 +1,28 @@
+{
+ "provider": "Sketchfab",
+ "uid": "c0dc6b0d6233478889e07b8ad3c72df8",
+ "name": "Spring Lungwort flowering plants",
+ "author": "hkhalif",
+ "author_username": "hkhalif",
+ "author_url": "https://sketchfab.com/hkhalif",
+ "source_url": "https://sketchfab.com/3d-models/spring-lungwort-flowering-plants-c0dc6b0d6233478889e07b8ad3c72df8",
+ "license": {
+  "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+  "label": "CC Attribution",
+  "fullName": "Creative Commons Attribution",
+  "requirements": "Author must be credited. Commercial use is allowed.",
+  "url": "http://creativecommons.org/licenses/by/4.0/",
+  "slug": "by"
+ },
+ "faces": 35096,
+ "vertices": 22795,
+ "format": "glb",
+ "retrieved_utc": "2026-12-02T14:36:21.074574Z",
+ "files": [
+  {
+   "path": "sf_flower_lungwort.glb",
+   "sha256": "1516826f2ff3e3b25d3a659377a45d9949d19ef6fd20f954663078db5ba9ab4b"
+  }
+ ],
+ "intended_use": "HeoDaDen v005 Eastern Forest ecosystem scatter"
+}

@@ -1,0 +1,24 @@
+{
+ "provider": "Fab (Quixel Megascans)",
+ "listing_uid": "3acf7891-dfe0-45da-b210-813fdc3d1f77",
+ "title": "Mossy Rock Formation",
+ "author": "Quixel Megascans",
+ "source_url": "https://www.fab.com/listings/3acf7891-dfe0-45da-b210-813fdc3d1f77",
+ "license": "Fab Standard License (EULA https://www.fab.com/eula); free Personal and Professional tiers",
+ "license_tiers": [
+  "uefn-reference-only",
+  "personal",
+  "professional"
+ ],
+ "file": "mossy_rock_formation.glb",
+ "quality": "medium (converted glb)",
+ "sha256": "c5285288d57e7635eb1879e691f87e8f3c60f95a5eede6c5df9bd12f0f109f71",
+ "bytes": 13203100,
+ "approx_bounds_m": [
+  328.0,
+  141.62,
+  162.95
+ ],
+ "retrieved_utc": "2026-12-02T18:09:12.276117+00:00",
+ "intended_use": "HeoDaDen v005 island landforms (snow, forest, plains)"
+}

@@ -1,0 +1,28 @@
+{
+ "provider": "Sketchfab",
+ "uid": "b0a96490483a48d2877d2ed8abc9e436",
+ "name": "fern grass 01",
+ "author": "POLYSCAN",
+ "author_username": "POLYSCAN3D",
+ "author_url": "https://sketchfab.com/POLYSCAN3D",
+ "source_url": "https://sketchfab.com/3d-models/fern-grass-01-b0a96490483a48d2877d2ed8abc9e436",
+ "license": {
+  "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+  "label": "CC Attribution",
+  "fullName": "Creative Commons Attribution",
+  "requirements": "Author must be credited. Commercial use is allowed.",
+  "url": "http://creativecommons.org/licenses/by/4.0/",
+  "slug": "by"
+ },
+ "faces": 14400,
+ "vertices": 9450,
+ "format": "glb",
+ "retrieved_utc": "2026-12-02T00:45:59.727720Z",
+ "files": [
+  {
+   "path": "sf_fern_carpet.glb",
+   "sha256": "2a341eceab7ee0e7b85bc19a35ba43f2ec061064e252ee07f868d5d74d5f707f"
+  }
+ ],
+ "intended_use": "HeoDaDen v005 Eastern Forest ecosystem scatter"
+}

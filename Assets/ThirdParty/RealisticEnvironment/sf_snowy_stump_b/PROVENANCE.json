@@ -1,0 +1,28 @@
+{
+ "provider": "Sketchfab",
+ "uid": "f63b0b372b7b42e2bf03998a9b60380f",
+ "name": "Snowy tree stump",
+ "author": "Hullken",
+ "author_username": "Hullken",
+ "author_url": "https://sketchfab.com/Hullken",
+ "source_url": "https://sketchfab.com/3d-models/snowy-tree-stump-f63b0b372b7b42e2bf03998a9b60380f",
+ "license": {
+  "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+  "label": "CC Attribution",
+  "fullName": "Creative Commons Attribution",
+  "requirements": "Author must be credited. Commercial use is allowed.",
+  "url": "http://creativecommons.org/licenses/by/4.0/",
+  "slug": "by"
+ },
+ "faces": 100956,
+ "vertices": 50930,
+ "format": "glb",
+ "retrieved_utc": "2026-12-02T17:26:21.259362Z",
+ "files": [
+  {
+   "path": "sf_snowy_stump_b.glb",
+   "sha256": "a74aa309075545060b6576f61038d988fba15a995e187b68830f2b17365c4adf"
+  }
+ ],
+ "intended_use": "HeoDaDen v005 Eastern Forest ecosystem scatter"
+}

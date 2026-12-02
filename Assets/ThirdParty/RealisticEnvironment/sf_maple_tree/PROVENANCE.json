@@ -1,0 +1,28 @@
+{
+ "provider": "Sketchfab",
+ "uid": "4b27adcf92f644bdabf8ecc6c5bef399",
+ "name": "Maple tree",
+ "author": "atrodler",
+ "author_username": "atrodler",
+ "author_url": "https://sketchfab.com/atrodler",
+ "source_url": "https://sketchfab.com/3d-models/maple-tree-4b27adcf92f644bdabf8ecc6c5bef399",
+ "license": {
+  "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+  "label": "CC Attribution",
+  "fullName": "Creative Commons Attribution",
+  "requirements": "Author must be credited. Commercial use is allowed.",
+  "url": "http://creativecommons.org/licenses/by/4.0/",
+  "slug": "by"
+ },
+ "faces": 12533,
+ "vertices": 3892,
+ "format": "glb",
+ "retrieved_utc": "2026-12-02T13:39:59.809442Z",
+ "files": [
+  {
+   "path": "sf_maple_tree.glb",
+   "sha256": "f9c8e44e8f56e60095d7acbaee4487db40c7e08a9f039325d297d975dbc9a1cd"
+  }
+ ],
+ "intended_use": "HeoDaDen v005 Eastern Forest ecosystem scatter"
+}

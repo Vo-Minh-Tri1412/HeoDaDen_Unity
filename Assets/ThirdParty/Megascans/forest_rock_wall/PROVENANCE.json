@@ -1,0 +1,23 @@
+{
+ "provider": "Fab (Quixel Megascans)",
+ "listing_uid": "e124ed69-bc22-4f8e-b991-2d42d916a8ac",
+ "title": "Forest Rock Wall",
+ "author": "Quixel Megascans",
+ "source_url": "https://www.fab.com/listings/e124ed69-bc22-4f8e-b991-2d42d916a8ac",
+ "license": "Fab Standard License (EULA https://www.fab.com/eula); free Personal and Professional tiers",
+ "license_tiers": [
+  "personal",
+  "professional"
+ ],
+ "file": "forest_rock_wall.glb",
+ "quality": "medium (converted glb)",
+ "sha256": "e314ef4436047070d222577a6bfa88089cc749a262dc463a7a514587c4882442",
+ "bytes": 15662132,
+ "approx_bounds_m": [
+  851.04,
+  488.17,
+  232.87
+ ],
+ "retrieved_utc": "2026-12-02T18:09:12.789624+00:00",
+ "intended_use": "HeoDaDen v005 island landforms (snow, forest, plains)"
+}

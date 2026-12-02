@@ -1,0 +1,28 @@
+{
+ "provider": "Sketchfab",
+ "uid": "facebfa5baf84c4aafc1141745570714",
+ "name": "Realistic HD Norway spruce (23/43)",
+ "author": "PlantCatalog",
+ "author_username": "PlantCatalog",
+ "author_url": "https://sketchfab.com/PlantCatalog",
+ "source_url": "https://sketchfab.com/3d-models/realistic-hd-norway-spruce-2343-facebfa5baf84c4aafc1141745570714",
+ "license": {
+  "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+  "label": "CC Attribution",
+  "fullName": "Creative Commons Attribution",
+  "requirements": "Author must be credited. Commercial use is allowed.",
+  "url": "http://creativecommons.org/licenses/by/4.0/",
+  "slug": "by"
+ },
+ "faces": 99228,
+ "vertices": 101325,
+ "format": "glb",
+ "retrieved_utc": "2026-12-02T13:43:27.545129Z",
+ "files": [
+  {
+   "path": "pc_norway_spruce_c.glb",
+   "sha256": "c69e16c5ea73edecff324bb0bfaf0dc8bedca8d3e5fb3df22fdf7fca00093078"
+  }
+ ],
+ "intended_use": "HeoDaDen v005 Eastern Forest ecosystem scatter"
+}

@@ -14,6 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: MochiGrove.World.Runtime::MochiGrove.World.Runtime.Ecosystem.EcosystemProfile
   surfaceForest: Forest
   surfaceOpen: Meadow
+  requiredSurfaces: Forest
+  snowCover: 0
   stands:
     patchScaleMetres: 150
     octaves: 3
@@ -23,20 +25,269 @@ MonoBehaviour:
     trailClearingMetres: 6
     trailClearingFeatherMetres: 9
   layers:
+  - id: crags
+    renderMode: 0
+    requiredSurfaces: 
+    species:
+    - model: {fileID: -6689036041284674117, guid: abb6023a23b0c4341ae79701dcc73374, type: 3}
+      splitVariants: 0
+      variantFilter: 
+      variantGroup: 
+      weight: 2
+      targetHeightMetres: 7
+    - model: {fileID: -6689036041284674117, guid: 624acfd1b5b431b4091525595d8f23da, type: 3}
+      splitVariants: 0
+      variantFilter: 
+      variantGroup: 
+      weight: 2
+      targetHeightMetres: 3.5
+    - model: {fileID: -6689036041284674117, guid: a27be24ccea6bf742aa3cb5c2d9746e2, type: 3}
+      splitVariants: 0
+      variantFilter: 
+      variantGroup: 
+      weight: 1
+      targetHeightMetres: 22
+    - model: {fileID: -6689036041284674117, guid: c35fdb9185f408d428f7e40e3b4d2a17, type: 3}
+      splitVariants: 0
+      variantFilter: 
+      variantGroup: 
+      weight: 1
+      targetHeightMetres: 12
+    - model: {fileID: -6689036041284674117, guid: a49f3626cd185bc4c9487303bd771942, type: 3}
+      splitVariants: 0
+      variantFilter: 
+      variantGroup: 
+      weight: 1
+      targetHeightMetres: 9
+    densityPer100m2: 0.012
+    minSpacing: 28
+    footprintRadius: 6
+    crownRadius: 0
+    includeMargin: 1
+    forestInterior: 0.8
+    forestEdge: 0.8
+    openGround: 0.4
+    shadeAffinity: 0
+    slopeDegrees: {x: 0, y: 50}
+    trailClearanceMetres: 8
+    moistureAffinity: -0.4
+    nearLayer: 
+    nearDistance: {x: 0, y: 3}
+    nearStrength: 0
+    faceAwayFromNear: 0
+    ignoreFootprints: 0
+    trailEdgeAffinity: 0
+    clusterScaleMetres: 140
+    clusterStrength: 0.8
+    scaleRange: {x: 0.7, y: 1.4}
+    leanDegrees: 0
+    crownSpread: 0
+    alignToSlope: 0.2
+    sinkFraction: {x: 0.05, y: 0.15}
+  - id: cliff-faces
+    renderMode: 0
+    requiredSurfaces: 
+    species:
+    - model: {fileID: -6689036041284674117, guid: abb6023a23b0c4341ae79701dcc73374, type: 3}
+      splitVariants: 0
+      variantFilter: 
+      variantGroup: 
+      weight: 3
+      targetHeightMetres: 8
+    - model: {fileID: -6689036041284674117, guid: c35fdb9185f408d428f7e40e3b4d2a17, type: 3}
+      splitVariants: 0
+      variantFilter: 
+      variantGroup: 
+      weight: 1.5
+      targetHeightMetres: 10
+    - model: {fileID: -6689036041284674117, guid: a49f3626cd185bc4c9487303bd771942, type: 3}
+      splitVariants: 0
+      variantFilter: 
+      variantGroup: 
+      weight: 1
+      targetHeightMetres: 8
+    - model: {fileID: -6689036041284674117, guid: 624acfd1b5b431b4091525595d8f23da, type: 3}
+      splitVariants: 0
+      variantFilter: 
+      variantGroup: 
+      weight: 1.5
+      targetHeightMetres: 4
+    densityPer100m2: 0.09
+    minSpacing: 9
+    footprintRadius: 4
+    crownRadius: 0
+    includeMargin: 1
+    forestInterior: 1
+    forestEdge: 1
+    openGround: 1
+    shadeAffinity: 0
+    slopeDegrees: {x: 34, y: 85}
+    trailClearanceMetres: 4
+    moistureAffinity: 0
+    nearLayer: 
+    nearDistance: {x: 0, y: 3}
+    nearStrength: 0
+    faceAwayFromNear: 0
+    ignoreFootprints: 0
+    trailEdgeAffinity: 0
+    clusterScaleMetres: 0
+    clusterStrength: 0
+    scaleRange: {x: 0.7, y: 1.5}
+    leanDegrees: 0
+    crownSpread: 0
+    alignToSlope: 0.35
+    sinkFraction: {x: 0.25, y: 0.45}
+  - id: talus
+    renderMode: 0
+    requiredSurfaces: 
+    species:
+    - model: {fileID: -6689036041284674117, guid: 5b415114e58dfa449a87ae37659d873f, type: 3}
+      splitVariants: 0
+      variantFilter: 
+      variantGroup: 
+      weight: 2
+      targetHeightMetres: 1
+    - model: {fileID: -6689036041284674117, guid: 2d46f739d36191641aed15913d2b8f79, type: 3}
+      splitVariants: 0
+      variantFilter: 
+      variantGroup: 
+      weight: 2
+      targetHeightMetres: 0.8
+    - model: {fileID: 8771091787928289351, guid: e0b55075c03e36141b0fa64607741b6f, type: 3}
+      splitVariants: 1
+      variantFilter: 
+      variantGroup: 
+      weight: 2
+      targetHeightMetres: 0
+    - model: {fileID: -6689036041284674117, guid: 43950564747f2f343abe62309217251f, type: 3}
+      splitVariants: 1
+      variantFilter: Mid
+      variantGroup: 
+      weight: 2
+      targetHeightMetres: 0.6
+    densityPer100m2: 2.5
+    minSpacing: 1.4
+    footprintRadius: 0.3
+    crownRadius: 0
+    includeMargin: 1
+    forestInterior: 1
+    forestEdge: 1
+    openGround: 1
+    shadeAffinity: 0
+    slopeDegrees: {x: 0, y: 45}
+    trailClearanceMetres: 1.5
+    moistureAffinity: 0
+    nearLayer: cliff-faces
+    nearDistance: {x: 1, y: 10}
+    nearStrength: 0.9
+    faceAwayFromNear: 0
+    ignoreFootprints: 0
+    trailEdgeAffinity: 0
+    clusterScaleMetres: 0
+    clusterStrength: 0
+    scaleRange: {x: 0.5, y: 1.8}
+    leanDegrees: 0
+    crownSpread: 0
+    alignToSlope: 0.9
+    sinkFraction: {x: 0.15, y: 0.35}
+  - id: outcrop-slabs
+    renderMode: 0
+    requiredSurfaces: 
+    species:
+    - model: {fileID: -6689036041284674117, guid: 0e6515508dd05c64b8bec1d2590541d9, type: 3}
+      splitVariants: 0
+      variantFilter: 
+      variantGroup: 
+      weight: 1
+      targetHeightMetres: 0.6
+    - model: {fileID: -6689036041284674117, guid: f509b503d4ce705488ff73cfc4153404, type: 3}
+      splitVariants: 0
+      variantFilter: 
+      variantGroup: 
+      weight: 1
+      targetHeightMetres: 0.9
+    - model: {fileID: -6689036041284674117, guid: 5425a337c6b59044a8d37a6b9a68a1ab, type: 3}
+      splitVariants: 0
+      variantFilter: 
+      variantGroup: 
+      weight: 1
+      targetHeightMetres: 0.6
+    - model: {fileID: -6689036041284674117, guid: 599109026788b2f49b05bd5232dbd3a3, type: 3}
+      splitVariants: 0
+      variantFilter: 
+      variantGroup: 
+      weight: 1
+      targetHeightMetres: 1
+    - model: {fileID: -3008589041478073556, guid: 501c6cac68329e940a4f9e69f13d1e54, type: 3}
+      splitVariants: 0
+      variantFilter: 
+      variantGroup: 
+      weight: 1
+      targetHeightMetres: 3
+    - model: {fileID: -3008589041478073556, guid: 3c2b63d3294b5cb4fb4aaee5c526d9ed, type: 3}
+      splitVariants: 0
+      variantFilter: 
+      variantGroup: 
+      weight: 1
+      targetHeightMetres: 3.5
+    densityPer100m2: 0.05
+    minSpacing: 12
+    footprintRadius: 3
+    crownRadius: 0
+    includeMargin: 1
+    forestInterior: 1
+    forestEdge: 0.7
+    openGround: 0.3
+    shadeAffinity: 0
+    slopeDegrees: {x: 0, y: 40}
+    trailClearanceMetres: 4
+    moistureAffinity: -0.2
+    nearLayer: 
+    nearDistance: {x: 0, y: 3}
+    nearStrength: 0
+    faceAwayFromNear: 0
+    ignoreFootprints: 0
+    trailEdgeAffinity: 0
+    clusterScaleMetres: 60
+    clusterStrength: 0.7
+    scaleRange: {x: 0.7, y: 1.4}
+    leanDegrees: 0
+    crownSpread: 0
+    alignToSlope: 0.8
+    sinkFraction: {x: 0.05, y: 0.2}
   - id: canopy
     renderMode: 0
+    requiredSurfaces: 
     species:
     - model: {fileID: -6689036041284674117, guid: 9ff2ecd17122c204e9579db51a80d28c, type: 3}
       splitVariants: 0
+      variantFilter: 
+      variantGroup: 
       weight: 3
       targetHeightMetres: 19
+    - model: {fileID: -6689036041284674117, guid: 95cca190b5a444d439033752f0fb0663, type: 3}
+      splitVariants: 0
+      variantFilter: 
+      variantGroup: 
+      weight: 3
+      targetHeightMetres: 22
+    - model: {fileID: -6689036041284674117, guid: a19216044551111409af1c88ebfd2861, type: 3}
+      splitVariants: 0
+      variantFilter: 
+      variantGroup: 
+      weight: 2
+      targetHeightMetres: 20
     - model: {fileID: -6689036041284674117, guid: f5d73ad1ca8006d4b870d72f890f6040, type: 3}
       splitVariants: 0
-      weight: 2
+      variantFilter: 
+      variantGroup: 
+      weight: 1.5
       targetHeightMetres: 21
     - model: {fileID: -6689036041284674117, guid: 2202744b13d82e64ca0306b274b669ef, type: 3}
       splitVariants: 0
-      weight: 2
+      variantFilter: 
+      variantGroup: 
+      weight: 1.5
       targetHeightMetres: 17
     densityPer100m2: 2.4
     minSpacing: 5
@@ -59,19 +310,38 @@ MonoBehaviour:
     clusterScaleMetres: 30
     clusterStrength: 0.35
     scaleRange: {x: 0.8, y: 1.2}
+    leanDegrees: 4
+    crownSpread: 0.2
     alignToSlope: 0
     sinkFraction: {x: 0, y: 0}
   - id: edge-trees
     renderMode: 0
+    requiredSurfaces: 
     species:
     - model: {fileID: -8802970080499687655, guid: 57f40f7fe460dc8408f8f9b32dee7ee7, type: 3}
       splitVariants: 0
+      variantFilter: 
+      variantGroup: 
       weight: 2
       targetHeightMetres: 0
     - model: {fileID: -6689036041284674117, guid: 27d439b5dce3a2c44a1a384b30595de1, type: 3}
       splitVariants: 0
+      variantFilter: 
+      variantGroup: 
       weight: 1
       targetHeightMetres: 4.5
+    - model: {fileID: -6689036041284674117, guid: 85db3fdf58856834693f47359823473d, type: 3}
+      splitVariants: 0
+      variantFilter: 
+      variantGroup: 
+      weight: 1
+      targetHeightMetres: 0
+    - model: {fileID: -6689036041284674117, guid: be1077cd73199774f8a9022c07f35a3b, type: 3}
+      splitVariants: 0
+      variantFilter: 
+      variantGroup: 
+      weight: 0.5
+      targetHeightMetres: 0
     densityPer100m2: 1.2
     minSpacing: 3.2
     footprintRadius: 0.5
@@ -93,21 +363,83 @@ MonoBehaviour:
     clusterScaleMetres: 18
     clusterStrength: 0.5
     scaleRange: {x: 0.8, y: 1.25}
+    leanDegrees: 6
+    crownSpread: 0.25
+    alignToSlope: 0
+    sinkFraction: {x: 0, y: 0}
+  - id: midstory
+    renderMode: 0
+    requiredSurfaces: 
+    species:
+    - model: {fileID: -6689036041284674117, guid: 05b8a3bce8cf5fa42b4da3749a401b5d, type: 3}
+      splitVariants: 1
+      variantFilter: Acer_medium,Acer_small
+      variantGroup: 
+      weight: 2
+      targetHeightMetres: 8
+    - model: {fileID: -6689036041284674117, guid: 05b8a3bce8cf5fa42b4da3749a401b5d, type: 3}
+      splitVariants: 1
+      variantFilter: Acer_medium
+      variantGroup: 
+      weight: 1
+      targetHeightMetres: 9
+    - model: {fileID: -6689036041284674117, guid: 224341f1be61e8c42a8a8bc3eb2c8c67, type: 3}
+      splitVariants: 0
+      variantFilter: 
+      variantGroup: 
+      weight: 0.5
+      targetHeightMetres: 3.5
+    - model: {fileID: -6689036041284674117, guid: 224341f1be61e8c42a8a8bc3eb2c8c67, type: 3}
+      splitVariants: 0
+      variantFilter: 
+      variantGroup: 
+      weight: 1.5
+      targetHeightMetres: 4.5
+    densityPer100m2: 1.6
+    minSpacing: 3
+    footprintRadius: 0.35
+    crownRadius: 2.5
+    includeMargin: 1
+    forestInterior: 0.8
+    forestEdge: 1
+    openGround: 0.05
+    shadeAffinity: -0.15
+    slopeDegrees: {x: 0, y: 34}
+    trailClearanceMetres: 2.2
+    moistureAffinity: 0.15
+    nearLayer: 
+    nearDistance: {x: 0, y: 3}
+    nearStrength: 0
+    faceAwayFromNear: 0
+    ignoreFootprints: 0
+    trailEdgeAffinity: 0
+    clusterScaleMetres: 14
+    clusterStrength: 0.5
+    scaleRange: {x: 0.75, y: 1.2}
+    leanDegrees: 6
+    crownSpread: 0.25
     alignToSlope: 0
     sinkFraction: {x: 0, y: 0}
   - id: gap-regeneration
     renderMode: 0
+    requiredSurfaces: 
     species:
     - model: {fileID: -6689036041284674117, guid: 2202744b13d82e64ca0306b274b669ef, type: 3}
       splitVariants: 0
+      variantFilter: 
+      variantGroup: 
       weight: 2
       targetHeightMetres: 5.5
     - model: {fileID: -8802970080499687655, guid: 57f40f7fe460dc8408f8f9b32dee7ee7, type: 3}
       splitVariants: 0
+      variantFilter: 
+      variantGroup: 
       weight: 1
       targetHeightMetres: 0
     - model: {fileID: 8771091787928289351, guid: 70509ae6fc835f344ad4d93c8534c6ea, type: 3}
       splitVariants: 1
+      variantFilter: 
+      variantGroup: 
       weight: 0.6
       targetHeightMetres: 0
     densityPer100m2: 2.5
@@ -131,17 +463,24 @@ MonoBehaviour:
     clusterScaleMetres: 10
     clusterStrength: 0.6
     scaleRange: {x: 0.55, y: 1.1}
+    leanDegrees: 0
+    crownSpread: 0
     alignToSlope: 0
     sinkFraction: {x: 0, y: 0}
   - id: shade-saplings
     renderMode: 0
+    requiredSurfaces: 
     species:
     - model: {fileID: 8771091787928289351, guid: b8c0cbaf9c7d5474d83d06bfc72e76b7, type: 3}
       splitVariants: 1
+      variantFilter: 
+      variantGroup: 
       weight: 2
       targetHeightMetres: 0
     - model: {fileID: 8771091787928289351, guid: 3b9612839f867cc4b875e8793f132b2b, type: 3}
       splitVariants: 1
+      variantFilter: 
+      variantGroup: 
       weight: 1
       targetHeightMetres: 0
     densityPer100m2: 1.4
@@ -165,25 +504,36 @@ MonoBehaviour:
     clusterScaleMetres: 14
     clusterStrength: 0.5
     scaleRange: {x: 0.7, y: 1.4}
+    leanDegrees: 0
+    crownSpread: 0
     alignToSlope: 0
     sinkFraction: {x: 0, y: 0}
   - id: shrubs
     renderMode: 0
+    requiredSurfaces: 
     species:
     - model: {fileID: 694203302715013106, guid: 9cc80d9b67e810e4ebc2777144e63075, type: 3}
       splitVariants: 1
+      variantFilter: 
+      variantGroup: 
       weight: 1
       targetHeightMetres: 0
     - model: {fileID: 8771091787928289351, guid: 14760632ae461cb4198df09f72f908eb, type: 3}
       splitVariants: 1
+      variantFilter: 
+      variantGroup: 
       weight: 1
       targetHeightMetres: 0
     - model: {fileID: 8771091787928289351, guid: 4efdffc4abba7384fa853eed0e43ad7e, type: 3}
       splitVariants: 1
+      variantFilter: 
+      variantGroup: 
       weight: 1
       targetHeightMetres: 0
     - model: {fileID: 7126528092058808820, guid: 2061d0c21d2fdf04fa077a11364dc849, type: 3}
       splitVariants: 0
+      variantFilter: 
+      variantGroup: 
       weight: 1
       targetHeightMetres: 0
     densityPer100m2: 3
@@ -207,21 +557,200 @@ MonoBehaviour:
     clusterScaleMetres: 12
     clusterStrength: 0.6
     scaleRange: {x: 0.8, y: 1.35}
+    leanDegrees: 6
+    crownSpread: 0.3
+    alignToSlope: 0
+    sinkFraction: {x: 0, y: 0}
+  - id: berry-carpet
+    renderMode: 0
+    requiredSurfaces: 
+    species:
+    - model: {fileID: 8771091787928289351, guid: a457efc443a3a8844adc0575a3c9bbd7, type: 3}
+      splitVariants: 1
+      variantFilter: 
+      variantGroup: 
+      weight: 2
+      targetHeightMetres: 0
+    - model: {fileID: 8771091787928289351, guid: 3705ac6dc83916f46b273b09820b2c30, type: 3}
+      splitVariants: 1
+      variantFilter: 
+      variantGroup: 
+      weight: 1.5
+      targetHeightMetres: 0
+    - model: {fileID: 8771091787928289351, guid: d6d501a6e04957346a59356d8b1b17d6, type: 3}
+      splitVariants: 1
+      variantFilter: 
+      variantGroup: 
+      weight: 0.5
+      targetHeightMetres: 0
+    densityPer100m2: 6
+    minSpacing: 0.8
+    footprintRadius: 0
+    crownRadius: 0
+    includeMargin: 0
+    forestInterior: 1
+    forestEdge: 0.8
+    openGround: 0.05
+    shadeAffinity: 0.2
+    slopeDegrees: {x: 0, y: 36}
+    trailClearanceMetres: 1.2
+    moistureAffinity: -0.1
+    nearLayer: 
+    nearDistance: {x: 0, y: 3}
+    nearStrength: 0
+    faceAwayFromNear: 0
+    ignoreFootprints: 0
+    trailEdgeAffinity: 0
+    clusterScaleMetres: 14
+    clusterStrength: 0.85
+    scaleRange: {x: 0.8, y: 1.3}
+    leanDegrees: 0
+    crownSpread: 0
+    alignToSlope: 0
+    sinkFraction: {x: 0, y: 0}
+  - id: evergreen-understory
+    renderMode: 0
+    requiredSurfaces: 
+    species:
+    - model: {fileID: -6689036041284674117, guid: 1233930c91a5d49498e37dd8464e88c3, type: 3}
+      splitVariants: 0
+      variantFilter: 
+      variantGroup: 
+      weight: 2
+      targetHeightMetres: 0
+    - model: {fileID: -6689036041284674117, guid: dc7937456ff145443bd9f3e7736723de, type: 3}
+      splitVariants: 0
+      variantFilter: 
+      variantGroup: 
+      weight: 1
+      targetHeightMetres: 0
+    densityPer100m2: 0.9
+    minSpacing: 2.5
+    footprintRadius: 0.5
+    crownRadius: 0
+    includeMargin: 0
+    forestInterior: 1
+    forestEdge: 0.5
+    openGround: 0
+    shadeAffinity: 0.3
+    slopeDegrees: {x: 0, y: 34}
+    trailClearanceMetres: 2
+    moistureAffinity: 0.1
+    nearLayer: 
+    nearDistance: {x: 0, y: 3}
+    nearStrength: 0
+    faceAwayFromNear: 0
+    ignoreFootprints: 0
+    trailEdgeAffinity: 0
+    clusterScaleMetres: 16
+    clusterStrength: 0.6
+    scaleRange: {x: 0.8, y: 1.3}
+    leanDegrees: 0
+    crownSpread: 0
+    alignToSlope: 0
+    sinkFraction: {x: 0, y: 0}
+  - id: brambles
+    renderMode: 0
+    requiredSurfaces: 
+    species:
+    - model: {fileID: -6689036041284674117, guid: 3cf524440d2c35e48a90ac351cc6b1fb, type: 3}
+      splitVariants: 0
+      variantFilter: 
+      variantGroup: 
+      weight: 1
+      targetHeightMetres: 0
+    densityPer100m2: 3
+    minSpacing: 1
+    footprintRadius: 0.3
+    crownRadius: 0
+    includeMargin: 0
+    forestInterior: 0.6
+    forestEdge: 1
+    openGround: 0.15
+    shadeAffinity: -0.6
+    slopeDegrees: {x: 0, y: 34}
+    trailClearanceMetres: 1.6
+    moistureAffinity: 0
+    nearLayer: 
+    nearDistance: {x: 0, y: 3}
+    nearStrength: 0
+    faceAwayFromNear: 0
+    ignoreFootprints: 0
+    trailEdgeAffinity: 0
+    clusterScaleMetres: 15
+    clusterStrength: 0.85
+    scaleRange: {x: 0.8, y: 1.4}
+    leanDegrees: 0
+    crownSpread: 0
+    alignToSlope: 0
+    sinkFraction: {x: 0, y: 0}
+  - id: willow-hollows
+    renderMode: 0
+    requiredSurfaces: 
+    species:
+    - model: {fileID: -6689036041284674117, guid: d01c7bea91b310241afe765ccc33665f, type: 3}
+      splitVariants: 0
+      variantFilter: 
+      variantGroup: 
+      weight: 1
+      targetHeightMetres: 0
+    - model: {fileID: -6689036041284674117, guid: 421fda467b6d66341a0759bf0a83aa2e, type: 3}
+      splitVariants: 0
+      variantFilter: 
+      variantGroup: 
+      weight: 1
+      targetHeightMetres: 0
+    - model: {fileID: -6689036041284674117, guid: 595b1556be190cc4ab9981862b839e44, type: 3}
+      splitVariants: 0
+      variantFilter: 
+      variantGroup: 
+      weight: 1
+      targetHeightMetres: 0
+    densityPer100m2: 1.5
+    minSpacing: 1.5
+    footprintRadius: 0.3
+    crownRadius: 0
+    includeMargin: 0
+    forestInterior: 0.4
+    forestEdge: 0.8
+    openGround: 0.4
+    shadeAffinity: 0
+    slopeDegrees: {x: 0, y: 20}
+    trailClearanceMetres: 1.6
+    moistureAffinity: 1
+    nearLayer: 
+    nearDistance: {x: 0, y: 3}
+    nearStrength: 0
+    faceAwayFromNear: 0
+    ignoreFootprints: 0
+    trailEdgeAffinity: 0
+    clusterScaleMetres: 12
+    clusterStrength: 0.6
+    scaleRange: {x: 0.8, y: 1.3}
+    leanDegrees: 0
+    crownSpread: 0
     alignToSlope: 0
     sinkFraction: {x: 0, y: 0}
   - id: roots
     renderMode: 0
+    requiredSurfaces: 
     species:
     - model: {fileID: 8771091787928289351, guid: 24b8b5e2471c3044cb2aefa9b334d7d3, type: 3}
       splitVariants: 1
+      variantFilter: 
+      variantGroup: 
       weight: 2
       targetHeightMetres: 0
     - model: {fileID: 3318966310712307447, guid: efca460ca2272ca418ef58f093d7bdae, type: 3}
       splitVariants: 0
+      variantFilter: 
+      variantGroup: 
       weight: 1
       targetHeightMetres: 0
     - model: {fileID: -2406783873215366149, guid: 0e75a1084948baa4eac0002c5a29de4b, type: 3}
       splitVariants: 0
+      variantFilter: 
+      variantGroup: 
       weight: 0.5
       targetHeightMetres: 0
     densityPer100m2: 10
@@ -245,25 +774,102 @@ MonoBehaviour:
     clusterScaleMetres: 0
     clusterStrength: 0
     scaleRange: {x: 0.9, y: 1.4}
+    leanDegrees: 0
+    crownSpread: 0
     alignToSlope: 0.7
     sinkFraction: {x: 0.1, y: 0.3}
   - id: deadwood
     renderMode: 0
+    requiredSurfaces: 
     species:
     - model: {fileID: 3781655825802751059, guid: 41fafdf418e7afc4198af27bc7e3c185, type: 3}
       splitVariants: 0
+      variantFilter: 
+      variantGroup: 
       weight: 1
       targetHeightMetres: 0
     - model: {fileID: 1079839889373478930, guid: 6e23cc97bc2bdd04c9299b615864b0b9, type: 3}
       splitVariants: 0
+      variantFilter: 
+      variantGroup: 
       weight: 1
       targetHeightMetres: 0
     - model: {fileID: 1918600075702336194, guid: dd59888d636fe54429e3e4a05f4ce871, type: 3}
       splitVariants: 0
+      variantFilter: 
+      variantGroup: 
       weight: 1
       targetHeightMetres: 0
     - model: {fileID: 1589626869621635631, guid: b81843757a134484aa04c65f23fb2e7e, type: 3}
       splitVariants: 0
+      variantFilter: 
+      variantGroup: 
+      weight: 1
+      targetHeightMetres: 0
+    - model: {fileID: -6689036041284674117, guid: 6f3ab9922ec99754b9c41d5fb1ff105a, type: 3}
+      splitVariants: 0
+      variantFilter: 
+      variantGroup: 
+      weight: 1.2
+      targetHeightMetres: 0.7
+    - model: {fileID: -6689036041284674117, guid: 1e9d0a03844db7b46a2c57cd44e1a78a, type: 3}
+      splitVariants: 0
+      variantFilter: 
+      variantGroup: 
+      weight: 1.2
+      targetHeightMetres: 0.6
+    - model: {fileID: -6689036041284674117, guid: 2d1cabb5eb41300499714b7958f8b641, type: 3}
+      splitVariants: 1
+      variantFilter: 
+      variantGroup: 
+      weight: 1.5
+      targetHeightMetres: 0
+    - model: {fileID: -6689036041284674117, guid: cc1aca6227b53134596cafcb9c5e70d7, type: 3}
+      splitVariants: 1
+      variantFilter: 
+      variantGroup: 
+      weight: 1.5
+      targetHeightMetres: 0
+    - model: {fileID: -6689036041284674117, guid: 4d2b3b46dd87a5d4e873db53127ed003, type: 3}
+      splitVariants: 1
+      variantFilter: 
+      variantGroup: 
+      weight: 1
+      targetHeightMetres: 0
+    - model: {fileID: -6689036041284674117, guid: 2dd776fdab67b5740bb7716ebd552129, type: 3}
+      splitVariants: 1
+      variantFilter: 
+      variantGroup: 
+      weight: 1
+      targetHeightMetres: 0
+    - model: {fileID: -6689036041284674117, guid: 6b6eb6d807bdc4d4ebdb0b63ddf30582, type: 3}
+      splitVariants: 1
+      variantFilter: 
+      variantGroup: 
+      weight: 0.7
+      targetHeightMetres: 0
+    - model: {fileID: -6689036041284674117, guid: 8fef8906fd260c743b13ea8c4b4b2e9d, type: 3}
+      splitVariants: 1
+      variantFilter: 
+      variantGroup: 
+      weight: 0.7
+      targetHeightMetres: 0
+    - model: {fileID: -6689036041284674117, guid: 6028b5af9e95aa84bb1b38be9ab4c168, type: 3}
+      splitVariants: 1
+      variantFilter: 
+      variantGroup: 
+      weight: 1.5
+      targetHeightMetres: 0
+    - model: {fileID: -6689036041284674117, guid: 905239d9a2080b042bbc8324b2f7b7e8, type: 3}
+      splitVariants: 1
+      variantFilter: 
+      variantGroup: 
+      weight: 1
+      targetHeightMetres: 0
+    - model: {fileID: -6689036041284674117, guid: 1eced9893feed9f499a4ef8f7e1a4ac1, type: 3}
+      splitVariants: 1
+      variantFilter: 
+      variantGroup: 
       weight: 1
       targetHeightMetres: 0
     densityPer100m2: 0.45
@@ -287,18 +893,37 @@ MonoBehaviour:
     clusterScaleMetres: 0
     clusterStrength: 0
     scaleRange: {x: 0.85, y: 1.2}
+    leanDegrees: 0
+    crownSpread: 0
     alignToSlope: 0.85
     sinkFraction: {x: 0.05, y: 0.15}
   - id: debris
     renderMode: 0
+    requiredSurfaces: 
     species:
     - model: {fileID: 8771091787928289351, guid: 63a7e2ece19d76a438a1fbb2e058db68, type: 3}
       splitVariants: 1
+      variantFilter: 
+      variantGroup: 
       weight: 2
       targetHeightMetres: 0
     - model: {fileID: 8771091787928289351, guid: e4d8e6c1a00e1ec4c842400a06eb2616, type: 3}
       splitVariants: 1
+      variantFilter: 
+      variantGroup: 
       weight: 2
+      targetHeightMetres: 0
+    - model: {fileID: -6689036041284674117, guid: deec53627b6271d4c8fd67d9b41f71cb, type: 3}
+      splitVariants: 1
+      variantFilter: 
+      variantGroup: 
+      weight: 1.5
+      targetHeightMetres: 0
+    - model: {fileID: -6689036041284674117, guid: 72a94495d789eb14198f5aaec71674fe, type: 3}
+      splitVariants: 1
+      variantFilter: 
+      variantGroup: 
+      weight: 1.5
       targetHeightMetres: 0
     densityPer100m2: 6
     minSpacing: 0.9
@@ -321,17 +946,95 @@ MonoBehaviour:
     clusterScaleMetres: 0
     clusterStrength: 0
     scaleRange: {x: 0.8, y: 1.3}
+    leanDegrees: 0
+    crownSpread: 0
     alignToSlope: 1
     sinkFraction: {x: 0, y: 0.1}
+  - id: fungi
+    renderMode: 0
+    requiredSurfaces: 
+    species:
+    - model: {fileID: -6689036041284674117, guid: 9b0a4b3fd3155ea4494f260d361b23d2, type: 3}
+      splitVariants: 0
+      variantFilter: 
+      variantGroup: 
+      weight: 2
+      targetHeightMetres: 0.14
+    - model: {fileID: -6689036041284674117, guid: 2fea69251255f5b4c9e559c77db5e8e8, type: 3}
+      splitVariants: 0
+      variantFilter: 
+      variantGroup: 
+      weight: 1
+      targetHeightMetres: 0.2
+    - model: {fileID: -6689036041284674117, guid: 00929be89ff300b4b8c66e8f4edf92a6, type: 3}
+      splitVariants: 1
+      variantFilter: 
+      variantGroup: 
+      weight: 2
+      targetHeightMetres: 0
+    - model: {fileID: -6689036041284674117, guid: 6661c8faade417b42af7f48b2359063c, type: 3}
+      splitVariants: 1
+      variantFilter: 
+      variantGroup: 
+      weight: 1.5
+      targetHeightMetres: 0
+    - model: {fileID: -3008589041478073556, guid: 7a1641f144b79b0428784802dd9defdd, type: 3}
+      splitVariants: 1
+      variantFilter: 
+      variantGroup: 
+      weight: 1
+      targetHeightMetres: 0
+    - model: {fileID: -3008589041478073556, guid: ac321697fab36e045b5e9003b9d67070, type: 3}
+      splitVariants: 1
+      variantFilter: 
+      variantGroup: 
+      weight: 1
+      targetHeightMetres: 0
+    - model: {fileID: -3008589041478073556, guid: fbdc9afa09cde5145890b3eb564df3e0, type: 3}
+      splitVariants: 1
+      variantFilter: 
+      variantGroup: 
+      weight: 1
+      targetHeightMetres: 0
+    densityPer100m2: 5
+    minSpacing: 0.35
+    footprintRadius: 0
+    crownRadius: 0
+    includeMargin: 0
+    forestInterior: 1
+    forestEdge: 0.4
+    openGround: 0
+    shadeAffinity: 0.3
+    slopeDegrees: {x: 0, y: 40}
+    trailClearanceMetres: 1
+    moistureAffinity: 0.5
+    nearLayer: deadwood
+    nearDistance: {x: 0, y: 2.5}
+    nearStrength: 0.85
+    faceAwayFromNear: 0
+    ignoreFootprints: 1
+    trailEdgeAffinity: 0
+    clusterScaleMetres: 3
+    clusterStrength: 0.9
+    scaleRange: {x: 0.7, y: 1.4}
+    leanDegrees: 0
+    crownSpread: 0
+    alignToSlope: 0.6
+    sinkFraction: {x: 0, y: 0}
   - id: outcrops
     renderMode: 0
+    requiredSurfaces: 
     species:
     - model: {fileID: -2817446838332909675, guid: 5f04685af18b27847b636f65d650a56d, type: 3}
       splitVariants: 0
+      variantFilter: 
+      variantGroup: 
       weight: 1
       targetHeightMetres: 0
     - model: {fileID: 5713045934923044939, guid: cea8fbe9cf0d5e6458b151c0cfc21b77, type: 3}
       splitVariants: 0
+      variantFilter: 
+      variantGroup: 
       weight: 1
       targetHeightMetres: 0
     densityPer100m2: 0.4
@@ -355,33 +1058,54 @@ MonoBehaviour:
     clusterScaleMetres: 50
     clusterStrength: 0.8
     scaleRange: {x: 0.7, y: 1.4}
+    leanDegrees: 0
+    crownSpread: 0
     alignToSlope: 0.5
     sinkFraction: {x: 0.2, y: 0.4}
   - id: boulders
     renderMode: 0
+    requiredSurfaces: 
     species:
+    - model: {fileID: -6689036041284674117, guid: fb5645378db90714b8f44d89e3050672, type: 3}
+      splitVariants: 0
+      variantFilter: 
+      variantGroup: 
+      weight: 2
+      targetHeightMetres: 1.8
+    - model: {fileID: -6689036041284674117, guid: 5b415114e58dfa449a87ae37659d873f, type: 3}
+      splitVariants: 0
+      variantFilter: 
+      variantGroup: 
+      weight: 2
+      targetHeightMetres: 1.4
+    - model: {fileID: -6689036041284674117, guid: 2d46f739d36191641aed15913d2b8f79, type: 3}
+      splitVariants: 0
+      variantFilter: 
+      variantGroup: 
+      weight: 1.5
+      targetHeightMetres: 1
+    - model: {fileID: -6689036041284674117, guid: 4c7537259ef66064d93371cb58924361, type: 3}
+      splitVariants: 0
+      variantFilter: 
+      variantGroup: 
+      weight: 1.5
+      targetHeightMetres: 1.3
     - model: {fileID: -2984254379172062463, guid: 94bb13c38b344804c85dc640dddedd78, type: 3}
       splitVariants: 0
-      weight: 1
-      targetHeightMetres: 0
-    - model: {fileID: 858208783254569724, guid: 4426797343c30e94c8d5b9322002387f, type: 3}
-      splitVariants: 0
-      weight: 1
-      targetHeightMetres: 0
-    - model: {fileID: 1177056307116607645, guid: 16e6f3d142348e844b4bd44900834905, type: 3}
-      splitVariants: 0
-      weight: 1
-      targetHeightMetres: 0
-    - model: {fileID: -329509534693709008, guid: 6dfab9fe0f2f5d141b36cc949735a913, type: 3}
-      splitVariants: 0
+      variantFilter: 
+      variantGroup: 
       weight: 1
       targetHeightMetres: 0
     - model: {fileID: 8771091787928289351, guid: 235f403d9f4d8c8409d021783fdcac53, type: 3}
       splitVariants: 1
+      variantFilter: 
+      variantGroup: 
       weight: 2
       targetHeightMetres: 0
     - model: {fileID: -1727051424808137127, guid: 68eeaada438e9ac4b963de8c6cf8b1b4, type: 3}
       splitVariants: 0
+      variantFilter: 
+      variantGroup: 
       weight: 1
       targetHeightMetres: 0
     densityPer100m2: 0.35
@@ -405,29 +1129,42 @@ MonoBehaviour:
     clusterScaleMetres: 35
     clusterStrength: 0.85
     scaleRange: {x: 0.6, y: 1.5}
+    leanDegrees: 0
+    crownSpread: 0
     alignToSlope: 0.6
     sinkFraction: {x: 0.15, y: 0.35}
   - id: stones
     renderMode: 0
+    requiredSurfaces: 
     species:
     - model: {fileID: 8771091787928289351, guid: d7aa78556dc55a844842507502e3ae31, type: 3}
       splitVariants: 1
+      variantFilter: 
+      variantGroup: 
       weight: 2
       targetHeightMetres: 0
     - model: {fileID: -1112484111229019477, guid: 6796859211d956648a31138ef9516e81, type: 3}
       splitVariants: 0
+      variantFilter: 
+      variantGroup: 
       weight: 1
       targetHeightMetres: 0
     - model: {fileID: 8771091787928289351, guid: e0b55075c03e36141b0fa64607741b6f, type: 3}
       splitVariants: 1
+      variantFilter: 
+      variantGroup: 
       weight: 1.5
       targetHeightMetres: 0
     - model: {fileID: 8771091787928289351, guid: e9f06189dc7b3bc47b65f73d3c24d767, type: 3}
       splitVariants: 1
+      variantFilter: 
+      variantGroup: 
       weight: 1
       targetHeightMetres: 0
     - model: {fileID: 8201927797742179803, guid: 34f3a47bf54f3b5478608f312228f4d3, type: 3}
       splitVariants: 0
+      variantFilter: 
+      variantGroup: 
       weight: 1
       targetHeightMetres: 0
     densityPer100m2: 3
@@ -451,13 +1188,84 @@ MonoBehaviour:
     clusterScaleMetres: 25
     clusterStrength: 0.5
     scaleRange: {x: 0.8, y: 1.4}
+    leanDegrees: 0
+    crownSpread: 0
     alignToSlope: 0.9
     sinkFraction: {x: 0.1, y: 0.25}
   - id: ferns
     renderMode: 0
+    requiredSurfaces: 
     species:
     - model: {fileID: 8771091787928289351, guid: 1fec432ae6d59e94bbf59921a367dd4c, type: 3}
       splitVariants: 1
+      variantFilter: 
+      variantGroup: 
+      weight: 1
+      targetHeightMetres: 0
+    - model: {fileID: -6689036041284674117, guid: a409660ea1e3a2b4884db5405fac2bc1, type: 3}
+      splitVariants: 0
+      variantFilter: 
+      variantGroup: 
+      weight: 1
+      targetHeightMetres: 0.45
+    - model: {fileID: -6689036041284674117, guid: 5dc45e25ae583f843875940e3fc8114b, type: 3}
+      splitVariants: 0
+      variantFilter: 
+      variantGroup: 
+      weight: 0.3
+      targetHeightMetres: 0
+    - model: {fileID: -6689036041284674117, guid: 6000204d50520c141b148e2310ea68f7, type: 3}
+      splitVariants: 0
+      variantFilter: 
+      variantGroup: 
+      weight: 0.3
+      targetHeightMetres: 0
+    - model: {fileID: 8771091787928289351, guid: d5ec686653bfb474fb337266153e622f, type: 3}
+      splitVariants: 1
+      variantFilter: 
+      variantGroup: 
+      weight: 2
+      targetHeightMetres: 0
+    - model: {fileID: 8771091787928289351, guid: 262905161e051d944ba78c34ed15157f, type: 3}
+      splitVariants: 1
+      variantFilter: 
+      variantGroup: 
+      weight: 2
+      targetHeightMetres: 0
+    - model: {fileID: 8771091787928289351, guid: e8fd7d275f916454d8e48a5ef9bdfe35, type: 3}
+      splitVariants: 1
+      variantFilter: 
+      variantGroup: 
+      weight: 1
+      targetHeightMetres: 0
+    - model: {fileID: 8771091787928289351, guid: 2ae8aa29a0fa6174e89d33899341ff20, type: 3}
+      splitVariants: 1
+      variantFilter: 
+      variantGroup: 
+      weight: 1
+      targetHeightMetres: 0
+    - model: {fileID: 8771091787928289351, guid: f755b5c1c143fde4cb8358e76b51231e, type: 3}
+      splitVariants: 1
+      variantFilter: 
+      variantGroup: 
+      weight: 1
+      targetHeightMetres: 0
+    - model: {fileID: 8771091787928289351, guid: cfec6e77b1400384e876a66d7247e7b8, type: 3}
+      splitVariants: 1
+      variantFilter: 
+      variantGroup: 
+      weight: 1
+      targetHeightMetres: 0
+    - model: {fileID: 8771091787928289351, guid: 63656499724df444798d8a7a2771d4e6, type: 3}
+      splitVariants: 1
+      variantFilter: 
+      variantGroup: 
+      weight: 1
+      targetHeightMetres: 0
+    - model: {fileID: 8771091787928289351, guid: ac9066c67177a1d469aed1262e8e69c3, type: 3}
+      splitVariants: 1
+      variantFilter: 
+      variantGroup: 
       weight: 1
       targetHeightMetres: 0
     densityPer100m2: 30
@@ -481,22 +1289,243 @@ MonoBehaviour:
     clusterScaleMetres: 9
     clusterStrength: 0.55
     scaleRange: {x: 0.8, y: 1.35}
+    leanDegrees: 0
+    crownSpread: 0
+    alignToSlope: 0
+    sinkFraction: {x: 0, y: 0}
+  - id: rock-ferns
+    renderMode: 0
+    requiredSurfaces: 
+    species:
+    - model: {fileID: -6689036041284674117, guid: 0e426d340230efb44a03730deef1f464, type: 3}
+      splitVariants: 0
+      variantFilter: 
+      variantGroup: 
+      weight: 1
+      targetHeightMetres: 0
+    - model: {fileID: -6689036041284674117, guid: e55dc1a10ad6e274b9bd68f76aafafe1, type: 3}
+      splitVariants: 0
+      variantFilter: 
+      variantGroup: 
+      weight: 1
+      targetHeightMetres: 0
+    - model: {fileID: -6689036041284674117, guid: 7798c097517aae447955b04364e0eccf, type: 3}
+      splitVariants: 0
+      variantFilter: 
+      variantGroup: 
+      weight: 1
+      targetHeightMetres: 0
+    - model: {fileID: -6689036041284674117, guid: 22f5c2f0f60c6f34181a1096dd8c8324, type: 3}
+      splitVariants: 0
+      variantFilter: 
+      variantGroup: 
+      weight: 1
+      targetHeightMetres: 0
+    - model: {fileID: -6689036041284674117, guid: 531df323909c2b04780fb5c06a62962a, type: 3}
+      splitVariants: 0
+      variantFilter: 
+      variantGroup: 
+      weight: 1
+      targetHeightMetres: 0
+    - model: {fileID: -6689036041284674117, guid: 943ed15cd4048e945b592533d79247b3, type: 3}
+      splitVariants: 0
+      variantFilter: 
+      variantGroup: 
+      weight: 1
+      targetHeightMetres: 0
+    densityPer100m2: 12
+    minSpacing: 0.5
+    footprintRadius: 0
+    crownRadius: 0
+    includeMargin: 0
+    forestInterior: 1
+    forestEdge: 0.6
+    openGround: 0.1
+    shadeAffinity: 0.3
+    slopeDegrees: {x: 0, y: 50}
+    trailClearanceMetres: 1
+    moistureAffinity: 0.4
+    nearLayer: boulders
+    nearDistance: {x: 0, y: 2.5}
+    nearStrength: 0.8
+    faceAwayFromNear: 0
+    ignoreFootprints: 1
+    trailEdgeAffinity: 0
+    clusterScaleMetres: 5
+    clusterStrength: 0.6
+    scaleRange: {x: 0.8, y: 1.3}
+    leanDegrees: 0
+    crownSpread: 0
+    alignToSlope: 0.8
+    sinkFraction: {x: 0, y: 0}
+  - id: ivy
+    renderMode: 0
+    requiredSurfaces: 
+    species:
+    - model: {fileID: -6689036041284674117, guid: 914eb8b71c95d9541ba5c569c4721c6c, type: 3}
+      splitVariants: 0
+      variantFilter: 
+      variantGroup: 
+      weight: 1
+      targetHeightMetres: 0
+    - model: {fileID: -6689036041284674117, guid: 519a9d75b0bcf94429fc85ef4f562686, type: 3}
+      splitVariants: 0
+      variantFilter: 
+      variantGroup: 
+      weight: 1
+      targetHeightMetres: 0
+    - model: {fileID: -6689036041284674117, guid: c50d4dd7b7858b741a59bf6d3706ceb9, type: 3}
+      splitVariants: 0
+      variantFilter: 
+      variantGroup: 
+      weight: 0.6
+      targetHeightMetres: 0
+    densityPer100m2: 5
+    minSpacing: 1.1
+    footprintRadius: 0
+    crownRadius: 0
+    includeMargin: 0
+    forestInterior: 1
+    forestEdge: 0.5
+    openGround: 0
+    shadeAffinity: 0.5
+    slopeDegrees: {x: 0, y: 40}
+    trailClearanceMetres: 1.2
+    moistureAffinity: 0
+    nearLayer: canopy
+    nearDistance: {x: 0.8, y: 5}
+    nearStrength: 0.6
+    faceAwayFromNear: 0
+    ignoreFootprints: 1
+    trailEdgeAffinity: 0
+    clusterScaleMetres: 8
+    clusterStrength: 0.7
+    scaleRange: {x: 0.8, y: 1.4}
+    leanDegrees: 0
+    crownSpread: 0
+    alignToSlope: 0.8
+    sinkFraction: {x: 0, y: 0}
+  - id: foxglove
+    renderMode: 0
+    requiredSurfaces: 
+    species:
+    - model: {fileID: -6689036041284674117, guid: 0207b60ce1e40df43a5ececee118c748, type: 3}
+      splitVariants: 0
+      variantFilter: 
+      variantGroup: 
+      weight: 1
+      targetHeightMetres: 1.3
+    densityPer100m2: 1.5
+    minSpacing: 0.8
+    footprintRadius: 0
+    crownRadius: 0
+    includeMargin: 0
+    forestInterior: 0.6
+    forestEdge: 1
+    openGround: 0.2
+    shadeAffinity: -0.7
+    slopeDegrees: {x: 0, y: 34}
+    trailClearanceMetres: 1.2
+    moistureAffinity: 0
+    nearLayer: 
+    nearDistance: {x: 0, y: 3}
+    nearStrength: 0
+    faceAwayFromNear: 0
+    ignoreFootprints: 0
+    trailEdgeAffinity: 0
+    clusterScaleMetres: 12
+    clusterStrength: 0.85
+    scaleRange: {x: 0.75, y: 1.25}
+    leanDegrees: 0
+    crownSpread: 0
+    alignToSlope: 0
+    sinkFraction: {x: 0, y: 0}
+  - id: edge-lupine
+    renderMode: 0
+    requiredSurfaces: 
+    species:
+    - model: {fileID: -6689036041284674117, guid: 86edfec4a04a0834b90ae76e71950329, type: 3}
+      splitVariants: 0
+      variantFilter: 
+      variantGroup: 
+      weight: 2
+      targetHeightMetres: 0
+    - model: {fileID: -6689036041284674117, guid: 16920a241d03b3f47b4bbb4994f72182, type: 3}
+      splitVariants: 0
+      variantFilter: 
+      variantGroup: 
+      weight: 1
+      targetHeightMetres: 0
+    - model: {fileID: -6689036041284674117, guid: c6e1740c33554b343988606b8123af3c, type: 3}
+      splitVariants: 0
+      variantFilter: 
+      variantGroup: 
+      weight: 1
+      targetHeightMetres: 0
+    densityPer100m2: 1.2
+    minSpacing: 0.9
+    footprintRadius: 0
+    crownRadius: 0
+    includeMargin: 0
+    forestInterior: 0.05
+    forestEdge: 1
+    openGround: 0.5
+    shadeAffinity: -0.5
+    slopeDegrees: {x: 0, y: 34}
+    trailClearanceMetres: 1.2
+    moistureAffinity: 0
+    nearLayer: 
+    nearDistance: {x: 0, y: 3}
+    nearStrength: 0
+    faceAwayFromNear: 0
+    ignoreFootprints: 0
+    trailEdgeAffinity: 0
+    clusterScaleMetres: 15
+    clusterStrength: 0.85
+    scaleRange: {x: 0.8, y: 1.2}
+    leanDegrees: 0
+    crownSpread: 0
     alignToSlope: 0
     sinkFraction: {x: 0, y: 0}
   - id: forest-herbs
     renderMode: 1
+    requiredSurfaces: 
     species:
     - model: {fileID: 8771091787928289351, guid: 3a9f09f1946df8b40bde7e5f6fd95366, type: 3}
       splitVariants: 1
+      variantFilter: 
+      variantGroup: 
       weight: 3
       targetHeightMetres: 0
     - model: {fileID: 8771091787928289351, guid: da894e832d0a1564ba84e768f462bbd1, type: 3}
       splitVariants: 1
+      variantFilter: 
+      variantGroup: 
       weight: 1
       targetHeightMetres: 0
     - model: {fileID: 8771091787928289351, guid: 64b7cb7f529913d49b9a11bdbb4759e2, type: 3}
       splitVariants: 1
+      variantFilter: 
+      variantGroup: 
       weight: 0.6
+      targetHeightMetres: 0
+    - model: {fileID: 8771091787928289351, guid: 18d6c8275aaa5f1469f8e773d24e87f1, type: 3}
+      splitVariants: 1
+      variantFilter: 
+      variantGroup: 
+      weight: 2
+      targetHeightMetres: 0
+    - model: {fileID: 8771091787928289351, guid: c2716d4542b3eba4991ae4e7e7b2cf7c, type: 3}
+      splitVariants: 1
+      variantFilter: 
+      variantGroup: 
+      weight: 1
+      targetHeightMetres: 0
+    - model: {fileID: 8771091787928289351, guid: f3fb9990c7ea59648825828790f2cc2c, type: 3}
+      splitVariants: 1
+      variantFilter: 
+      variantGroup: 
+      weight: 1
       targetHeightMetres: 0
     densityPer100m2: 300
     minSpacing: 0.4
@@ -519,13 +1548,18 @@ MonoBehaviour:
     clusterScaleMetres: 6
     clusterStrength: 0.65
     scaleRange: {x: 1.4, y: 2.4}
+    leanDegrees: 0
+    crownSpread: 0
     alignToSlope: 0.6
     sinkFraction: {x: 0, y: 0}
   - id: moss
     renderMode: 1
+    requiredSurfaces: 
     species:
     - model: {fileID: 8771091787928289351, guid: 429ecf0c63bb31245b70b7deffab9ce9, type: 3}
       splitVariants: 1
+      variantFilter: 
+      variantGroup: 
       weight: 1
       targetHeightMetres: 0
     densityPer100m2: 500
@@ -549,17 +1583,24 @@ MonoBehaviour:
     clusterScaleMetres: 5
     clusterStrength: 0.6
     scaleRange: {x: 1, y: 2.2}
+    leanDegrees: 0
+    crownSpread: 0
     alignToSlope: 1
     sinkFraction: {x: 0, y: 0}
   - id: nettles
     renderMode: 1
+    requiredSurfaces: 
     species:
     - model: {fileID: 8771091787928289351, guid: 464807e3379a7f54c9592bb95ea6d01c, type: 3}
       splitVariants: 1
+      variantFilter: 
+      variantGroup: 
       weight: 2
       targetHeightMetres: 0
     - model: {fileID: 8771091787928289351, guid: be6956bb5ee480d4f94ad84ff44865db, type: 3}
       splitVariants: 1
+      variantFilter: 
+      variantGroup: 
       weight: 1
       targetHeightMetres: 0
     densityPer100m2: 90
@@ -583,13 +1624,18 @@ MonoBehaviour:
     clusterScaleMetres: 6
     clusterStrength: 0.7
     scaleRange: {x: 0.9, y: 1.4}
+    leanDegrees: 0
+    crownSpread: 0
     alignToSlope: 0
     sinkFraction: {x: 0, y: 0}
   - id: forest-grass
     renderMode: 1
+    requiredSurfaces: 
     species:
     - model: {fileID: 8771091787928289351, guid: 89f8e76429bf2c24f88fc5b978a74d23, type: 3}
       splitVariants: 1
+      variantFilter: 
+      variantGroup: 
       weight: 1
       targetHeightMetres: 0
     densityPer100m2: 160
@@ -613,21 +1659,30 @@ MonoBehaviour:
     clusterScaleMetres: 7
     clusterStrength: 0.6
     scaleRange: {x: 0.7, y: 1.1}
+    leanDegrees: 0
+    crownSpread: 0
     alignToSlope: 0.5
     sinkFraction: {x: 0, y: 0}
   - id: grass
     renderMode: 1
+    requiredSurfaces: 
     species:
     - model: {fileID: 8771091787928289351, guid: d5ec4be3e30f1b64dbfa8785c28a9a29, type: 3}
       splitVariants: 1
+      variantFilter: 
+      variantGroup: 
       weight: 3
       targetHeightMetres: 0
     - model: {fileID: 8771091787928289351, guid: bb94f1ffd69a85743a6f57b3bdff4311, type: 3}
       splitVariants: 1
+      variantFilter: 
+      variantGroup: 
       weight: 2
       targetHeightMetres: 0
     - model: {fileID: 8771091787928289351, guid: 89f8e76429bf2c24f88fc5b978a74d23, type: 3}
       splitVariants: 1
+      variantFilter: 
+      variantGroup: 
       weight: 1
       targetHeightMetres: 0
     densityPer100m2: 1800
@@ -651,17 +1706,24 @@ MonoBehaviour:
     clusterScaleMetres: 8
     clusterStrength: 0.3
     scaleRange: {x: 1, y: 1.6}
+    leanDegrees: 0
+    crownSpread: 0
     alignToSlope: 0
     sinkFraction: {x: 0, y: 0}
   - id: flowers
     renderMode: 0
+    requiredSurfaces: 
     species:
     - model: {fileID: 8771091787928289351, guid: f31810916c2a5fa41b6334b897656e68, type: 3}
       splitVariants: 1
+      variantFilter: 
+      variantGroup: 
       weight: 1
       targetHeightMetres: 0
     - model: {fileID: -6689036041284674117, guid: ec8f1cb7731229843bfa79b5dee58ea2, type: 3}
       splitVariants: 0
+      variantFilter: 
+      variantGroup: 
       weight: 1
       targetHeightMetres: 0.35
     densityPer100m2: 3
@@ -685,5 +1747,7 @@ MonoBehaviour:
     clusterScaleMetres: 14
     clusterStrength: 0.8
     scaleRange: {x: 0.85, y: 1.2}
+    leanDegrees: 0
+    crownSpread: 0
     alignToSlope: 0
     sinkFraction: {x: 0, y: 0}

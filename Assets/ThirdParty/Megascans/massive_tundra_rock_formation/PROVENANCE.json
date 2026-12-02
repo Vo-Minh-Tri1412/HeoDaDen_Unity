@@ -1,0 +1,23 @@
+{
+ "provider": "Fab (Quixel Megascans)",
+ "listing_uid": "baed3859-eb3e-44fe-b148-99b16c825382",
+ "title": "Massive Tundra Rock Formation",
+ "author": "Quixel Megascans",
+ "source_url": "https://www.fab.com/listings/baed3859-eb3e-44fe-b148-99b16c825382",
+ "license": "Fab Standard License (EULA https://www.fab.com/eula); free Personal and Professional tiers",
+ "license_tiers": [
+  "personal",
+  "professional"
+ ],
+ "file": "massive_tundra_rock_formation.glb",
+ "quality": "medium (converted glb)",
+ "sha256": "4b4d438e274b51fe14071ae03813ef02f896073d82a2ec16a0f274b138f51e2a",
+ "bytes": 13560844,
+ "approx_bounds_m": [
+  2633.14,
+  467.45,
+  1418.14
+ ],
+ "retrieved_utc": "2026-12-02T18:09:05.040514+00:00",
+ "intended_use": "HeoDaDen v005 island landforms (snow, forest, plains)"
+}

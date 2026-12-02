@@ -1,0 +1,28 @@
+{
+ "provider": "Sketchfab",
+ "uid": "afc0166b36ec460487c084911da5b1d3",
+ "name": "Realistic HD Mexican orange blossom (2/10)",
+ "author": "PlantCatalog",
+ "author_username": "PlantCatalog",
+ "author_url": "https://sketchfab.com/PlantCatalog",
+ "source_url": "https://sketchfab.com/3d-models/realistic-hd-mexican-orange-blossom-210-afc0166b36ec460487c084911da5b1d3",
+ "license": {
+  "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+  "label": "CC Attribution",
+  "fullName": "Creative Commons Attribution",
+  "requirements": "Author must be credited. Commercial use is allowed.",
+  "url": "http://creativecommons.org/licenses/by/4.0/",
+  "slug": "by"
+ },
+ "faces": 55540,
+ "vertices": 42174,
+ "format": "glb",
+ "retrieved_utc": "2026-12-02T00:47:39.947777Z",
+ "files": [
+  {
+   "path": "pc_orange_blossom_b.glb",
+   "sha256": "645193645aa90f750578ab646f9146ed1bb9f47cea555979b4313e6804e66ce6"
+  }
+ ],
+ "intended_use": "HeoDaDen v005 Eastern Forest ecosystem scatter"
+}

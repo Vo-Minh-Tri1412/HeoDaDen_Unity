@@ -1,0 +1,28 @@
+{
+ "provider": "Sketchfab",
+ "uid": "933b3c2ee51c48bb958d06655d1ff8bd",
+ "name": "Ice Glacier",
+ "author": "Svenja",
+ "author_username": "gwenchana3",
+ "author_url": "https://sketchfab.com/gwenchana3",
+ "source_url": "https://sketchfab.com/3d-models/ice-glacier-933b3c2ee51c48bb958d06655d1ff8bd",
+ "license": {
+  "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+  "label": "CC Attribution",
+  "fullName": "Creative Commons Attribution",
+  "requirements": "Author must be credited. Commercial use is allowed.",
+  "url": "http://creativecommons.org/licenses/by/4.0/",
+  "slug": "by"
+ },
+ "faces": 5362,
+ "vertices": 2695,
+ "format": "glb",
+ "retrieved_utc": "2026-12-02T17:24:46.165488Z",
+ "files": [
+  {
+   "path": "sf_ice_glacier.glb",
+   "sha256": "829c05dfb079d9e332c38ccf98ef4652acaeadf4051eaaa1cf7c75338e7f250d"
+  }
+ ],
+ "intended_use": "HeoDaDen v005 Eastern Forest ecosystem scatter"
+}

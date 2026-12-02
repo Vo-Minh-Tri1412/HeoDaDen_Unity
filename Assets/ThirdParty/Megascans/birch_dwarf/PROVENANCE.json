@@ -1,0 +1,11 @@
+{
+ "provider": "Fab (Quixel Megascans)",
+ "listing_uid": "7f125b9e-32c6-4fd2-a0eb-eecab72d7701",
+ "source_url": "https://www.fab.com/listings/7f125b9e-32c6-4fd2-a0eb-eecab72d7701",
+ "license": "Fab Standard License (https://www.fab.com/eula); free Personal and Professional tiers",
+ "original_archive": "birch_dwarf.zip",
+ "archive_sha256": "7208e39c74015fefde019b8bb0bddb0f9388b71113c8ccc953763d253a55146c",
+ "model": "standard/xblnaabqx_tier_2_nonUE.gltf",
+ "retrieved_utc": "2026-12-02T18:26:52.692400+00:00",
+ "intended_use": "HeoDaDen v005 island vegetation and ground cover"
+}

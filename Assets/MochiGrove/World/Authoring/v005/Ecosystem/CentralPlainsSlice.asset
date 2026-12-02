@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 243d3d8fcd3d51247acf6f764548ad80, type: 3}
+  m_Name: CentralPlainsSlice
+  m_EditorClassIdentifier: MochiGrove.World.Editor::MochiGrove.World.Editor.Ecosystem.EcosystemSlice
+  profile: {fileID: 11400000, guid: 254455a61f93504419a7007bc243c7d1, type: 2}
+  centerXZ: {x: -1600, y: -850}
+  coreSizeMetres: 280
+  marginMetres: 160
+  heightmapResolution: 513
+  alphamapResolution: 512
+  detailCellMetres: 0.55
+  seed: 20261202
+  microReliefMetres: 0.55
+  trail:
+  - {x: -170, y: -40}
+  - {x: -110, y: -10}
+  - {x: -60, y: -25}
+  - {x: -10, y: 5}
+  - {x: 45, y: 30}
+  - {x: 100, y: 15}
+  - {x: 170, y: 45}
+  trailWidthMetres: 2.4
+  groundFromSource: 1

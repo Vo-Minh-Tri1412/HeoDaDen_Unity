@@ -1,0 +1,28 @@
+{
+ "provider": "Sketchfab",
+ "uid": "e1e9c07b8e2e445c943fec660beefba2",
+ "name": "Pine trees pack (lowpoly, game ready, LODs)",
+ "author": "LOLIPOP",
+ "author_username": "lolipop_1707",
+ "author_url": "https://sketchfab.com/lolipop_1707",
+ "source_url": "https://sketchfab.com/3d-models/pine-trees-pack-lowpoly-game-ready-lods-e1e9c07b8e2e445c943fec660beefba2",
+ "license": {
+  "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+  "label": "CC Attribution",
+  "fullName": "Creative Commons Attribution",
+  "requirements": "Author must be credited. Commercial use is allowed.",
+  "url": "http://creativecommons.org/licenses/by/4.0/",
+  "slug": "by"
+ },
+ "faces": 127813,
+ "vertices": 125934,
+ "format": "glb",
+ "retrieved_utc": "2026-12-02T13:38:52.485669Z",
+ "files": [
+  {
+   "path": "sf_pine_pack.glb",
+   "sha256": "5471eebff730c7d60bf073d9a63b31a02e0f3e411d103b7e7332d3459b4b15f0"
+  }
+ ],
+ "intended_use": "HeoDaDen v005 Eastern Forest ecosystem scatter"
+}

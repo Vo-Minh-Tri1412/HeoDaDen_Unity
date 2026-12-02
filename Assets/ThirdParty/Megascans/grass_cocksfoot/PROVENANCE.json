@@ -1,0 +1,11 @@
+{
+ "provider": "Fab (Quixel Megascans)",
+ "listing_uid": "237bfa58-1039-4835-8970-be9505d47e07",
+ "source_url": "https://www.fab.com/listings/237bfa58-1039-4835-8970-be9505d47e07",
+ "license": "Fab Standard License (https://www.fab.com/eula); free Personal and Professional tiers",
+ "original_archive": "grass_cocksfoot.zip",
+ "archive_sha256": "3855d18b63b19e00ffcf605f6b085e469e6a9c7b3b0656cfb35cbfff646c1213",
+ "model": "standard/tcfoejcr_tier_2_nonUE.gltf",
+ "retrieved_utc": "2026-12-02T18:26:44.414426+00:00",
+ "intended_use": "HeoDaDen v005 island vegetation and ground cover"
+}

@@ -1,0 +1,23 @@
+{
+ "provider": "Fab (Quixel Megascans)",
+ "listing_uid": "4a368dcd-f677-40b8-9c83-4d53c05ecb11",
+ "title": "Tundra Boulder",
+ "author": "Quixel Megascans",
+ "source_url": "https://www.fab.com/listings/4a368dcd-f677-40b8-9c83-4d53c05ecb11",
+ "license": "Fab Standard License (EULA https://www.fab.com/eula); free Personal and Professional tiers",
+ "license_tiers": [
+  "personal",
+  "professional"
+ ],
+ "file": "tundra_boulder.glb",
+ "quality": "medium (converted glb)",
+ "sha256": "224480e39c7154744dadd62cd8d755150303c61a7cb95a7645e2ce4680359b6c",
+ "bytes": 14164240,
+ "approx_bounds_m": [
+  254.18,
+  130.08,
+  204.62
+ ],
+ "retrieved_utc": "2026-12-02T18:09:13.293887+00:00",
+ "intended_use": "HeoDaDen v005 island landforms (snow, forest, plains)"
+}
