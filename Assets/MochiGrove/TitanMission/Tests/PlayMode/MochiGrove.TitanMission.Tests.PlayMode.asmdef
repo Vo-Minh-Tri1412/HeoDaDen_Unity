@@ -6,6 +6,7 @@
         "MochiGrove.TitanMission.Runtime",
         "MochiGrove.Gameplay.Runtime",
         "MochiGrove.PlayerFoundation.Contracts",
+        "MochiGrove.PlayerFoundation.Runtime",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner"
     ],

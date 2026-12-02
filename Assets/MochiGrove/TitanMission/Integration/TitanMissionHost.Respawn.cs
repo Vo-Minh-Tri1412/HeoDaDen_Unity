@@ -45,7 +45,7 @@ namespace MochiGrove.TitanMission.Integration
                 inventory.Bag.Ledger.TryConsume(TitanSandbox.EggItemId, 1, inventory.Bag.Personal()))
                 sandbox.DropEggAt(fellAt);
             Session.Data.deaths++;
-            Place(Session.Data.hasRestPoint ? Session.Data.restPoint : fieldSpawn.position);
+            Place(Session.Data.hasRestPoint ? Session.Data.restPoint : FieldStart);
             recovering = true;
             recoveryLeft = respawnSkipSeconds;
             Say("Tuxedo collapsed. Time passes...");

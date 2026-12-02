@@ -1,0 +1,7 @@
+{
+    "name": "MochiGrove.Agents.Runtime",
+    "rootNamespace": "MochiGrove.Agents.Runtime",
+    "references": [
+        "MochiGrove.Gameplay.Runtime"
+    ]
+}

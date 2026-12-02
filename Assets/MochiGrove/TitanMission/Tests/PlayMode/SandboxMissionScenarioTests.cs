@@ -1,9 +1,13 @@
+using System;
 using System.Collections;
 using System.Linq;
 using MochiGrove.Gameplay.Runtime.Damage;
+using MochiGrove.Gameplay.Runtime.Timing;
+using MochiGrove.PlayerFoundation.Contracts;
 using MochiGrove.TitanMission.Integration;
 using MochiGrove.TitanMission.Runtime;
 using NUnit.Framework;
+using Unity.Profiling;
 using UnityEngine;
 using UnityEngine.TestTools;
 
@@ -17,11 +21,95 @@ namespace MochiGrove.TitanMission.Tests.PlayMode
         public IEnumerator LoadSandbox()
         {
             world = new SandboxScenarioWorld();
-            yield return world.Load();
+            yield return world.Load(manual: true);
         }
 
         [UnityTearDown]
         public IEnumerator UnloadSandbox() => world.Unload();
+
+        [Test]
+        public void FieldQueriesDistinguishReadyBlockedAndUnloaded()
+        {
+            MissionField field = world.Host.Field;
+            Vector3 camp = world.Host.FieldStart;
+            var unsupported = new Vector3(-20000, 0, -20000);
+            var distantCell = new Vector3(-7500, 0, -7500);
+            Assert.That(field.StreamAt(camp, includePresentation: true), Is.EqualTo(FieldReadiness.Ready));
+            Assert.That(field.StreamAt(unsupported), Is.EqualTo(FieldReadiness.Blocked));
+            Assert.That(field.StreamAt(distantCell), Is.EqualTo(FieldReadiness.Unknown));
+            Assert.That(field.SupportAt(camp, heavy: false), Is.EqualTo(FieldReadiness.Ready));
+            Assert.That(field.SupportAt(unsupported, heavy: true), Is.EqualTo(FieldReadiness.Blocked));
+            Assert.That(field.TrySurface(camp, out var hit), Is.True);
+            Assert.That(hit.point, Is.EqualTo(world.Ground(camp)));
+        }
+
+        [UnityTest]
+        public IEnumerator RecordsAgentPhaseTimingsDuringGuardRecognition()
+        {
+            var route = world.Mission.Tuning.witnesses.Single(w => w.id == "guard-route");
+            world.Advance(route.departure + route.transit + .4);
+            var witness = world.Witness(route.id);
+            var forward = Vector3.ProjectOnPlane(witness.transform.forward, Vector3.up).normalized;
+            world.PlaceTitan(route.post + forward * 14);
+            var phases = new[]
+            {
+                ("TheBlue.Step", TitanLure.StepMarker),
+                ("Witness.Step", MissionWitnessView.StepMarker),
+                ("Witness.Scan", MissionWitnessView.ScanMarker),
+                ("Wildlife.Step", WildlifeActor.StepMarker),
+                ("Wildlife.Scan", WildlifeActor.ScanMarker),
+                ("Horse.Step", TitanMissionHost.HorseStepMarker)
+            };
+            const ProfilerRecorderOptions options = ProfilerRecorderOptions.StartImmediately |
+                ProfilerRecorderOptions.CollectOnlyOnCurrentThread | ProfilerRecorderOptions.SumAllSamplesInFrame;
+            var recorders = phases.Select(phase => new ProfilerRecorder(phase.Item2, 2, options)).ToArray();
+            try
+            {
+                yield return null;
+                const int ticks = 90;
+                world.Advance(ticks * SimulationClock.StepSeconds);
+                yield return null;
+                Assert.That(world.Mission.Fact(route.id).seenAt, Is.GreaterThanOrEqualTo(0));
+                for (int i = 0; i < recorders.Length; i++)
+                {
+                    var recorder = recorders[i];
+                    Assert.That(recorder.Valid && recorder.Count > 0, Is.True, phases[i].Item1);
+                    var sample = recorder.GetSample(recorder.Count - 1);
+                    var totalMs = sample.Value / 1_000_000d;
+                    Assert.That(totalMs, Is.GreaterThan(0), phases[i].Item1);
+                    Debug.Log(FormattableString.Invariant(
+                        $"[v004 agent profile] {phases[i].Item1} {totalMs:F3} ms total / {ticks} ticks ({totalMs / ticks:F4} ms/tick), {sample.Count} samples"));
+                }
+            }
+            finally
+            {
+                foreach (var recorder in recorders) recorder.Dispose();
+            }
+        }
+
+        [Test]
+        public void SandboxBootsIntoCampaignWithAnEggAndFreshSave()
+        {
+            var mission = world.Mission;
+            Assert.That(mission.Data.clock, Is.Zero);
+            Assert.That(mission.Data.stage, Is.EqualTo(MissionStage.Campaign));
+            Assert.That(mission.Data.schemaVersion, Is.EqualTo(6));
+            Assert.That(world.Egg.eggOwner, Is.EqualTo(SandboxEggOwner.Nest));
+            Assert.That(world.Egg.eggPosition, Is.EqualTo(new Vector3(2130, 781.1055f, 4840)));
+            Assert.That(world.Host.FieldStart, Is.EqualTo(new Vector3(2108.284f, 776.1808f, 4821.355f)));
+            Assert.That(world.Host.Actor.transform.position, Is.EqualTo(world.Ground(world.Host.FieldStart) + Vector3.up * .11f));
+            Assert.That(world.Host.State.BackpackWorn, Is.True);
+            Assert.That(world.Host.SaveFromShell(), Is.True);
+            world.Record("mission", "campaign v6");
+            world.Record("egg", "Nest");
+            world.Advance(SimulationClock.StepSeconds);
+            Assert.That(mission.Data.clock, Is.EqualTo(SimulationClock.StepSeconds).Within(1e-7));
+            world.Record("mission", "first step");
+            world.AssertTrace(nameof(SandboxBootsIntoCampaignWithAnEggAndFreshSave),
+                "0 mission campaign v6",
+                "0 egg Nest",
+                "1 mission first step");
+        }
 
         [Test]
         public void RetrievedEggCanBeStolenWhileTitanRests_AndTitanSearchesFromNest()
@@ -33,23 +121,52 @@ namespace MochiGrove.TitanMission.Tests.PlayMode
             world.PlaceTitan(nest);
             world.Advance(.1);
             Assert.That(world.Egg.eggOwner, Is.EqualTo(SandboxEggOwner.Nest));
+            world.Record("the-blue", "egg returned to nest");
 
             world.PlacePlayer(nest);
             world.Host.Interact();
             Assert.That(world.Egg.eggOwner, Is.EqualTo(SandboxEggOwner.Nest), "Awake Titan guards the egg.");
+            world.Record("egg", "guarded");
             world.PlacePlayer(world.Host.FieldStart);
             world.Advance(mission.Tuning.sandboxNestGuardSeconds + .2);
             Assert.That(mission.TitanRestingAtNest, Is.True);
+            world.Record("the-blue", "resting at nest");
 
             world.PlacePlayer(nest);
             world.Host.Interact();
             Assert.That(world.Egg.eggOwner, Is.EqualTo(SandboxEggOwner.Player));
+            world.Record("tuxedo", "egg taken");
             world.Advance(.1);
             var titan = world.Host.TitanTransform.GetComponent<TitanLure>();
             Assert.That(titan.Activity, Is.EqualTo("Searching for egg"));
             Assert.That(world.Egg.titanLastScent, Is.EqualTo(nest));
             Assert.That(world.Egg.titanHasDestination, Is.True);
             Assert.That(mission.Completed(mission.CurrentFlowStage.Objectives.Single(o => o.Id == "take-egg")), Is.True);
+            world.Record("the-blue", titan.Activity);
+            world.PlacePlayer(nest + Vector3.right * 10);
+            var bait = world.Ground(world.Host.Actor.transform.position);
+            world.Host.View.Camera.transform.SetPositionAndRotation(bait + Vector3.up * 3,
+                Quaternion.LookRotation(Vector3.down, Vector3.forward));
+            world.Host.Sandbox.PlaceEgg();
+            Assert.That(world.Egg.eggOwner, Is.EqualTo(SandboxEggOwner.Ground), world.Host.Message);
+            world.Record("tuxedo", "egg placed");
+            var placed = world.Egg.eggPosition;
+            world.Advance(.2);
+            Assert.That(world.Egg.titanLastScent, Is.EqualTo(placed));
+            world.Record("the-blue", "new scent");
+            world.PlaceTitan(placed);
+            world.Advance(SimulationClock.StepSeconds);
+            Assert.That(world.Egg.eggOwner, Is.EqualTo(SandboxEggOwner.TheBlue));
+            world.Record("the-blue", "egg retrieved again");
+            world.AssertTrace(nameof(RetrievedEggCanBeStolenWhileTitanRests_AndTitanSearchesFromNest),
+                "6 the-blue egg returned to nest",
+                "6 egg guarded",
+                "738 the-blue resting at nest",
+                "738 tuxedo egg taken",
+                "744 the-blue Searching for egg",
+                "744 tuxedo egg placed",
+                "756 the-blue new scent",
+                "757 the-blue egg retrieved again");
         }
 
         [Test]
@@ -75,6 +192,23 @@ namespace MochiGrove.TitanMission.Tests.PlayMode
             Assert.That(mission.PublicKnown, Is.False, "Sighting alone is not a public report.");
 
             world.Advance(18);
+            world.RecordWitnesses();
+            world.AssertTrace(nameof(CivilianGroupsSeeTitanAndReturn_RecordingTheMissionOutcome),
+                "2124 guard-companion died",
+                "2157 civilian-farmers seen",
+                "2157 civilian-herders seen",
+                "2157 civilian-traders seen",
+                "2157 civilian-fishing-party seen",
+                "2502 civilian-farmers arrived",
+                "2502 civilian-farmers reported",
+                "2562 civilian-herders arrived",
+                "2562 civilian-herders reported",
+                "2622 civilian-traders arrived",
+                "2622 civilian-traders reported",
+                "2682 civilian-fishing-party arrived",
+                "2682 civilian-fishing-party reported",
+                "2682 civilian-fishing-party public GroupReports",
+                "2682 mission recorded");
             Assert.That(mission.PublicKnown, Is.True, string.Join(", ", groups.Select(w =>
                 $"{w.id} at {world.Witness(w.id).transform.position}: {mission.Fact(w.id).reportedAt}")));
             Assert.That(mission.Data.stage, Is.EqualTo(MissionStage.Recorded));
@@ -83,6 +217,7 @@ namespace MochiGrove.TitanMission.Tests.PlayMode
             Assert.That(outcome.CivilianGroupsSeen, Is.EqualTo(4));
             Assert.That(outcome.CivilianGroupsReported, Is.EqualTo(4));
             Assert.That(outcome.PublicCause, Is.EqualTo(nameof(MissionCause.GroupReports)));
+            Assert.That(mission.Fact(mission.Data.publicSource).reportedAt, Is.EqualTo(mission.Data.publicAt));
             Assert.That(outcome.SearchCause, Is.EqualTo(nameof(MissionCause.None)));
             Assert.That(outcome.SoldiersKilled, Is.EqualTo(1));
             Assert.That(outcome.Witnesses.Single(w => w.Id == "guard-companion").Role, Is.EqualTo(nameof(WitnessRole.Guard)));
@@ -110,11 +245,103 @@ namespace MochiGrove.TitanMission.Tests.PlayMode
             world.PlaceTitan(mission.Tuning.sandboxNest);
             world.Advance(route.reactionDelay + route.transit + 3);
 
+            world.RecordWitnesses();
+            world.AssertTrace(nameof(GuardIdentifiesTitanAndEscapes_StartingSearchDuringCampaign),
+                "1917 guard-route seen",
+                "1917 guard-companion seen",
+                "2572 guard-companion escaped",
+                "2572 guard-companion search GuardEscape",
+                "2600 guard-route escaped",
+                "2884 guard-companion arrived",
+                "2884 guard-companion reported",
+                "2949 guard-route arrived",
+                "2949 guard-route reported");
             Assert.That(mission.Fact(route.id).escapedAt, Is.GreaterThanOrEqualTo(0));
             Assert.That(mission.SearchActive, Is.True);
             Assert.That(mission.Data.searchCause, Is.EqualTo(MissionCause.GuardEscape));
+            Assert.That(mission.Data.searchSource, Is.EqualTo("guard-companion"));
+            Assert.That(mission.Data.searchAt, Is.EqualTo(mission.Fact(mission.Data.searchSource).escapedAt));
+            Assert.That(mission.Data.searchAt, Is.LessThan(mission.Fact(route.id).escapedAt));
             Assert.That(mission.Data.stage, Is.EqualTo(MissionStage.Campaign));
             Assert.That(world.Host.State.Outcome, Is.Null);
+        }
+
+        [Test]
+        public void RestRecoversFatigueAndDeathRevivesAtTheRestPoint()
+        {
+            var host = world.Host;
+            var mission = world.Mission;
+            world.Advance(.2);
+            var camp = host.Actor.transform.position;
+            float tired = host.Vitals.Rest;
+            Assert.That(host.TryRest(), Is.EqualTo(PlayerCommandResult.Ok));
+            world.Record("tuxedo", "rest started");
+            world.Advance(mission.Tuning.restDuration + .1);
+            Assert.That(host.Vitals.Rest, Is.GreaterThan(tired));
+            Assert.That(mission.Data.restUntil, Is.LessThan(mission.Data.clock));
+            world.Record("tuxedo", "rested");
+
+            world.PlacePlayer(world.Host.FieldStart + Vector3.right * 5);
+            world.PlaceEgg(host.Actor.transform.position);
+            host.Interact();
+            Assert.That(world.Egg.eggOwner, Is.EqualTo(SandboxEggOwner.Player));
+            var fellAt = host.Actor.transform.position;
+            var before = mission.Data.clock;
+            host.Vitals.ChangeHealth(-host.Vitals.Health, host.State.MaxHealth);
+            world.Record("tuxedo", "fatal damage");
+            world.Advance(600 + 4 * SimulationClock.StepSeconds);
+            world.Record("tuxedo", "revived");
+            world.AssertTrace(nameof(RestRecoversFatigueAndDeathRevivesAtTheRestPoint),
+                "12 tuxedo rest started",
+                "498 tuxedo rested",
+                "498 tuxedo fatal damage",
+                "36502 tuxedo revived");
+
+            Assert.That(mission.Data.deaths, Is.EqualTo(1));
+            Assert.That(host.Recovering, Is.False);
+            Assert.That(host.Vitals.Health, Is.EqualTo(host.State.MaxHealth * .35f).Within(.01));
+            Assert.That(host.Vitals.Rest, Is.EqualTo(10).Within(.1));
+            Assert.That(Vector3.Distance(host.Actor.transform.position, camp), Is.LessThan(.2));
+            Assert.That(world.Egg.eggOwner, Is.EqualTo(SandboxEggOwner.Ground));
+            Assert.That(Vector3.Distance(world.Egg.eggPosition, world.Ground(fellAt)), Is.LessThan(.5));
+            Assert.That(mission.Data.clock - before, Is.EqualTo(600).Within(.1));
+        }
+
+        [Test]
+        public void WildlifeLootTransfersOnceAndBackpackCanBeRecoveredFromTheHorse()
+        {
+            var host = world.Host;
+            var animal = host.Wildlife.First(candidate => candidate.CanReceiveHits);
+            world.PlacePlayer(animal.Record.position);
+            Assert.That(animal.ReceiveHit(new HitRequest(1, 1, "scenario.contact", 100,
+                animal.Record.position, Vector3.forward)).RemainingHealth, Is.Zero);
+            var loot = animal.Record.remaining.Select(row => (row.id, row.quantity, before: host.SupplyCount(row.id))).ToArray();
+            Assert.That(loot, Is.Not.Empty);
+            world.Record(animal.Identity, "died");
+            host.Interact();
+            world.Record(animal.Identity, "looted");
+            Assert.That(animal.Record.remaining, Is.Empty);
+            host.Interact();
+            foreach (var row in loot) Assert.That(host.SupplyCount(row.id), Is.EqualTo(row.before + row.quantity), row.id);
+
+            world.PlacePlayer(host.Horse.position);
+            Assert.That(host.NearHorse, Is.True);
+            world.ToggleBackpack();
+            Assert.That(host.SetPanel(PlayerPanel.Inventory), Is.EqualTo(PlayerCommandResult.Ok));
+            Assert.That(host.State.BackpackWorn, Is.False);
+            Assert.That(host.State.Containers.Single(c => c.Id == "player.backpack").Personal, Is.False);
+            world.Record("player.backpack", "on horse");
+            Assert.That(host.SetPanel(PlayerPanel.None), Is.EqualTo(PlayerCommandResult.Ok));
+            world.ToggleBackpack();
+            Assert.That(host.SetPanel(PlayerPanel.Inventory), Is.EqualTo(PlayerCommandResult.Ok));
+            Assert.That(host.State.BackpackWorn, Is.True);
+            foreach (var row in loot) Assert.That(host.SupplyCount(row.id), Is.EqualTo(row.before + row.quantity), row.id);
+            world.Record("player.backpack", "worn");
+            world.AssertTrace(nameof(WildlifeLootTransfersOnceAndBackpackCanBeRecoveredFromTheHorse),
+                "0 forager-snow-01 died",
+                "0 forager-snow-01 looted",
+                "0 player.backpack on horse",
+                "0 player.backpack worn");
         }
     }
 }

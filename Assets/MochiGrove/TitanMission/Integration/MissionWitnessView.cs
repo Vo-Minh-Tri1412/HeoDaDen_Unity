@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using MochiGrove.NpcReaction.Runtime;
 using MochiGrove.TitanMission.Runtime;
+using Unity.Profiling;
 using UnityEngine;
 
 namespace MochiGrove.TitanMission.Integration
@@ -12,16 +13,18 @@ namespace MochiGrove.TitanMission.Integration
         [SerializeField] private ReactionProfile reaction;
         [SerializeField] private LayerMask occlusionMask;
         [SerializeField] private string witnessId;
+        internal static readonly ProfilerMarker StepMarker = new("MochiGrove.TitanMission.Witness.Step");
+        internal static readonly ProfilerMarker ScanMarker = new("MochiGrove.TitanMission.Witness.Scan");
         private readonly ReactionSensor sensor = new ReactionSensor();
         private MissionCombatTarget combat;
         private WitnessSchedule route;
-        private TitanV004Field field;
+        private MissionField field;
         private double nextScan;
         internal ReactionMemory Memory { get; private set; } = new();
         private double investigateUntil;
         private Vector3 suspicion;
         private Quaternion postRotation;
-        private FieldNavigator navigator;
+        private MissionNavigation navigator;
         private Predicate<MissionSignal> acceptsStimulus;
         internal GuardObjective Objective { get; private set; }
         internal bool HasLiveInvestigation(double now) => now < investigateUntil;
@@ -34,10 +37,10 @@ namespace MochiGrove.TitanMission.Integration
 
         public string Identity => witnessId;
         public bool Presence => visible;
-        internal bool CanInvestigate(MissionSession session) => visible && field && route != null &&
+        internal bool CanInvestigate(MissionSession session) => visible && field != null && route != null &&
             route.Military && session.Fact(witnessId).seenAt < 0 && session.Fact(witnessId).diedAt < 0;
         internal bool SeesObject(ReactionTarget target) =>
-            sensor.Sample(eyes, target, reaction.SightRange * .6f * (field && target ? field.VisibilityAt(target.transform.position) : 1),
+            sensor.Sample(eyes, target, reaction.SightRange * .6f * (field != null && target ? field.VisibilityAt(target.transform.position) : 1),
                 reaction.FieldOfView, occlusionMask).Visible;
         internal void Investigate(Vector3 point, double now, ClueOrigin origin, string reporter = null)
         {
@@ -46,16 +49,16 @@ namespace MochiGrove.TitanMission.Integration
             investigateUntil = now + 6;
         }
 
-        internal void Bind(MissionSession session, WitnessSchedule plan, TitanV004Field v004)
+        internal void Bind(MissionSession session, WitnessSchedule plan, MissionField missionField)
         {
             if (!eyes || !reaction || plan.id != witnessId) throw new InvalidOperationException("Invalid witness binding.");
             route = plan;
             Memory = new ReactionMemory();
             receivedClues.Clear();
             nextScan = investigateUntil = 0;
-            field = v004;
+            field = missionField;
             acceptsStimulus = signal => !receivedClues.Contains(signal);
-            navigator = v004 ? new FieldNavigator(v004, occlusionMask, false, .28f) : null;
+            navigator = field?.CreateNavigation(occlusionMask, false, .28f);
             postRotation = transform.rotation;
             combat = GetComponent<MissionCombatTarget>();
             if (combat) combat.Bind(session);
@@ -67,6 +70,7 @@ namespace MochiGrove.TitanMission.Integration
 
         internal string Step(MissionSession session, ReactionTarget target)
         {
+            using var stepSample = StepMarker.Auto();
             var state = session.Data;
             var fact = session.Fact(witnessId);
             if (fact.diedAt >= 0) { ShowBody(fact); return null; }
@@ -74,18 +78,18 @@ namespace MochiGrove.TitanMission.Integration
             if (present && elemental != null)
             {
                 elemental.Step((float)MochiGrove.Gameplay.Runtime.Timing.SimulationClock.StepSeconds);
-                if (elemental.IsAlerted && field && route.Military && fact.seenAt < 0)
+                if (elemental.IsAlerted && field != null && route.Military && fact.seenAt < 0)
                     Investigate(elemental.LastStimulusPoint, state.clock, ClueOrigin.Perceived);
                 Vector3 push = elemental.ConsumeDisplacement((float)MochiGrove.Gameplay.Runtime.Timing.SimulationClock.StepSeconds);
-                if (push.sqrMagnitude > .0001f && field &&
+                if (push.sqrMagnitude > .0001f && field != null &&
                     field.TryNavigationStep(transform.position, transform.position + push, false, .28f, occlusionMask, out var pushed))
                     transform.position = pushed + Vector3.up * .86f;
             }
             float pace = elemental != null ? elemental.SpeedMultiplier : 1f;
-            bool reporting = session.IsField && present && state.sandbox != null && field && fact.seenAt >= 0 &&
+            bool reporting = session.IsField && present && state.sandbox != null && field != null && fact.seenAt >= 0 &&
                 state.clock >= fact.seenAt + route.reactionDelay && route.role != WitnessRole.WallPublic;
-            bool investigating = present && !reporting && state.sandbox != null && field && route.Military &&
-                fact.seenAt < 0 && state.clock < investigateUntil && field.World.IsReadyAt(transform.position);
+            bool investigating = present && !reporting && state.sandbox != null && field != null && route.Military &&
+                fact.seenAt < 0 && state.clock < investigateUntil && field.StreamAt(transform.position) == FieldReadiness.Ready;
             Objective = reporting ? GuardObjective.Report : investigating ? GuardObjective.Investigate : GuardObjective.Patrol;
             if (reporting) present = ReturnToReport(session, fact, pace);
             else if (investigating) MoveToward(suspicion, state.clock, .045f * pace);
@@ -94,7 +98,7 @@ namespace MochiGrove.TitanMission.Integration
                 present = MoveAlongSchedule(session, fact);
                 transform.rotation = postRotation;
             }
-            if (present && state.sandbox != null && field) present = field.World.IsReadyAt(transform.position);
+            if (present && state.sandbox != null && field != null) present = field.StreamAt(transform.position) == FieldReadiness.Ready;
             SetPresence(present);
             if (!session.IsField) return null;
             if (!present || state.clock < nextScan)
@@ -102,10 +106,11 @@ namespace MochiGrove.TitanMission.Integration
                 if (!present && (Memory.Visible || Memory.HasLastSeen || Memory.HasClue)) Memory.Observe(default, state.clock, reaction);
                 return null;
             }
+            using var scanSample = ScanMarker.Auto();
             nextScan = state.clock + reaction.ScanInterval;
             float rangeForSight = reaction.SightRange * (route.Military && session.SearchActive ? session.Tuning.searchSightMultiplier : 1);
-            rangeForSight *= session.LocalVisibility(state.titan) * (field ? field.VisibilityAt(state.titan) : 1);
-            bool atPost = !field || HorizontalDistanceSquared(transform.position, route.post) <= .35f * .35f;
+            rangeForSight *= session.LocalVisibility(state.titan) * (field != null ? field.VisibilityAt(state.titan) : 1);
+            bool atPost = field == null || HorizontalDistanceSquared(transform.position, route.post) <= .35f * .35f;
             var sight = atPost || investigating ? sensor.Sample(eyes, target, rangeForSight, reaction.FieldOfView, occlusionMask) : default;
             Memory.Observe(sight, state.clock, reaction);
             string found = LookForBodies(session, rangeForSight);
@@ -139,7 +144,7 @@ namespace MochiGrove.TitanMission.Integration
 
         private bool ReturnToReport(MissionSession session, WitnessFact fact, float pace = 1f)
         {
-            if (!field.World.IsReadyAt(transform.position)) return false;
+            if (field.StreamAt(transform.position) != FieldReadiness.Ready) return false;
             if (HorizontalDistanceSquared(transform.position, route.home) <= .36f)
             {
                 session.Arrived(witnessId);
@@ -193,9 +198,9 @@ namespace MochiGrove.TitanMission.Integration
                     ? Vector3.Lerp(route.post, route.returnWaypoint, Mathf.InverseLerp(0, split, fraction))
                     : Vector3.Lerp(route.returnWaypoint, route.home, Mathf.InverseLerp(split, 1, fraction));
             }
-            if (field)
+            if (field != null)
             {
-                if (field.HasThermalCrossing && !field.AllowsPlayer(point)) return false;
+                if (field.HasThermalCrossing && field.SupportAt(point, heavy: false) != FieldReadiness.Ready) return false;
                 if (!field.TrySurface(point, out var ground)) return false;
                 point.y = ground.point.y + .86f;
             }
@@ -220,7 +225,7 @@ namespace MochiGrove.TitanMission.Integration
             foreach (var renderer in visuals) renderer.enabled = true;
             foreach (var collider in colliders) collider.enabled = false;
             Vector3 point = fact.bodyPosition;
-            if (field && field.TrySurface(point, out var ground)) point = ground.point + Vector3.up * .25f;
+            if (field != null && field.TrySurface(point, out var ground)) point = ground.point + Vector3.up * .25f;
             transform.SetPositionAndRotation(point, Quaternion.Euler(0, transform.eulerAngles.y, 0) * Quaternion.Euler(0, 0, 90));
         }
 
@@ -232,7 +237,8 @@ namespace MochiGrove.TitanMission.Integration
                 if (other.diedAt < 0 || other.bodyFoundAt >= 0 || other.id == witnessId) continue;
                 Vector3 body = other.bodyPosition + Vector3.up * .3f, offset = body - eyes.position;
                 if (offset.sqrMagnitude > range * range || Vector3.Dot(eyes.forward, offset.normalized) < minimumDot) continue;
-                if (Physics.Linecast(eyes.position, body, occlusionMask, QueryTriggerInteraction.Ignore)) continue;
+                if (field != null ? !field.IsUnoccluded(eyes.position, body, occlusionMask) :
+                    Physics.Linecast(eyes.position, body, occlusionMask, QueryTriggerInteraction.Ignore)) continue;
                 if (!session.DiscoverBody(other.id, witnessId)) continue;
                 Investigate(other.bodyPosition, session.Data.clock, ClueOrigin.Perceived);
                 return route.label + " found a body.";

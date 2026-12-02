@@ -6,7 +6,7 @@ namespace MochiGrove.TitanMission.Integration
 {
     internal static class FieldStimulus
     {
-        internal static MissionSignal Strongest(MissionSession session, TitanV004Field field, Vector3 listener,
+        internal static MissionSignal Strongest(MissionSession session, MissionField field, Vector3 listener,
             LayerMask blockers, Predicate<MissionSignal> accepts)
         {
             MissionSignal selected = null;
@@ -20,14 +20,15 @@ namespace MochiGrove.TitanMission.Integration
                 bool dark = signal.kind == MissionClue.Darkness; // the darkness itself is what looks wrong
                 float nominal = signal.range;
                 if (!scent && !sound && !dark)
-                    nominal *= session.LocalVisibility(signal.position) * (field ? field.VisibilityAt(signal.position) : 1);
+                    nominal *= session.LocalVisibility(signal.position) * (field != null ? field.VisibilityAt(signal.position) : 1);
                 if (session.Expedition == null && signal.covered) nominal *= .18f;
                 if (nominal <= 0) continue;
 
                 Vector3 source = signal.position + Vector3.up * .35f;
                 float distance = Vector3.Distance(source, listener);
                 if (distance > nominal) continue;
-                if (!scent && Physics.Linecast(listener, source, blockers, QueryTriggerInteraction.Ignore))
+                if (!scent && (field != null ? !field.IsUnoccluded(listener, source, blockers) :
+                    Physics.Linecast(listener, source, blockers, QueryTriggerInteraction.Ignore)))
                 {
                     if (!sound) continue;
                     nominal *= .45f;

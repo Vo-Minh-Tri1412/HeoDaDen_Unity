@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace MochiGrove.TitanMission.Integration
 {
-    internal sealed class FieldNavigator
+    internal sealed class FieldNavigator : MissionNavigation
     {
         private readonly TitanV004Field field;
         private readonly LayerMask blockers;
@@ -27,7 +27,7 @@ namespace MochiGrove.TitanMission.Integration
             canTraverse = (from, to) => field.CanNavigate(from, to, heavy, radius, blockers);
         }
 
-        internal bool Advance(Vector3 origin, Vector3 destination, double now, float distance, out Vector3 grounded)
+        public bool Advance(Vector3 origin, Vector3 destination, double now, float distance, out Vector3 grounded)
         {
             grounded = origin;
             if (!field.InWetChannel(origin) && field.World.IsReadyAt(origin))

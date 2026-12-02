@@ -66,7 +66,7 @@ namespace MochiGrove.TitanMission.Integration
         internal string SaveDirectoryOverride { get; set; }
         internal string Message => Time.unscaledTimeAsDouble < messageUntil ? notice : "";
         internal TitanV004Field Field => field;
-        internal Vector3 FieldStart => fieldSpawn.position;
+        internal Vector3 FieldStart => tuning.Layout ? tuning.Layout.OpeningCamp : fieldSpawn.position;
         internal TitanSandbox Sandbox => sandbox;
         internal LayerMask SandboxBlockers => blockers;
         internal Transform TitanTransform => titan.transform;
@@ -177,11 +177,12 @@ namespace MochiGrove.TitanMission.Integration
                 bool sharedWorld = sandbox.HasReactiveWorld;
                 string slot = sharedWorld ? "TheBlue-unified-v1" : "TitanMission-Sandbox-v2";
                 store = new MissionStore(SaveDirectoryOverride ?? Path.Combine(Application.persistentDataPath, "MochiGrove", slot), sharedWorld);
-                Session = store.Load(tuning, titan.transform.position, fieldSpawn.position, ValidatePayload, shellRequireCheckpoint);
+                field.BindLayout(tuning.Layout);
+                Session = store.Load(tuning, titan.transform.position, FieldStart, ValidatePayload, shellRequireCheckpoint);
                 if (Session.Data.stage == MissionStage.Hub) Session.StartRouteSlice();
                 if (sandbox.UsesThermalCrossing)
                 {
-                    if (field.InWetChannel(Session.Data.player)) Session.Data.player = fieldSpawn.position;
+                    if (field.InWetChannel(Session.Data.player)) Session.Data.player = FieldStart;
                     if (field.InWetChannel(Session.Data.titan)) Session.SetTitan(titan.transform.position, false);
                 }
                 field.Begin(Session.Data.player);
@@ -454,7 +455,7 @@ namespace MochiGrove.TitanMission.Integration
             }
             ApplySandboxThreat();
             sandbox.Orb.Tick(dt);
-            if (actor.transform.position.y < -4) Place(fieldSpawn.position);
+            if (actor.transform.position.y < -4) Place(FieldStart);
             CheckDeath();
             if (Session.TickFlow(actor.transform.position))
             {

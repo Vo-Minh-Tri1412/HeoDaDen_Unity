@@ -1,7 +1,10 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Reflection;
+using MochiGrove.Gameplay.Runtime.Timing;
 using MochiGrove.TitanMission.Integration;
 using MochiGrove.TitanMission.Runtime;
 using NUnit.Framework;
@@ -15,12 +18,21 @@ namespace MochiGrove.TitanMission.Tests.PlayMode
         private const string ScenePath = "Assets/MochiGrove/TitanMission/Content/Sandbox/TheBlueSandbox.unity";
         private string slot;
         private Scene scene;
+        private float originalScale;
+        private bool manualClock;
+        private readonly List<(double time, string source, string outcome)> events = new();
         internal TitanMissionHost Host { get; private set; }
         internal MissionSession Mission => Host.Session;
         internal SandboxState Egg => Mission.Data.sandbox;
 
-        internal IEnumerator Load()
+        internal IEnumerator Load(bool manual = false)
         {
+            manualClock = manual;
+            if (manual)
+            {
+                originalScale = Time.timeScale;
+                Time.timeScale = 0;
+            }
             slot = Path.Combine(Path.GetTempPath(), "HeoDaDen-scenario-" + Guid.NewGuid().ToString("N"));
             SceneManager.sceneLoaded += ConfigureSlot;
             try
@@ -50,15 +62,63 @@ namespace MochiGrove.TitanMission.Tests.PlayMode
         internal IEnumerator Unload()
         {
             SceneManager.sceneLoaded -= ConfigureSlot;
-            if (scene.IsValid() && scene.isLoaded)
+            try
             {
-                if (SceneManager.sceneCount == 1) SceneManager.CreateScene("After Sandbox Scenario");
-                yield return SceneManager.UnloadSceneAsync(scene);
+                if (scene.IsValid() && scene.isLoaded)
+                {
+                    if (Host && Host.Ready) yield return Host.CloseForShell();
+                    if (SceneManager.sceneCount == 1) SceneManager.CreateScene("After Sandbox Scenario");
+                    yield return SceneManager.UnloadSceneAsync(scene);
+                }
+                if (slot != null && Directory.Exists(slot)) Directory.Delete(slot, true);
             }
-            if (slot != null && Directory.Exists(slot)) Directory.Delete(slot, true);
+            finally
+            {
+                if (manualClock) Time.timeScale = originalScale;
+            }
         }
 
         internal void Advance(double seconds) => Host.AdvanceSimulation(seconds);
+
+        internal void Record(string source, string outcome) => Record(Mission.Data.clock, source, outcome);
+
+        private void Record(double time, string source, string outcome)
+        {
+            if (time >= 0) events.Add((time, source, outcome));
+        }
+
+        internal void RecordWitnesses()
+        {
+            foreach (var fact in Mission.Data.witnesses)
+            {
+                Record(fact.seenAt, fact.id, "seen");
+                Record(fact.escapedAt, fact.id, "escaped");
+                Record(fact.arrivedAt, fact.id, "arrived");
+                Record(fact.reportedAt, fact.id, "reported");
+                Record(fact.diedAt, fact.id, "died");
+                Record(fact.bodyFoundAt, fact.bodyFoundBy, "found " + fact.id);
+            }
+            Record(Mission.Data.publicAt, Mission.Data.publicSource, "public " + Mission.Data.publicCause);
+            Record(Mission.Data.searchAt, Mission.Data.searchSource, "search " + Mission.Data.searchCause);
+            Record(Mission.Data.recordedAt, "mission", "recorded");
+        }
+
+        internal void AssertTrace(string scenario, params string[] expected)
+        {
+            var lines = events.OrderBy(entry => entry.time).Select(entry =>
+                FormattableString.Invariant($"{Math.Round(entry.time * SimulationClock.TicksPerSecond)} {entry.source} {entry.outcome}"))
+                .ToArray();
+            var capture = $"[v004 baseline] {scenario}\n" + string.Join("\n", lines);
+            Debug.Log(capture);
+            Assert.That(lines, Is.EqualTo(expected), capture);
+        }
+
+        internal void ToggleBackpack()
+        {
+            // Invoke the same command as the B binding without depending on the input update or device.
+            typeof(TitanMissionHost).GetMethod("ToggleBackpack", BindingFlags.Instance | BindingFlags.NonPublic)
+                .Invoke(Host, null);
+        }
 
         internal Vector3 Ground(Vector3 point)
         {

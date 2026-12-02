@@ -1,12 +1,15 @@
 using System;
 using MochiGrove.Gameplay.Runtime.Damage;
 using MochiGrove.TitanMission.Runtime;
+using Unity.Profiling;
 using UnityEngine;
 
 namespace MochiGrove.TitanMission.Integration
 {
     public sealed class WildlifeActor : MonoBehaviour, IDamageReceiver
     {
+        internal static readonly ProfilerMarker StepMarker = new("MochiGrove.TitanMission.Wildlife.Step");
+        internal static readonly ProfilerMarker ScanMarker = new("MochiGrove.TitanMission.Wildlife.Scan");
         private static readonly Predicate<MissionSignal> FoodScent = signal => signal.kind == MissionClue.Scent;
         private static readonly Predicate<MissionSignal> WarningSound = signal => signal.kind == MissionClue.Sound;
         [SerializeField] private string identity;
@@ -15,7 +18,7 @@ namespace MochiGrove.TitanMission.Integration
         [SerializeField] private Collider hitbox;
         private MissionSession mission;
         private WildlifeSpawn spawn;
-        private FieldNavigator navigator;
+        private MissionNavigation navigator;
         private double nextInterest;
         private float hunger = .65f;
         private MissionSignal sensedFood;
@@ -58,8 +61,9 @@ namespace MochiGrove.TitanMission.Integration
 
         private static Vector3 Flat(Vector3 point) { point.y = 0; return point; }
 
-        internal void StepSandbox(TitanSandbox sandbox, TitanV004Field field, Vector3 player, float dt, LayerMask blockers)
+        internal void StepSandbox(TitanSandbox sandbox, MissionField field, Vector3 player, float dt, LayerMask blockers)
         {
+            using var stepSample = StepMarker.Auto();
             if (!CanReceiveHits) return;
             elemental?.Step(dt);
             if (!CanReceiveHits) return;
@@ -78,13 +82,14 @@ namespace MochiGrove.TitanMission.Integration
             Vector3 eyes = here + Vector3.up * .45f;
             float fearRange = profile.fearRange * field.Visibility;
             bool nearTitan = mission.Data.titanHp > 0 && titanOffset.sqrMagnitude < fearRange * fearRange * 2.4f &&
-                !Physics.Linecast(eyes, mission.Data.titan + Vector3.up * 2, blockers, QueryTriggerInteraction.Ignore);
+                field.IsUnoccluded(eyes, mission.Data.titan + Vector3.up * 2, blockers);
             bool nearPlayer = playerOffset.sqrMagnitude < fearRange * fearRange &&
-                !Physics.Linecast(eyes, player + Vector3.up, blockers, QueryTriggerInteraction.Ignore);
+                field.IsUnoccluded(eyes, player + Vector3.up, blockers);
             hunger = Mathf.Min(1, hunger + dt * .025f);
-            navigator ??= new FieldNavigator(field, blockers, false, .22f);
+            navigator ??= field.CreateNavigation(blockers, false, .22f);
             if (now >= nextInterest)
             {
+                using var scanSample = ScanMarker.Auto();
                 nextInterest = now + .35;
                 sensedFood = hunger >= .4f ? FieldStimulus.Strongest(mission, field, eyes, blockers, FoodScent) : null;
                 sensedSound = FieldStimulus.Strongest(mission, field, eyes, blockers, WarningSound);

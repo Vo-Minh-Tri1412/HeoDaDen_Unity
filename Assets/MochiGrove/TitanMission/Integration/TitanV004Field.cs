@@ -1,13 +1,14 @@
 using System;
 using System.Collections.Generic;
 using MochiGrove.Environment.Integration;
+using MochiGrove.TitanMission.Runtime;
 using MochiGrove.World.Runtime;
 using MochiGrove.World.Runtime.EnvironmentCorridor;
 using UnityEngine;
 
 namespace MochiGrove.TitanMission.Integration
 {
-    public sealed class TitanV004Field : MonoBehaviour
+    public sealed partial class TitanV004Field : MonoBehaviour
     {
         [SerializeField] private WorldStreamer world;
         [SerializeField] private Transform bootFocus, snowStart, plainExit;
@@ -16,6 +17,7 @@ namespace MochiGrove.TitanMission.Integration
         [SerializeField] private MeshCollider localGround;
         [SerializeField] private CorridorPresentation[] landscapes = Array.Empty<CorridorPresentation>();
         [SerializeField] private Vector2 axisBoundsX, axisBoundsZ;
+        private MissionLayout layout;
         [SerializeField, Range(1, 70)] private float titanSlopeLimit = 34;
         [SerializeField, Range(0, 100)] private float snowExposure = 64;
         [SerializeField, Range(0, 100)] private float plainExposure = 12;
@@ -49,10 +51,12 @@ namespace MochiGrove.TitanMission.Integration
 
         private readonly List<WorldCellNotification> tunedCells = new();
 
+        internal void BindLayout(MissionLayout value) => layout = value;
+
         internal void Begin(Vector3 location)
         {
             if (!world || !bootFocus || !snowStart || !plainExit || !iceDeck || !channel ||
-                axisBoundsX.x >= axisBoundsX.y || axisBoundsZ.x >= axisBoundsZ.y ||
+                (!layout && (axisBoundsX.x >= axisBoundsX.y || axisBoundsZ.x >= axisBoundsZ.y)) ||
                 !Contains(location) || world.enabled)
                 throw new InvalidOperationException("Invalid v004 field binding at startup.");
             bootFocus.position = location;
@@ -109,7 +113,8 @@ namespace MochiGrove.TitanMission.Integration
 
         internal bool Contains(Vector3 point) => UsesIslandRoute ? world.Definition.TryGetCell(point, out _) : WithinMission(point);
 
-        internal bool WithinMission(Vector3 point) => point.x >= axisBoundsX.x && point.x <= axisBoundsX.y &&
+        internal bool WithinMission(Vector3 point) => layout ? layout.Contains(point) :
+            point.x >= axisBoundsX.x && point.x <= axisBoundsX.y &&
             point.z >= axisBoundsZ.x && point.z <= axisBoundsZ.y;
 
         internal bool IsLoadedAt(Vector3 point)

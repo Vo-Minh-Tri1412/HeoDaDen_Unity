@@ -6,12 +6,14 @@ using MochiGrove.Gameplay.Runtime.Localization;
 using MochiGrove.Inventory;
 using MochiGrove.PlayerFoundation.Runtime;
 using MochiGrove.TitanMission.Runtime;
+using Unity.Profiling;
 using UnityEngine;
 
 namespace MochiGrove.TitanMission.Integration
 {
     public sealed partial class TitanMissionHost
     {
+        internal static readonly ProfilerMarker HorseStepMarker = new("MochiGrove.TitanMission.Horse.Step");
         private const float AutoRideArrivalRadius = 2.2f;
         private const float AutoRideHorseRadius = 0.45f;
         private const float AutoRideBlockedTimeout = 0.75f;
@@ -26,7 +28,7 @@ namespace MochiGrove.TitanMission.Integration
         [Tooltip("Saddlebag + backpack mass → horse speed.")]
         [SerializeField] private CarryLoad horseLoad;
         private ExpeditionSupplies supplies;
-        private FieldNavigator horseNavigator;
+        private MissionNavigation horseNavigator;
         private bool cargoOpen, ridingPose, autoRiding;
         private Vector3 autoRideWorldDir;
         private float autoRideBlockedSeconds;
@@ -192,7 +194,7 @@ namespace MochiGrove.TitanMission.Integration
             autoRiding = true;
             autoRideBlockedSeconds = 0f;
             autoRideWorldDir = Vector3.zero;
-            horseNavigator ??= new FieldNavigator(field, blockers, heavy: false, radius: AutoRideHorseRadius);
+            horseNavigator ??= ((MissionField)field).CreateNavigation(blockers, heavy: false, radius: AutoRideHorseRadius);
             Say(GameStrings.Get("notice.autoride_started"));
         }
 
@@ -261,14 +263,16 @@ namespace MochiGrove.TitanMission.Integration
             if (supplies == null) return;
             var state = Session.Expedition.State;
             var profile = tuning.expedition;
+            MissionField missionField = field;
             bool active = Session.IsField;
             foreach (var animal in wildlife)
             {
-                bool shouldSimulate = active && field.World.IsReadyAt(animal.Record.position);
+                bool shouldSimulate = active && missionField.StreamAt(animal.Record.position) == FieldReadiness.Ready;
                 if (animal.gameObject.activeSelf != shouldSimulate) animal.gameObject.SetActive(shouldSimulate);
                 if (!shouldSimulate) continue;
-                animal.StepSandbox(sandbox, field, actor.transform.position, dt, blockers);
+                animal.StepSandbox(sandbox, missionField, actor.transform.position, dt, blockers);
             }
+            using var horseSample = HorseStepMarker.Auto();
             if (!active && Mounted)
             {
                 state.mounted = false;
@@ -290,9 +294,9 @@ namespace MochiGrove.TitanMission.Integration
             }
             if (Mounted)
             {
-                StepAutoRide(dt);
+                StepAutoRide(dt, missionField);
                 var foot = actor.transform.position;
-                if (field.TrySurface(foot, out var ground)) foot.y = ground.point.y;
+                if (missionField.TrySurface(foot, out var ground)) foot.y = ground.point.y;
                 state.mount = foot;
                 horse.rotation = actor.transform.rotation;
                 float speed = actor.Motor.HorizontalSpeed;
@@ -306,7 +310,8 @@ namespace MochiGrove.TitanMission.Integration
                 if (alarm && away.sqrMagnitude > .01f)
                 {
                     Vector3 next = state.mount + away.normalized * (2 * dt);
-                    if (CanEnter(next) && field.TrySurface(next, out var ground))
+                    if (missionField.SupportAt(next, heavy: false) == FieldReadiness.Ready &&
+                        missionField.TrySurface(next, out var ground))
                         state.mount = ground.point;
                 }
             }
@@ -314,7 +319,7 @@ namespace MochiGrove.TitanMission.Integration
             if (!NearHorse || Mounted) cargoOpen = false;
         }
 
-        private void StepAutoRide(float dt)
+        private void StepAutoRide(float dt, MissionField missionField)
         {
             if (!autoRiding) return;
             if (!Mounted || Session.Data.stage != MissionStage.Campaign || recovering || !TryGetWaypointWorld(out var destination))
@@ -336,13 +341,13 @@ namespace MochiGrove.TitanMission.Integration
 
             Vector3 dirToDest = toDest / remaining;
             Vector3 subGoal = destination;
-            bool hasLoadedSubGoal = remaining <= AutoRideMaxSegment && field.IsLoadedAt(destination);
+            bool hasLoadedSubGoal = remaining <= AutoRideMaxSegment && missionField.StreamAt(destination, includePresentation: true) == FieldReadiness.Ready;
             if (!hasLoadedSubGoal)
             {
                 for (float dist = Mathf.Min(remaining, AutoRideMaxSegment); dist >= 8f; dist -= 8f)
                 {
                     Vector3 candidate = origin + dirToDest * dist;
-                    if (field.IsLoadedAt(candidate))
+                    if (missionField.StreamAt(candidate, includePresentation: true) == FieldReadiness.Ready)
                     {
                         subGoal = candidate;
                         hasLoadedSubGoal = true;
@@ -356,7 +361,7 @@ namespace MochiGrove.TitanMission.Integration
             float probeStep = Mathf.Clamp(actor.BaseWalkSpeed * mountSpeedMultiplier * 0.35f, 1.0f, Mathf.Min(remaining, 3.0f));
             if (hasLoadedSubGoal)
             {
-                horseNavigator ??= new FieldNavigator(field, blockers, heavy: false, radius: AutoRideHorseRadius);
+                horseNavigator ??= missionField.CreateNavigation(blockers, heavy: false, radius: AutoRideHorseRadius);
                 stepped = horseNavigator.Advance(origin, subGoal, Session.Data.clock, probeStep, out grounded);
                 if (!stepped)
                 {
@@ -371,7 +376,7 @@ namespace MochiGrove.TitanMission.Integration
                             Vector3 candidateDir = steerAngles[i] == 0f
                                 ? localDir
                                 : Quaternion.Euler(0f, steerAngles[i], 0f) * localDir;
-                            if (field.TryNavigationStep(origin, origin + candidateDir * probeStep, false, AutoRideHorseRadius, blockers, out grounded))
+                            if (missionField.TryNavigationStep(origin, origin + candidateDir * probeStep, false, AutoRideHorseRadius, blockers, out grounded))
                             {
                                 stepped = true;
                                 break;

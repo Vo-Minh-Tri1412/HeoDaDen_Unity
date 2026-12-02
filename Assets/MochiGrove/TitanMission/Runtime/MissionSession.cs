@@ -19,6 +19,7 @@ namespace MochiGrove.TitanMission.Runtime
         public MissionSession(MissionTuning tuning, Vector3 titanStart, Vector3 playerStart, MissionSnapshot saved = null)
         {
             Tuning = tuning ? tuning : throw new ArgumentNullException(nameof(tuning));
+            if (tuning.Layout) tuning.Layout.Validate();
             var objectiveIds = tuning.flow ? tuning.flow.Validate() : null;
             if (tuning.requiredGroups < 1 || tuning.minimumGroupSize < 1 || tuning.maximumGroupSize < tuning.minimumGroupSize ||
                 !Positive(tuning.groupWindow) || tuning.toleratedGuardDeaths < 0 || !Positive(tuning.titanSpeed) ||
@@ -49,7 +50,15 @@ namespace MochiGrove.TitanMission.Runtime
             {
                 foreach (var route in tuning.witnesses)
                     Data.witnesses.Add(new WitnessFact { id = route.id, role = route.role, health = route.health });
-                if (tuning.sandbox && tuning.flow) ReturnEggToNest();
+                if (tuning.sandbox && tuning.flow)
+                {
+                    if (tuning.Layout && !tuning.Layout.EggStartsInNest)
+                    {
+                        Data.sandbox.eggOwner = SandboxEggOwner.Ground;
+                        Data.sandbox.eggPosition = tuning.Layout.EggStart;
+                    }
+                    else ReturnEggToNest();
+                }
             }
             if (tuning.sandbox && tuning.flow && saved != null && Data.schemaVersion < MissionSnapshot.SandboxVersion)
                 throw new InvalidDataException("This authored mission flow requires a version 6 sandbox save.");

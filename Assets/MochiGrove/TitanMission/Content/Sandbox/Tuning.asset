@@ -38,7 +38,7 @@ MonoBehaviour:
   eggSlots: []
   sandbox: 1
   flow: {fileID: 11400000, guid: 35726c56164945929d18e7ee362b27e6, type: 2}
-  sandboxNest: {x: 2130, y: 781.1055, z: 4840}
+  layout: {fileID: 11400000, guid: 6cf2af177d834ac0b0ce82846917489c, type: 2}
   sandboxNestGuardRadius: 12
   sandboxNestGuardSeconds: 12
   sandboxNestRestSeconds: 10
@@ -46,103 +46,4 @@ MonoBehaviour:
   sandboxPursuitRange: 32
   sandboxStrikeRange: 4.35
   sandboxStrikeWindup: 0.55
-  witnesses:
-  - id: guard-route
-    label: Scout Guard
-    role: 2
-    people: 1
-    departure: 4
-    fieldDuration: 180
-    recurrence: 210
-    transit: 27
-    reactionDelay: 4
-    health: 10
-    post: {x: 2070.101, y: 771.89966, z: 4742.159}
-    home: {x: 2077.172, y: 770.2343, z: 4706.804}
-    useReturnWaypoint: 1
-    returnWaypoint: {x: 2080.707, y: 769.726, z: 4728.724}
-  - id: trusted-route
-    label: Route Guide
-    role: 1
-    people: 1
-    departure: 14
-    fieldDuration: 180
-    recurrence: 210
-    transit: 44
-    reactionDelay: 3
-    health: 10
-    post: {x: 1978.884, y: 782.4878, z: 4806.506}
-    home: {x: 1942.821, y: 778.31555, z: 4811.456}
-    useReturnWaypoint: 1
-    returnWaypoint: {x: 1959.085, y: 780.6479, z: 4816.406}
-  - id: guard-companion
-    label: Companion Guard
-    role: 2
-    people: 1
-    departure: 4
-    fieldDuration: 180
-    recurrence: 210
-    transit: 27
-    reactionDelay: 4
-    health: 10
-    post: {x: 2078.101, y: 771.1613, z: 4739.159}
-    home: {x: 2077.172, y: 770.2343, z: 4706.804}
-    useReturnWaypoint: 1
-    returnWaypoint: {x: 2080.707, y: 769.726, z: 4728.724}
-  - id: civilian-farmers
-    label: Farmers
-    role: 0
-    people: 30
-    departure: 17
-    fieldDuration: 140
-    recurrence: 180
-    transit: 6
-    reactionDelay: 3
-    health: 10
-    post: {x: 2062, y: 774, z: 4762}
-    home: {x: 2054, y: 774, z: 4762}
-    useReturnWaypoint: 0
-    returnWaypoint: {x: 0, y: 0, z: 0}
-  - id: civilian-herders
-    label: Herders
-    role: 0
-    people: 34
-    departure: 21
-    fieldDuration: 140
-    recurrence: 180
-    transit: 6
-    reactionDelay: 4
-    health: 10
-    post: {x: 2062, y: 774, z: 4766}
-    home: {x: 2054, y: 774, z: 4766}
-    useReturnWaypoint: 0
-    returnWaypoint: {x: 0, y: 0, z: 0}
-  - id: civilian-traders
-    label: Traders
-    role: 0
-    people: 41
-    departure: 25
-    fieldDuration: 140
-    recurrence: 180
-    transit: 6
-    reactionDelay: 5
-    health: 10
-    post: {x: 2062, y: 774, z: 4770}
-    home: {x: 2054, y: 774, z: 4770}
-    useReturnWaypoint: 0
-    returnWaypoint: {x: 0, y: 0, z: 0}
-  - id: civilian-fishing-party
-    label: Fishing Party
-    role: 0
-    people: 46
-    departure: 29
-    fieldDuration: 140
-    recurrence: 180
-    transit: 6
-    reactionDelay: 6
-    health: 10
-    post: {x: 2062, y: 774, z: 4774}
-    home: {x: 2054, y: 774, z: 4774}
-    useReturnWaypoint: 0
-    returnWaypoint: {x: 0, y: 0, z: 0}
   expedition: {fileID: 11400000, guid: 72c04b559c415f044bd6d5a0321e2f79, type: 2}

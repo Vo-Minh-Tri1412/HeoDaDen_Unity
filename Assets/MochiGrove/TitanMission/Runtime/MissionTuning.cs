@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Serialization;
 namespace MochiGrove.TitanMission.Runtime
 {
     [CreateAssetMenu(menuName = "MochiGrove/The Blue/Mission Tuning")]
@@ -32,7 +33,8 @@ namespace MochiGrove.TitanMission.Runtime
         public Vector3[] eggSlots;
         public bool sandbox;
         public MissionFlow flow;
-        public Vector3 sandboxNest;
+        [SerializeField] private MissionLayout layout;
+        [SerializeField, FormerlySerializedAs("sandboxNest")] private Vector3 legacySandboxNest;
         [Min(.1f)] public float sandboxNestGuardRadius = 9;
         [Min(.1f)] public float sandboxNestGuardSeconds = 12;
         [Min(.1f)] public float sandboxNestRestSeconds = 8;
@@ -40,7 +42,22 @@ namespace MochiGrove.TitanMission.Runtime
         [Min(1)] public float sandboxPursuitRange = 32;
         [Min(1)] public float sandboxStrikeRange = 4.35f;
         [Min(.1f)] public float sandboxStrikeWindup = .55f;
-        public WitnessSchedule[] witnesses;
+        [SerializeField, FormerlySerializedAs("witnesses")] private WitnessSchedule[] legacyWitnesses;
         public ExpeditionTuning expedition;
+
+        public MissionLayout Layout => layout;
+
+        // Preserve the serialized tuning used by older scenes and the authoring API.
+        public Vector3 sandboxNest
+        {
+            get => layout ? layout.Nest : legacySandboxNest;
+            set => legacySandboxNest = value;
+        }
+
+        public WitnessSchedule[] witnesses
+        {
+            get => layout ? layout.WitnessRoutes : legacyWitnesses;
+            set => legacyWitnesses = value;
+        }
     }
 }

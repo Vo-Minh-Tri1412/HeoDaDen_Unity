@@ -1,6 +1,7 @@
 using MochiGrove.Gameplay.Runtime.Actions;
 using MochiGrove.Gameplay.Runtime.WorldObjects;
 using MochiGrove.TitanMission.Runtime;
+using Unity.Profiling;
 using UnityEngine;
 
 namespace MochiGrove.TitanMission.Integration
@@ -10,13 +11,14 @@ namespace MochiGrove.TitanMission.Integration
         [SerializeField] private LayerMask blockers;
         [SerializeField] private Animator sandboxAnimator;
         [SerializeField, Min(0)] private float contactImpulse = 150;
+        internal static readonly ProfilerMarker StepMarker = new("MochiGrove.TitanMission.TheBlue.Step");
         private static readonly int Idle = Animator.StringToHash("Idle");
         private static readonly int Walk = Animator.StringToHash("Walk");
         private static readonly int Punch = Animator.StringToHash("Punch");
         private static readonly int Death = Animator.StringToHash("Death");
         private int previousAnimation;
         private double nextTracks;
-        private FieldNavigator navigator;
+        private MissionNavigation navigator;
         private ElementalActorState elemental;
         internal TimedAction Strike { get; } = new(new ActionCoordinator(), ActionKind.Melee);
         public bool Blocked { get; private set; }
@@ -34,8 +36,9 @@ namespace MochiGrove.TitanMission.Integration
             return true;
         }
 
-        internal void Step(MissionSession session, Vector3 player, float delta, TitanV004Field field)
+        internal void Step(MissionSession session, Vector3 player, float delta, MissionField field)
         {
+            using var stepSample = StepMarker.Auto();
             if (!elemental)
             {
                 if (!TryGetComponent(out elemental)) elemental = gameObject.AddComponent<ElementalActorState>();
@@ -68,7 +71,7 @@ namespace MochiGrove.TitanMission.Integration
             }
         }
 
-        private bool Pursue(MissionSession session, Vector3 player, float dt, TitanV004Field field)
+        private bool Pursue(MissionSession session, Vector3 player, float dt, MissionField field)
         {
             var state = session.Data;
             var behavior = state.sandbox;
@@ -99,7 +102,7 @@ namespace MochiGrove.TitanMission.Integration
             return true;
         }
 
-        private void Forage(MissionSession session, float dt, TitanV004Field field)
+        private void Forage(MissionSession session, float dt, MissionField field)
         {
             var state = session.Data;
             var memory = state.sandbox;
@@ -157,7 +160,7 @@ namespace MochiGrove.TitanMission.Integration
                     float angle = memory.titanSearchLeg * 137.508f;
                     Vector3 direction = Quaternion.Euler(0, angle, 0) * Vector3.forward;
                     Vector3 candidate = from + direction * 12;
-                    if (!field.CanTraverse(from, candidate)) continue;
+                    if (!field.CanTraverseTitan(from, candidate)) continue;
                     memory.titanDestination = candidate;
                     memory.titanHasDestination = true;
                     break;
@@ -168,16 +171,16 @@ namespace MochiGrove.TitanMission.Integration
             if (Blocked) memory.titanHasDestination = false;
         }
 
-        private bool AdvanceSeeking(MissionSession session, Vector3 target, float delta, TitanV004Field field)
+        private bool AdvanceSeeking(MissionSession session, Vector3 target, float delta, MissionField field)
         {
             Vector3 from = session.Data.titan;
             if (field.HasThermalCrossing)
             {
                 if (TryMove(session, target, delta, field, requireTopple: true)) return true;
-                navigator ??= new FieldNavigator(field, blockers, true, 1.35f);
+                navigator ??= field.CreateNavigation(blockers, true, 1.35f);
                 if (!navigator.Advance(from, target, session.Data.clock, session.Tuning.titanSpeed * delta, out var next))
                     return false;
-                MoveTo(session, from, next, field);
+                MoveTo(session, from, next);
                 return true;
             }
             if (TryMove(session, target, delta, field)) return true;
@@ -186,7 +189,7 @@ namespace MochiGrove.TitanMission.Integration
                 TryMove(session, from + Quaternion.Euler(0, -50, 0) * forward, delta, field);
         }
 
-        private bool TryMove(MissionSession session, Vector3 target, float delta, TitanV004Field field, bool requireTopple = false)
+        private bool TryMove(MissionSession session, Vector3 target, float delta, MissionField field, bool requireTopple = false)
         {
             var state = session.Data;
             Vector3 direction = Flat(target - state.titan);
@@ -210,11 +213,11 @@ namespace MochiGrove.TitanMission.Integration
                     return false;
             }
             else if (requireTopple) return false;
-            MoveTo(session, state.titan, destination, field);
+            MoveTo(session, state.titan, destination);
             return true;
         }
 
-        private void MoveTo(MissionSession session, Vector3 origin, Vector3 destination, TitanV004Field field)
+        private void MoveTo(MissionSession session, Vector3 origin, Vector3 destination)
         {
             Vector3 forward = Flat(destination - origin);
             if (forward.sqrMagnitude > .000001f) transform.rotation = Quaternion.LookRotation(forward);
