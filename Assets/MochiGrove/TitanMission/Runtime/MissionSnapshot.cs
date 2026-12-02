@@ -11,7 +11,8 @@ namespace MochiGrove.TitanMission.Runtime
         public const int Version = 2;
         public const int LegacyEggVersion = 3;
         public const int PreviousSandboxVersion = 4;
-        public const int SandboxVersion = 5;
+        public const int ThermalSandboxVersion = 5;
+        public const int SandboxVersion = 6;
         public int schemaVersion = Version;
         public MissionStage stage;
         public MissionLesson lessons; // reserved
@@ -21,6 +22,10 @@ namespace MochiGrove.TitanMission.Runtime
         public string searchSource, publicSource;
         public double searchAt = -1, publicAt = -1;
         public double clock, campaignStarted = -1;
+        public List<string> completedObjectives = new();
+        public double recordedAt = -1;
+        public int recordedDeaths;
+        public double nestGuardStartedAt;
         public List<WitnessFact> witnesses = new List<WitnessFact>();
         public List<MissionSignal> clues = new List<MissionSignal>();
         public int eggSlot = -1; // reserved

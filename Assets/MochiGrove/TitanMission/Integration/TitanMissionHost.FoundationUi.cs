@@ -125,6 +125,7 @@ namespace MochiGrove.TitanMission.Integration
             }
             PlayerStats stats = inventory.Stats;
             Vector3 point = actor.transform.position;
+            if (Session.Data.stage == MissionStage.Recorded) outcome ??= BuildOutcome();
             State = new PlayerViewState(vitals.Health, stats.MaxHealth, actor.Mana, stats.MaxMana,
                 vitals.Hunger, vitals.Thirst, vitals.Warmth, vitals.Rest, Session.Data.clock, point,
                 actor.transform.eulerAngles.y, panel, selectedElement, sandbox.IsWarm,
@@ -133,7 +134,8 @@ namespace MochiGrove.TitanMission.Integration
                 field.Exposure(point), waypoint.HasValue ? Map.UvToWorld(waypoint.Value, 0) : null,
                 observationViews.ToArray(), equipmentAvailable: equipmentAvatar != null,
                 containers: BuildContainerViews(), backpackWorn: inventory.Bag.WearingBackpack,
-                recovering: recovering, recoveryProgress: RecoveryProgress);
+                recovering: recovering, recoveryProgress: RecoveryProgress,
+                objectives: BuildObjectiveViews(), outcome: outcome);
             Changed?.Invoke();
         }
 

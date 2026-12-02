@@ -15,7 +15,7 @@ namespace MochiGrove.TitanMission.Integration
         {
             MissionCombatRole.Titan => session.CanDamageTitan,
             // Any living witness creature can be hurt; there is no civilian/guard special-casing.
-            MissionCombatRole.Guard => session.Fact(witnessId) is { health: > 0, diedAt: < 0, escapedAt: < 0, arrivedAt: < 0 } fact &&
+            MissionCombatRole.Guard => session.IsField && session.Fact(witnessId) is { health: > 0, diedAt: < 0, escapedAt: < 0, arrivedAt: < 0 } fact &&
                 fact.role != WitnessRole.WallPublic,
             _ => false
         });

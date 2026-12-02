@@ -10,6 +10,6 @@ namespace MochiGrove.TitanMission.Runtime
         Respawn, // reserved
         ReturnToKingdom, // reserved
         Intercept, // reserved
-        Recorded // reserved
+        Recorded
     }
 }

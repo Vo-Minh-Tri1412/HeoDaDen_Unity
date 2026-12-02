@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace MochiGrove.TitanMission.Runtime
 {
-    public sealed class MissionSession
+    public sealed partial class MissionSession
     {
         private readonly Dictionary<string, WitnessSchedule> schedule = new Dictionary<string, WitnessSchedule>(StringComparer.Ordinal);
         private readonly Dictionary<string, WitnessFact> facts = new Dictionary<string, WitnessFact>(StringComparer.Ordinal);
@@ -19,6 +19,7 @@ namespace MochiGrove.TitanMission.Runtime
         public MissionSession(MissionTuning tuning, Vector3 titanStart, Vector3 playerStart, MissionSnapshot saved = null)
         {
             Tuning = tuning ? tuning : throw new ArgumentNullException(nameof(tuning));
+            var objectiveIds = tuning.flow ? tuning.flow.Validate() : null;
             if (tuning.requiredGroups < 1 || tuning.minimumGroupSize < 1 || tuning.maximumGroupSize < tuning.minimumGroupSize ||
                 !Positive(tuning.groupWindow) || tuning.toleratedGuardDeaths < 0 || !Positive(tuning.titanSpeed) ||
                 !Positive(tuning.lureRange) || !Positive(tuning.safeDistance) || !Positive(tuning.scoutRange) ||
@@ -45,8 +46,13 @@ namespace MochiGrove.TitanMission.Runtime
                 sandbox = tuning.sandbox ? new SandboxState() : null
             };
             if (saved == null)
+            {
                 foreach (var route in tuning.witnesses)
                     Data.witnesses.Add(new WitnessFact { id = route.id, role = route.role, health = route.health });
+                if (tuning.sandbox && tuning.flow) ReturnEggToNest();
+            }
+            if (tuning.sandbox && tuning.flow && saved != null && Data.schemaVersion < MissionSnapshot.SandboxVersion)
+                throw new InvalidDataException("This authored mission flow requires a version 6 sandbox save.");
             UpgradedSandbox = tuning.sandbox && Data.schemaVersion == MissionSnapshot.LegacyEggVersion;
             if (UpgradedSandbox)
             {
@@ -63,10 +69,15 @@ namespace MochiGrove.TitanMission.Runtime
                 Data.sandbox.UpgradeFood();
                 Data.schemaVersion = MissionSnapshot.SandboxVersion;
             }
+            if (tuning.sandbox && Data.schemaVersion == MissionSnapshot.ThermalSandboxVersion)
+                Data.schemaVersion = MissionSnapshot.SandboxVersion;
             ValidateSnapshot();
+            ValidateFlowProgress(objectiveIds);
             if (tuning.sandbox)
             {
                 if (!tuning.expedition || Data.sandbox == null || !Finite(tuning.sandboxNest) || !Positive(tuning.sandboxSearchSeconds) ||
+                    !Positive(tuning.sandboxNestGuardRadius) || !Positive(tuning.sandboxNestGuardSeconds) ||
+                    !Positive(tuning.sandboxNestRestSeconds) ||
                     !Positive(tuning.sandboxPursuitRange) || !Positive(tuning.sandboxStrikeRange) ||
                     tuning.sandboxStrikeRange >= tuning.sandboxPursuitRange || !Positive(tuning.sandboxStrikeWindup))
                     throw new InvalidDataException("Sandbox requires its own expedition state.");
@@ -123,8 +134,8 @@ namespace MochiGrove.TitanMission.Runtime
         {
             if (Data.stage != MissionStage.Hub || Data.clock != 0)
                 throw new InvalidOperationException("A route slice can only start from a fresh slot.");
-            Data.campaignStarted = Data.clock;
-            Data.stage = MissionStage.Campaign;
+            EnterStage(Tuning.flow ? Tuning.flow.First : MissionStage.Campaign);
+            TickFlow(Data.player);
         }
 
         internal bool TryEggPosition(out Vector3 position)
@@ -349,7 +360,9 @@ namespace MochiGrove.TitanMission.Runtime
                 !Nonnegative(Data.titanHp) || Data.titanHp > Tuning.titanHp ||
                 !TimeInHistory(Data.campaignStarted) ||
                 !TimeInHistory(Data.publicAt) || !TimeInHistory(Data.searchAt) ||
-                (Data.stage == MissionStage.Campaign) != (Data.campaignStarted >= 0) ||
+                (Data.stage is MissionStage.Campaign or MissionStage.Recorded) && Data.campaignStarted < 0 ||
+                Data.stage == MissionStage.Hub && Data.campaignStarted >= 0 ||
+                !Tuning.flow && Data.stage is not (MissionStage.Hub or MissionStage.Campaign) ||
                 !double.IsFinite(Data.restUntil))
                 throw new InvalidDataException("Invalid or unsupported Titan Mission save.");
             var ids = new HashSet<string>(StringComparer.Ordinal);

@@ -37,10 +37,13 @@ namespace MochiGrove.PlayerFoundation.Contracts
         /// <summary>Respawn recovery in progress: world is fast-forwarding, input is limited.</summary>
         public bool Recovering { get; }
         public float RecoveryProgress { get; }
+        public IReadOnlyList<PlayerObjectiveView> Objectives { get; }
+        public OutcomeRecord Outcome { get; }
 
         public PlayerViewState(float health, float maxHealth, float mana, float maxMana, float hunger, float thirst, float warmth, float rest, double worldSeconds, Vector3 position, float headingDegrees, PlayerPanel panel, int selectedHotbar, bool sheltered, bool sleeping, string feedback, PlayerStats stats, IReadOnlyList<ItemView> inventory, IReadOnlyList<EquipmentView> equipment, IReadOnlyList<SpellView> spells, IReadOnlyList<HotbarView> hotbar, float coldExposure = 0, Vector3? waypoint = null,
             IReadOnlyList<PlayerMapObservation> observations = null, bool equipmentAvailable = true,
-            IReadOnlyList<ContainerView> containers = null, bool backpackWorn = true, bool recovering = false, float recoveryProgress = 0)
+            IReadOnlyList<ContainerView> containers = null, bool backpackWorn = true, bool recovering = false,
+            float recoveryProgress = 0, IReadOnlyList<PlayerObjectiveView> objectives = null, OutcomeRecord outcome = null)
         {
             Health = health;
             MaxHealth = maxHealth;
@@ -71,6 +74,8 @@ namespace MochiGrove.PlayerFoundation.Contracts
             BackpackWorn = backpackWorn;
             Recovering = recovering;
             RecoveryProgress = recoveryProgress;
+            Objectives = objectives ?? Array.Empty<PlayerObjectiveView>();
+            Outcome = outcome;
         }
     }
 }

@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fd42a20bedfa458d9996388d665addd7, type: 3}
+  m_Name: MissionFlow
+  m_EditorClassIdentifier: MochiGrove.TitanMission.Runtime::MochiGrove.TitanMission.Runtime.MissionFlow
+  stages:
+  - stage: 3
+    titleKey: mission.campaign.title
+    objectives:
+    - id: take-egg
+      textKey: mission.campaign.take_egg
+      rule: 2
+      areaCenter: {x: 0, y: 0, z: 0}
+      areaRadius: 0
+      optional: 0
+    - id: lure-to-plains
+      textKey: mission.campaign.lure_to_plains
+      rule: 4
+      areaCenter: {x: 2075, y: 0, z: 4768}
+      areaRadius: 22
+      optional: 0
+    - id: civilian-sightings
+      textKey: mission.campaign.civilians_see
+      rule: 5
+      areaCenter: {x: 0, y: 0, z: 0}
+      areaRadius: 0
+      optional: 0
+    - id: avoid-identification
+      textKey: mission.campaign.avoid_guards
+      rule: 8
+      areaCenter: {x: 0, y: 0, z: 0}
+      areaRadius: 0
+      optional: 1
+    - id: public-known
+      textKey: mission.campaign.public_known
+      rule: 6
+      areaCenter: {x: 0, y: 0, z: 0}
+      areaRadius: 0
+      optional: 0
+    advanceOn: public-known
+  - stage: 8
+    titleKey: mission.recorded.title
+    objectives:
+    - id: outcome-recorded
+      textKey: mission.recorded.objective
+      rule: 0
+      areaCenter: {x: 0, y: 0, z: 0}
+      areaRadius: 0
+      optional: 0
+    advanceOn:

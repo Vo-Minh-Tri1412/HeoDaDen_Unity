@@ -110,6 +110,7 @@ namespace MochiGrove.PlayerUI
                 BackpackWorn = source.BackpackWorn,
                 Recovering = source.Recovering,
                 RecoveryProgress = source.RecoveryProgress,
+                Quests = ProjectObjectives(source.Objectives),
                 Equipment = equipment,
                 Skills = spells,
                 SkillPoints = insight,
@@ -120,6 +121,28 @@ namespace MochiGrove.PlayerUI
                     Need(PlayerUiNeed.Sleepiness, source.Rest), Need(PlayerUiNeed.Cold, source.Warmth)
                 }
             };
+        }
+
+        private static PlayerUiQuest[] ProjectObjectives(IReadOnlyList<PlayerObjectiveView> source)
+        {
+            if (source.Count == 0) return Array.Empty<PlayerUiQuest>();
+            var quests = new PlayerUiQuest[source.Count];
+            int index = 0;
+            // The current HUD has two rows. Surface the next pending steps before completed history.
+            foreach (bool complete in new[] { false, true })
+                for (int i = 0; i < source.Count; i++)
+                {
+                    var objective = source[i];
+                    if (objective.Complete != complete) continue;
+                    quests[index++] = new PlayerUiQuest
+                    {
+                        Title = objective.Title,
+                        Objective = objective.Text,
+                        Complete = complete,
+                        Tracked = !objective.Optional && (!complete || source.Count == 1)
+                    };
+                }
+            return quests;
         }
 
         private PlayerUiContainer[] ProjectContainers(IReadOnlyList<ContainerView> source, bool equipmentAvailable)

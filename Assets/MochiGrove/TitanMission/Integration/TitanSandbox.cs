@@ -391,11 +391,14 @@ namespace MochiGrove.TitanMission.Integration
             var actions = new List<WorldInteraction>
             {
                 new("pickup.egg", "interact.pickup_egg",
-                    () => State.EggOnGround ? State.eggPosition : null,
+                    () => State.EggOnGround ? State.eggPosition :
+                        State.eggOwner == SandboxEggOwner.Nest ? Mission.Tuning.sandboxNest : null,
                     TakeEgg,
-                    hintKey: () => Mission.Expedition.State.eggC <= Mission.Tuning.expedition.coldEggC + 1f
-                        ? "interact.hint.chilled_scent"
-                        : null)
+                    hintKey: () => State.eggOwner == SandboxEggOwner.Nest && !Mission.CanTakeNestEgg
+                        ? "interact.hint.nest_guarded"
+                        : Mission.Expedition.State.eggC <= Mission.Tuning.expedition.coldEggC + 1f
+                            ? "interact.hint.chilled_scent"
+                            : null)
             };
             if (riverJob != null) actions.InsertRange(0, riverJob.Interactions);
             production.AddInteractions(actions);
@@ -438,8 +441,13 @@ namespace MochiGrove.TitanMission.Integration
 
         private bool TakeEgg()
         {
+            if (!State.EggOnGround && !Mission.CanTakeNestEgg)
+            {
+                host.SandboxNotice(GameStrings.Get("notice.egg_nest_guarded"));
+                return false;
+            }
             if (!StoreOne(lureEgg)) return false;
-            State.eggOwner = SandboxEggOwner.Player;
+            Mission.TakeEgg();
             RememberEgg(host.Actor.transform.position, "Carried by Tuxedo");
             EggSound(State.eggPosition, 1.2f);
             host.SandboxNotice(GameStrings.Get("notice.egg_picked_up"));
@@ -477,8 +485,13 @@ namespace MochiGrove.TitanMission.Integration
             }
             // The egg's thermal body always exists where the egg physically is: on the ground, or with whoever
             // carries the container holding it (player, horse, a pile), so its temperature follows real exposure.
-            Vector3? eggAt = State.EggOnGround ? State.eggPosition + Vector3.up * .23f :
-                State.eggOwner == SandboxEggOwner.Player ? host.EggCarrierPosition() : null;
+            Vector3? eggAt = State.eggOwner switch
+            {
+                SandboxEggOwner.Ground => State.eggPosition + Vector3.up * .23f,
+                SandboxEggOwner.Nest => Mission.Tuning.sandboxNest + Vector3.up * .23f,
+                SandboxEggOwner.Player => host.EggCarrierPosition(),
+                _ => null
+            };
             if (eggAt.HasValue != eggBody.gameObject.activeSelf ||
                 eggAt.HasValue && (eggBody.transform.position - eggAt.Value).sqrMagnitude > .01f)
                 worldObjects.SetPlacement(BaitId, eggAt);

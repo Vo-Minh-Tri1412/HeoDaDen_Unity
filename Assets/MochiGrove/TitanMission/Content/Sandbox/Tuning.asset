@@ -37,7 +37,11 @@ MonoBehaviour:
   searchSightMultiplier: 1.35
   eggSlots: []
   sandbox: 1
+  flow: {fileID: 11400000, guid: 35726c56164945929d18e7ee362b27e6, type: 2}
   sandboxNest: {x: 2130, y: 781.1055, z: 4840}
+  sandboxNestGuardRadius: 12
+  sandboxNestGuardSeconds: 12
+  sandboxNestRestSeconds: 10
   sandboxSearchSeconds: 11
   sandboxPursuitRange: 32
   sandboxStrikeRange: 4.35
@@ -85,4 +89,60 @@ MonoBehaviour:
     home: {x: 2077.172, y: 770.2343, z: 4706.804}
     useReturnWaypoint: 1
     returnWaypoint: {x: 2080.707, y: 769.726, z: 4728.724}
+  - id: civilian-farmers
+    label: Farmers
+    role: 0
+    people: 30
+    departure: 17
+    fieldDuration: 140
+    recurrence: 180
+    transit: 6
+    reactionDelay: 3
+    health: 10
+    post: {x: 2062, y: 774, z: 4762}
+    home: {x: 2054, y: 774, z: 4762}
+    useReturnWaypoint: 0
+    returnWaypoint: {x: 0, y: 0, z: 0}
+  - id: civilian-herders
+    label: Herders
+    role: 0
+    people: 34
+    departure: 21
+    fieldDuration: 140
+    recurrence: 180
+    transit: 6
+    reactionDelay: 4
+    health: 10
+    post: {x: 2062, y: 774, z: 4766}
+    home: {x: 2054, y: 774, z: 4766}
+    useReturnWaypoint: 0
+    returnWaypoint: {x: 0, y: 0, z: 0}
+  - id: civilian-traders
+    label: Traders
+    role: 0
+    people: 41
+    departure: 25
+    fieldDuration: 140
+    recurrence: 180
+    transit: 6
+    reactionDelay: 5
+    health: 10
+    post: {x: 2062, y: 774, z: 4770}
+    home: {x: 2054, y: 774, z: 4770}
+    useReturnWaypoint: 0
+    returnWaypoint: {x: 0, y: 0, z: 0}
+  - id: civilian-fishing-party
+    label: Fishing Party
+    role: 0
+    people: 46
+    departure: 29
+    fieldDuration: 140
+    recurrence: 180
+    transit: 6
+    reactionDelay: 6
+    health: 10
+    post: {x: 2062, y: 774, z: 4774}
+    home: {x: 2054, y: 774, z: 4774}
+    useReturnWaypoint: 0
+    returnWaypoint: {x: 0, y: 0, z: 0}
   expedition: {fileID: 11400000, guid: 72c04b559c415f044bd6d5a0321e2f79, type: 2}

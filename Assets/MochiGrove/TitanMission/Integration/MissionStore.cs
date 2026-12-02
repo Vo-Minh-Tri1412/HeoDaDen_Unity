@@ -54,6 +54,8 @@ namespace MochiGrove.TitanMission.Integration
             validatePayload?.Invoke(session);
             WorldObjects = changes;
             migrationSource = tuning.sandbox && version < MissionSnapshot.SandboxVersion ? path : null;
+            if (migrationSource != null && tuning.flow)
+                Debug.LogWarning($"[Titan save] Sandbox v{version} predates the authored mission flow. Starting a fresh mission.");
             return session;
         }
 
@@ -69,8 +71,15 @@ namespace MochiGrove.TitanMission.Integration
                 {
                     var checkpoint = JsonUtility.FromJson<MissionCheckpoint>(text);
                     if (checkpoint == null || checkpoint.version != MissionCheckpoint.CurrentVersion ||
-                        checkpoint.worldObjects == null || checkpoint.mission?.schemaVersion != MissionSnapshot.SandboxVersion)
+                        checkpoint.worldObjects == null || checkpoint.mission == null)
                         throw new InvalidDataException("Invalid v004 world checkpoint.");
+                    if (tuning.sandbox && tuning.flow && IsOlderSandbox(checkpoint.mission.schemaVersion))
+                    {
+                        version = checkpoint.mission.schemaVersion;
+                        return new MissionSession(tuning, titan, player);
+                    }
+                    if (checkpoint.mission.schemaVersion is not (MissionSnapshot.ThermalSandboxVersion or MissionSnapshot.SandboxVersion))
+                        throw new InvalidDataException("Unsupported v004 world checkpoint mission version.");
                     var ids = new HashSet<Guid>();
                     foreach (var change in checkpoint.worldObjects)
                         if (change == null || !change.IsValid() || !ids.Add(Guid.ParseExact(change.id, "N")))
@@ -83,7 +92,9 @@ namespace MochiGrove.TitanMission.Integration
             catch (ArgumentException problem) { throw new InvalidDataException("Invalid mission JSON.", problem); }
             if (saved == null) throw new InvalidDataException("Empty mission save.");
             version = saved.schemaVersion;
-            if (version == MissionSnapshot.SandboxVersion && tuning.sandbox && (saved.sandbox?.portions == null ||
+            if (tuning.sandbox && tuning.flow && IsOlderSandbox(version))
+                return new MissionSession(tuning, titan, player);
+            if (version >= MissionSnapshot.ThermalSandboxVersion && tuning.sandbox && (saved.sandbox?.portions == null ||
                 saved.sandbox.portions.Exists(portion => portion == null || !portion.hasThermalSample)))
                 throw new InvalidDataException("A v5 save must include the thermal sample for every placed portion.");
             if (tuning.sandbox ? version < MissionSnapshot.LegacyEggVersion || version > MissionSnapshot.SandboxVersion :
@@ -93,6 +104,9 @@ namespace MochiGrove.TitanMission.Integration
             if (!tuning.sandbox) saved.sandbox = null;
             return new MissionSession(tuning, titan, player, saved);
         }
+
+        private static bool IsOlderSandbox(int version) =>
+            version >= MissionSnapshot.LegacyEggVersion && version < MissionSnapshot.SandboxVersion;
 
         internal void Save(MissionSession session, WorldObjectChange[] changes = null)
         {
@@ -118,7 +132,8 @@ namespace MochiGrove.TitanMission.Integration
             if (migrationSource != null)
             {
                 // Keep the validated input even when it came from .bak. Ordinary autosaves rotate .bak.
-                string backup = primary + ".pre-v5-" + Guid.NewGuid().ToString("N");
+                string boundary = session.Tuning.flow ? "v6" : "v5";
+                string backup = primary + ".pre-" + boundary + "-" + Guid.NewGuid().ToString("N");
                 using (var input = File.OpenRead(migrationSource))
                 using (var output = new FileStream(backup + ".partial", FileMode.CreateNew, FileAccess.Write, FileShare.None))
                 {

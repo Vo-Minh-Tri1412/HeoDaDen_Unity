@@ -269,14 +269,14 @@ namespace MochiGrove.TitanMission.Integration
                 if (!shouldSimulate) continue;
                 animal.StepSandbox(sandbox, field, actor.transform.position, dt, blockers);
             }
-            if (horse.gameObject.activeSelf != active) horse.gameObject.SetActive(active);
-            if (!active) return;
-            if (Mounted && Session.Data.stage != MissionStage.Campaign)
+            if (!active && Mounted)
             {
                 state.mounted = false;
                 CancelAutoRide(notify: false);
                 ApplyRiding();
             }
+            if (horse.gameObject.activeSelf != active) horse.gameObject.SetActive(active);
+            if (!active) return;
 
             var away = state.mount - Session.Data.titan;
             away.y = 0;

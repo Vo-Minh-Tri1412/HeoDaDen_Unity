@@ -32,7 +32,7 @@ namespace MochiGrove.TitanMission.Integration
             var data = Session.Data;
             var behavior = data.sandbox;
             var strike = titan.Strike;
-            if (!behavior.titanPursuing || data.titanHp <= 0)
+            if (!Session.IsField || !behavior.titanPursuing || data.titanHp <= 0)
             {
                 strike.Cancel();
                 return;

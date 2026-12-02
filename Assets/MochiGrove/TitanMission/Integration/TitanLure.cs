@@ -36,7 +36,7 @@ namespace MochiGrove.TitanMission.Integration
             var previous = state.titan;
             Blocked = false;
             if (state.titanHp <= 0) Activity = "Defeated";
-            else if (session.IsField && state.stage == MissionStage.Campaign)
+            else if (session.IsField)
             {
                 if (elemental.IsAlerted && !state.sandbox.titanPursuing &&
                     Vector3.Distance(player, state.titan) <= session.Tuning.sandboxPursuitRange * .75f)
@@ -91,14 +91,13 @@ namespace MochiGrove.TitanMission.Integration
             {
                 Vector3 home = session.Tuning.sandboxNest;
                 bool carrying = memory.eggOwner == SandboxEggOwner.TheBlue;
-                Activity = carrying ? "Carrying egg to nest" : "Near nest";
+                Activity = carrying ? "Carrying egg to nest" :
+                    session.TitanRestingAtNest ? "Resting at nest" : "Guarding egg";
                 if (Flat(home - from).sqrMagnitude <= 1)
                 {
                     if (carrying)
                     {
-                        memory.eggOwner = SandboxEggOwner.Nest;
-                        memory.eggPosition = home;
-                        memory.titanHasScent = memory.titanHasDestination = false;
+                        session.ReturnEggToNest();
                     }
                 }
                 else if (carrying) Blocked = !AdvanceSeeking(session, home, dt, field);

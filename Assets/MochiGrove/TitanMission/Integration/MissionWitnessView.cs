@@ -70,7 +70,7 @@ namespace MochiGrove.TitanMission.Integration
             var state = session.Data;
             var fact = session.Fact(witnessId);
             if (fact.diedAt >= 0) { ShowBody(fact); return null; }
-            bool present = session.IsField && fact.reportedAt < 0;
+            bool present = session.ShowingField && fact.reportedAt < 0;
             if (present && elemental != null)
             {
                 elemental.Step((float)MochiGrove.Gameplay.Runtime.Timing.SimulationClock.StepSeconds);
@@ -82,7 +82,7 @@ namespace MochiGrove.TitanMission.Integration
                     transform.position = pushed + Vector3.up * .86f;
             }
             float pace = elemental != null ? elemental.SpeedMultiplier : 1f;
-            bool reporting = present && state.sandbox != null && field && fact.seenAt >= 0 &&
+            bool reporting = session.IsField && present && state.sandbox != null && field && fact.seenAt >= 0 &&
                 state.clock >= fact.seenAt + route.reactionDelay && route.role != WitnessRole.WallPublic;
             bool investigating = present && !reporting && state.sandbox != null && field && route.Military &&
                 fact.seenAt < 0 && state.clock < investigateUntil && field.World.IsReadyAt(transform.position);
@@ -96,6 +96,7 @@ namespace MochiGrove.TitanMission.Integration
             }
             if (present && state.sandbox != null && field) present = field.World.IsReadyAt(transform.position);
             SetPresence(present);
+            if (!session.IsField) return null;
             if (!present || state.clock < nextScan)
             {
                 if (!present && (Memory.Visible || Memory.HasLastSeen || Memory.HasClue)) Memory.Observe(default, state.clock, reaction);

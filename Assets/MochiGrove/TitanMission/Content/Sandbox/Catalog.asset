@@ -53,8 +53,6 @@ MonoBehaviour:
     quantity: 2
   - id: material.frost-shard
     quantity: 7
-  - id: sandbox.lure-egg
-    quantity: 1
   - id: mission.raw-meat
     quantity: 2
   starterHotbar:

@@ -31,7 +31,11 @@ namespace MochiGrove.TitanMission.Runtime
         [Min(1)] public float searchSightMultiplier = 1.35f;
         public Vector3[] eggSlots;
         public bool sandbox;
+        public MissionFlow flow;
         public Vector3 sandboxNest;
+        [Min(.1f)] public float sandboxNestGuardRadius = 9;
+        [Min(.1f)] public float sandboxNestGuardSeconds = 12;
+        [Min(.1f)] public float sandboxNestRestSeconds = 8;
         [Min(1)] public float sandboxSearchSeconds = 11;
         [Min(1)] public float sandboxPursuitRange = 32;
         [Min(1)] public float sandboxStrikeRange = 4.35f;

@@ -5,6 +5,7 @@ using MochiGrove.TitanMission.Runtime;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.TestTools;
 
 namespace MochiGrove.TitanMission.Tests.EditMode
 {
@@ -167,6 +168,41 @@ namespace MochiGrove.TitanMission.Tests.EditMode
                 var backups = Directory.GetFiles(directory, "mission.json.pre-v5-*");
                 Assert.That(backups, Has.Length.EqualTo(1));
                 Assert.That(File.ReadAllBytes(backups[0]), Is.EqualTo(original));
+            }
+            finally { Directory.Delete(directory, true); }
+        }
+
+        [Test]
+        public void FlowStartsFreshFromV5AndArchivesThePreviousCheckpoint()
+        {
+            var liveTuning = AssetDatabase.LoadAssetAtPath<MissionTuning>(
+                "Assets/MochiGrove/TitanMission/Content/Sandbox/Tuning.asset");
+            string directory = Path.Combine(Path.GetTempPath(), "HeoDaDen-flow-save-" + System.Guid.NewGuid().ToString("N"));
+            Directory.CreateDirectory(directory);
+            try
+            {
+                var old = new MissionSession(sandbox, default, default).Capture();
+                old.schemaVersion = MissionSnapshot.ThermalSandboxVersion;
+                var checkpoint = new MissionCheckpoint
+                {
+                    version = MissionCheckpoint.CurrentVersion,
+                    mission = old,
+                    worldObjects = System.Array.Empty<WorldObjectChange>()
+                };
+                string primary = Path.Combine(directory, "mission.json");
+                string oldJson = JsonUtility.ToJson(checkpoint);
+                File.WriteAllText(primary, oldJson);
+                using var store = new MissionStore(directory, includesWorldObjects: true);
+                LogAssert.Expect(LogType.Warning, "[Titan save] Sandbox v5 predates the authored mission flow. Starting a fresh mission.");
+                var fresh = store.Load(liveTuning, liveTuning.sandboxNest, liveTuning.sandboxNest);
+                fresh.StartRouteSlice();
+                Assert.That(fresh.Data.stage, Is.EqualTo(MissionStage.Campaign));
+                Assert.That(fresh.Data.sandbox.eggOwner, Is.EqualTo(SandboxEggOwner.Nest));
+                Assert.That(fresh.Data.schemaVersion, Is.EqualTo(MissionSnapshot.SandboxVersion));
+                store.Save(fresh, System.Array.Empty<WorldObjectChange>());
+                var restored = store.Load(liveTuning, liveTuning.sandboxNest, liveTuning.sandboxNest);
+                Assert.That(restored.Data.stage, Is.EqualTo(MissionStage.Campaign));
+                Assert.That(File.ReadAllText(Directory.GetFiles(directory, "mission.json.pre-v6-*")[0]), Is.EqualTo(oldJson));
             }
             finally { Directory.Delete(directory, true); }
         }
