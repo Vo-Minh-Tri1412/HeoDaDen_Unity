@@ -1,0 +1,13 @@
+<Project>
+  <!--
+    Imported only by Check-UnityCompile.ps1 (via CustomBeforeMicrosoftCommonProps).
+    Gives every project its own intermediate folder inside this run's temp folder, so
+    concurrent checks (and the projects inside one check) never share restore/obj files.
+  -->
+  <PropertyGroup Condition="'$(MgRun)' != ''">
+    <BaseIntermediateOutputPath>$(MgRun)\obj\$(MSBuildProjectName)\</BaseIntermediateOutputPath>
+    <IntermediateOutputPath>$(BaseIntermediateOutputPath)</IntermediateOutputPath>
+    <DisableTransitiveProjectReferences>true</DisableTransitiveProjectReferences>
+    <OutputPath>$(MgRun)\bin\$(MSBuildProjectName)\</OutputPath>
+  </PropertyGroup>
+</Project>

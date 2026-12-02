@@ -1,0 +1,26 @@
+<Project>
+  <!--
+    Imported only by Check-UnityCompile.ps1 (via CustomAfterMicrosoftCommonTargets).
+    Unity's generated csproj list source files explicitly, so files created after the last
+    Unity refresh are missing. This target recompiles each assembly from its asmdef folder,
+    excluding nested folders that own another asmdef. Files Unity listed from .asmref folders are
+    kept; a new file in an .asmref folder is only picked up after a Unity refresh.
+  -->
+  <Target Name="MgGlobCompile" BeforeTargets="CoreCompile">
+    <ItemGroup>
+      <_MgAsmdef Include="@(None)" Condition="'%(Extension)' == '.asmdef'" />
+      <_MgRoot Include="@(_MgAsmdef->'%(RelativeDir)')" />
+      <_MgNested Include="%(_MgRoot.Identity)**\*.asmdef" Exclude="@(_MgAsmdef)" />
+      <_MgNestedDir Include="@(_MgNested->'%(RelativeDir)')" />
+    </ItemGroup>
+    <ItemGroup Condition="'@(_MgNestedDir)' != ''">
+      <_MgExclude Include="%(_MgNestedDir.Identity)**\*.cs" />
+    </ItemGroup>
+    <ItemGroup Condition="'@(_MgRoot)' != ''">
+      <!-- keep Unity's list (covers .asmref folders) minus deleted files, then add new files under the asmdef folder -->
+      <Compile Remove="@(Compile)" Condition="!Exists('%(FullPath)')" />
+      <_MgNew Include="%(_MgRoot.Identity)**\*.cs" Exclude="@(_MgExclude);@(Compile)" />
+      <Compile Include="@(_MgNew)" />
+    </ItemGroup>
+  </Target>
+</Project>
