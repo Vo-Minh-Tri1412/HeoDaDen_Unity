@@ -177,9 +177,4 @@ LightingData.asset     binary
 Assets/MochiGrove/World/Generated/**/Terrain/*.asset binary
 SourceArt/** -text
 
-# glTF binary buffers staged from vendor sources
-*.bin                   lfs
 
-# glTF models and binary buffers
-*.glb                   lfs
-*.gltf                  lfs
