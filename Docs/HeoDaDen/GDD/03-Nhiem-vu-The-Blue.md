@@ -80,7 +80,7 @@ Thay A4 cũ. Game chỉ có **một** nhánh phản bội.
 | RM4 | Bằng chứng | Những thứ có thật trong thế giới: chỗ Tuxedo giấu xác, dấu chân cậu để lại… Danh sách cụ thể thiết kế sau. | Đã chốt hướng · 04/12/2026 |
 | RM5 | Nói dối | Nhánh này là lý do để Tuxedo nói dối Mèo mướp và ông thầy. Lòng tin là trục riêng, thiện cảm giữ nguyên. | Đã chốt hướng · 04/12/2026 |
 | RM6 | Mèo mướp phát hiện | Cô đối chất. Tùy thiện cảm: để Tuxedo ở lại nghỉ và cắt liên lạc, hoặc kết liễu cậu và chương kết thúc bằng **bad ending**. | Đã chốt · 04/12/2026 |
-| RM7 | Tuxedo thắng khi đối chất | Chưa chốt. | Mở |
+| RM7 | Tuxedo thắng khi đối chất | Mèo mướp gục xuống (nằm hoặc ngồi), không qua menu. Người chơi làm gì tùy ý bằng hành động: có thể kết liễu cô; nếu thân thiết thật sự tốt, có thể thuyết phục cô cùng phản bội làng; nếu không, cô bỏ nhiệm vụ và Tuxedo đi hẳn theo hướng Rich man. Khi đó cậu vẫn dẫn dụ Titan (vì thỏa thuận với Rich man và vì tình cảm với Mèo mướp và ông thầy) nhưng không nhận thưởng của làng. | Đã chốt · 04/12/2026 |
 | RM8 | Liên quan Mèo nho | Chưa viết tuyến Mèo nho, để sau. | Mở |
 
 ## K0–K3 · Lính biết gì về người dẫn dụ

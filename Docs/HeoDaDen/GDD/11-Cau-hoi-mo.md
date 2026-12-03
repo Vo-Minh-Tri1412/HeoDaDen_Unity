@@ -10,7 +10,8 @@ Trạng thái các mục dưới là **Mở**. Mặc định ghi ở đây dùng
 | Thân nhiệt thấp ở cảnh mở đầu dẫn tới việc gì đầu tiên. | Tính sau (tác giả, 04/12). |
 | Cách Mèo nho kể chuyện cho dân, các mức độ căng và các kết thúc. | Hướng đã chốt 04/12 (đánh vào dân chúng). Chi tiết tác giả viết sau. |
 | T5: xác nhận bảng "Mèo mướp sợ Tuxedo bị lộ" và chốt T5-4 (Tuxedo bị bắt). | Bản thử giữ hành vi cũ cho tới khi có thiết kế mới. |
-| RM7: Tuxedo thắng khi Mèo mướp đối chất thì sao. Danh sách bằng chứng Rich man nhận, phần thưởng, vị trí ông trên bản đồ. | Chờ tác giả; vị trí đặt khi có map. |
+| Danh sách bằng chứng Rich man nhận, phần thưởng, vị trí ông trên bản đồ, ngưỡng "thân thiết thật sự tốt" ở RM7. | Chờ tác giả; vị trí đặt khi có map. |
+| Bị bắt: S1, S5, H5 (mức C3) và K3 ghi lính "bắt" Tuxedo, nhưng chưa có luật bị bắt (giam ở đâu, tra khảo, thoát, ai cứu). T5-4 phụ thuộc câu này. | Chưa có hệ bị bắt; bản thử lính đánh, thua thì theo luật chết. |
 | Cách cho người chơi biết tình hình vương quốc (bất an, thú hung hăng, thú to bất thường). | Chưa thiết kế, làm cùng phần dạy chơi. |
 | Khu mở đầu dạy những phép nào, phép nào học trên đường. | Ví dụ của tác giả: quả cầu trinh sát, ẩn thân ở khu mở đầu. |
 | Chương 1 (không thuộc bản nộp): vị trí phố neon, thư viện, đặt hub kinh đô ra sao, hai hoạt động nào. | Hub ba trạm có ranh giới, dùng đánh bạc tối giản và đọc lore. Cảnh 09 là mốc hình, chưa đặt tọa độ. |
