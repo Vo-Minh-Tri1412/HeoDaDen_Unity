@@ -96,6 +96,8 @@ Thay A4 cũ. Game chỉ có **một** nhánh phản bội.
 
 ## Biểu diễn trạng thái truy nã (ý tác giả · 04/12/2026)
 
+Mỗi đồn quản một vùng và có hiểu biết riêng. Bản đồ vẽ vùng của từng đồn. Khi Tuxedo đứng trong vùng nào thì biểu tượng của đồn đó hiện lên. Rê chuột vào vùng trên bản đồ thì thấy đồn đó đang nhận biết gì về Tuxedo (tác giả · 04/12/2026, Đã chốt).
+
 Tác giả thích cách GTA hiện trạng thái truy nã vì dễ quan sát: mỗi điều phe lính đã biết là một biểu tượng. Ví dụ: mặt người = đã biết mặt/mô tả, hình Titan = đã biết có Titan, đầu lâu = đã biết có người chết. **Mở:** cách nối với luật "chỉ biết điều đã biết" chờ chốt.
 
 ## K0–K3 · Lính biết gì về người dẫn dụ
