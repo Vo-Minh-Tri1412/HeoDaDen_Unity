@@ -60,13 +60,28 @@ A1 và A2 dưới đây mô tả Chương 1 ở kinh đô. Chúng vẫn đúng c
 | Tình huống | Kết quả đã chốt |
 | --- | --- |
 | Lính thấy Titan, Tuxedo giết lính | Nhiệm vụ tiếp tục. Hồi kết nhánh gồm đủ dân chứng kiến, hoảng loạn và mọi người cùng tiêu diệt The Blue. |
-| Lính thấy Titan, Tuxedo tha lính | Đối chất và đấu với Mèo mướp. Thắng thì giả vờ không biết gì, quay lại chiến đấu cùng vương quốc. Thua xét thiện cảm. Thấp thì bị giết và hồi sinh. Trường hợp còn lại cô bỏ đi để cậu hồi phục. |
+| Lính thấy Titan, Tuxedo tha lính | **Đã thay ngày 04/12/2026** bằng nhánh Rich man bên dưới. Bản cũ: đối chất và đấu với Mèo mướp, thắng thì về phe vương quốc, thua xét thiện cảm. |
 | Lính thoát an toàn hoặc tin Titan tới nơi có thẩm quyền | Truy quét có thể xảy ra khi nhiệm vụ vẫn tiếp tục. Quy tắc 02–03/12 ưu tiên thương vong theo sự cố/cửa sổ cùng tin có căn cứ. Với sự cố nhỏ không còn người báo, cần xác hoặc dấu được phát hiện rồi báo. Số chết cộng dồn và cấp bậc riêng lẻ trong A4 cũ là dữ liệu lịch sử. |
 | Dân ngoài thành tận mắt thấy rồi mang tin về | Tạo áp lực dư luận khi đủ nhóm độc lập. 25–50 người/nhóm và 4–5 nhóm qua vài lượt là số thử. |
 | NPC uy tín thấy Titan ở ngoài thành, sống sót và quay về | Có thể đạt điều kiện công khai qua một nguồn uy tín. |
 | Titan tới tường và dân trong thành nhìn thấy | Công khai tự hoàn thành. Ngưỡng nhóm áp dụng cho nguồn ra ngoài thành. |
 
 **Đã chốt · 02–03/12/2026.** Mất quả trứng khả dụng cuối cùng thì kết thúc lượt và chơi lại từ đầu. Giữ lượt kết thúc. Còn trứng sống ở tổ, ngoài tầm với, trong yên hoặc vùng chưa tải thì vẫn còn cách tiếp tục. Màn tổng kết là phương án thử. Cái chết thông thường có luật hồi sinh riêng. [The Blue và trứng](05-Nhan-vat/The-Blue.md) · [Chết và hồi sinh](06-He-thong/Chet-va-hoi-sinh.md)
+
+## Nhánh Rich man: Tuxedo bán đứng làng (tác giả · 04/12/2026)
+
+Thay A4 cũ. Game chỉ có **một** nhánh phản bội.
+
+| ID | Mục | Nội dung | Trạng thái |
+| --- | --- | --- | --- |
+| RM1 | Rich man | Người của vương quốc, ghét làng và không thích cách vương quốc giữ hòa bình bằng hiệp định. Muốn lính và pháp sư vương quốc tự chặn Titan, vì sợ để một thế lực ở xa làm khiên thì họ sẽ âm thầm mạnh lên với phép hủy diệt. Tên hiện tại chỉ để định danh. | Đã chốt · 04/12/2026 |
+| RM2 | Gặp ở đâu | Một chỗ trên bản đồ, đặt khi có map. Ông không cần biết Tuxedo đang làm gì; Tuxedo vô tình gặp. Đây là một NPC trong nhiều NPC người chơi có thể gặp trên đường. | Đã chốt · 04/12/2026 |
+| RM3 | Thỏa thuận | Tuxedo chủ động đề nghị: nếu làm rạn nứt quan hệ vương quốc và làng, ông thưởng một khoản rất lớn. Điều kiện của Tuxedo: chờ làng đạt mục đích và cậu nhận thưởng của làng rồi cao chạy xa bay, sau đó phía ông mới công bố bằng chứng dẫn dụ. Tuxedo có thể nhận cả hai phần thưởng. | Đã chốt · 04/12/2026 |
+| RM4 | Bằng chứng | Những thứ có thật trong thế giới: chỗ Tuxedo giấu xác, dấu chân cậu để lại… Danh sách cụ thể thiết kế sau. | Đã chốt hướng · 04/12/2026 |
+| RM5 | Nói dối | Nhánh này là lý do để Tuxedo nói dối Mèo mướp và ông thầy. Lòng tin là trục riêng, thiện cảm giữ nguyên. | Đã chốt hướng · 04/12/2026 |
+| RM6 | Mèo mướp phát hiện | Cô đối chất. Tùy thiện cảm: để Tuxedo ở lại nghỉ và cắt liên lạc, hoặc kết liễu cậu và chương kết thúc bằng **bad ending**. | Đã chốt · 04/12/2026 |
+| RM7 | Tuxedo thắng khi đối chất | Chưa chốt. | Mở |
+| RM8 | Liên quan Mèo nho | Chưa viết tuyến Mèo nho, để sau. | Mở |
 
 ## K0–K3 · Lính biết gì về người dẫn dụ
 

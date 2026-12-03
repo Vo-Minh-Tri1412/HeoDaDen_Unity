@@ -13,7 +13,8 @@ Nói, nghe, rời đi, nhận việc hoặc mua bán khi tình huống cho phép
 | ID | Luật | Trạng thái |
 | --- | --- | --- |
 | W28 | Thoại tùy trạng thái người nói, người nghe và thế giới. Câu chuyện đi qua thoại, giữ tự do hành động. | Đã chốt · 03/12/2026 |
-| W29 | Mèo mướp có thể gửi thư, chuyện đã gặp, ảnh hoặc clip. Tuxedo có thể gửi lại thư và thông tin. Có sự kiện xảy ra dù người chơi không mở đường để biết. | Đã chốt · 03/12/2026 |
+| Ảnh và clip | "Ảnh" và "clip" là kỹ thuật kể chuyện, không phải ảnh chụp trong thế giới: ví dụ một đoạn truyện tranh kể việc cô đã làm, backstory… Tác giả vẽ hoặc chọn. | Đã chốt · 04/12/2026 |
+| W29 | Mèo mướp có thể gửi thư, chuyện đã gặp, ảnh hoặc clip (hiểu theo dòng trên). Tuxedo có thể gửi lại thư và thông tin. Có sự kiện xảy ra dù người chơi không mở đường để biết. | Đã chốt · 03/12/2026 |
 | W30 | Tác giả viết nội dung, quyền giấu, kể khác sự thật và gán tin đính kèm cho từng mẩu. Hệ giữ nguồn lời kể và sự kiện thực riêng. | Đã chốt · 03/12/2026 |
 | Thoại gần | Thử lời ngắn hoặc lời mời, kiểm vai trò, quan hệ, khả năng nói/nghe, khoảng cách và trạng thái. Đổi điều kiện có thể đổi lựa chọn hoặc ngắt thoại. Sau tải lại giữ lịch sử và kết quả hợp lệ. | Đề xuất · 03/12/2026 |
 | Một ngày của Mèo mướp | Thử chọn thư theo việc đã làm, nơi cô tới, người cô gặp, sức khỏe, thời điểm và thiện cảm. Nội dung được giữ theo bản gửi. Thử thư cuối ngày, tin trinh sát có kênh riêng. | Đề xuất · 03/12/2026 |

@@ -17,7 +17,7 @@ Giao việc, cân nhắc độ nguy hiểm và mana của cô. Theo dấu quả 
 | T3 | Bị lính phát hiện | Chạy về phía Tuxedo, trốn, hoặc chiến đấu | Đường của cô có "?"; tin đến muộn | Đã chốt · 03/12/2026 |
 | T4 | Thấy The Blue lại gần | Giữ khoảng cách, theo dõi | Báo vị trí và hướng đi | Đã chốt · 03/12/2026 |
 | T5 | Tuxedo giết lính | Thiết kế riêng sau. Hướng tác giả 04/12: xem mục T5 bên dưới | — | Cần thiết kế lại · 04/12/2026 |
-| T6 | Tuxedo tha lính đã thấy The Blue | Quyết tâm làm nhiệm vụ → **trận đấu với cô** | Đối mặt trực tiếp | Đã chốt · 03/12/2026 |
+| T6 | Tuxedo tha lính đã thấy The Blue | Đã thay bằng nhánh Rich man (RM6) | — | Thay thế · 04/12/2026 |
 | T7 | Thấy pháo sáng của Tuxedo | **Lập tức chạy tới, bất kể chuyện gì.** Tới nơi mà không có chuyện gì → **giảm thiện cảm** | — | Đã chốt · 03/12/2026 |
 | T8 | Trứng gặp nguy | Báo động; ở gần thì tự ra tay | Cảnh báo trên bản đồ | Đã chốt · 03/12/2026 |
 | T9 | Bị đưa vào chỗ nguy nhiều lần | Giảm thiện cảm, từ chối lệnh nhiều hơn | Phản ứng bằng lời | Đã chốt · 03/12/2026 |
@@ -25,12 +25,24 @@ Giao việc, cân nhắc độ nguy hiểm và mana của cô. Theo dấu quả 
 
 | ID | Luật | Trạng thái |
 | --- | --- | --- |
-| A4 | Thua đấu có hai nhánh theo thiện cảm. Thấp thì bị giết, còn lại cô để Tuxedo hồi phục. | Đã chốt · 02/12/2026 |
+| A4 → RM6 | A4 đã thay bằng nhánh Rich man. Khi cô phát hiện Tuxedo bán đứng làng: tùy thiện cảm, để cậu ở lại nghỉ và cắt liên lạc, hoặc kết liễu cậu (bad ending của chương). | Đã chốt · 04/12/2026 |
 | W24 | Hai bên gửi quả cầu. Tin chỉ đến khi gói tới nơi. T7 áp dụng khi cô thấy pháo của Tuxedo. Giảm thiện cảm khi tới và xác nhận không có chuyện. | Đã chốt · 03/12/2026 |
 | Q5 | Năng lực phép của Tuxedo có thể ảnh hưởng việc cô chấp nhận đi xa hoặc muốn ở gần. Các ngưỡng và ví dụ nơi trú còn chờ thử. | Đã chốt · 03/12/2026 |
 | W29–W30 | Cô có thể gửi thư, ảnh, clip hoặc tin đính kèm do tác giả kiểm soát. Tuxedo được gửi hồi âm. | Đã chốt · 03/12/2026 |
 
-### T5 · Hướng thiết kế lại (tác giả · 04/12/2026)
+### T5 · Đề xuất của Lead 04/12/2026, chờ tác giả xác nhận
+
+Hướng tác giả: cô không cấm giết người. Cô chỉ sợ **Tuxedo bị lộ** (bị nhận ra, bị truy, bị bắt về tra khảo), vì cậu lộ thì làng lộ. Phản ứng theo mức K0–K3 mà cô biết.
+
+| ID | Khi nào | Cô làm gì |
+| --- | --- | --- |
+| T5-1 | Cô biết Tuxedo vừa bị thấy làm điều đáng ngờ và người thấy còn sống | Muốn chặn người đó trước khi báo, hoặc giục Tuxedo chặn |
+| T5-2 | Mô tả "mèo đen trắng" đang lan (K1, K2) | Bảo cậu tránh đường lớn, chỗ đông; cô nhận làm thay việc phải lộ mặt |
+| T5-3 | Tuxedo đang bị truy hoặc bị vây | Bỏ việc, tới giúp cậu thoát |
+| T5-4 | Tuxedo bị bắt | Mở: cứu hay coi như mất |
+| T5-7 | Tuxedo lộ đi lộ lại, bất cẩn | Thiện cảm giảm, trách móc, ít muốn đi xa khỏi cậu |
+
+### T5 · Hướng cũ (04/12/2026, đã thay bằng bảng trên)
 
 Bản 03/12 "không bận tâm" bị thay. Giết lính làm tăng độ căng và đẩy làng về phía chiến tranh, nên Mèo mướp có lý do rất lớn để ngăn, không chỉ là chuyện thiện cảm.
 

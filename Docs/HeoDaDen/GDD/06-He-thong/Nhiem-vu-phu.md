@@ -13,6 +13,7 @@ Gặp người giao việc, đọc điều kiện và chọn làm hoặc đi ti�
 | ID | Luật | Trạng thái |
 | --- | --- | --- |
 | W3 | Có thể nhận nhiệm vụ phụ dọc đường. | Đã chốt · 03/12/2026 |
+| RM | Rich man là một NPC dọc đường; thỏa thuận với ông mở nhánh bán đứng làng. Có thể có các NPC và nhiệm vụ khác mở thêm phép, tiền hoặc thông tin. | Đã chốt · 04/12/2026 · [Nhánh Rich man](../03-Nhiem-vu-The-Blue.md) |
 | W25 | Mỗi nhiệm vụ phụ đổi thời gian lấy năng lực hoặc thông tin. Phần thưởng có thể là lịch, công thức, vật phẩm, cách phép hoặc hiểu biết về thú. | Đã chốt · 03/12/2026 |
 | W31 | G6 cùng tác giả brainstorm. Cốt truyện, mô tả, điều kiện có tính sáng tạo và phần thưởng cụ thể do tác giả chốt. | Đã chốt · 03/12/2026 |
 | Bàn giao | Thử người có khả năng giao việc, điều kiện theo vai trò và trạng thái, hội thoại chuyển sang hệ nhiệm vụ sau khi người chơi đồng ý. Dùng lại khung nhiệm vụ/mục tiêu chung khi hợp đồng được duyệt. | Đề xuất · 03/12/2026 |
