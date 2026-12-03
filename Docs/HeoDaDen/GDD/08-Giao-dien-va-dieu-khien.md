@@ -2,6 +2,23 @@
 
 **Đã chốt · 02/12/2026.** Giữ diện mạo PlayerUI gốc, gồm bảng màu, khung vát, glow/gradient, biểu tượng, wordmark và ngôn ngữ bố cục. Nâng chuyển động, hover/nhấn, chuyển màn, độ rõ, âm báo, trải nghiệm và màn còn thiếu theo cùng phong cách. Bộ icon V2 đã được phép dùng. Tác giả tự viết prompt cho ảnh menu chính và màn tải. Chữ trong game dùng tiếng Anh qua bảng chuỗi để dịch sau. [Quy trình sáng tác](13-Quy-trinh-sang-tac.md)
 
+## Hướng UI mới (tác giả · 04/12/2026, Lead thiết kế độc lập theo hướng này)
+
+Tác giả: UI hiện tại cứng, cái gì cũng đóng khung nên giống bảng Excel; bảng màu quá nhiều làm rối. Thay quyết định 02/12 "giữ nguyên phong cách gốc": **được thiết kế lại phần nhìn**, nhưng **không bỏ hết hay giữ hết** — tùy từng thành phần, sao cho hợp gameplay và UX.
+
+| ID | Nguyên tắc | Nội dung | Trạng thái |
+| --- | --- | --- | --- |
+| UI1 | Ba tầng quan trọng | **Sống còn** (máu, mana, đói, khát, lạnh, mệt; bản đồ nhỏ): luôn nổi bật, vẫn hiện khi tắt HUD. **Tình huống** (nhắc phím, nhiệm vụ, thông báo X3, chỉ báo hướng): hiện khi có chuyện rồi mờ đi. **Tra cứu** (túi đồ, bản đồ lớn, sổ ghi, sổ phép): chỉ khi mở. | Đã chốt · 04/12/2026 |
+| UI2 | Khung có chọn lọc | Bỏ khung cho chữ, nút, nhiệm vụ, thông báo, nhắc phím: chữ và biểu tượng nằm trên màn hình, đọc được nhờ bóng hoặc quầng nhẹ. **Giữ khung** cho thứ cần ô: túi đồ dạng lưới, thanh nhanh, vòng Tab. Biểu tượng cắt nền (không ô nền) nhiều hơn. | Đã chốt · 04/12/2026 |
+| UI3 | Tắt/bật HUD | Một phím tắt HUD. Khi tắt vẫn còn máu, mana, sinh tồn và bản đồ nhỏ. | Đã chốt · 04/12/2026 |
+| UI4 | Bảng màu | Nền trung tính, nhạt. **Màu đậm chỉ dành cho thông tin quan trọng** (nguy hiểm, bị phát hiện, sắp chết, mục tiêu). Màu nhấn có thể đổi theo trạng thái, vùng hoặc tiến độ chơi. Giữ màu của đói, khát, lạnh, mệt (tác giả thấy ổn) nhưng **to hơn**. | Đã chốt hướng · 04/12/2026 |
+| UI5 | Viền màu quanh màn hình | Tác giả thích lớp màu mờ quanh mép màn hình khi tung chiêu: không phải một vật thể rõ ràng, chỉ là không khí. Dùng chung "ngôn ngữ viền" này cho thông tin phụ: màu nguyên tố khi niệm phép; **viền cam ấm khi đang được sưởi**; viền xanh sương khi lạnh; viền tối khi đang lẩn trong bóng tối hoặc tàng hình; viền đỏ đập nhẹ khi máu thấp hoặc bị đánh (hướng đỏ đậm W5). Mỗi lúc chỉ một viền chính, ưu tiên theo mức nguy. | Đề xuất của Lead · 04/12/2026 |
+| UI6 | Chữ | Một font trang trí đặc biệt cho tiêu đề, tên vùng, màn hình mở đầu; một font dễ đọc cho nội dung. Phân cấp bằng cỡ và độ đậm nhạt. | Đã chốt hướng · 04/12/2026 |
+| UI7 | Nút | Nút chủ yếu là chữ; rê chuột thì mờ đi hoặc sáng lên. Chỉ dùng ô khi là ô chứa đồ. | Đã chốt · 04/12/2026 |
+| UI8 | Màn hình mở đầu | Đoạn phim kết thúc trên ảnh động hoặc ảnh tĩnh (tác giả làm sau). Chỉ một dòng kiểu "click to start" bằng font đẹp, không khung, cắt nền, nhấp nháy chậm, rê chuột thì mờ đi. Menu sau đó cũng là chữ. | Đã chốt · 04/12/2026 |
+| UI9 | Giữ lại | Vòng chọn đồ bằng Tab; tô màu khi chọn phép trên thanh nhanh. | Đã chốt · 04/12/2026 |
+| UI10 | Đang được sưởi | Khi đứng trong vùng sưởi của lửa: biểu tượng "ấm" cạnh chỉ số lạnh + viền cam (UI5), để người chơi biết chắc mình đang được sưởi. | Đề xuất của Lead · 04/12/2026 |
+
 ## HUD và luồng màn hình
 
 **Đề xuất · 02–03/12/2026.** Màn chơi luôn cho đọc máu, mana, thanh 7 nguyên tố + vật phẩm, mục tiêu ngắn, điểm ngắm và bản đồ nhỏ có giờ/thời tiết. Nhu cầu sinh tồn có trạng thái gọn và mở cảnh báo khi cấp thiết. Hiện nhắc phím khi có tương tác hợp lệ, đọc chuyển động/đòn của Titan, và hiện các trạng thái cưỡi, quả cầu, balo, vật cầm hay vẽ phép khi cần. Bảng túi, bản đồ lớn, sổ kiến thức, sổ phép, menu tạm dừng và cài đặt dùng cùng ngôn ngữ UI. Gói tin hiện trong lúc bay, nội dung hiện khi tới. Thông báo X3 ở góc màn hình sau sự cố đã xảy ra. [Bản đồ và kiến thức](06-He-thong/Ban-do-va-kien-thuc.md) · [Đề xuất HUD và luồng màn hình](../../../.agents/plans/game-completion/ux-spec.md)
