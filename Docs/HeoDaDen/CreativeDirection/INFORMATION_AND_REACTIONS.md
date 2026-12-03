@@ -129,6 +129,32 @@ Cô mạnh, chiến đấu được; việc cô làm **tùy nhiệm vụ đượ
 
 ---
 
+## 7b. Người đưa tin — cưỡi ngựa giữa các đồn (Đã chốt — W32)
+
+| ID | Gặp | Hiểu là | Làm gì | Ghi chú |
+|---|---|---|---|---|
+| R1 | Nhận tin khẩn (thấy Titan, có người chết) | Phải về đồn/thành nhanh nhất | Phi ngựa theo đường chính, không dừng | Mục tiêu số một nếu người chơi muốn chặn tin |
+| R2 | Người lạ đi đường (Tuxedo bình thường) | Không đáng dừng | Đi tiếp, có thể quát tránh đường | Mang tin khẩn thì không hỏi chuyện |
+| R3 | Đường bị chặn (cây đổ, tường đất, sông dâng) | Trở ngại | Vòng đường khác, tin đến chậm hơn | Phép đất/băng làm chậm tin được |
+| R4 | Bị tấn công / thấy nguy hiểm | Có kẻ muốn chặn tin | Thúc ngựa chạy hoặc quay về đồn gần nhất | Tin còn trên người nếu còn sống |
+| R5 | Bị hạ (chết hoặc ngất) | — | Tin bị chặn; thư/lệnh có thể rơi ra, người chơi nhặt được | Lính phát hiện mất tích → lỡ hẹn báo cáo (ID 9) |
+| R6 | Thấy The Blue trên đường | Tin còn khẩn hơn | Đổi hướng về nơi gần nhất để báo | |
+
+## 7c. Chỉ huy đồn — nhận tin và ra quyết định (Đã chốt — W32)
+
+| ID | Nhận được | Đánh giá | Quyết định |
+|---|---|---|---|
+| H1 | Báo cáo dấu chân rất to | Nghiêm trọng | Cử trinh sát xác minh, khu đó lên C1 |
+| H2 | Báo cáo trứng lạ | Chuyện lạ | Ghi lại; nếu kèm tin dấu chân thì cử người kiểm tra |
+| H3 | Lính tận mắt thấy Titan | Xác nhận | Truy quét, gửi người đưa tin báo thành và các đồn |
+| H4 | Lính chết hoặc mất tích | Có kẻ địch | Lên C2, cử đội tìm; đủ ngưỡng (≈10 người, hoặc trong khung thời gian) thì truy quét |
+| H5 | Tin "người lạ khả nghi" / mô tả "mèo đen trắng" | Tùy độ tin | Tăng mức K (K0–K3), truyền mô tả cho lính |
+| H6 | Tin từ dân (uy tín thấp) | Chưa chắc | Cần **hai tin trùng nhau** hoặc một tin từ người uy tín mới hành động |
+| H7 | Một đội không báo cáo định kỳ | Có chuyện | Cử người đi tìm |
+| H8 | Thấy pháo sáng từ đồn | Tín hiệu lạ | Cử một toán nhỏ điều tra |
+
+---
+
 ## 8. Bằng chứng Tuxedo dẫn The Blue
 
 Tuxedo thường dùng trứng để dẫn The Blue và giữ khoảng cách. Dấu chân lớn, một quả trứng lạ và việc thấy Titan đều có thể dẫn đến báo tin theo bảng lính và dân. Tin về sự xuất hiện của Titan có hệ quả riêng theo [A3–A4](WORLD_AND_MISSION.md#a3--dẫn-dụ-bằng-trứng-và-thông-tin-mà-npc-có). Muốn quy việc dẫn dụ cho Tuxedo, nhân chứng cần thêm căn cứ về hành vi của cậu.
