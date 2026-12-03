@@ -1,7 +1,7 @@
 # Tiến độ HeoDaDen — "The Blue"
 
 File này do Lead (Claude) cập nhật sau mỗi lần kiểm chứng kết quả. Bạn mở file này để biết đang tới đâu, không cần hỏi.
-Cập nhật lần cuối: **03/12/2026**.
+Cập nhật lần cuối: **03/12/2026 13:05**.
 
 **Ký hiệu:** ✅ xong và đã kiểm chứng · 🔄 đang làm · 📝 đang thiết kế · ⏳ chờ (ghi lý do) · ⬜ chưa bắt đầu · 🙋 cần bạn quyết
 
@@ -31,8 +31,8 @@ Mọi hệ thống đều đi qua 6 bước theo [chuẩn thiết kế hệ th�
 
 | Việc | Trạng thái | Ghi chú |
 |---|---|---|
-| Kiểm toán nợ kỹ thuật toàn project (đường code cũ chạy song song, số liệu tạm, save chưa test, chuỗi chưa dịch, tham chiếu hỏng…) | 🔄 | Codex DEBT-1 |
-| Trả nợ theo danh sách kiểm toán | ⬜ | Sau DEBT-1 |
+| Kiểm toán nợ kỹ thuật toàn project | ✅ | 28 mục, 2 khẩn cấp (`debt-register.md`) |
+| Trả nợ theo danh sách kiểm toán | 🔄 | DF1 xong một phần: lưu game v8 (commit 3f735b1f). PlayMode 56/58, còn 2 test reload mới bị lỗi |
 | Gói Unity chính thức (Recorder, Animation Rigging, Profiler, AI Navigation) | ✅ | commit 05b4a8c5 |
 | Tuxedo mới làm nhân vật mặc định | ✅ | commit 05b4a8c5 · 10 clip (đứng, đi, chạy, nước rút, nhảy, rơi, tiếp đất, đấm, ra phép, lăn né) · EditMode 319/319 · PlayMode 51/51. Còn thiếu clip nhặt đồ |
 | **Hệ animation** (máy trạng thái, các lớp, IK, chuyển clip sang rig mới, mốc sự kiện) | 📝 | Codex ANIM-1. Nền cho lén lút, cận chiến, chế tạo, cưỡi ngựa |
