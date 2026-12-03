@@ -14,6 +14,12 @@ Mục tiêu: một khu chơi thống nhất "như game thật" (xem [UX audit](U
 | Q2 | Mèo mướp và ông mèo trắng già: dáng giống Tuxedo (mèo đứng hai chân, rig Humanoid) đúng không? | Có thể làm cùng quy trình Meshy như Tuxedo thay vì mua. |
 | Q3 | The Blue trông thế nào (dạng bò sát, thú, khổng lồ đá…)? Có tranh vẽ không? | Titan 25 m khó tìm sẵn; có thể phải dựng riêng. |
 
+## Trả lời của tác giả (04/12/2026)
+
+- **Q1:** cư dân là **con vật nhân hóa** (như trong vault). Lính và dân cũng là thú nhân hóa; loài cụ thể chờ tác giả.
+- **Q2:** Mèo mướp và ông mèo trắng già là mèo nhân hóa, phải đúng chuẩn **Humanoid**. Mèo mướp quan trọng nhất là **giữ được nét mặt** theo ảnh tham chiếu tác giả gửi. Nhân vật đặc trưng hoặc khó tìm: làm bằng **Meshy**, dùng **smart topology** (rút kinh nghiệm Tuxedo).
+- **Q3:** The Blue dự kiến dựng bằng Meshy; cách làm và animation đang bàn với tác giả.
+
 ## 1. Nhân vật
 
 | ID | Asset | Dùng cho | Ưu tiên |
