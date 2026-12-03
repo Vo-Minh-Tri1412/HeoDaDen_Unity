@@ -44,7 +44,7 @@ The Lead may send the design back with questions; the agent revises the same doc
 
 ## 1c. Gameplay context every brief provides
 
-Each design brief links: the author's wishes (`tactical-design-notes.md`, `GAMEPLAY_DECISIONS.md`), canon (`WORLD_AND_MISSION.md`, the lore vault `Docs/HeoDaDen/CreativeDirection/sources/HeoDaDen/`), the tactical model (information and timing puzzle: who knows what, when; traces; free NPCs), the systems it touches, and the playable milestone it serves (`Docs/HeoDaDen/PROGRESS.md`). Read them before designing.
+Each design brief links: the author's wishes (`tactical-design-notes.md`, the GDD `Docs/HeoDaDen/GDD/`), canon (the lore vault `Docs/HeoDaDen/CreativeDirection/sources/HeoDaDen/`), the tactical model (information and timing puzzle: who knows what, when; traces; free NPCs), the systems it touches, and the playable milestone it serves (`Docs/HeoDaDen/PROGRESS.md`). Read them before designing.
 
 ## 2. Implementation rules
 
