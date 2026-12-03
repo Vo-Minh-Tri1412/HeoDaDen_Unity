@@ -80,8 +80,8 @@ Mọi hệ thống đều đi qua 6 bước theo [chuẩn thiết kế hệ th�
 
 | Việc | Trạng thái | Ghi chú |
 |---|---|---|
-| Đảo v005, hệ sinh thái, Megascans | 🔄 | Chat môi trường, đã gộp vào checkout chính |
-| Asset phản ứng với mô phỏng (shader chung, nhãn vật chất) | 🔄 | Chat môi trường |
+| Đảo v005, hệ sinh thái, Megascans | 🔄 | **Từ 03/12 do Codex làm, Lead nhận.** Đợt sửa A–F (mặt đất chung, rừng theo địa hình, bìa rừng, lá, sương thung lũng, tuyết): Codex ENV1 đang làm |
+| Asset phản ứng với mô phỏng (shader chung, nhãn vật chất) | ⬜ | Đã chốt quy ước (handoff §7), sẽ giao sau ENV1 |
 | Gộp worktree, giải phóng ổ đĩa | ✅ | Ổ D còn 33 GB |
 
 ## Đã xong gần đây
