@@ -10,7 +10,7 @@ Read `.agents/RPG_ENGINEERING_RULES.md` before writing or refactoring gameplay c
 
 - Engine: Unity **6000.6.9f1**, URP **17.6.0**. Verify other package versions in `Packages/manifest.json`.
 - Visual direction (author decision of 01/12/2026, replacing the earlier "anime stylized" direction): **realistic PBR** models, materials and textures, lit with **bright, vivid, clear lighting** (colourful skies and shadows, never murky). VFX stay readable gameplay signals on top of that look.
-- The author's creative decisions (world, mission, map plan, visual targets) live in [`Docs/HeoDaDen/CreativeDirection/README.md`](Docs/HeoDaDen/CreativeDirection/README.md). The latest dated decision wins; proposals stay proposals until the author confirms them.
+- The author's creative decisions (world, mission, map plan, visual targets) live in [`Docs/HeoDaDen/GDD/00-Muc-luc.md`](Docs/HeoDaDen/GDD/00-Muc-luc.md). The latest dated decision wins; proposals stay proposals until the author confirms them.
 - The user sets the current milestone and scope. Do not infer a milestone from old documents or from examples.
 
 ## Glossary

@@ -88,7 +88,7 @@
 22. **Cân bằng/kỹ thuật · Điều kiện mở rộng.** Dựng rộng ngay hay kiểm hai ô v005 kề nhau trước? Cần biết sai lệch biên, RAM và dung lượng cỏ trước khi dùng cho tuyến chơi. Đề xuất dùng mặc định là kiểm hai ô trước, Lead xác nhận công cụ dựng ô còn dùng, ngưỡng hình ảnh/hiệu năng và lịch đổi avatar. P1 thử chung một mốc chạm cho Tuxedo/lính, mỗi mẫu một bộ phát chuyển động, rồi mới mở ghép cặp, ngựa và Burst.
 23. **Sáng tạo · Giao dịch và nội dung chính thức.** Dùng Ture hay đổi hàng, người bán hoảng/thù địch còn bán không, giá và lời thoại thế nào? Điều này quyết đường tiếp tế và phản ứng xã hội. Đề xuất dùng trong bản thử là giữ giao dịch mẫu khi người bán bình thường, giá tạm và lời hiện có, chờ duyệt đồng tiền và nội dung chính thức.
 
-[Nhật ký các quyết định đã chốt](CreativeDirection/GAMEPLAY_DECISIONS.md) · [Các mục duyệt trong lộ trình CR1](../../.agents/plans/game-completion/unified-contracts-roadmap.md#decisions-to-resolve)
+[Nhật ký các quyết định đã chốt](GDD/12-Nhat-ky-quyet-dinh.md) · [Các mục duyệt trong lộ trình CR1](../../.agents/plans/game-completion/unified-contracts-roadmap.md#decisions-to-resolve)
 
 ## 4. Kế hoạch tiếp theo
 

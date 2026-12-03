@@ -2,7 +2,7 @@
 
 **Quyết định của tác giả · 25/11/2026.** Thành phố có ba vòng thành đồng tâm rất lớn và bốn cổng ở Đông, Tây, Nam, Bắc. Cổng Nam lớn nhất. Sơ đồ dưới diễn giải những quan hệ ấy bằng mặt bằng để duyệt. Bán kính, mật độ trên giấy, hướng camera cảnh mở và đa giác ranh khu đều chưa được tác giả khóa.
 
-![Sơ đồ ba vòng thành và quan hệ phân khu](CAPITAL_PLAN.png)
+![Sơ đồ ba vòng thành và quan hệ phân khu](../CreativeDirection/CAPITAL_PLAN.png)
 
 ## Hai thời kỳ ma pháp nhìn từ cùng một mặt phố
 

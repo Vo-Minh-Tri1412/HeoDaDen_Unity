@@ -1,0 +1,36 @@
+# Thế giới sống
+
+## Mục đích trong gameplay
+
+Giờ, thời tiết, nhiệt và vật chất tạo ra lựa chọn ở nhiều nơi. Cùng điều kiện phải có cùng hệ quả trong bản chơi.
+
+## Người chơi làm gì
+
+Chọn đường và giờ theo ánh sáng, sương, lạnh và gió. Dùng lửa, băng, nước hoặc vật có sẵn để sưởi, nấu, che, để dấu hoặc đổi đường đi.
+
+## Luật
+
+| ID | Luật | Trạng thái |
+| --- | --- | --- |
+| Đồng hồ | Chết, nghỉ và dỡ vùng vẫn cho thế giới tiến. Tuổi tin, lịch và hạn dùng theo cùng thời gian. | Đã chốt · 02/12/2026 |
+| Nhiệt | Dùng chung mô phỏng nhiệt Environment; vật chất và sinh vật giữ trạng thái khi đổi vị trí hoặc vật chứa. | Đã chốt · 02/12/2026 |
+| W8 | Asset có nhãn vật chất và shader phản ứng. Hiệu ứng động như cháy, ướt, sương lạnh, tuyết tan và vết sạm sử dụng trạng thái thực; texture gốc giữ được chất bề mặt. | Đã chốt · 03/12/2026 |
+| Ánh sáng và thời tiết | Thử chu kỳ 16 phút, mặt trời, ánh sáng địa phương, sương và tuyết làm đổi tầm nhìn; gió làm đổi tiếng và mùi. Thời tiết chiếu vào hiển thị và giác quan từ cùng trạng thái. | Đề xuất · 03/12/2026 |
+| Vết môi trường | Thử dấu chân/vó theo lần chạm thật, phụ thuộc tuyết và vật liệu. Lộ thiên và dưới mái có tốc độ xuống cấp khác. Nhiệt, mưa và gió làm thế giới đổi ngoài camera. | Đề xuất · 03/12/2026 |
+| Sinh thái | Luật địa hình, vật liệu và phân bố dùng toàn đảo ở ô phù hợp. Cảnh cắt là bản xem trước. Động vật hành động theo loài; vault giữ quy luật sinh sản và tuyệt chủng. | Đã chốt · 03/12/2026 |
+
+## Phản ứng của thế giới
+
+Cùng lửa vừa làm chín vừa lộ khói và sáng. Sương ưu tiên ảnh hưởng đường nhìn đủ dữ liệu, tuyết giữ dấu theo thời gian. Ở xa, lịch và quá trình có dữ kiện vẫn tiến. Tình huống cần giác quan chi tiết chờ đủ dữ liệu.
+
+## Liên kết với hệ khác
+
+[Đảo và sinh thái](../10-Moi-truong.md) · [Mô phỏng ở xa](../06-He-thong/Giai-quyet-ket-qua-o-xa.md) · [Âm thanh và thời tiết](../06-He-thong/Am-thanh.md) · [Quy luật sinh vật trong vault](<../../CreativeDirection/sources/HeoDaDen/Ma lực/Bản chất ma lực/Quái vật không tự xuất hiện lại sau khi bị tiêu diệt.md>)
+
+## Câu hỏi mở
+
+Chốt nhịp ngày, ngưỡng đêm/sương/tuyết và mức mưa/gió che tiếng. Tạm thử cùng một tuyến ở hai giờ với bản trình bày và luật đọc cùng nguồn. Kiểm hai ô kề nhau trước khi mở rộng.
+
+## Tham chiếu kỹ thuật
+
+[Ngày đêm, thời tiết và dấu](../../../../.agents/plans/game-completion/knowledge-daynight-design.md) · [Thiết kế vật liệu phản ứng](../../../Environment/Ecosystem/ENV2-ReactiveMaterials.md) · [Hợp đồng môi trường](../../../Environment/CONTRACTS.md)

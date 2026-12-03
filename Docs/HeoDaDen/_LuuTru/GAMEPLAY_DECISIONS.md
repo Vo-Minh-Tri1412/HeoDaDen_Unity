@@ -58,7 +58,7 @@ Tra tiền đề, nhánh A1–A6 và ma lực trong [Thế giới và nhiệm v�
 
 ## Động vật hoang dã
 
-- **26/11/2026 · canon** — Động vật có thể rơi thức ăn và vật phẩm để người chơi tự tiếp tế. Xem [handoff gameplay](sources/HeoDaDen_Gameplay_Agent_Handoff.docx).
+- **26/11/2026 · canon** — Động vật có thể rơi thức ăn và vật phẩm để người chơi tự tiếp tế. Xem [handoff gameplay](../CreativeDirection/sources/HeoDaDen_Gameplay_Agent_Handoff.docx).
 - **02/12/2026 · canon** — Động vật có thể di chuyển hoặc lăn quả trứng duy nhất, và để trứng còn sống. Đây là cách dựng động vật hiện tại. Handoff 26/11, đề xuất thú ăn trứng trong B1b và ý thú tranh trứng trong kế hoạch cũ cần đọc theo giới hạn này. Wave 1 ghi rõ bỏ phương án thú kiếm ăn nuốt trứng.
 - **03/12/2026 · canon** — Thú phải sợ và tránh The Blue. Bỏ tình huống thú lớn đối đầu Titan. Bỏ kẻ săn trộm trứng vì nhiệm vụ bí mật, người Vương Quốc Ánh Sáng không biết có trứng Titan ở vùng tuyết (W6).
 - **03/12/2026 · canon** — Nguồn mẫu thú tác giả thích qua hình và clip là Rip Vertices Studio trên Unity Asset Store (publisher 44941) và các mẫu miễn phí của Animated3D trên Fab (W9).
@@ -83,7 +83,7 @@ Tra tiền đề, nhánh A1–A6 và ma lực trong [Thế giới và nhiệm v�
 
 ## Ngựa
 
-- **26/11/2026 · canon** — Tuxedo và Mèo mướp có ngựa riêng. Xem [handoff gameplay](sources/HeoDaDen_Gameplay_Agent_Handoff.docx).
+- **26/11/2026 · canon** — Tuxedo và Mèo mướp có ngựa riêng. Xem [handoff gameplay](../CreativeDirection/sources/HeoDaDen_Gameplay_Agent_Handoff.docx).
 - **02/12/2026 · canon** — Có cưỡi tay, tự đi tới điểm đánh dấu trên bản đồ, ngắm và thi triển khi cưỡi. Tác giả cho phép chọn phản ứng sợ hợp lý và đơn giản ở lượt đầu.
 - **02/12/2026 · đề xuất** — Thử ngựa có người cưỡi giảm tốc và ngắt tự đi khi hoảng. Ngựa không có người cưỡi chạy lánh gần rồi đợi. Dáng đi phụ thuộc tải, sức bền, thương tích và nền đỡ. Nguồn B1b.
 

@@ -36,7 +36,7 @@ Mọi hệ thống đều đi qua 6 bước theo [chuẩn thiết kế hệ th�
 | Gói Unity chính thức (Recorder, Animation Rigging, Profiler, AI Navigation) | ✅ | commit 05b4a8c5 |
 | Tuxedo mới làm nhân vật mặc định | ✅ | commit 05b4a8c5 · 10 clip (đứng, đi, chạy, nước rút, nhảy, rơi, tiếp đất, đấm, ra phép, lăn né) · EditMode 319/319 · PlayMode 51/51. Còn thiếu clip nhặt đồ |
 | **Hệ animation** (máy trạng thái, các lớp, IK, chuyển clip sang rig mới, mốc sự kiện) | 📝 | Codex ANIM-1. Nền cho lén lút, cận chiến, chế tạo, cưỡi ngựa |
-| Ghi toàn bộ quyết định của bạn vào `CreativeDirection/GAMEPLAY_DECISIONS.md` | 🔄 | Bản đầu ✅ (54 đã chốt, 12 đề xuất, 8 câu mở). Còn đối chiếu nguyên văn tin nhắn và thêm W12–W15 |
+| Ghi toàn bộ quyết định của bạn vào [nhật ký GDD](GDD/12-Nhat-ky-quyet-dinh.md) | 🔄 | Bản đầu ✅ (54 đã chốt, 12 đề xuất, 8 câu mở). Còn đối chiếu nguyên văn tin nhắn và thêm W12–W15 |
 
 ## Giai đoạn 1 — Vòng chơi chính
 

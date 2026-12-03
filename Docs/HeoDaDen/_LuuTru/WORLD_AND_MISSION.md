@@ -6,8 +6,8 @@
 
 | Nguồn | Dùng để xác định |
 | --- | --- |
-| **[ZIP thế giới](sources/HeoDaDen.zip)** | Bản sao trùng SHA-256 với ZIP tác giả gửi. Đường dẫn nội bộ bên dưới tính từ `HeoDaDen/HeoDaDen/`. Tôn trọng nhãn **DỰ THẢO** của chương nhân vật và thư mục `Misson_Draft`. |
-| **[Chỉ dẫn gameplay của tác giả](sources/Core-Gameplay-Directive.txt)** | Tầm nhìn sandbox, ma pháp có quy luật có thể kết hợp, cách diễn đạt ba trạng thái. Đọc cùng `Ma lực/Phép thuật.md` để giữ ngoại lệ tinh tế của vật chất thuần. |
+| **[ZIP thế giới](../CreativeDirection/sources/HeoDaDen.zip)** | Bản sao trùng SHA-256 với ZIP tác giả gửi. Đường dẫn nội bộ bên dưới tính từ `HeoDaDen/HeoDaDen/`. Tôn trọng nhãn **DỰ THẢO** của chương nhân vật và thư mục `Misson_Draft`. |
+| **[Chỉ dẫn gameplay của tác giả](../CreativeDirection/sources/Core-Gameplay-Directive.txt)** | Tầm nhìn sandbox, ma pháp có quy luật có thể kết hợp, cách diễn đạt ba trạng thái. Đọc cùng `Ma lực/Phép thuật.md` để giữ ngoại lệ tinh tế của vật chất thuần. |
 | **Trao đổi 24/11 với tác giả trong chat Project Lead** | Một nhiệm vụ dài, sinh tồn, thứ tự dân và trinh sát phát hiện, đoạn đánh chặn, tuyến qua đồng bằng và ý đồ ngân sách. Nhánh phát hiện và trình tự mở đầu lấy theo quyết định A1–A6 mới hơn ở dưới. Các tin lịch sử có ID `01a20d07-258e-7970-8180-d7e68c73d4ce`, `01a20d0f-176d-7ab0-9994-a362a3391aee` và `01a20d13-68b5-7d73-be40-e67ba1867ec9`. |
 | **Trao đổi 25/11 với tác giả trong chat Project Lead** | Cảnh mở bài thi, kinh đô, tầm nhìn sandbox vẽ phép và cách người chơi lập kế hoạch trong nhiệm vụ. Tin đối chiếu trực tiếp có ID `01a211ab-0cc0-7731-a3ee-fb8e62939185`. |
 
@@ -24,7 +24,7 @@
 
 ## Nhân vật và hồ sơ Titan
 
-**Bổ sung 26/11.** [Handoff gameplay của tác giả](sources/HeoDaDen_Gameplay_Agent_Handoff.docx) xác lập hướng tác nhân độc lập cho The Blue, động vật và Mèo mướp. Trứng có mùi, độ tươi, nhiệt độ và khả năng bị sinh vật khác ăn. Tuxedo và Mèo mướp có ngựa riêng theo hướng đã duyệt. Balo phải đang được mang trên người để truy cập túi cá nhân. Tác giả bổ sung yêu cầu động vật rơi thức ăn và vật phẩm để người chơi tự tiếp tế. Phân kỳ P0/M1, P1, P2 và các chi tiết lore còn mở đọc theo handoff.
+**Bổ sung 26/11.** [Handoff gameplay của tác giả](../CreativeDirection/sources/HeoDaDen_Gameplay_Agent_Handoff.docx) xác lập hướng tác nhân độc lập cho The Blue, động vật và Mèo mướp. Trứng có mùi, độ tươi, nhiệt độ và khả năng bị sinh vật khác ăn. Tuxedo và Mèo mướp có ngựa riêng theo hướng đã duyệt. Balo phải đang được mang trên người để truy cập túi cá nhân. Tác giả bổ sung yêu cầu động vật rơi thức ăn và vật phẩm để người chơi tự tiếp tế. Phân kỳ P0/M1, P1, P2 và các chi tiết lore còn mở đọc theo handoff.
 
 - **Mèo Tuxedo** là nhân vật người chơi theo trong nhiệm vụ. Hồ sơ tuyến truyện **dự thảo** mô tả cậu là tay buôn khét tiếng ở Nông Trại Phía Bắc, bước vào đời sống của Vương Quốc Ánh Sáng và đối diện những cám dỗ đô thị. Goblin Rừng Đông tượng trưng cho lòng tham thuộc hồ sơ dự thảo đó.
 - **Mèo mướp** đến từ Làng Phép Thuật ở vùng băng. Cô đến kinh đô tìm Tuxedo và đồng hành trong chiến dịch. Cô là nhân vật riêng, còn Mèo trắng thuộc tuyến nhân vật khác. Sau khi thám thính kinh đô, cô chọn Tuxedo vì cậu thuộc địa hình và có kiến thức hữu ích.
@@ -59,7 +59,7 @@ Phép miền Bắc thiên về đương đầu sinh vật nguy hiểm. Phép h�
 
 ### A2 · Cảnh 9 và mở đầu kinh đô
 
-[Cảnh 9](references/09-light-kingdom-opening.png) mở bài thi. Tuxedo khám phá kinh đô, làm các việc nhỏ để học phép, lịch sử và tình hình hiện tại. Người chơi có thể thu thập lịch rời thành và quay về của các nhóm NPC và NPC đặc biệt, để vận dụng trong chiến dịch. Sau các việc nhỏ, Mèo mướp đến đưa Tuxedo đi. Cậu nghe NPC trình bày mục tiêu, tập đọc hành vi The Blue, học phép tiện ích của làng về trinh sát và tấn công, rồi bắt đầu chiến dịch.
+[Cảnh 9](../CreativeDirection/references/09-light-kingdom-opening.png) mở bài thi. Tuxedo khám phá kinh đô, làm các việc nhỏ để học phép, lịch sử và tình hình hiện tại. Người chơi có thể thu thập lịch rời thành và quay về của các nhóm NPC và NPC đặc biệt, để vận dụng trong chiến dịch. Sau các việc nhỏ, Mèo mướp đến đưa Tuxedo đi. Cậu nghe NPC trình bày mục tiêu, tập đọc hành vi The Blue, học phép tiện ích của làng về trinh sát và tấn công, rồi bắt đầu chiến dịch.
 
 | Trạm hub | Luật hoặc nội dung |
 | --- | --- |

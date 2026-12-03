@@ -2,7 +2,7 @@
 
 ## Mục đích
 
-Tuxedo có thể dùng lửa gần tuyết, làm lạnh bề mặt hoặc làm ướt cỏ trên đường đi. Tuyết tan sẫm và bóng hơn, lạnh để lại sương trắng, còn cỏ từng cháy để lại vết sạm. Các dấu hiệu này cho người chơi thấy chỗ nào đã bị tác động. Hệ Environment tiếp tục quyết định tương tác và dấu vết. ENV2 bổ sung phần hiển thị và dữ liệu để xác định vật chất, theo quyết định W8 và bàn giao §7. [Quyết định gameplay](../../HeoDaDen/CreativeDirection/GAMEPLAY_DECISIONS.md) · [Bàn giao](HANDOFF-20261203.md)
+Tuxedo có thể dùng lửa gần tuyết, làm lạnh bề mặt hoặc làm ướt cỏ trên đường đi. Tuyết tan sẫm và bóng hơn, lạnh để lại sương trắng, còn cỏ từng cháy để lại vết sạm. Các dấu hiệu này cho người chơi thấy chỗ nào đã bị tác động. Hệ Environment tiếp tục quyết định tương tác và dấu vết. ENV2 bổ sung phần hiển thị và dữ liệu để xác định vật chất, theo quyết định W8 và bàn giao §7. [Nhật ký quyết định](../../HeoDaDen/GDD/12-Nhat-ky-quyet-dinh.md) · [Bàn giao](HANDOFF-20261203.md)
 
 ## Dữ liệu, quyền ghi và vòng đời
 

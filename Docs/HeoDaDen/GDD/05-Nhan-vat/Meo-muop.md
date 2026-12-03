@@ -1,0 +1,47 @@
+# Mèo mướp
+
+## Mục đích trong gameplay
+
+Đồng đội độc lập, có thể chiến đấu. Quan hệ với cô giúp người chơi nhìn ra tác động của lựa chọn lên người khác. Cô từ Làng Phép Thuật, tự thám thính và chọn Tuxedo. Mèo trắng có tuyến riêng.
+
+## Người chơi làm gì
+
+Giao việc, cân nhắc độ nguy hiểm và mana của cô. Theo dấu quả cầu để biết tin đi tới đâu, có thể gửi hồi đáp. Bắn pháo khi cần cô đến trợ giúp.
+
+## Luật
+
+| ID | Mèo mướp gặp | Cô làm gì | Báo cho Tuxedo | Trạng thái |
+|---|---|---|---| --- |
+| T1 | Được giao nhiệm vụ (trinh sát, canh trứng, dọn thú, diệt lính…) | Nhận, hoặc từ chối nếu tuyến quá nhiều lính hay ít mana | Tuyến định đi hiện nét đứt xanh dương | Đã chốt · 03/12/2026 |
+| T2 | Thấy lính trên tuyến | Vòng tránh hoặc chờ, hoặc đánh nếu nhiệm vụ cho phép | Gửi vị trí lính bằng quả cầu | Đã chốt · 03/12/2026 |
+| T3 | Bị lính phát hiện | Chạy về phía Tuxedo, trốn, hoặc chiến đấu | Đường của cô có "?"; tin đến muộn | Đã chốt · 03/12/2026 |
+| T4 | Thấy The Blue lại gần | Giữ khoảng cách, theo dõi | Báo vị trí và hướng đi | Đã chốt · 03/12/2026 |
+| T5 | Thấy Tuxedo giết lính | **Không bận tâm** | — | Đã chốt · 03/12/2026 |
+| T6 | Tuxedo tha lính đã thấy The Blue | Quyết tâm làm nhiệm vụ → **trận đấu với cô** | Đối mặt trực tiếp | Đã chốt · 03/12/2026 |
+| T7 | Thấy pháo sáng của Tuxedo | **Lập tức chạy tới, bất kể chuyện gì.** Tới nơi mà không có chuyện gì → **giảm thiện cảm** | — | Đã chốt · 03/12/2026 |
+| T8 | Trứng gặp nguy | Báo động; ở gần thì tự ra tay | Cảnh báo trên bản đồ | Đã chốt · 03/12/2026 |
+| T9 | Bị đưa vào chỗ nguy nhiều lần | Giảm thiện cảm, từ chối lệnh nhiều hơn | Phản ứng bằng lời | Đã chốt · 03/12/2026 |
+| T10 | Ra ngoài tầm liên lạc hoặc quá hạn báo tin | Vẫn tự làm việc của mình | Đường của cô thành đứt khúc có "?" | Đã chốt · 03/12/2026 |
+
+| ID | Luật | Trạng thái |
+| --- | --- | --- |
+| A4 | Thua đấu có hai nhánh theo thiện cảm. Thấp thì bị giết, còn lại cô để Tuxedo hồi phục. | Đã chốt · 02/12/2026 |
+| W24 | Hai bên gửi quả cầu. Tin chỉ đến khi gói tới nơi. T7 áp dụng khi cô thấy pháo của Tuxedo. Giảm thiện cảm khi tới và xác nhận không có chuyện. | Đã chốt · 03/12/2026 |
+| Q5 | Năng lực phép của Tuxedo có thể ảnh hưởng việc cô chấp nhận đi xa hoặc muốn ở gần. Các ngưỡng và ví dụ nơi trú còn chờ thử. | Đã chốt · 03/12/2026 |
+| W29–W30 | Cô có thể gửi thư, ảnh, clip hoặc tin đính kèm do tác giả kiểm soát. Tuxedo được gửi hồi âm. | Đã chốt · 03/12/2026 |
+
+## Phản ứng của thế giới
+
+T1 và T9 giữ quyền từ chối. Thiện cảm đổi theo việc Tuxedo giao và hệ quả cô trải qua. T5 nghĩa là việc Tuxedo giết lính tự nó không làm cô phản ứng. Khi tha lính đã thấy Titan áp dụng T6. T7 ưu tiên đổi việc ngay khi nhận tín hiệu. Đường và khả năng tiếp cận còn chịu luật thế giới.
+
+## Liên kết với hệ khác
+
+[Thoại và thư](../06-He-thong/Hoi-thoai-va-thu.md) · [Đường đi của tin](../06-He-thong/Thong-tin-va-tin-tuc.md) · [Gặp nhau ở xa](../06-He-thong/Giai-quyet-ket-qua-o-xa.md)
+
+## Câu hỏi mở
+
+Ngưỡng nhận/bỏ việc, cách bù thiện cảm, điều kiện và kết quả A4 ngoại lệ, tầm quả cầu và độ riêng tư còn mở. Bản thử dùng ngưỡng thiện cảm 29/30, hồi tại chỗ nếu an toàn và lấy các số tầm/tuổi tin làm đồ thử. [Các mặc định](../11-Cau-hoi-mo.md#mèo-mướp-thư-và-chạm-trán-ở-xa)
+
+## Tham chiếu kỹ thuật
+
+[Đồng hành và A4](../../../../.agents/plans/game-completion/tabby-companion-design.md) · [Thư và chạm trán ở xa](../../../../.agents/plans/game-completion/tabby-letters-resolver-design.md)

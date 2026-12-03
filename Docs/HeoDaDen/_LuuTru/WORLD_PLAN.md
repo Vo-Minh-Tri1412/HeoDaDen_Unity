@@ -4,7 +4,7 @@
 
 **25.11.2026 · Phương án khảo sát của World & Level Design.** Sơ đồ nhìn từ trên xuống, bắc ở phía trên. Thước 0–4 km theo lưới địa hình v004. Dấu và nét đứt chỉ hướng khảo sát, vị trí và phạm vi sơ bộ.
 
-![Quy hoạch đảo v004 và tuyến The Blue](WORLD_PLAN.png)
+![Quy hoạch đảo v004 và tuyến The Blue](../CreativeDirection/WORLD_PLAN.png)
 
 ## Hai phần của bài thi
 
@@ -20,7 +20,7 @@
 | **Cao Nguyên Tuyết → Đồng Bằng Trung Tâm** | Phần đầu dựa trên `east_natural_valley` có sẵn trong dữ liệu v004. Thung lũng đông nối cao nguyên xuống rìa đông đồng bằng mà vẫn giữ Rừng Đông ở phía đông. Phần sau phác từ lưới cao độ, ưu tiên độ dốc thấp và giảm giao cắt với các lòng dẫn trên mask. Tuyến đi xuyên vùng thấp ở giữa đảo. Đường đã giản lược để đọc trên sơ đồ, nên bề rộng dành cho thân và bước Titan, đường vượt lòng dẫn, chỗ khuất trước trinh sát và thời lượng còn phải đo. `west_to_central_saddle` là hành lang đối chứng từ dữ liệu nguồn. |
 | **Kinh đô Ánh Sáng · chân dải cao phía nam** | Kinh đô nằm ở phía nam là đề xuất của World & Level Design dựa trên địa hình. Dải đất thoải ở rìa nam đồng bằng tiếp giáp sườn dốc lên ở phía nam và đông nam. Các cửa sổ lấy mẫu khoảng 800 × 720 m ở dải thoải có độ dốc trung vị khoảng 9–12°. Địa thế thuận để thử một cụm kinh đô có cao độ thay đổi và mặt Thành ngoài hướng ra đồng bằng. Dấu tím chỉ cụm tìm vị trí, chưa quyết định footprint hay cổng. Cao địa gần giữa đảo trong file nguồn là mốc địa hình riêng. |
 | **Sườn ngoài thành · phía đông bắc vị trí kinh đô** | Có vai sườn nhô lên từ đồng bằng trước khi địa hình dốc tiếp lên phía đông nam. Một cặp điểm mẫu giữa dải Thành ngoài và vai sườn có nền nguồn khoảng 245 m và 312 m. Mặt cắt địa hình trần của cặp này cho thấy có thể thử mở tầm nhìn. Các điểm đứng lùi sau gờ có thể mất tầm nhìn. Nét chấm cyan là hướng nhìn giả định trong khoảng trống giữa thành và Titan. Tầm mắt, tường, nhà, điểm dân đứng, đường tuần tra và silhouette Titan còn chờ blockout. |
-| **Hồ và chợ ven hồ · phía tây Vòng 2** | Bố cục đã chốt đặt chợ dọc bờ hồ ở phía tây vành dân cư, theo [sơ đồ kinh đô](CAPITAL_PLAN.png). Trên v004, chân dốc phía tây cụm kinh đô có một dải đất thấp hơn phần sườn kế bên, thuận để khảo sát vị trí hồ sát khu ở. Dấu lam chỉ quan hệ quy hoạch. Độ kín của bồn, nguồn và mực nước, đường bờ và nền chợ còn chờ khảo sát. Xa hơn về tây nam có một lòng trũng khác trong hõm núi lửa cổ, chưa xác nhận có nước. |
+| **Hồ và chợ ven hồ · phía tây Vòng 2** | Bố cục đã chốt đặt chợ dọc bờ hồ ở phía tây vành dân cư, theo [sơ đồ kinh đô](../CreativeDirection/CAPITAL_PLAN.png). Trên v004, chân dốc phía tây cụm kinh đô có một dải đất thấp hơn phần sườn kế bên, thuận để khảo sát vị trí hồ sát khu ở. Dấu lam chỉ quan hệ quy hoạch. Độ kín của bồn, nguồn và mực nước, đường bờ và nền chợ còn chờ khảo sát. Xa hơn về tây nam có một lòng trũng khác trong hõm núi lửa cổ, chưa xác nhận có nước. |
 | **Rừng Đông và biên vùng** | Đặt nhãn Rừng Đông trên dải đồi có mask rừng phía đông Đồng Bằng Trung Tâm, đúng quan hệ trong ZIP. Các nhãn chỉ định hướng. Biên sinh thái, hành chính và gameplay còn mở. |
 
 ## Ngoài khung đảo hoặc chưa định vị
@@ -46,6 +46,6 @@
 
 ## Nguồn và cách kiểm tra
 
-- [HeoDaDen.zip](sources/HeoDaDen.zip), bản có SHA-256 trùng file trong Downloads. Đọc `Thế giới/Thế giới.md`, các mục Cao Nguyên Tuyết, Đồng Bằng Trung Tâm, Rừng Đông, Công xưởng lục địa, Vương Quốc Ánh Sáng, Thành ngoài và nháp trong `Misson_Draft/Mượn chân của tôi từ người khổng lồ.md`. Nguồn ZIP cho danh mục và quan hệ vùng. Vị trí kinh đô phía nam là đề xuất khảo sát từ địa hình v004.
-- Chỉ đạo Project Lead ngày 25.11, kế hoạch nhiệm vụ (`Docs/HeoDaDen/active_plan.md`, không còn trong repo) và [ảnh ý đồ Cảnh 9](references/09-light-kingdom-opening.png). Ảnh Cảnh 9 dùng để nhận diện cảnh mở màn và tinh thần thị giác của kinh đô.
+- [HeoDaDen.zip](../CreativeDirection/sources/HeoDaDen.zip), bản có SHA-256 trùng file trong Downloads. Đọc `Thế giới/Thế giới.md`, các mục Cao Nguyên Tuyết, Đồng Bằng Trung Tâm, Rừng Đông, Công xưởng lục địa, Vương Quốc Ánh Sáng, Thành ngoài và nháp trong `Misson_Draft/Mượn chân của tôi từ người khổng lồ.md`. Nguồn ZIP cho danh mục và quan hệ vùng. Vị trí kinh đô phía nam là đề xuất khảo sát từ địa hình v004.
+- Chỉ đạo Project Lead ngày 25.11, kế hoạch nhiệm vụ (`Docs/HeoDaDen/active_plan.md`, không còn trong repo) và [ảnh ý đồ Cảnh 9](../CreativeDirection/references/09-light-kingdom-opening.png). Ảnh Cảnh 9 dùng để nhận diện cảnh mở màn và tinh thần thị giác của kinh đô.
 - [Texture cartography](../../../Assets/MochiGrove/PlayerMap/Authoring/IslandV004Cartography.png), [overlay lòng dẫn](../../../Assets/MochiGrove/PlayerMap/Authoring/IslandV004Rivers.png), [thông số và tuyến khảo sát](../../../SourceArt/WorldIsland/v004/terrain.json), [heightmap](../../../SourceArt/WorldIsland/v004/Heightmap.png) và [ảnh địa hình đối chiếu](../../../SourceArt/WorldIsland/v004/Review_TopDown.png). Nền được giữ cùng tỉ lệ X/Z và phủ toàn lưới v004. Các lòng dẫn là lớp biểu diễn từ source. Quy hoạch dựa trên đọc địa hình 2D và lấy mẫu offline. Kiểm chứng đường đi, tầm nhìn có công trình và khả năng chứa nước thuộc bước blockout.

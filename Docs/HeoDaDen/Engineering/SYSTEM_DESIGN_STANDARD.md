@@ -20,7 +20,7 @@ This standard applies to every agent that designs or builds a gameplay system in
 
 ## 1. Required sections of a system design document
 
-1. **Gameplay purpose (character perspective).** Which decisions does the player make with this system, which consequences do they observe, which other agents care. Cite the author's wishes (`W#` in `.agents/plans/game-completion/tactical-design-notes.md`, decisions in `Docs/HeoDaDen/CreativeDirection/GAMEPLAY_DECISIONS.md`). State non-goals and anti-goals.
+1. **Gameplay purpose (character perspective).** Which decisions does the player make with this system, which consequences do they observe, which other agents care. Cite the author's wishes (`W#` in `.agents/plans/game-completion/tactical-design-notes.md`, decisions in the GDD `Docs/HeoDaDen/GDD/` (index `00-Muc-luc.md`, log `12-Nhat-ky-quyet-dinh.md`)). State non-goals and anti-goals.
 2. **Domain model.** Entities, definitions, instance state, invariants (what must always be true), identity (Id/InstanceId rules), units (metres, seconds, °C, kg). A diagram (mermaid) of the model.
 3. **Rules.** Each rule as inputs → output, with formulas or decision tables. No hidden special cases ("if player then…") — differences come from data (definitions, body plan, archetype, temperament).
 4. **Contracts.** Exact C# signatures for interfaces, data types and facts this system **provides** and **consumes**. Who is the single writer of each piece of state.

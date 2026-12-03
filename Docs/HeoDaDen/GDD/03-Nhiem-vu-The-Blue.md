@@ -1,0 +1,40 @@
+# Nhiệm vụ The Blue
+
+**Mượn chân của tôi từ người khổng lồ.** Dẫn một Titan từ vùng tuyết qua Đồng Bằng Trung Tâm tới gần Thành ngoài. Dùng trứng, địa hình và lịch di chuyển của người có thể chứng kiến. Tuxedo biết đến lúc Titan tới gần thành sẽ cần đánh chặn. [Bản nháp của tác giả](<../CreativeDirection/sources/HeoDaDen/Misson_Draft/Mượn chân của tôi từ người khổng lồ.md>) · [Quy hoạch đảo](10-Moi-truong.md)
+
+## A1–A6
+
+| ID | Giai đoạn hoặc luật | Trạng thái |
+| --- | --- | --- |
+| A1 | Mèo mướp từ Làng Phép Thuật thám thính kinh đô, chọn Tuxedo vì cậu thuộc địa hình và có kiến thức hữu ích. Tuxedo thích thử phép trinh sát, không nhận lợi ích chính trị. Phần thưởng là phép triệu hồi, quan trọng về sau do ít mana và kiểm soát kém. Làng muốn dùng dư luận để đàm phán tăng ngân sách phòng thủ. Cam kết bảo vệ và vai trò ứng cử viên đọc trong hồ sơ gốc. Vòng triệu hồi, 5.000 Ture và heo giày đỏ còn ở bản nháp. | Đã chốt · 25/11/2026. Chi tiết thưởng thêm và vai trò chính trị mở. |
+| A2 | Cảnh 09 mở đầu. Hub có ranh giới, phần còn lại làm nền. Chợ ven hồ phía tây Vòng 2 dạy lạnh/nhiệt qua đóng băng nước, nấu và sưởi. Phố neon dạy bóng tối giảm dấu hiệu nhìn thấy. Thư viện cho lịch sử và tình hình hiện tại. Tuxedo làm việc nhỏ, học lịch đi/đến của nhóm và NPC đặc biệt. Mèo mướp thử phép, đưa cậu đi nghe giao việc, học bản năng Titan và phép trinh sát/tấn công của làng. Tối đa hai hoạt động tự do. Đánh bạc tối giản và đọc sách là mặc định có thể đổi. | Đã chốt · 25/11/2026. Quy tắc bóng tối cụ thể chốt 02–03/12. |
+| A3 | Giấu và di chuyển trứng, giữ khoảng cách, chọn lúc dân/lính có thể thấy. Dấu vết, trứng lạ, thấy Titan và thấy dấu hiệu Tuxedo dẫn dụ là các sự kiện riêng. The Blue tìm trứng của mình, lấy lại thì mang về vùng tuyết. Lính chỉ thấy trứng lạ. Tuxedo có thể đánh Titan. Titan phản công, đuổi rồi trở lại việc cũ khi Tuxedo đủ xa. | Đã chốt · 25–27/11/2026, bổ sung L1–L5 ngày 03/12. |
+| A4 | Phát hiện, công khai, truy quét và nhánh tha lính được xử riêng theo bảng dưới. | Đã chốt · 25/11/2026, sửa quy tắc truy quét 02–03/12. |
+| A5 | Bóng tối tốn mana và giảm khả năng nhìn. Cầu băng giúp vượt sông và để lại dấu. Lửa sưởi phát ánh sáng/khói. Nấu ăn tạo khói/mùi. Tiện nghi và chuyển địa hình thay đổi nguy cơ bị phát hiện. | Đã chốt · 25/11/2026, làm rõ 02–03/12. |
+| A6 | Ghi số lính chết và cấp bậc, việc lính thoát, nhóm dân chứng kiến, việc đã giết lính và kết quả đấu Mèo mướp. Mỗi nhóm dân có số người và ID ổn định để chỉ tính một lần. Ghi riêng mốc thấy, mốc an toàn và nguồn tin tới nơi. Dữ liệu phục vụ nhánh và hồi kết. | Đã chốt · 25/11/2026. |
+
+## A4 · Phát hiện và kết quả
+
+| Tình huống | Kết quả đã chốt |
+| --- | --- |
+| Lính thấy Titan, Tuxedo giết lính | Nhiệm vụ tiếp tục. Hồi kết nhánh gồm đủ dân chứng kiến, hoảng loạn và mọi người cùng tiêu diệt The Blue. |
+| Lính thấy Titan, Tuxedo tha lính | Đối chất và đấu với Mèo mướp. Thắng thì giả vờ không biết gì, quay lại chiến đấu cùng vương quốc. Thua xét thiện cảm. Thấp thì bị giết và hồi sinh. Trường hợp còn lại cô bỏ đi để cậu hồi phục. |
+| Lính thoát an toàn hoặc tin Titan tới nơi có thẩm quyền | Truy quét có thể xảy ra khi nhiệm vụ vẫn tiếp tục. Quy tắc 02–03/12 ưu tiên thương vong theo sự cố/cửa sổ cùng tin có căn cứ. Với sự cố nhỏ không còn người báo, cần xác hoặc dấu được phát hiện rồi báo. Số chết cộng dồn và cấp bậc riêng lẻ trong A4 cũ là dữ liệu lịch sử. |
+| Dân ngoài thành tận mắt thấy rồi mang tin về | Tạo áp lực dư luận khi đủ nhóm độc lập. 25–50 người/nhóm và 4–5 nhóm qua vài lượt là số thử. |
+| NPC uy tín thấy Titan ở ngoài thành, sống sót và quay về | Có thể đạt điều kiện công khai qua một nguồn uy tín. |
+| Titan tới tường và dân trong thành nhìn thấy | Công khai tự hoàn thành. Ngưỡng nhóm áp dụng cho nguồn ra ngoài thành. |
+
+**Đã chốt · 02–03/12/2026.** Mất quả trứng khả dụng cuối cùng thì kết thúc lượt và chơi lại từ đầu. Giữ lượt kết thúc. Còn trứng sống ở tổ, ngoài tầm với, trong yên hoặc vùng chưa tải thì vẫn còn cách tiếp tục. Màn tổng kết là phương án thử. Cái chết thông thường có luật hồi sinh riêng. [The Blue và trứng](05-Nhan-vat/The-Blue.md) · [Chết và hồi sinh](06-He-thong/Chet-va-hoi-sinh.md)
+
+## K0–K3 · Lính biết gì về người dẫn dụ
+
+| ID | Mức | Khi nào | Hậu quả | Trạng thái |
+|---|---|---|---| --- |
+| K0 | Không biết | Chưa có bằng chứng nào được báo về | Tuxedo chỉ là người lạ | Đã chốt · 03/12/2026 |
+| K1 | Nghi có người liên quan | Một tin L3, L4 hoặc L5 | Lính được dặn để ý người lạ gần vùng có Titan | Đã chốt · 03/12/2026 |
+| K2 | Nghi "con mèo đen trắng" | Nhiều tin trùng nhau, hoặc một tin L2 | Mô tả được truyền đi; lính gặp người khớp mô tả thì thái độ **lên 2 nấc** | Đã chốt · 03/12/2026 |
+| K3 | Xác nhận kẻ dẫn dụ | Tin L1, hoặc tin L2 có người khác chứng thực | Gặp là tấn công hoặc bắt; lệnh truy quét nhắm vào Tuxedo. **Nhiệm vụ KHÔNG thất bại, chỉ khó hơn rất nhiều** (W27) | Đã chốt · 03/12/2026 |
+
+K3 làm chiến dịch khó hơn rất nhiều. Phát hiện Titan có thể gây truy quét ngay cả ở K0. Mô tả truyền là kiểu “mèo đen trắng”, lính và dân không nhận mặt. D7 đổi đối với người đã nghe tin. [Bằng chứng L1–L5](06-He-thong/Thong-tin-va-tin-tuc.md#l1l5--bằng-chứng-dẫn-dụ) · [Phản ứng dân](07-NPC-va-sinh-vat/Dan.md)
+
+**Mở.** Tuyến tường cao/thấp, sườn và vị trí đánh chặn, cách mở đối chất khi chỉ tạo đường thoát, ngoại lệ khi Mèo mướp không còn, kết thúc và cảnh trị quốc do tác giả chốt. [Câu hỏi và mặc định](11-Cau-hoi-mo.md#nhiệm-vụ-trứng-hồi-sinh-và-titan) · [Thiết kế The Blue, trứng và ngựa](../../../.agents/plans/game-completion/mission-agents-design.md) · [Lộ trình kỹ thuật](../../../.agents/plans/game-completion/unified-contracts-roadmap.md)
