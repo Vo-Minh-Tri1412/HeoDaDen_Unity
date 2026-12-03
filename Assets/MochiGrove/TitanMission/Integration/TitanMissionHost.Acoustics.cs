@@ -185,6 +185,7 @@ namespace MochiGrove.TitanMission.Integration
 
         private void PresentAcousticPulse(SoundEmission emission)
         {
+            if (featureLab && emission.Trace.KindId == SandboxNoise) labSound = emission.Trace;
             if (!emission.Sustained) PresentAcousticEmission(emission);
         }
 

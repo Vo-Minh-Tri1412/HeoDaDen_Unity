@@ -48,6 +48,7 @@ namespace MochiGrove.TitanMission.Integration
             tabbyAvatar.SetParent(transform, false);
             tabbyAvatar.position = tabbyState.position;
             tabbyAvatar.localScale = new Vector3(.58f, .88f, .58f);
+            if (featureLab) featureLab.AttachTabby(tabbyAvatar);
             tabbyAvatar.gameObject.SetActive(false);
             tabbyNavigator = ((MissionField)field).CreateNavigation(blockers, false, .3f);
             tabbySight = BuildSightProfile(new AgentSenses { sightRange = 50, fieldOfView = 165 }, 60);
@@ -86,6 +87,7 @@ namespace MochiGrove.TitanMission.Integration
                 Vector3.Distance(actor.transform.position, tabbyAvatar.position) > 3) return false;
             if (!TryGetWaypointWorld(out var goal))
             {
+                if (featureLab) labTabbyReply = "Refusal · no waypoint selected.";
                 Say(GameStrings.Get("notice.tabby_waypoint"));
                 return false;
             }
@@ -93,14 +95,17 @@ namespace MochiGrove.TitanMission.Integration
                 ScoutJob, ScoutPlan, null, 0, 1, AgentPoint(goal), AgentPoint(tabbyAvatar.position), AgentTick + 4800);
             if (!tabby.TryPropose(request, AgentTick, out var reply))
             {
+                if (featureLab) labTabbyReply = "The companion controller rejected the request.";
                 Say(GameStrings.Get("notice.tabby_refused"));
                 return false;
             }
             if (reply.Answer != Answer.Accepted)
             {
+                if (featureLab) labTabbyReply = $"Tabby replied {reply.Answer}.";
                 if (!RaiseTabbyDialogue(false)) Say(GameStrings.Get("notice.tabby_refused"));
                 return false;
             }
+            if (featureLab) labTabbyReply = "Tabby accepted the scout request.";
             if (!RaiseTabbyDialogue(true)) Say(GameStrings.Get("notice.tabby_scouting"));
             return true;
         }

@@ -48,6 +48,7 @@ namespace MochiGrove.Environment.Integration
         private static readonly ProfilerMarker ContactMarker = new ProfilerMarker("MochiGrove.Environment.Contacts");
         private static readonly ProfilerMarker AirMarker = new ProfilerMarker("MochiGrove.Environment.AirOccupancy");
         public long TotalStepAllocatedBytes { get; private set; }
+        public long TotalIntegratedInfluenceSamples => influences?.IntegratedSamples ?? 0;
         public ThermalWorld Simulation => domain;
         public EnvironmentGrid Grid => grid;
         public string LastError { get; private set; }

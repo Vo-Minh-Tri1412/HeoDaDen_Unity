@@ -19,8 +19,16 @@ namespace MochiGrove.Shell.Runtime
         private InputActionRebindingExtensions.RebindingOperation operation;
         private bool gamepad;
         private bool playStation;
+        private bool disposed;
 
         public static ShellBindings Active { get; private set; }
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void Reset()
+        {
+            Active?.Dispose();
+            PlayerUiInputHints.Bind(null);
+        }
+
         public InputActionMap Ui => training.FindActionMap("UI", true);
         public InputActionAsset UiAsset => training;
         public bool Capturing => operation != null;
@@ -258,6 +266,8 @@ namespace MochiGrove.Shell.Runtime
 
         public void Dispose()
         {
+            if (disposed) return;
+            disposed = true;
             CancelCapture();
             InputSystem.onActionChange -= TrackInput;
             if (Active == this)

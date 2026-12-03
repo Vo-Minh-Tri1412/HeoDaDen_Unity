@@ -90,6 +90,7 @@
         { "id": "shell.load", "text": "Load Game" },
         { "id": "shell.settings", "text": "Settings" },
         { "id": "shell.credits", "text": "Credits" },
+        { "id": "shell.labs", "text": "Feature Labs" },
         { "id": "shell.quit", "text": "Quit to Desktop" },
         { "id": "shell.continue_slot", "text": "Continue · {0}" },
         { "id": "shell.select_hint", "text": "v{0}   [{1}] Select" },
@@ -435,6 +436,14 @@
         { "id": "hud.release_tab", "text": "Release [Tab] to use" },
         { "id": "hud.not_usable", "text": "Not usable" },
         { "id": "hud.need_critical", "text": "{0} critically low" },
+        { "id": "hud.death_cold", "text": "Cause of death: exposure to cold" },
+        { "id": "hud.death_dehydration", "text": "Cause of death: dehydration" },
+        { "id": "hud.death_starvation", "text": "Cause of death: starvation" },
+        { "id": "hud.death_titan", "text": "Cause of death: struck by The Blue" },
+        { "id": "hud.death_fire", "text": "Cause of death: burns" },
+        { "id": "hud.death_melee", "text": "Cause of death: melee wounds" },
+        { "id": "hud.death_injury", "text": "Cause of death: injuries" },
+        { "id": "hud.death_unknown", "text": "Cause of death: unknown" },
         { "id": "hud.chilled_notice", "text": "Chilled · Movement slowed" }
     ]
 }

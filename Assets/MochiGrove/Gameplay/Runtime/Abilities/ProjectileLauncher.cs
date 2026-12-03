@@ -57,15 +57,7 @@ namespace MochiGrove.Gameplay.Runtime.Abilities
                 {
                     if (slot.View != null) slot.View.SetActive(false);
                     var prefab = request.Settings.VisualPrefab;
-                    if (!slot.ViewCache.TryGetValue(prefab, out var cachedView) || cachedView == null)
-                    {
-                        // Inactive parent prevents arbitrary visual OnEnable callbacks during reservation.
-                        cachedView = UnityEngine.Object.Instantiate(prefab, stagingRoot, false);
-                        cachedView.SetActive(false);
-                        cachedView.transform.SetParent(liveRoot, false);
-                        slot.ViewCache[prefab] = cachedView;
-                    }
-                    slot.View = cachedView;
+                    slot.View = GetOrCreateView(slot, prefab);
                     slot.Prefab = prefab;
                     slot.Trails = slot.View.GetComponentsInChildren<TrailRenderer>(true);
                     slot.Particles = slot.View.GetComponentsInChildren<ParticleSystem>(true);
@@ -88,6 +80,23 @@ namespace MochiGrove.Gameplay.Runtime.Abilities
                 return AbilityFailure.None;
             }
             return AbilityFailure.CapacityReached;
+        }
+
+        /// <summary>Prepare one inactive view per spell while its owning actor is loading.</summary>
+        internal void PrewarmFirstView(GameObject prefab)
+        {
+            if (prefab && !disposed) GetOrCreateView(slots[0], prefab);
+        }
+
+        private GameObject GetOrCreateView(ProjectileSlot slot, GameObject prefab)
+        {
+            if (slot.ViewCache.TryGetValue(prefab, out var view) && view) return view;
+            // An inactive parent prevents arbitrary visual OnEnable callbacks during preparation.
+            view = UnityEngine.Object.Instantiate(prefab, stagingRoot, false);
+            view.SetActive(false);
+            view.transform.SetParent(liveRoot, false);
+            slot.ViewCache[prefab] = view;
+            return view;
         }
 
         internal bool Activate(int index, long generation)

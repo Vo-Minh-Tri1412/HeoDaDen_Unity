@@ -193,6 +193,9 @@ namespace MochiGrove.Gameplay.Runtime.Actor
             active = true;
         }
 
+        public void PrewarmProjectileView(ProjectileSettings settings) =>
+            flights.PrewarmFirstView(settings.VisualPrefab);
+
         public void ProcessInput(GameplayInputFrame frame, double realtime)
         {
             if (!active) return;

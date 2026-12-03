@@ -35,11 +35,19 @@ namespace MochiGrove.PlayerFoundation.Runtime
             if (!cues) { Debug.LogError("Sandbox audio needs a cue table.", this); return; }
             if (music == null)
             {
+                cues.PreloadShortCues();
                 music = new FoundationAudioCrossfade(CreateVoice("Music A"), CreateVoice("Music B"));
                 ambience = new FoundationAudioCrossfade(CreateVoice("Ambience A"), CreateVoice("Ambience B"));
                 channel = CreateVoice("Channel loop");
                 drawLoop = CreateVoice("Draw loop");
                 campfire = CreateVoice("Campfire loop");
+                for (int i = 0; i < voices.Length; i++)
+                {
+                    var voice = voices[i] = CreateVoice("Feedback voice");
+                    var filter = voice.gameObject.AddComponent<AudioLowPassFilter>();
+                    filter.cutoffFrequency = 800;
+                    filter.enabled = false;
+                }
             }
             if (isActiveAndEnabled) bus.Received += Receive;
         }
@@ -188,14 +196,9 @@ namespace MochiGrove.PlayerFoundation.Runtime
             var group = cues.Group(cue.Bus);
             if (!group) return;
             var voice = voices[free];
-            if (!voice) voice = voices[free] = CreateVoice("Feedback voice");
             voice.outputAudioMixerGroup = group;
             voice.spatialBlend = spatial ? 1 : 0;
-            if (!voice.TryGetComponent<AudioLowPassFilter>(out var lowPass))
-            {
-                lowPass = voice.gameObject.AddComponent<AudioLowPassFilter>();
-                lowPass.cutoffFrequency = 800;
-            }
+            var lowPass = voice.GetComponent<AudioLowPassFilter>();
             lowPass.enabled = spatial && drawing && feedback.Kind != FeedbackKind.DrawStarted;
             voice.transform.position = feedback.Point;
             voice.rolloffMode = AudioRolloffMode.Linear;

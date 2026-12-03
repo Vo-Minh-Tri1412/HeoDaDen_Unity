@@ -26,6 +26,7 @@ namespace MochiGrove.TitanMission.Integration
         [SerializeField, Range(.1f, 1)] private float exhaustedPace = .8f;
         private bool recovering;
         private double recoveryLeft;
+        private string deathCause;
 
         internal bool Recovering => recovering;
         internal float RecoveryProgress => recovering ? 1 - (float)(recoveryLeft / respawnSkipSeconds) : 0;
@@ -36,6 +37,16 @@ namespace MochiGrove.TitanMission.Integration
         private void CheckDeath()
         {
             if (recovering || vitals.Health > 0) return;
+            string hit = vitals.LethalHitId;
+            string cause = vitals.LethalSurvivalCause ?? (hit switch
+            {
+                "the-blue.strike" => "titan",
+                "element.fire.burn" => "fire",
+                _ when hit != null && hit == actor.MeleeId => "melee",
+                _ when hit != null => "injury",
+                _ => "unknown"
+            });
+            deathCause = GameStrings.Get("hud.death_" + cause);
             Vector3 fellAt = actor.transform.position;
             actor.InterruptActions();
             ReleaseSandboxVerb(PhysicalReleaseCause.Death);
@@ -54,6 +65,7 @@ namespace MochiGrove.TitanMission.Integration
             recovering = true;
             recoveryLeft = respawnSkipSeconds;
             Say(GameStrings.Get("notice.player_collapsed"));
+            PublishFoundationView();
         }
 
         private void StepRecovery(float dt)
@@ -62,6 +74,7 @@ namespace MochiGrove.TitanMission.Integration
             recoveryLeft -= dt;
             if (recoveryLeft > 0) return;
             recovering = false;
+            deathCause = null;
             vitals.Revive(respawnHealth, respawnRest, respawnSkipSeconds, inventory.Stats.MaxHealth);
             punchCombat?.Revive(TravellerSubject);
             actor.RestoreResources(inventory.Stats.MaxMana * respawnMana);

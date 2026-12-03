@@ -28,7 +28,7 @@ namespace MochiGrove.PlayerFoundation.Runtime
             if (actor && actor.EvadesHits) return new DamageResult(0, vitals.Health, evaded: true);
             var stats = progress.Stats;
             float damage = DamageRules.Resolve(request.Damage, vitals.Health, stats.Defense, mitigation);
-            vitals.ChangeHealth(-damage, stats.MaxHealth);
+            vitals.ApplyHit(damage, stats.MaxHealth, request.AbilityId);
             return new DamageResult(damage, vitals.Health);
         }
     }

@@ -15991,7 +15991,7 @@ MonoBehaviour:
   placementRange: 8
   heatMana: 9
   igniteAbilityId: sandbox.ignite
-  campfireSpell: {fileID: 0}
+  campfireSpell: {fileID: 11400000, guid: 0ebe4a53971951c498f4ea1171fa9cc5, type: 2}
   riverChillSpell: {fileID: 0}
   fireSeconds: 36
   warmAtCelsius: 27

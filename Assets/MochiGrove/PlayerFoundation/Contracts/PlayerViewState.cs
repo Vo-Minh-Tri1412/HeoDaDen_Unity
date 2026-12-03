@@ -37,6 +37,7 @@ namespace MochiGrove.PlayerFoundation.Contracts
         /// <summary>Respawn recovery in progress: world is fast-forwarding, input is limited.</summary>
         public bool Recovering { get; }
         public float RecoveryProgress { get; }
+        public string DeathCause { get; }
         public IReadOnlyList<PlayerObjectiveView> Objectives { get; }
         public OutcomeRecord Outcome { get; }
         public string SidePrompt { get; }
@@ -67,7 +68,7 @@ namespace MochiGrove.PlayerFoundation.Contracts
             float carriedMass = 0, float maxCarryMass = 0, InteractPromptView? interactPrompt = null,
             TitanHudView? titan = null, MountHudView? mount = null, ScoutOrbHudView? scoutOrb = null,
             ActiveCastHudView castHints = default, PlayerToastView? latestToast = null, bool isPaused = false,
-            IReadOnlyList<string> completedObjectiveIds = null)
+            IReadOnlyList<string> completedObjectiveIds = null, string deathCause = null)
         {
             Health = health;
             MaxHealth = maxHealth;
@@ -98,6 +99,7 @@ namespace MochiGrove.PlayerFoundation.Contracts
             BackpackWorn = backpackWorn;
             Recovering = recovering;
             RecoveryProgress = recoveryProgress;
+            DeathCause = deathCause;
             Objectives = objectives ?? Array.Empty<PlayerObjectiveView>();
             Outcome = outcome;
             SidePrompt = sidePrompt;

@@ -41,6 +41,17 @@ namespace MochiGrove.PlayerFoundation.Runtime
             return index.TryGetValue(id, out cue);
         }
 
+        internal void PreloadShortCues()
+        {
+            if (cues == null) return;
+            foreach (var cue in cues)
+            {
+                if (cue == null || cue.Bus is not ("SFX" or "UI")) continue;
+                cue.Preload();
+                Group(cue.Bus);
+            }
+        }
+
         internal void CollectSpatialCues(List<(string Id, float Range)> destination)
         {
             if (cues == null) return;

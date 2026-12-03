@@ -24,4 +24,9 @@ MonoBehaviour:
   - Light
   - Smoke
   traceRange: 18
-  overrides: []
+  overrides:
+  - method: {fileID: 11400000, guid: 67f7df62d81daea439c2d62560b331e9, type: 2}
+    spell: {fileID: 11400000, guid: 0ebe4a53971951c498f4ea1171fa9cc5, type: 2}
+    burst: {fileID: 0}
+    requireBurstOverride: 0
+    requiredFlag:

@@ -21,4 +21,4 @@ MonoBehaviour:
   ambientCelsius: 20
   surfaceThicknessMetres: 0.1
   activationTemperatureDifference: 0.01
-  volumeRefinement: 3
+  volumeRefinement: 1

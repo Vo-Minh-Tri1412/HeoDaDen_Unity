@@ -44,9 +44,11 @@ namespace MochiGrove.TitanMission.Editor
         private static void Author(bool reset)
         {
             var setup = EditorSceneManager.GetSceneManagerSetup();
+            int mipmapLimit = QualitySettings.globalTextureMipmapLimit;
             try
             {
                 Scene staging = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene);
+                QualitySettings.globalTextureMipmapLimit = Mathf.Max(mipmapLimit, 2);
                 EditorUtility.UnloadUnusedAssetsImmediate(true);
                 var (definition, cell) = EcosystemPlayableArea.Bake(reset);
                 var terrain = cell.Terrain;
@@ -161,7 +163,11 @@ namespace MochiGrove.TitanMission.Editor
             }
             finally
             {
-                EditorSceneManager.RestoreSceneManagerSetup(setup);
+                EditorSceneManager.NewScene(NewSceneSetup.EmptyScene);
+                EditorUtility.UnloadUnusedAssetsImmediate(true);
+                QualitySettings.globalTextureMipmapLimit = mipmapLimit;
+                if (setup.Any(scene => scene.isLoaded && !string.IsNullOrEmpty(scene.path)))
+                    EditorSceneManager.RestoreSceneManagerSetup(setup);
             }
         }
 

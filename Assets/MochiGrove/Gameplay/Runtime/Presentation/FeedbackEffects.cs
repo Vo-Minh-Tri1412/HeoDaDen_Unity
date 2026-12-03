@@ -17,6 +17,7 @@ namespace MochiGrove.Gameplay.Runtime.Presentation
         private readonly LineRenderer burst, beam, boundary, progress;
         private readonly Mesh fillMesh = new() { name = "Titan danger area" };
         private readonly MeshRenderer fill, vignette;
+        private readonly Mesh vignetteMesh;
         private readonly Vector3[] ring = new Vector3[Segments + 1];
         private readonly Vector3[] fillVertices = new Vector3[Segments + 1];
         private Vector3 center, burstPoint;
@@ -35,7 +36,7 @@ namespace MochiGrove.Gameplay.Runtime.Presentation
             boundary = Line("Strike boundary", .12f);
             progress = Line("Strike progress", .08f);
             fill = CreateMesh("Strike danger area", fillMesh, root);
-            var quad = new Mesh { name = "Feedback vignette quad" };
+            var quad = vignetteMesh = new Mesh { name = "Feedback vignette quad" };
             quad.vertices = new[] { new Vector3(-1, -1), new Vector3(-1, 1), new Vector3(1, 1), new Vector3(1, -1) };
             quad.uv = new[] { Vector2.zero, Vector2.up, Vector2.one, Vector2.right };
             quad.triangles = new[] { 0, 1, 2, 0, 2, 3 };
@@ -97,7 +98,12 @@ namespace MochiGrove.Gameplay.Runtime.Presentation
             Circle(progress, point, Mathf.Lerp(.04f, radius, fraction), ground);
         }
 
-        internal void EndStrike() => boundary.enabled = progress.enabled = fill.enabled = false;
+        internal void EndStrike()
+        {
+            if (boundary) boundary.enabled = false;
+            if (progress) progress.enabled = false;
+            if (fill) fill.enabled = false;
+        }
 
         internal void Step()
         {
@@ -134,7 +140,9 @@ namespace MochiGrove.Gameplay.Runtime.Presentation
         internal void Hide()
         {
             EndStrike();
-            burst.enabled = beam.enabled = vignette.enabled = false;
+            if (burst) burst.enabled = false;
+            if (beam) beam.enabled = false;
+            if (vignette) vignette.enabled = false;
             burstStart = vignetteStart = float.NegativeInfinity;
             drawColor = Color.clear;
         }
@@ -189,11 +197,8 @@ namespace MochiGrove.Gameplay.Runtime.Presentation
         public void Dispose()
         {
             UnityEngine.Object.Destroy(fillMesh);
-            if (vignette)
-            {
-                UnityEngine.Object.Destroy(vignette.GetComponent<MeshFilter>().sharedMesh);
-                UnityEngine.Object.Destroy(vignette.gameObject);
-            }
+            UnityEngine.Object.Destroy(vignetteMesh);
+            if (vignette) UnityEngine.Object.Destroy(vignette.gameObject);
         }
     }
 }

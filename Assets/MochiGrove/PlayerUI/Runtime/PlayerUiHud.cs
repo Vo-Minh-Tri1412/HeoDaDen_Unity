@@ -51,7 +51,7 @@ namespace MochiGrove.PlayerUI
             _vignette.sprite = ui.VignetteSprite;
             _vignette.preserveAspect = false;
             PlayerUiLayout.Stretch(_vignette.rectTransform);
-            var vitals = PlayerUiLayout.Dock(root, "Vitals", Vector2.up, new Vector2(44, -27), 432, 239);
+            var vitals = PlayerUiLayout.Dock(root, "Vitals", Vector2.up, new Vector2(44, -27), 432, 313);
             _vitalsGroup = Group(vitals);
             _health = new PlayerUiBar(ui, vitals, "HP", "need_health", "♥", 0, 0, 432, 50, ui.Pink, damageTrail: true);
             _mana = new PlayerUiBar(ui, vitals, "MP", "need_mana", "◆", 0, 60, 432, 49, ui.Cyan);
@@ -60,12 +60,12 @@ namespace MochiGrove.PlayerUI
             _needs = new PlayerUiNeedMeter[needKeys.Length];
             for (int i = 0; i < _needs.Length; i++)
                 _needs[i] = new PlayerUiNeedMeter(ui, vitals, GameStrings.Get("hud." + needKeys[i]), "need_" + needKeys[i],
-                    i % 2 * 216, 120 + i / 2 * 39, needColors[i]);
+                    i % 2 * 216, 120 + i / 2 * 55, needColors[i]);
             string[] statusKeys = { "chilled", "burning", "wet", "exhausted", "heavy_load" };
             Color[] statusColors = { _cold, ui.Pink, ui.Cyan, ui.Violet, ui.Muted };
             for (int i = 0; i < _status.Length; i++)
             {
-                var chip = ui.Frame(vitals, statusKeys[i], i * 42, 205, 34, 34, true, 7);
+                var chip = ui.Frame(vitals, statusKeys[i], i * 42, 260, 34, 34, true, 7);
                 _status[i] = PlayerUiLayout.Image(chip.transform, "StatusGlyph", 5, 5, 24, 24, statusColors[i]);
                 _status[i].sprite = ui.Icon("status_" + statusKeys[i]);
                 chip.gameObject.SetActive(false);

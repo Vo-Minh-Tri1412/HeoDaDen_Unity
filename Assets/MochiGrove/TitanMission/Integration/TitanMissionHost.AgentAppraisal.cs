@@ -45,7 +45,7 @@ namespace MochiGrove.TitanMission.Integration
 
         private void BindAgentHud()
         {
-            if (observerIds != null && foundationUiInstance.TryGetComponent<PlayerUiView>(out var playerUi))
+            if (observerIds is { Length: > 0 } && foundationUiInstance.TryGetComponent<PlayerUiView>(out var playerUi))
                 awarenessHud = playerUi.BindAwareness(view.Camera, witnesses.Length);
         }
 

@@ -6,6 +6,7 @@ using MochiGrove.Gameplay.Runtime.WorldObjects;
 using MochiGrove.PlayerFoundation.Runtime;
 using MochiGrove.TitanMission.Runtime;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace MochiGrove.TitanMission.Integration
 {
@@ -19,6 +20,7 @@ namespace MochiGrove.TitanMission.Integration
         [Tooltip("Cast methods available to every element. Add an asset to add a combo.")]
         [SerializeField] private CastMethod[] castMethods = Array.Empty<CastMethod>();
         private readonly List<PlacedInfluence> placed = new();
+        private readonly Dictionary<string, InputAction> castInputs = new(StringComparer.Ordinal);
         private PlacedInfluence channel;
         private CastMethod channelMethod;
         private PlacedCast channelCast;
@@ -31,15 +33,24 @@ namespace MochiGrove.TitanMission.Integration
             {
                 if (!method) throw new InvalidOperationException("Cast method list has an empty entry.");
                 method.Validate();
-                if (method.Delivery is CastDelivery.Placed or CastDelivery.Channelled) method.Trigger.Enable();
+                if (method.Delivery is not (CastDelivery.Placed or CastDelivery.Channelled)) continue;
+                var trigger = method.Trigger.Clone();
+                castInputs.Add(method.Id, trigger);
+                trigger.Enable();
+            }
+            for (int slot = 1; slot <= elements.Count; slot++)
+            {
+                var element = elements.Get(slot);
+                if (element.Drawing && inventory.Unlocked(element.Drawing.Id))
+                    actor.PrewarmProjectileView(element.CreateDrawing());
             }
             actor.ProjectileCommitted += OnElementProjectileCommitted;
         }
 
         private void DisableCastMethods()
         {
-            foreach (var method in castMethods)
-                if (method && method.Trigger != null) method.Trigger.Disable();
+            foreach (var trigger in castInputs.Values) trigger.Dispose();
+            castInputs.Clear();
             if (actor) actor.ProjectileCommitted -= OnElementProjectileCommitted;
             EndChannel();
             foreach (var effect in placed) effect.Dispose();
@@ -71,11 +82,12 @@ namespace MochiGrove.TitanMission.Integration
             if (!element || actor.Interaction.IsCapturing || Session.Data.restUntil > Session.Data.clock) { EndChannel(); return; }
             foreach (var method in castMethods)
             {
-                if (method.Delivery == CastDelivery.Placed && method.Trigger.WasPerformedThisFrame()) CastPlaced(element, method);
+                if (!castInputs.TryGetValue(method.Id, out var trigger)) continue;
+                if (method.Delivery == CastDelivery.Placed && trigger.WasPerformedThisFrame()) CastPlaced(element, method);
                 else if (method.Delivery == CastDelivery.Channelled)
                 {
-                    if (method.Trigger.WasPressedThisFrame()) BeginChannel(element, method);
-                    else if (channelMethod == method && !method.Trigger.IsPressed()) EndChannel();
+                    if (trigger.WasPressedThisFrame()) BeginChannel(element, method);
+                    else if (channelMethod == method && !trigger.IsPressed()) EndChannel();
                 }
             }
         }

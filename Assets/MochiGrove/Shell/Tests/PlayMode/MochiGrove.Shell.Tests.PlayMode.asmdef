@@ -4,6 +4,8 @@
     "references": [
         "MochiGrove.Shell.Runtime",
         "MochiGrove.TitanMission.Integration",
+        "MochiGrove.PlayerFoundation.Contracts",
+        "MochiGrove.Gameplay.Runtime",
         "Unity.InputSystem",
         "Unity.InputSystem.TestFramework",
         "Unity.TextMeshPro",

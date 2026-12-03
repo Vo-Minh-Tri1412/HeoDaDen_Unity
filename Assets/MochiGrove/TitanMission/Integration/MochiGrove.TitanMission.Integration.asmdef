@@ -20,6 +20,7 @@
         "MochiGrove.PlayerAvatar.Runtime",
         "MochiGrove.World.Runtime",
         "Unity.InputSystem",
+        "Unity.TextMeshPro",
         "Unity.ugui",
         "MochiGrove.Environment.Runtime",
         "MochiGrove.Environment.Integration",

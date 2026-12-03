@@ -31,6 +31,7 @@ namespace MochiGrove.Shell.Runtime
         [SerializeField] private string gameplayScene;
 
         private TitanMissionHost host;
+        private string bootScene;
         private ShellView view;
         private ShellBindings inputs;
         private SaveSlotService slots;
@@ -41,6 +42,7 @@ namespace MochiGrove.Shell.Runtime
         private TMP_Text menuHint;
         private InputAction cancelUi, pauseInput, spellbook, nextElement, previousElement;
         private int selectedSlot;
+        private string labScene;
         private bool requireCheckpoint;
         private bool busy;
         private bool pauseVisible;
@@ -49,7 +51,12 @@ namespace MochiGrove.Shell.Runtime
         internal string StorageRootOverride { get; set; }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        private static void Reset() => instance = null;
+        private static void Reset()
+        {
+            if (!ReferenceEquals(instance, null)) SceneManager.sceneLoaded -= instance.SceneLoaded;
+            instance = null;
+            AudioListener.volume = 1;
+        }
 
         private void Awake()
         {
@@ -60,6 +67,7 @@ namespace MochiGrove.Shell.Runtime
             }
             instance = this;
             ownsSingleton = true;
+            bootScene = gameObject.scene.path;
             DontDestroyOnLoad(gameObject);
             SceneManager.sceneLoaded += SceneLoaded;
         }
@@ -94,7 +102,8 @@ namespace MochiGrove.Shell.Runtime
 
         private void SceneLoaded(Scene scene, LoadSceneMode mode)
         {
-            if (scene.path != gameplayScene || selectedSlot == 0) return;
+            bool isLab = scene.path == labScene;
+            if (!isLab && (scene.path != gameplayScene || selectedSlot == 0)) return;
             foreach (var root in scene.GetRootGameObjects())
             {
                 var candidate = root.GetComponentInChildren<TitanMissionHost>(true);
@@ -103,6 +112,11 @@ namespace MochiGrove.Shell.Runtime
                 host = candidate;
             }
             if (!host) return;
+            if (isLab)
+            {
+                host.ConfigureShell(null, false, null, OnHostBack, MissionInputsReady);
+                return;
+            }
             int slot = selectedSlot;
             host.ConfigureShell(slots.DirectoryFor(slot), requireCheckpoint,
                 (stage, hour, deaths) => slots.Record(slot, stage, hour, deaths), OnHostBack, MissionInputsReady);
@@ -174,6 +188,8 @@ namespace MochiGrove.Shell.Runtime
             view.AddButton(L("load"), () => SlotPicker(false), latest != 0);
             view.AddButton(L("settings"), () => OpenSettings(Title));
             view.AddButton(L("credits"), Credits);
+            if (Application.isEditor || Debug.isDebugBuild)
+                view.AddButton(L("labs"), Labs, Application.isEditor || SceneUtility.GetBuildIndexByScenePath(FeatureLabScenes.Path(0)) >= 0);
             view.AddButton(L("quit"), () => Confirm(L("quit_confirm"), Application.Quit, Title));
             menuHint = view.Text(GameStrings.Format("shell.select_hint", Application.version, inputs.Hint("UI/Submit")));
             view.FocusFirst();
@@ -224,15 +240,34 @@ namespace MochiGrove.Shell.Runtime
         {
             if (busy) return;
             busy = true;
-            StartCoroutine(LoadSlot(slot, requireSave));
+            StartCoroutine(LoadSlot(slot, requireSave, gameplayScene));
         }
 
-        private IEnumerator LoadSlot(int slot, bool requireSave)
+        private void Labs()
+        {
+            back = Title;
+            view.Begin(L("labs"), 540, 650, titleScreen: true);
+            for (int i = 0; i < FeatureLabScenes.Names.Length; i++)
+            {
+                string path = FeatureLabScenes.Path(i);
+                view.AddButton($"L{i + 1}  {FeatureLabScenes.Names[i]}", () =>
+                {
+                    if (busy) return;
+                    busy = true;
+                    StartCoroutine(LoadSlot(0, false, path));
+                });
+            }
+            view.AddButton(L("back"), Title);
+            view.FocusFirst();
+        }
+
+        private IEnumerator LoadSlot(int slot, bool requireSave, string path)
         {
             back = null;
             if (host) yield return host.CloseForShell();
-            host = null;
+            UnbindMission();
             selectedSlot = slot;
+            labScene = slot == 0 ? path : null;
             requireCheckpoint = requireSave;
             pauseVisible = false;
             menuEvents.gameObject.SetActive(false);
@@ -241,15 +276,7 @@ namespace MochiGrove.Shell.Runtime
             var progress = view.AddSlider(L("loading_tip"), 0, 0, 1, _ => { });
             progress.interactable = false;
             double began = Time.realtimeSinceStartupAsDouble;
-            AsyncOperation load = null;
-#if UNITY_EDITOR
-            // Editor only: a tool or agent may leave a Build Profile active whose scene list lacks the gameplay scene.
-            // Play Mode can still open it by path, so testing in the Editor does not depend on the active profile.
-            if (SceneUtility.GetBuildIndexByScenePath(gameplayScene) < 0)
-                load = UnityEditor.SceneManagement.EditorSceneManager.LoadSceneAsyncInPlayMode(gameplayScene,
-                    new LoadSceneParameters(LoadSceneMode.Single));
-#endif
-            if (load == null) load = SceneManager.LoadSceneAsync(gameplayScene, LoadSceneMode.Single);
+            var load = LoadScene(path);
             if (load == null)
             {
                 busy = false;
@@ -293,11 +320,14 @@ namespace MochiGrove.Shell.Runtime
         {
             back = Resume;
             view.Begin(L("paused"), 460, 540);
-            var summary = slots.Read(selectedSlot);
-            view.Text(summary == null ? L("not_saved") : GameStrings.Format("shell.last_saved",
-                new DateTime(summary.savedUtcTicks, DateTimeKind.Utc).ToLocalTime()));
+            if (selectedSlot != 0)
+            {
+                var summary = slots.Read(selectedSlot);
+                view.Text(summary == null ? L("not_saved") : GameStrings.Format("shell.last_saved",
+                    new DateTime(summary.savedUtcTicks, DateTimeKind.Utc).ToLocalTime()));
+            }
             view.AddButton(L("resume"), Resume);
-            view.AddButton(L("save"), () =>
+            if (selectedSlot != 0) view.AddButton(L("save"), () =>
             {
                 if (host.SaveFromShell()) Pause();
                 else Error(L("save_failed"), Pause);
@@ -329,13 +359,30 @@ namespace MochiGrove.Shell.Runtime
             back = null;
             view.Begin(L("loading"), 660, 210, loading: true);
             if (host) yield return host.CloseForShell();
-            host = null;
+            UnbindMission();
             selectedSlot = 0;
-            yield return SceneManager.LoadSceneAsync(0);
+            labScene = null;
+            yield return LoadScene(bootScene);
             menuEvents.gameObject.SetActive(true);
             GameStrings.Load(strings);
             busy = false;
             Title();
+        }
+
+        private void UnbindMission()
+        {
+            host = null;
+            pauseInput = spellbook = nextElement = previousElement = null;
+        }
+
+        private static AsyncOperation LoadScene(string path)
+        {
+#if UNITY_EDITOR
+            if (SceneUtility.GetBuildIndexByScenePath(path) < 0)
+                return UnityEditor.SceneManagement.EditorSceneManager.LoadSceneAsyncInPlayMode(path,
+                    new LoadSceneParameters(LoadSceneMode.Single));
+#endif
+            return SceneManager.LoadSceneAsync(path, LoadSceneMode.Single);
         }
 
         private void Credits()
@@ -457,7 +504,8 @@ namespace MochiGrove.Shell.Runtime
 
         private void OnApplicationFocus(bool focused)
         {
-            if (data != null) AudioListener.volume = !focused && data.muteWhenUnfocused ? 0 : 1;
+            // The Editor owns Game View audio and reports focus for its windows and tests.
+            AudioListener.volume = !Application.isEditor && !focused && data?.muteWhenUnfocused == true ? 0 : 1;
         }
 
         private void OnDestroy()

@@ -111,6 +111,7 @@ namespace MochiGrove.TitanMission.Integration
             }
             foreach (var hit in punchHits)
             {
+                if (featureLab && hit.Key.Execution.Driver.Equals(TravellerSubject)) RecordLabMeleeHit(hit);
                 var point = Point(hit.Contact.Point);
                 if (hit.Kind == ImpactKind.World)
                     CommitWorldImpact("combat.hit_armor", point, hit.Contact.SurfaceId, .72f,

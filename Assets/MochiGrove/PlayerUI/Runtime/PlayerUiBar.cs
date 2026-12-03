@@ -25,12 +25,16 @@ namespace MochiGrove.PlayerUI
                 ? ui.Frame(parent, name, x, y, width, height, cut: height * .33f).rectTransform
                 : PlayerUiLayout.Rect(parent, name, x, y, width, height);
             _root = root;
-            float inset = height + 8;
-            var sprite = ui.Icon(icon);
-            if (sprite != null)
-                PlayerUiLayout.Image(root, "Icon", 10, 4, height - 8, height - 8, Color.white).sprite = sprite;
-            else
-                ui.Label(root, "Icon", glyph, 8, 0, height - 8, height, 23, TextAnchor.MiddleCenter, accent);
+            bool hasIcon = !string.IsNullOrEmpty(icon) || !string.IsNullOrEmpty(glyph);
+            float inset = hasIcon ? height + 8 : 12;
+            if (hasIcon)
+            {
+                var sprite = ui.Icon(icon);
+                if (sprite != null)
+                    PlayerUiLayout.Image(root, "Icon", 10, 4, height - 8, height - 8, Color.white).sprite = sprite;
+                else
+                    ui.Label(root, "Icon", glyph, 8, 0, height - 8, height, 23, TextAnchor.MiddleCenter, accent);
+            }
             int font = height >= 46 ? 17 : 15;
             ui.Label(root, "Name", name, inset, 1, width - inset - 15, height * .51f, font);
             _value = ui.Label(root, "Value", "", inset, 1, width - inset - 13, height * .51f, font,

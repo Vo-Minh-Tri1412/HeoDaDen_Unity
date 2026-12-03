@@ -11,6 +11,8 @@
         "MochiGrove.Inventory.Runtime",
         "Unity.ugui",
         "MochiGrove.Gameplay.Runtime",
+        "MochiGrove.Environment.Integration",
+        "MochiGrove.Environment.Runtime",
         "MochiGrove.Animation.Runtime",
         "MochiGrove.PlayerFoundation.Contracts",
         "MochiGrove.PlayerFoundation.Runtime",

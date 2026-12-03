@@ -14,6 +14,7 @@ namespace MochiGrove.Environment.Integration
         private readonly List<EnvironmentSample> samples = new List<EnvironmentSample>();
         private readonly List<EnvironmentBodyBinding> bodyCandidates = new List<EnvironmentBodyBinding>();
         private bool disposed, applying;
+        internal long IntegratedSamples { get; private set; }
         private static readonly ProfilerMarker Marker = new ProfilerMarker("MochiGrove.Environment.Influence");
         internal EnvironmentInfluenceRouter(EnvironmentWorldHost owner) { host = owner; geometry = new UnityEnvironmentExposure(owner); }
         public ThermalFailure TryOpen(SourceIdentity identity, ThermalSourceSnapshot profile, Bounds preparedFootprint, out IThermalInfluence influence) =>
@@ -30,7 +31,7 @@ namespace MochiGrove.Environment.Integration
             try
             {
                 // Reads/warming may allocate baseline storage but never deposits heat or triggers phase outcomes.
-                float pad = (float)host.Grid.Spacing * 2f;
+                float pad = (float)host.Grid.Spacing * .5f;
                 if (path != null && path.Count >= 2)
                 {
                     float segR = profile.Radius + pad;
@@ -43,7 +44,9 @@ namespace MochiGrove.Environment.Integration
                     host.ActivateMatter(warm);
                     host.PrepareArea(warm);
                 }
-                var source = new ThermalInfluence(this, lease, profile, preparedFootprint); owned.Add(source); influence = source; host.LastPreparationError = null; return ThermalFailure.None;
+                // Fixed placements and Burst use a half-metre directional segment.
+                bool local = path == null || path.Count == 2 && (path[1] - path[0]).sqrMagnitude <= .26f;
+                var source = new ThermalInfluence(this, lease, profile, preparedFootprint, local); owned.Add(source); influence = source; host.LastPreparationError = null; return ThermalFailure.None;
             }
             catch (ThermalPreparationException error) { lease.Dispose(); host.LastPreparationError = error.Message; return error.Failure; }
             catch (ArgumentException error) { lease.Dispose(); host.LastPreparationError = error.Message; return ThermalFailure.InvalidInput; }
@@ -63,53 +66,72 @@ namespace MochiGrove.Environment.Integration
                 try
                 {
                     host.SynchronizeGeometry();
-                    float distance = Vector3.Distance(interval.From, interval.To);
                     Vector3 end = Vector3.LerpUnclamped(interval.From, interval.To, (float)(seconds / interval.Seconds));
-                    distance = Vector3.Distance(interval.From, end);
-                    double spacing = Math.Min(source.Profile.Radius / 4, host.Grid.Spacing / 4);
+                    float distance = Vector3.Distance(interval.From, end);
+                    double spacing = Math.Min(source.Profile.Radius / 3, host.Grid.Spacing / 2);
                     int count = Math.Max(1, (int)Math.Ceiling(distance / spacing));
-                    bool stationary = interval.From.Equals(end);
-                    Bounds localArea = new Bounds(interval.From, Vector3.one * (source.Profile.Radius * 2f));
-                    long localBodyRevision = stationary ? host.Bodies.MaxBucketRevision(localArea) : -1;
-                    bool cached = stationary && source.CachedPosition.Equals(interval.From) &&
+                    // Camps and placed spells reuse an identical exposure interval until their
+                    // aim, nearby bodies or terrain changes. Moving projectiles skip the cache.
+                    bool cacheable = source.CacheLocalExposure;
+                    Bounds localArea = new Bounds(interval.From, Vector3.zero);
+                    localArea.Encapsulate(end);
+                    localArea.Expand(source.Profile.Radius * 2);
+                    long localBodyRevision = cacheable ? host.Bodies.MaxBucketRevision(localArea) : -1;
+                    bool cached = cacheable && source.CachedFrom.Equals(interval.From) && source.CachedTo.Equals(end) &&
                         source.CachedBodyRevision == localBodyRevision &&
                         source.CachedTopologyRevision == host.Bodies.TopologyRevision &&
                         source.CachedTerrainRevision == host.Terrain.GeometryRevision;
-                    if (stationary && !cached) source.StationaryWeights.Clear();
-                    for (int i = 0; i < count; ++i)
+                    if (cached)
                     {
-                        Vector3 point = Vector3.LerpUnclamped(interval.From, end, (i + 0.5f) / count);
-                        if (cached)
+                        foreach (var pair in source.LocalWeights)
                         {
-                            foreach (var pair in source.StationaryWeights)
-                            {
-                                var deposited = host.Simulation.Deposit(source.Lease, pair.Key, source.Profile.PowerDensity * pair.Value * seconds, ++source.Command);
-                                if (deposited != ThermalFailure.None && deposited != ThermalFailure.Suspended) return deposited;
-                            }
-                            continue;
-                        }
-                        geometry.BeginSample(point, source.Profile.Radius);
-                        Gather(point, source.Profile.Radius);
-                        foreach (var sample in samples)
-                        {
-                            if (!host.Simulation.TryRead(sample.Key, out var state) || !state.Active) continue;
-                            double volume = ThermalVolumeIntegrator.WeightedVolume(sample.Volume, point, source.Profile.Radius,
-                                source.Profile.FalloffExponent, host.Profile.VolumeRefinement, geometry, sample.Key);
-                            if (volume <= 0) continue;
-                            if (stationary) source.StationaryWeights.Add(sample.Key, volume);
-                            double joules = source.Profile.PowerDensity * volume * seconds / count;
-                            var deposited = host.Simulation.Deposit(source.Lease, sample.Key, joules, ++source.Command);
+                            var deposited = host.Simulation.Deposit(source.Lease, pair.Key, source.Profile.PowerDensity * pair.Weight * seconds, ++source.Command);
                             if (deposited != ThermalFailure.None && deposited != ThermalFailure.Suspended) return deposited;
                         }
                     }
-                    if (stationary)
-                    { source.CachedPosition = interval.From; source.CachedBodyRevision = localBodyRevision; source.CachedTopologyRevision = host.Bodies.TopologyRevision; source.CachedTerrainRevision = host.Terrain.GeometryRevision; }
+                    else
+                    {
+                        source.LocalWeights.Clear();
+                        var failure = IntegrateInterval(source, interval.From, end, seconds, count);
+                        if (failure != ThermalFailure.None) return failure;
+                        if (cacheable)
+                        {
+                            source.CachedFrom = interval.From;
+                            source.CachedTo = end;
+                            source.CachedBodyRevision = localBodyRevision;
+                            source.CachedTopologyRevision = host.Bodies.TopologyRevision;
+                            source.CachedTerrainRevision = host.Terrain.GeometryRevision;
+                        }
+                    }
                     source.Elapsed += seconds;
                     if (source.Elapsed >= source.Profile.MaximumSeconds) source.Dispose();
                     return ThermalFailure.None;
                 }
                 finally { geometry.EndInterval(); applying = false; }
             }
+        }
+
+        private ThermalFailure IntegrateInterval(ThermalInfluence source, Vector3 from, Vector3 to, double seconds, int count)
+        {
+            for (int i = 0; i < count; ++i)
+            {
+                Vector3 point = Vector3.LerpUnclamped(from, to, (i + 0.5f) / count);
+                geometry.BeginSample(point, source.Profile.Radius);
+                Gather(point, source.Profile.Radius);
+                IntegratedSamples += samples.Count;
+                foreach (var sample in samples)
+                {
+                    if (!host.Simulation.TryRead(sample.Key, out var state) || !state.Active) continue;
+                    double weight = ThermalVolumeIntegrator.WeightedVolume(sample.Volume, point, source.Profile.Radius,
+                        source.Profile.FalloffExponent, host.Profile.VolumeRefinement, geometry, sample.Key) / count;
+                    if (weight <= 0) continue;
+                    if (source.CacheLocalExposure) source.LocalWeights.Add((sample.Key, weight));
+                    double joules = source.Profile.PowerDensity * weight * seconds;
+                    var deposited = host.Simulation.Deposit(source.Lease, sample.Key, joules, ++source.Command);
+                    if (deposited != ThermalFailure.None && deposited != ThermalFailure.Suspended) return deposited;
+                }
+            }
+            return ThermalFailure.None;
         }
         private void Gather(Vector3 centre, float radius)
         {

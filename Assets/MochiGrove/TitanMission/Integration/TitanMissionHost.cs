@@ -62,6 +62,7 @@ namespace MochiGrove.TitanMission.Integration
         private double nextSave, messageUntil, nextObservation;
         private Vector3 dryPlayer, dryTitan;
         private bool ready, quitting;
+        private FeatureLab featureLab;
         private string notice;
 
         internal MissionSession Session { get; private set; }
@@ -123,6 +124,9 @@ namespace MochiGrove.TitanMission.Integration
         {
             ready = false;
             Application.wantsToQuit -= SaveBeforeQuit;
+            if (actor) actor.InterruptActions();
+            ReleaseQuickWheelLease();
+            if (pause != null) TogglePause();
             // Give presentation a chance to release its scene-owned renderers before the scene destroys them.
             if (combatFeedback) combatFeedback.enabled = false;
             if (feedbackAudio) feedbackAudio.enabled = false;
@@ -140,10 +144,11 @@ namespace MochiGrove.TitanMission.Integration
         public void ApplyShellFieldOfView(float degrees) => view.SetBaseFieldOfView(degrees);
 
         public InputAction LiveCastBinding(string id) =>
-            Array.Find(castMethods, method => method && method.Id == id)?.Trigger;
+            castInputs.TryGetValue(id, out var action) ? action : null;
 
         private void Awake()
         {
+            TryGetComponent(out featureLab);
             if (localizedStrings != null) GameStrings.Load(localizedStrings);
             int playerLayer = LayerMask.NameToLayer(PlayerLayerName);
             if (playerLayer >= 0) blockers &= ~(1 << playerLayer);
@@ -183,10 +188,19 @@ namespace MochiGrove.TitanMission.Integration
             {
                 bool sharedWorld = sandbox.HasReactiveWorld;
                 string slot = sharedWorld ? "TheBlue-unified-v1" : "TitanMission-Sandbox-v2";
-                store = new MissionStore(SaveDirectoryOverride ?? Path.Combine(Application.persistentDataPath, "MochiGrove", slot), sharedWorld);
                 field.BindLayout(tuning.Layout);
-                Session = store.Load(tuning, titan.transform.position, FieldStart,
-                    (candidate, changes) => ValidatePayload(candidate, changes, selectCandidate: true), shellRequireCheckpoint);
+                if (featureLab)
+                {
+                    Session = new MissionSession(tuning, titan.transform.position, FieldStart);
+                    featureLab.Seed(Session);
+                    ValidatePayload(Session, Array.Empty<WorldObjectChange>(), selectCandidate: true);
+                }
+                else
+                {
+                    store = new MissionStore(SaveDirectoryOverride ?? Path.Combine(Application.persistentDataPath, "MochiGrove", slot), sharedWorld);
+                    Session = store.Load(tuning, titan.transform.position, FieldStart,
+                        (candidate, changes) => ValidatePayload(candidate, changes, selectCandidate: true), shellRequireCheckpoint);
+                }
                 if (Session.Data.stage == MissionStage.Hub) Session.StartRouteSlice();
                 if (sandbox.UsesThermalCrossing)
                 {
@@ -254,7 +268,7 @@ namespace MochiGrove.TitanMission.Integration
                 BindAgentWildlife();
                 containerMarkers = new WorldContainerMarkerPresenter(inventory.Bag.Ledger, field,
                     groundPileMarkerPrefab, droppedBackpackMarkerPrefab);
-                sandbox.Bind(this, inventory, store.WorldObjects);
+                sandbox.Bind(this, inventory, store?.WorldObjects ?? Array.Empty<WorldObjectChange>());
                 titan.BindCreatureThermal(sandbox);
                 BindSandboxCombat();
                 BindSandboxMelee();
@@ -270,6 +284,7 @@ namespace MochiGrove.TitanMission.Integration
                 BindDialogue();
                 BindFoundationView(saved);
                 BindAgentHud();
+                if (featureLab) Feedback.Received += ReadLabFeedback;
                 shellInputsReady?.Invoke(this);
                 ready = true;
                 ApplyWorld();
@@ -347,6 +362,7 @@ namespace MochiGrove.TitanMission.Integration
         private void Update()
         {
             if (!ready) return;
+            if (featureLab) labManaBefore = actor.Mana;
             var frame = controls.Read();
             if (recovering || TradeOpen || sandbox.Orb.Active || pause != null || panel != PlayerPanel.None || frame.Pause)
                 ReadBurstInput(ref frame, false);
@@ -491,7 +507,8 @@ namespace MochiGrove.TitanMission.Integration
         private void AdvanceClock()
         {
             double previousTickTime = Session.Data.clock;
-            AdvanceSimulation(Time.unscaledDeltaTime * time.EffectiveScale);
+            // At most six ordinary ticks per rendered frame, even after a long Editor stall.
+            AdvanceSimulation(Math.Min(Time.unscaledDeltaTime, .1f) * time.EffectiveScale);
             if (Session.Data.clock > previousTickTime && Session.Data.clock >= nextSave)
             {
                 nextSave = Session.Data.clock + 60;
@@ -640,6 +657,7 @@ namespace MochiGrove.TitanMission.Integration
         internal bool Save(bool feedback = true)
         {
             if (!ready) return false;
+            if (featureLab) return true;
             try
             {
                 Session.Data.player = actor.transform.position;
@@ -695,6 +713,7 @@ namespace MochiGrove.TitanMission.Integration
         }
         private void OnDisable()
         {
+            if (featureLab) Feedback.Received -= ReadLabFeedback;
             UnbindDialogue();
             CloseActing();
             UnbindSandboxAnimation();

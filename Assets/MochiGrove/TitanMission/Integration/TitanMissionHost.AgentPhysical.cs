@@ -151,8 +151,10 @@ namespace MochiGrove.TitanMission.Integration
                 ? new PhysicalActionTarget(default, SandboxInformation.BodyId(id.Value))
                 : new PhysicalActionTarget(id, null);
             long execution = ++physicalExecution;
-            if (!physical.TryStart(new PhysicalActionRequest(PlayerAgentId, execution, targetRequest, verbId, AgentTick)))
-                return false;
+            bool started = physical.TryStart(new PhysicalActionRequest(PlayerAgentId, execution, targetRequest, verbId, AgentTick));
+            if (featureLab && target && verbId is ("chokehold" or "knockout"))
+                labTakedown = $"{verbId} on {target.name} · {(started ? "admitted" : "blocked by the physical-action gate")}";
+            if (!started) return false;
             if (verbId == "chokehold") heldPhysicalExecution = execution;
             return true;
         }

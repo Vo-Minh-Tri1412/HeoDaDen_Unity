@@ -195,6 +195,7 @@ namespace MochiGrove.TitanMission.Integration
             }
             Feedback.Publish(new CombatFeedbackEvent(FeedbackKind.CastCommitted, plan.Origin, Vector3.up,
                 elementId: plan.ElementId, heavy: true));
+            if (featureLab) labManaSpent = plan.CostMana;
         }
 
         internal bool BurstConcealsTraveller => burstEffects?.ConcealsBody(TravellerSubject, clock.Tick) == true;
@@ -313,7 +314,15 @@ namespace MochiGrove.TitanMission.Integration
 
         private void EnsureBurstWater()
         {
-            if (riverBurstWater || !burstWaterProfile || !field.HasChannel) return;
+            if (riverBurstWater || !burstWaterProfile) return;
+            if (featureLab && featureLab.Index == 5)
+            {
+                // A full source and empty receiver exercise the game's existing water-transfer reservation.
+                riverBurstWater = CreateBurstBasin("Water source", FieldStart + new Vector3(-1.25f, 0, 2), 4);
+                bankBurstWater = CreateBurstBasin("Water receiver", FieldStart + new Vector3(1.25f, 0, 2.4f), 0);
+                return;
+            }
+            if (!field.HasChannel) return;
             Vector3 bank = field.RiverBank(1);
             Vector3 upstream = Vector3.ProjectOnPlane(field.RiverBank(-1) - bank, Vector3.up).normalized;
             Vector3 source = bank + upstream * 1.3f;

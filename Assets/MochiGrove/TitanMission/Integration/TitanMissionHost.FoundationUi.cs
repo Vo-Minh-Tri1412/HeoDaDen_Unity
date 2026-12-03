@@ -194,7 +194,7 @@ namespace MochiGrove.TitanMission.Integration
                 field.Exposure(point), waypoint.HasValue ? Map.UvToWorld(waypoint.Value, 0) : null,
                 observationViews.ToArray(), equipmentAvailable: equipmentAvatar != null,
                 containers: BuildContainerViews(), backpackWorn: inventory.Bag.WearingBackpack,
-                recovering: recovering, recoveryProgress: RecoveryProgress,
+                recovering: recovering, recoveryProgress: RecoveryProgress, deathCause: deathCause,
                 objectives: objectives, outcome: outcome,
                 sidePrompt: JoinSidePrompts(sandbox.RiverJob?.Prompt, sandbox.DeliveryPrompt),
                 worldHour: sandbox.WorldHour, isFoggy: sandbox.IsFoggy,

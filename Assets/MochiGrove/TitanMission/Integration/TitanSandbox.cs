@@ -90,6 +90,7 @@ namespace MochiGrove.TitanMission.Integration
             State.Remember("the-blue-egg", SandboxObservationKind.Egg, position, 0, false, detail, Mission.Data.clock);
         internal int RawCount => production?.IngredientCount(0) ?? 0;
         internal bool IsWarm { get; private set; }
+        internal float LabCampfireRadius => heat.Snapshot().Radius;
         internal bool IsChilled { get; private set; }
         internal bool IsFoggy => weather.Fog > .1f;
         internal float WorldHour => weather.Hour;
@@ -283,12 +284,18 @@ namespace MochiGrove.TitanMission.Integration
                 host.Actor.Interaction.IsCapturing) return false;
             var ray = host.View.Camera.ViewportPointToRay(new Vector3(.5f, .5f));
             if (!Physics.Raycast(ray, out var hit, placementRange + 8, host.SandboxBlockers, QueryTriggerInteraction.Ignore) ||
-                !hit.collider.GetComponentInParent<CombustibleBody>() ||
+                !IsCombustible(hit.collider) ||
                 !host.Field.AllowsPlayer(hit.point) ||
                 Vector3.Distance(host.Actor.transform.position, hit.point) > placementRange) return false;
             point = hit.point + hit.normal * .18f;
             return !Physics.Linecast(host.Actor.transform.position + Vector3.up * 1.4f, point,
                 host.SandboxBlockers, QueryTriggerInteraction.Ignore);
+        }
+
+        private static bool IsCombustible(Collider collider)
+        {
+            var matter = collider.GetComponentInParent<ReactiveMatter>();
+            return matter ? matter.Profile && matter.Profile.CanBurn : collider.GetComponentInParent<CombustibleBody>();
         }
 
         private bool OpenFire(Vector3 point, int sequence, out IThermalInfluence effect)

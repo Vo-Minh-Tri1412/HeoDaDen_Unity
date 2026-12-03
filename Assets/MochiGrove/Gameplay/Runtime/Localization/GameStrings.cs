@@ -9,6 +9,9 @@ namespace MochiGrove.Gameplay.Runtime.Localization
     {
         public static StringTable Current { get; private set; } = StringTable.Empty;
 
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void Reset() => Current = StringTable.Empty;
+
         public static void Use(StringTable table) => Current = table ?? StringTable.Empty;
 
         public static void Load(TextAsset asset) =>

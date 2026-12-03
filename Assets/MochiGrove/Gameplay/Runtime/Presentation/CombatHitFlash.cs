@@ -7,13 +7,15 @@ namespace MochiGrove.Gameplay.Runtime.Presentation
     {
         private static readonly int Emission = Shader.PropertyToID("_EmissionColor");
         private static readonly int BaseColor = Shader.PropertyToID("_BaseColor");
-        private readonly MaterialPropertyBlock block = new();
+        private MaterialPropertyBlock block;
         private Renderer target;
         private Material[] materials;
         private int[] properties;
         private Color[] baseline, applied;
         private Color tint;
         private float start;
+
+        private void Awake() => block = new MaterialPropertyBlock();
 
         internal static void Play(Renderer renderer, Color color)
         {

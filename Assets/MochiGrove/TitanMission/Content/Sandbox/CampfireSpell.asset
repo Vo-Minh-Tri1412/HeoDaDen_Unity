@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: MochiGrove.PlayerFoundation.Runtime::MochiGrove.PlayerFoundation.Runtime.FoundationSpell
   id: sandbox.ignite
   displayName: Campfire
-  description: 'Lights a fire at your aim point for warmth and cooking. Shortcut: Z.'
+  description: 'Lights a fire at your aim point for warmth and cooking.'
   icon: {fileID: 21300000, guid: 09e748b0cb244831b1516e7326eecf2b, type: 3}
   ability: {fileID: 0}
   utility: 1

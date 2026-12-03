@@ -10,7 +10,7 @@ namespace MochiGrove.PlayerUI
     {
         private readonly RectTransform _root;
         private readonly CanvasGroup _group;
-        private readonly TextMeshProUGUI _title, _clock, _elapsed;
+        private readonly TextMeshProUGUI _title, _cause, _clock, _elapsed;
         private readonly PlayerUiBar _bar;
         private bool _recovering;
         private float _age, _progress;
@@ -24,15 +24,16 @@ namespace MochiGrove.PlayerUI
             var dim = PlayerUiLayout.Image(_root, "Dimming", 0, 0, 0, 0, new Color32(18, 11, 25, 210));
             PlayerUiLayout.Stretch(dim.rectTransform);
             dim.raycastTarget = true;
-            var center = PlayerUiLayout.Dock(_root, "RecoveryCenter", Vector2.one * .5f, Vector2.zero, 540, 205);
-            var card = ui.Frame(center, "RecoveryCard", 0, 0, 540, 205, true, 14);
+            var center = PlayerUiLayout.Dock(_root, "RecoveryCenter", Vector2.one * .5f, Vector2.zero, 540, 235);
+            var card = ui.Frame(center, "RecoveryCard", 0, 0, 540, 235, true, 14);
             _title = ui.Label(card.transform, "Title", "", 20, 14, 500, 39, 26, TextAnchor.MiddleCenter, bold: true);
-            _clock = ui.Label(card.transform, "Clock", "", 20, 58, 500, 28, 22, TextAnchor.MiddleCenter, ui.Muted);
+            _cause = ui.Label(card.transform, "Cause", "", 20, 52, 500, 26, 20, TextAnchor.MiddleCenter);
+            _clock = ui.Label(card.transform, "Clock", "", 20, 86, 500, 28, 22, TextAnchor.MiddleCenter, ui.Muted);
             _bar = new PlayerUiBar(ui, card.transform, GameStrings.Get("hud.recovery_progress"), "need_rest", "☾",
-                50, 96, 440, 40, ui.Pink, standalone: false);
-            _elapsed = ui.Label(card.transform, "Elapsed", "", 20, 140, 500, 24, 15, TextAnchor.MiddleCenter, ui.Muted);
+                50, 121, 440, 40, ui.Pink, standalone: false);
+            _elapsed = ui.Label(card.transform, "Elapsed", "", 20, 165, 500, 24, 15, TextAnchor.MiddleCenter, ui.Muted);
             ui.Label(card.transform, "Consequences", GameStrings.Get("hud.recovery_consequences"),
-                20, 167, 500, 22, 15, TextAnchor.MiddleCenter, ui.Muted);
+                20, 194, 500, 22, 15, TextAnchor.MiddleCenter, ui.Muted);
             Hide();
         }
 
@@ -40,6 +41,7 @@ namespace MochiGrove.PlayerUI
         {
             if (data.Recovering && !_recovering)
             {
+                _cause.text = data.DeathCause ?? string.Empty;
                 _startWorld = data.WorldSeconds;
                 _age = 0;
                 _root.gameObject.SetActive(true);

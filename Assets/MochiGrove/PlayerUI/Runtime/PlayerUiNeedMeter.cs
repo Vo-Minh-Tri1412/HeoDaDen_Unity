@@ -1,4 +1,5 @@
 using MochiGrove.Gameplay.Runtime.Localization;
+using MochiGrove.PlayerFoundation.Contracts;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -7,9 +8,10 @@ namespace MochiGrove.PlayerUI
     internal sealed class PlayerUiNeedMeter
     {
         private readonly PlayerUiBar _bar;
-        private readonly CanvasGroup _details;
         private readonly Image _ring, _icon;
-        private readonly Color _accent, _warning;
+        private readonly Color _accent;
+        private static readonly Color Warning = new Color32(240, 164, 60, 255);
+        private static readonly Color Danger = new Color32(232, 74, 82, 255);
         private readonly string _name;
         private readonly Sprite _sprite;
         private float _fullness = 1;
@@ -20,20 +22,16 @@ namespace MochiGrove.PlayerUI
         {
             _name = name;
             _accent = accent;
-            _warning = ui.Pink;
-            var root = PlayerUiLayout.Rect(parent, name + "Need", x, y, 211, 36);
+            var root = PlayerUiLayout.Rect(parent, name + "Need", x, y, 211, 49);
             _sprite = ui.Icon(iconKey);
-            _icon = PlayerUiLayout.Image(root, "NeedIcon", 6, 6, 24, 24, accent);
+            _icon = PlayerUiLayout.Image(root, "NeedIcon", 8, 8, 33, 33, accent);
             _icon.sprite = _sprite;
-            _ring = PlayerUiLayout.Image(root, "Fullness", 1, 1, 34, 34, accent);
+            _ring = PlayerUiLayout.Image(root, "Fullness", 1, 1, 47, 47, accent);
             _ring.sprite = ui.RingSprite;
             _ring.type = Image.Type.Filled;
             _ring.fillMethod = Image.FillMethod.Radial360;
             _ring.fillOrigin = (int)Image.Origin360.Top;
-            var frame = PlayerUiLayout.Rect(root, "Details", 39, 0, 172, 36);
-            _details = frame.gameObject.AddComponent<CanvasGroup>();
-            _details.alpha = 0;
-            _bar = new PlayerUiBar(ui, frame, name, iconKey, "◇", 0, 0, 172, 36, accent);
+            _bar = new PlayerUiBar(ui, root, name, null, null, 52, 4, 159, 41, accent);
         }
 
         internal void Render(float value, PlayerUiToasts toasts)
@@ -42,18 +40,18 @@ namespace MochiGrove.PlayerUI
             _bar.Render($"{_fullness:P0}", _fullness);
             bool critical = _fullness < .15f;
             if (critical && !_critical)
-                toasts.Push(GameStrings.Format("hud.need_critical", _name), icon: _sprite);
+                toasts.Push(GameStrings.Format("hud.need_critical", _name), ToastPriority.Critical, _sprite);
             _critical = critical;
         }
 
         internal void Tick(float dt, float time)
         {
             _bar.Tick(dt);
-            _details.alpha = Mathf.MoveTowards(_details.alpha, _fullness < .35f ? 1 : 0, dt / .2f);
-            float alpha = _critical ? .58f + .42f * Mathf.Sin(time * Mathf.PI * 2 / 1.2f) : _fullness > .6f ? .55f : 1;
-            _ring.color = PlayerUiFrame.WithAlpha(_critical ? _warning : _accent, alpha);
+            float pulse = _critical ? .77f + .23f * Mathf.Sin(time * Mathf.PI * 2 / 1.2f) : 1;
+            Color tint = _critical ? Danger : _fullness < .35f ? Warning : _accent;
+            _ring.color = PlayerUiFrame.WithAlpha(tint, pulse);
             _ring.fillAmount = _fullness;
-            _icon.color = PlayerUiFrame.WithAlpha(_critical ? _warning : _accent, _critical ? alpha : 1);
+            _icon.color = PlayerUiFrame.WithAlpha(tint, pulse);
         }
     }
 }

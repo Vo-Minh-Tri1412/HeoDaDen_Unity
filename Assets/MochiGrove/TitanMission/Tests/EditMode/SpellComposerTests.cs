@@ -34,7 +34,8 @@ namespace MochiGrove.TitanMission.Tests.EditMode
             Assert.That(Load<MagicElement>("Light.asset").PureMana && Load<MagicElement>("Darkness.asset").PureMana, Is.True);
             Assert.That(SpellComposer.TryOverride(Load<MagicElement>("Light.asset"), place, null, out var special), Is.True);
             Assert.That(special.Id, Is.EqualTo("sandbox.scout-orb").Or.Not.Empty);
-            Assert.That(SpellComposer.TryOverride(Load<MagicElement>("Fire.asset"), place, null, out _), Is.False);
+            Assert.That(SpellComposer.TryOverride(Load<MagicElement>("Fire.asset"), place, null, out var campfire), Is.True);
+            Assert.That(campfire.Id, Is.EqualTo("sandbox.ignite"));
         }
     }
 }

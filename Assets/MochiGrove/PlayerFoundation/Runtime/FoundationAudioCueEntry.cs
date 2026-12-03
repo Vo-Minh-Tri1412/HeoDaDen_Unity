@@ -24,6 +24,14 @@ namespace MochiGrove.PlayerFoundation.Runtime
         internal float MaxDistance => maxDistance;
         internal float Pitch => 1 + UnityEngine.Random.Range(-pitchVariation, pitchVariation);
         internal float Volume => 1 + UnityEngine.Random.Range(-volumeVariation, volumeVariation);
+        internal void Preload()
+        {
+            if (clips == null) return;
+            foreach (var clip in clips)
+                if (clip && clip.loadType != AudioClipLoadType.Streaming && clip.loadState == AudioDataLoadState.Unloaded)
+                    clip.LoadAudioData();
+        }
+
         internal AudioClip Select() => clips != null && clips.Length > 0 ? clips[UnityEngine.Random.Range(0, clips.Length)] : null;
     }
 }
