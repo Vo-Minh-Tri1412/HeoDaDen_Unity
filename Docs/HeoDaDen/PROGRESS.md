@@ -21,7 +21,7 @@ Mọi hệ thống đều đi qua 6 bước theo [chuẩn thiết kế hệ th�
 | Mốc | Bạn chơi được gì | Trạng thái |
 |---|---|---|
 | **P0** | Sandbox hiện tại: lính và dân phản ứng, lén siết, mua bán, chim lộ xác | ✅ có thể chơi ngay (Boot → New Game) |
-| **P1** | P0 + Tuxedo mới + nợ kỹ thuật đã trả + animation chuẩn | 🔄 |
+| **P1** | P0 + Tuxedo mới + nợ kỹ thuật đã trả + animation chuẩn | 🔄 Tuxedo đã là nhân vật mặc định, chơi thử được |
 | **P2** | Vòng nhiệm vụ chính đầy đủ: lén lút, cận chiến, The Blue và trứng, ngựa trên khung mới, phép phóng tỏa | ⬜ |
 | **P3** | P2 + Mèo mướp, kiến thức của người chơi, ngày đêm và thời tiết ảnh hưởng tầm nhìn | ⬜ |
 | **P4** | Sandbox: khai thác, nấu ăn, chế tạo | ⬜ |
@@ -33,17 +33,17 @@ Mọi hệ thống đều đi qua 6 bước theo [chuẩn thiết kế hệ th�
 |---|---|---|
 | Kiểm toán nợ kỹ thuật toàn project (đường code cũ chạy song song, số liệu tạm, save chưa test, chuỗi chưa dịch, tham chiếu hỏng…) | 🔄 | Codex DEBT-1 |
 | Trả nợ theo danh sách kiểm toán | ⬜ | Sau DEBT-1 |
-| Gói Unity chính thức (Recorder, Animation Rigging, Profiler, AI Navigation) | 🔄 | Codex U1 |
-| Tuxedo mới làm nhân vật mặc định | 🔄 | Codex U1. Model, rig 53 xương, LOD, vùng cơ thể đã xong (commit 15533e2) |
+| Gói Unity chính thức (Recorder, Animation Rigging, Profiler, AI Navigation) | ✅ | commit 05b4a8c5 |
+| Tuxedo mới làm nhân vật mặc định | ✅ | commit 05b4a8c5 · 10 clip (đứng, đi, chạy, nước rút, nhảy, rơi, tiếp đất, đấm, ra phép, lăn né) · EditMode 319/319 · PlayMode 51/51. Còn thiếu clip nhặt đồ |
 | **Hệ animation** (máy trạng thái, các lớp, IK, chuyển clip sang rig mới, mốc sự kiện) | 📝 | Codex ANIM-1. Nền cho lén lút, cận chiến, chế tạo, cưỡi ngựa |
-| Ghi toàn bộ quyết định của bạn vào `CreativeDirection/GAMEPLAY_DECISIONS.md` | 🔄 | Codex D1, sau đó đối chiếu với nguyên văn tin nhắn |
+| Ghi toàn bộ quyết định của bạn vào `CreativeDirection/GAMEPLAY_DECISIONS.md` | 🔄 | Bản đầu ✅ (54 đã chốt, 12 đề xuất, 8 câu mở). Còn đối chiếu nguyên văn tin nhắn và thêm W12–W15 |
 
 ## Giai đoạn 1 — Vòng chơi chính
 
 | Hệ | Trạng thái | Ghi chú |
 |---|---|---|
-| Lén lút (đối chiếu FS Stealth, bổ sung phần thiếu) | 📝 | Codex S1 |
-| Cận chiến nặng, chân thực (đấm, đá, chém, vật) | 📝 | Codex C1 |
+| Lén lút (đối chiếu FS Stealth, bổ sung phần thiếu) | 📝 | Bảng so sánh xong, 5 khoảng trống ưu tiên: lịch đổi ca, ánh sáng và vật che, thẩm định theo bối cảnh, tiếng bước chân, chia người đi tìm. Chờ Lead duyệt |
+| Cận chiến nặng, chân thực (đấm, đá, chém, vật) | 📝 | Bản thiết kế đầu xong, chờ Lead duyệt theo chuẩn |
 | Phép phóng tỏa (Shift+Q+E): pháo sáng, tàng hình, vòng tường đất… | ⬜ | W12, W13 |
 | The Blue và trứng chuyển sang khung tác nhân | ⬜ | Bước 3 của khung tác nhân |
 | Ngựa trên khung tác nhân (cưỡi, sợ, chở đồ, tự chạy) | ⬜ | Bước 4 |
