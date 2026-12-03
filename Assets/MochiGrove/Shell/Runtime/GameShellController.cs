@@ -241,7 +241,22 @@ namespace MochiGrove.Shell.Runtime
             var progress = view.AddSlider(L("loading_tip"), 0, 0, 1, _ => { });
             progress.interactable = false;
             double began = Time.realtimeSinceStartupAsDouble;
-            var load = SceneManager.LoadSceneAsync(gameplayScene, LoadSceneMode.Single);
+            AsyncOperation load = null;
+#if UNITY_EDITOR
+            // Editor only: a tool or agent may leave a Build Profile active whose scene list lacks the gameplay scene.
+            // Play Mode can still open it by path, so testing in the Editor does not depend on the active profile.
+            if (SceneUtility.GetBuildIndexByScenePath(gameplayScene) < 0)
+                load = UnityEditor.SceneManagement.EditorSceneManager.LoadSceneAsyncInPlayMode(gameplayScene,
+                    new LoadSceneParameters(LoadSceneMode.Single));
+#endif
+            if (load == null) load = SceneManager.LoadSceneAsync(gameplayScene, LoadSceneMode.Single);
+            if (load == null)
+            {
+                busy = false;
+                if (!EventSystem.current || !EventSystem.current.isActiveAndEnabled) menuEvents.gameObject.SetActive(true);
+                Error(L("load_failed"), ReturnToTitle);
+                yield break;
+            }
             while (!load.isDone)
             {
                 progress.SetValueWithoutNotify(load.progress / .9f * .5f);
