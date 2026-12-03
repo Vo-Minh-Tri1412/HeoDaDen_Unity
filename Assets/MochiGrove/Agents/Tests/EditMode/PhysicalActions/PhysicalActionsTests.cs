@@ -129,6 +129,80 @@ namespace MochiGrove.Agents.Tests.EditMode
             Assert.That(world.Applied.Count, Is.EqualTo(1));
         }
 
+        [TestCase(SightStatus.Unknown, AgentDetail.Near, 1, 4)]
+        [TestCase(SightStatus.NotVisible, AgentDetail.Near, 1, 2)]
+        [TestCase(SightStatus.NotVisible, AgentDetail.Near, 3, 4)]
+        [TestCase(SightStatus.NotVisible, AgentDetail.Far, 1, 4)]
+        public void TakedownRequiresFreshNearDefenderSightAtAdmission(SightStatus status, AgentDetail detail,
+            long sampleTick, long expiresTick)
+        {
+            var request = RegisterTakedown();
+            world.Surprise[(request.Target.Subject, request.ExecutionId.Driver)] =
+                (new SightReading(status, detail, 0, sampleTick, expiresTick, null, null), AgentAttitude.Normal);
+
+            Assert.That(service.TryStart(request), Is.False);
+            Assert.That(world.Attempts, Is.Empty);
+        }
+
+        [Test]
+        public void TakedownRequiresTheDefendersSampleForTheCurrentInitiatorGeneration()
+        {
+            var request = RegisterTakedown();
+            var initiator = request.ExecutionId.Driver;
+            var defender = request.Target.Subject;
+            var reading = TakedownWindow();
+            world.Surprise[(initiator, defender)] = reading;
+            world.Surprise[(defender, new SubjectRef(SubjectKind.Agent, initiator.InstanceId, 0))] = reading;
+            Assert.That(service.TryStart(request), Is.False);
+
+            world.Surprise[(defender, initiator)] = reading;
+            Assert.That(service.TryStart(request), Is.True);
+        }
+
+        [TestCase(AgentAttitude.Hostile, 0.1f, 10)]
+        [TestCase(AgentAttitude.Normal, 0.51f, 10)]
+        [TestCase(AgentAttitude.Normal, 0.1f, 4)]
+        public void TakedownLosingSurpriseBeforeFirstContactInterruptsWithoutAnEffect(AgentAttitude attitude,
+            float detection, long expiresTick)
+        {
+            var request = RegisterTakedown();
+            var key = (request.Target.Subject, request.ExecutionId.Driver);
+            world.Surprise[key] = TakedownWindow();
+            Assert.That(service.TryStart(request), Is.True);
+            world.Surprise[key] = TakedownWindow(attitude, detection, expiresTick);
+            service.Step(Player, 4);
+            world.Surprise[key] = TakedownWindow();
+            service.Step(Player, 5);
+
+            Assert.That(world.Attempts, Is.Empty);
+        }
+
+        [Test]
+        public void TakedownUsesCommitTimeSightAndAllowsAwarenessAfterFirstContact()
+        {
+            var request = RegisterTakedown();
+            var key = (request.Target.Subject, request.ExecutionId.Driver);
+            world.Surprise[key] = TakedownWindow(expiresTick: 3);
+            Assert.That(service.TryStart(request), Is.True);
+            service.Step(Player, 3);
+            Assert.That(world.Applied, Is.Empty);
+
+            world.Surprise[key] = TakedownWindow(detection: .5f);
+            service.Step(Player, 4);
+            Assert.That(world.Applied.Count, Is.EqualTo(1));
+            world.Surprise[key] = TakedownWindow(AgentAttitude.Hostile, 1);
+            service.Step(Player, 5);
+            service.Step(Player, 5);
+            Assert.That(world.Applied.Count, Is.EqualTo(2));
+        }
+
+        [Test]
+        public void TakedownWithoutASurpriseProviderCannotStart()
+        {
+            var request = RegisterTakedown(useSurpriseProvider: false);
+            Assert.That(service.TryStart(request), Is.False);
+        }
+
         [Test]
         public void SelfTargetedPostureNeedsNoOtherObserverOrPreciseBodyContact()
         {
@@ -381,6 +455,22 @@ namespace MochiGrove.Agents.Tests.EditMode
         }
 
         private PhysicalActions NewService() => new(world, world, world);
+
+        private PhysicalActionRequest RegisterTakedown(bool useSurpriseProvider = true)
+        {
+            service = actions = new PhysicalActions(world, world, world, useSurpriseProvider ? world : null);
+            Register("fixture.takedown",
+                "{\"effectId\":\"fixture.touch\",\"holdTicks\":2},{\"effectId\":\"fixture.hold\",\"holdTicks\":1}",
+                ",\"requiresFreshSurprise\":true,\"maximumTargetAttitude\":1,\"maximumTargetDetection01\":0.5");
+            var initiator = new SubjectRef(SubjectKind.Agent, Player.Value, 7);
+            var defender = new SubjectRef(SubjectKind.Agent, Target.Value, 3);
+            return new PhysicalActionRequest(new ActionExecutionId(initiator, 1), new PhysicalActionTarget(defender),
+                "fixture.takedown", 2);
+        }
+
+        private static (SightReading, AgentAttitude) TakedownWindow(AgentAttitude attitude = AgentAttitude.Normal,
+            float detection = 0, long expiresTick = 10) =>
+            (new SightReading(SightStatus.NotVisible, AgentDetail.Near, detection, 2, expiresTick, null, null), attitude);
 
         private PhysicalVerbDefinition RegisterHold() => Register("hold",
             "{\"effectId\":\"fixture.sleep\",\"holdTicks\":2},{\"effectId\":\"fixture.extended\",\"holdTicks\":3}",

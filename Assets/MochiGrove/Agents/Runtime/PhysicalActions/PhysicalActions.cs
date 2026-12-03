@@ -21,10 +21,16 @@ namespace MochiGrove.Agents.Runtime
         public event Action<Incapacitated> IncapacitationCommitted;
 
         public PhysicalActions(IPhysicalActionWorld world, IAgentAttention attention, IBodyEvidenceStore bodies)
+            : this(world, attention, bodies, null)
+        {
+        }
+
+        public PhysicalActions(IPhysicalActionWorld world, IAgentAttention attention, IBodyEvidenceStore bodies,
+            ISurpriseRead surprise)
         {
             this.world = world ?? throw new ArgumentNullException(nameof(world));
             rules = new PhysicalActionRules(world, attention ?? throw new ArgumentNullException(nameof(attention)),
-                bodies ?? throw new ArgumentNullException(nameof(bodies)));
+                bodies ?? throw new ArgumentNullException(nameof(bodies)), surprise);
         }
 
         // Negative indices distinguish recovery and release from authored stages in the world commit ledger.
@@ -53,7 +59,8 @@ namespace MochiGrove.Agents.Runtime
             updating = true;
             try
             {
-                if (!rules.CanApply(request, verb, request.StartTick, out _, out _))
+                if (!rules.CanApply(request, verb, request.StartTick, out var contact, out _) ||
+                    !rules.AllowsFirstContact(request, verb.Definition, contact, request.StartTick))
                     return false;
                 var action = new AgentAction();
                 EnterStage(action, request.VerbId);
@@ -139,6 +146,11 @@ namespace MochiGrove.Agents.Runtime
                 int index = progress.nextStage;
                 if (tick - progress.stageStartTick < stages[index].HoldTicks)
                     return;
+                if (index == 0 && !rules.AllowsFirstContact(request, verb.Definition, contact, tick))
+                {
+                    Interrupt(ref progress, action, verb, tick);
+                    return;
+                }
 
                 var effect = new PhysicalActionEffect(request, stages[index].EffectId, index, CopyContact(contact), tick);
                 PhysicalActionOutcome outcome = default;

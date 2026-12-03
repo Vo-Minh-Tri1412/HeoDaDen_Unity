@@ -1,14 +1,16 @@
 using System;
 using System.Collections.Generic;
 using MochiGrove.Agents.Runtime;
+using MochiGrove.Gameplay.Runtime.Contracts.Actions;
 using UnityEngine;
 
 namespace MochiGrove.Agents.Tests.EditMode
 {
-    internal sealed class PhysicalActionTestWorld : IPhysicalActionWorld, IAgentAttention, IBodyEvidenceStore
+    internal sealed class PhysicalActionTestWorld : IPhysicalActionWorld, IAgentAttention, IBodyEvidenceStore, ISurpriseRead
     {
         public readonly Dictionary<AgentId, PhysicalActorReadings> Actors = new();
         public readonly Dictionary<(AgentId, AgentId), AgentAttention> Attention = new();
+        public readonly Dictionary<(SubjectRef, SubjectRef), (SightReading sight, AgentAttitude attitude)> Surprise = new();
         public readonly Dictionary<string, BodyEvidence> Bodies = new();
         public readonly List<PhysicalActionEffect> Applied = new();
         public readonly List<PhysicalActionEffect> Attempts = new();
@@ -31,6 +33,14 @@ namespace MochiGrove.Agents.Tests.EditMode
 
         public bool TryGetAttention(AgentId observer, AgentId actor, long tick, out AgentAttention attention) =>
             Attention.TryGetValue((observer, actor), out attention);
+
+        public bool TryReadDefenderWindow(in SubjectRef defender, in SubjectRef initiator, long tick,
+            out SightReading sight, out AgentAttitude attitude)
+        {
+            bool found = Surprise.TryGetValue((defender, initiator), out var window);
+            (sight, attitude) = window;
+            return found;
+        }
 
         public void CollectObservers(AgentId actor, long tick, List<AgentAttention> destination) =>
             throw new NotSupportedException();

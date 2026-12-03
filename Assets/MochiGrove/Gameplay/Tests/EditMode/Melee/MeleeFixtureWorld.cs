@@ -54,8 +54,8 @@ namespace MochiGrove.Gameplay.Tests.EditMode.Melee
             out (float condition01, float multiplier, bool exact, bool coverable) part)
         {
             var a = Actors[target];
-            part = (a.Condition, 1, a.Exact, true);
-            return a.Revision == revision && partId == "fixture.part";
+            part = (a.Condition, partId == "fixture.uncovered" ? 2 : 1, a.Exact, true);
+            return a.Revision == revision && partId is "fixture.part" or "fixture.uncovered";
         }
 
         public bool TryReadGrip(in SubjectRef agent, long revision, string socketId,

@@ -8,12 +8,15 @@ namespace MochiGrove.Agents.Runtime
         private readonly IPhysicalActionWorld world;
         private readonly IAgentAttention attention;
         private readonly IBodyEvidenceStore bodies;
+        private readonly ISurpriseRead surprise;
 
-        public PhysicalActionRules(IPhysicalActionWorld world, IAgentAttention attention, IBodyEvidenceStore bodies)
+        public PhysicalActionRules(IPhysicalActionWorld world, IAgentAttention attention, IBodyEvidenceStore bodies,
+            ISurpriseRead surprise)
         {
             this.world = world;
             this.attention = attention;
             this.bodies = bodies;
+            this.surprise = surprise;
         }
 
         public bool CanApply(in PhysicalActionRequest request, PhysicalVerbBinding binding, long tick,
@@ -45,7 +48,7 @@ namespace MochiGrove.Agents.Runtime
                 resistance = target.Strength;
                 if (!self &&
                     (!IsNormalized(target.Courage01) || target.Courage01 > verb.MaximumTargetCourage01 ||
-                     !AllowsAttention(targetId, request.Actor, verb, tick)))
+                     (!verb.RequiresFreshSurprise && !AllowsAttention(targetId, request.Actor, verb, tick))))
                     return false;
             }
             else
@@ -76,6 +79,20 @@ namespace MochiGrove.Agents.Runtime
             return UsablePart(target, contact.TargetPartId, requireCondition: request.Target.Actor.IsValid) &&
                    ValidSocket(target, contact, binding.RequiresTargetAttachment) &&
                    !IsProtected(verb.BlockingEquipmentTags, contact.ProtectiveEquipmentTags);
+        }
+
+        public bool AllowsFirstContact(in PhysicalActionRequest request, PhysicalVerbDefinition verb,
+            in PhysicalContact contact, long tick)
+        {
+            if (!verb.RequiresFreshSurprise) return true;
+            return surprise != null && request.Target.Actor.IsValid && !request.Target.Actor.Equals(request.Actor) &&
+                   !string.IsNullOrWhiteSpace(contact.TargetPartId) &&
+                   surprise.TryReadDefenderWindow(request.Target.Subject, request.ExecutionId.Driver, tick,
+                       out var sight, out var attitude) &&
+                   sight.Status is SightStatus.Visible or SightStatus.NotVisible && sight.Detail == AgentDetail.Near &&
+                   sight.SampleTick <= tick && tick < sight.ExpiresTick &&
+                   IsAttitude(attitude) && attitude <= verb.MaximumTargetAttitude &&
+                   IsNormalized(sight.Detection01) && sight.Detection01 <= verb.MaximumTargetDetection01;
         }
 
         private bool AllowsAttention(AgentId observer, AgentId actor, PhysicalVerbDefinition verb, long tick)
