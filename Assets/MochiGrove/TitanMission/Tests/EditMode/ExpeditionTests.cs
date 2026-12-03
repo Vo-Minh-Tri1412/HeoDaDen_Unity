@@ -97,6 +97,30 @@ namespace MochiGrove.TitanMission.Tests.EditMode
         }
 
         [Test]
+        public void LootIsTransferredOnceWhenTheLedgerNotifiesBeforeTheCorpseUpdates()
+        {
+            var mission = new MissionSession(tuning, default, default);
+            var inventory = Bag(catalog, starter: false);
+            var supplies = new ExpeditionSupplies(inventory, mission.Expedition, tuning.expedition, Saddle);
+            var corpse = mission.Expedition.State.wildlife[0];
+            mission.Expedition.Hit(corpse.id, 100, 0);
+            var expected = corpse.remaining.ToArray();
+            int notifications = 0;
+            supplies.Ledger.Changed += () =>
+            {
+                notifications++;
+                Assert.That(supplies.Pickup(corpse), Is.False);
+            };
+
+            Assert.That(supplies.Pickup(corpse), Is.True);
+            Assert.That(notifications, Is.EqualTo(1));
+            Assert.That(corpse.remaining, Is.Empty);
+            Assert.That(supplies.Pickup(corpse), Is.False);
+            foreach (var stack in expected)
+                Assert.That(inventory.Count(stack.id), Is.EqualTo(stack.quantity));
+        }
+
+        [Test]
         public void InvalidPrimaryPayloadUsesBackupBelowTheMissionStoreBoundary()
         {
             string directory = Path.Combine(Path.GetTempPath(), "MochiGrove-expedition-" + Guid.NewGuid().ToString("N"));

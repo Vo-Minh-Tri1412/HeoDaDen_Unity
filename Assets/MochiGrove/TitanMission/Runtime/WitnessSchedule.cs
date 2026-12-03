@@ -1,4 +1,5 @@
 using System;
+using MochiGrove.Agents.Runtime;
 using UnityEngine;
 namespace MochiGrove.TitanMission.Runtime
 {
@@ -19,6 +20,8 @@ namespace MochiGrove.TitanMission.Runtime
         public Vector3 home;
         public bool useReturnWaypoint;
         public Vector3 returnWaypoint;
+        [Tooltip("Optional routine for this route. Empty uses the sandbox routine assigned to its role.")]
+        public AgentRoutineDefinition routine;
 
         public bool Military => role == WitnessRole.Guard || role == WitnessRole.SeniorGuard;
     }

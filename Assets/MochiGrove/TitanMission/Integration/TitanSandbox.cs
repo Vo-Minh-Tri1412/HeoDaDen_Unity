@@ -184,7 +184,12 @@ namespace MochiGrove.TitanMission.Integration
             environment.BindRestoredBody(eggBody, BaitId, Mission.Expedition.State.eggC, 0);
             props = new SandboxWorldProps(host, environment, worldObjects, movableProps, reactiveWorld);
             if (iceTilePrefab) host.Field.BindThermalCrossing(environment, iceTilePrefab, iceSubdivisions, titanIceSupport);
-            var anchors = new List<Vector3> { host.Field.RiverBank(1), host.Field.RiverBank(-1) };
+            var anchors = new List<Vector3>();
+            if (host.Field.HasChannel)
+            {
+                anchors.Add(host.Field.RiverBank(1));
+                anchors.Add(host.Field.RiverBank(-1));
+            }
             if (riverSupply && riverSupply.Enabled)
             {
                 if (!iceTilePrefab || !riverSupply.coldStroke || riverSupply.detour == null ||

@@ -13,6 +13,8 @@ namespace MochiGrove.World.Runtime
     public sealed class WorldStreamer : MonoBehaviour
     {
         [SerializeField] private WorldCellCatalog catalog;
+        [SerializeField] private IslandDefinition residentDefinition;
+        [SerializeField] private WorldCell residentCell;
         [SerializeField] private Transform focus;
         [SerializeField] private WorldDistantView distantView;
         private readonly Dictionary<Vector2Int, WorldCellLease> leases = new Dictionary<Vector2Int, WorldCellLease>();
@@ -23,8 +25,9 @@ namespace MochiGrove.World.Runtime
         private Vector2Int teleportCell;
         private Vector2Int pinnedCell;
 
-        public IslandDefinition Definition => catalog.Definition;
-        public int ActiveCellCount => leases.Count;
+        public bool UsesResidentCell => residentDefinition != null;
+        public IslandDefinition Definition => residentDefinition ? residentDefinition : catalog.Definition;
+        public int ActiveCellCount => residentDefinition ? (running ? 1 : 0) : leases.Count;
         public int OutstandingOperations => operations;
         public int LoadsStarted { get; private set; }
         public int LoadsReleased { get; private set; }
@@ -39,6 +42,11 @@ namespace MochiGrove.World.Runtime
         {
             if (destination == null) throw new ArgumentNullException(nameof(destination));
             destination.Clear();
+            if (running && residentCell && residentCell.CollisionReady)
+            {
+                destination.Add(new WorldCellNotification(residentCell, generation));
+                return 1;
+            }
             foreach (var lease in leases.Values)
                 if (lease.State == WorldCellLoadState.Ready && lease.Cell != null)
                     destination.Add(new WorldCellNotification(lease.Cell, lease.ReadyGeneration));
@@ -57,19 +65,45 @@ namespace MochiGrove.World.Runtime
         }
 
         public void Configure(WorldCellCatalog cells, Transform target, WorldDistantView proxies)
-        { catalog = cells; focus = target; distantView = proxies; }
+        {
+            catalog = cells; focus = target; distantView = proxies;
+            residentDefinition = null; residentCell = null;
+        }
+
+        /// <summary>Use an authored scene-owned cell for a map that fits in one loaded terrain.</summary>
+        public void ConfigureResident(IslandDefinition definition, WorldCell cell, Transform target)
+        {
+            residentDefinition = definition;
+            residentCell = cell;
+            focus = target;
+            catalog = null;
+            distantView = null;
+        }
 
         private void OnEnable()
         {
             if (!Application.isPlaying) return;
             try
             {
-                if (catalog == null || focus == null || distantView == null)
-                    throw new InvalidOperationException("WorldStreamer requires its catalog, focus and distant view.");
-                catalog.Validate();
+                if (!focus) throw new InvalidOperationException("WorldStreamer requires a focus.");
+                if (residentDefinition)
+                {
+                    residentDefinition.Validate();
+                    if (residentDefinition.CellsPerAxis != 1 || !residentCell || !residentCell.CollisionReady ||
+                        residentCell.Coordinate != Vector2Int.zero ||
+                        (residentCell.Terrain.transform.position - residentDefinition.CellOrigin(Vector2Int.zero)).sqrMagnitude > 0.01f)
+                        throw new InvalidOperationException("WorldStreamer requires a collider for its resident terrain.");
+                }
+                else
+                {
+                    if (!catalog || !distantView)
+                        throw new InvalidOperationException("WorldStreamer requires its catalog and distant view.");
+                    catalog.Validate();
+                }
                 generation++;
                 running = true;
                 LastError = null;
+                if (residentDefinition) NotifyCell(CellReady, residentCell, generation);
             }
             catch (Exception error) { Fail(error.Message); enabled = false; }
         }
@@ -96,7 +130,7 @@ namespace MochiGrove.World.Runtime
 
         private void Update()
         {
-            if (!running || !TargetCell(out var target) || operations >= Definition.MaximumConcurrentOperations) return;
+            if (!running || residentDefinition || !TargetCell(out var target) || operations >= Definition.MaximumConcurrentOperations) return;
             WorldCellLease unneeded = null;
             foreach (var lease in leases.Values)
                 if (!Retained(lease.Entry.Coordinate, target) &&
@@ -239,8 +273,16 @@ namespace MochiGrove.World.Runtime
 
         private Terrain ReadyTerrain(Vector2Int coordinate)
         {
-            return leases.TryGetValue(coordinate, out var lease) && lease.State == WorldCellLoadState.Ready && lease.Cell != null
-                ? lease.Cell.Terrain : null;
+            var cell = ReadyCell(coordinate);
+            return cell ? cell.Terrain : null;
+        }
+
+        private WorldCell ReadyCell(Vector2Int coordinate)
+        {
+            if (residentDefinition)
+                return running && residentCell && residentCell.Coordinate == coordinate && residentCell.CollisionReady
+                    ? residentCell : null;
+            return leases.TryGetValue(coordinate, out var lease) && lease.State == WorldCellLoadState.Ready ? lease.Cell : null;
         }
 
         private void ConnectTerrains()
@@ -258,10 +300,11 @@ namespace MochiGrove.World.Runtime
         public bool TryGetGround(Vector3 position, out RaycastHit hit)
         {
             hit = default;
-            if (!Definition.TryGetCell(position, out var cell) || !leases.TryGetValue(cell, out var lease) ||
-                lease.State != WorldCellLoadState.Ready || lease.Cell == null || !lease.Cell.CollisionReady) return false;
+            if (!Definition.TryGetCell(position, out var coordinate)) return false;
+            var cell = ReadyCell(coordinate);
+            if (!cell || !cell.CollisionReady) return false;
             var origin = new Vector3(position.x, Definition.HeightBase + Definition.HeightRange + 20, position.z);
-            return lease.Cell.Collider.Raycast(new Ray(origin, Vector3.down), out hit, Definition.HeightRange + 40);
+            return cell.Collider.Raycast(new Ray(origin, Vector3.down), out hit, Definition.HeightRange + 40);
         }
 
         public IEnumerator Teleport(Transform subject, Vector3 destination, Action<bool> completed = null)
@@ -294,6 +337,7 @@ namespace MochiGrove.World.Runtime
         private bool AllRequiredReady()
         {
             if (!TargetCell(out var target)) return false;
+            if (residentDefinition) return ReadyCell(target) != null;
             for (int index = 0; index < catalog.Cells.Count; index++)
                 if (Required(catalog.Cells[index].Coordinate, target) && ReadyTerrain(catalog.Cells[index].Coordinate) == null) return false;
             return true;
@@ -317,6 +361,8 @@ namespace MochiGrove.World.Runtime
 
         private void OnDisable()
         {
+            if (running && residentDefinition)
+                NotifyCell(CellUnloading, residentCell, generation);
             running = false;
             generation++;
             teleporting = false;

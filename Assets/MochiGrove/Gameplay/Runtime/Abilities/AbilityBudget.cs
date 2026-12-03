@@ -32,6 +32,24 @@ namespace MochiGrove.Gameplay.Runtime.Abilities
         public long RemainingCooldown(string id, long tick) =>
             id != null && readyAt.TryGetValue(id, out long ready) ? Math.Max(0, ready - tick) : 0;
 
+        /// <summary>AbilityBudget appends live cooldown deadlines in ordinal skill order for checkpoint capture.</summary>
+        public void CollectCooldowns(long tick, List<(string SkillId, long ReadyTick)> destination)
+        {
+            if (tick < 0) throw new ArgumentOutOfRangeException(nameof(tick));
+            if (destination == null) throw new ArgumentNullException(nameof(destination));
+
+            int start = destination.Count;
+            foreach (var cooldown in readyAt)
+            {
+                if (cooldown.Value > tick)
+                    destination.Add((cooldown.Key, cooldown.Value));
+            }
+
+            destination.Sort(start, destination.Count - start,
+                Comparer<(string SkillId, long ReadyTick)>.Create((left, right) =>
+                    StringComparer.Ordinal.Compare(left.SkillId, right.SkillId)));
+        }
+
         public void RestoreCooldown(string id, long remaining, long tick)
         {
             if (string.IsNullOrWhiteSpace(id) || remaining < 0 || tick < 0 || tick > long.MaxValue - remaining)

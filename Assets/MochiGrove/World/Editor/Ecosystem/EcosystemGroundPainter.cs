@@ -9,6 +9,10 @@ namespace MochiGrove.World.Editor.Ecosystem
     /// <summary>Writes one composited ground palette for slices, backdrop terrain and island cells.</summary>
     internal static class EcosystemGroundPainter
     {
+        // Colour variants use the existing thermal material for their underlying cover.
+        internal static readonly string[] PhysicalSurfaces =
+            { "Snow", "Rock", "Arid", "Sand", "Tundra", "Meadow", "Meadow", "Meadow", "Forest", "Forest", "Forest" };
+
         public static void Paint(TerrainData data, Vector3 origin, TerrainField field, IReadOnlyList<EcosystemScatter> stands,
             EcosystemGroundPalette palette, float trailWidth = 0f, bool estimateCanopy = false,
             Func<TerrainLayer, TerrainLayer> layerForTerrain = null)
@@ -28,7 +32,8 @@ namespace MochiGrove.World.Editor.Ecosystem
                 float x = origin.x + (i + 0.5f) * stepX, z = origin.z + (j + 0.5f) * stepZ;
                 var topo = field.Topography(x, z);
                 float breakup = Mathf.PerlinNoise(x / 3.1f + 5.3f, z / 3.1f - 1.7f) - 0.5f;
-                float rolling = Mathf.PerlinNoise(x / 57f - 8.2f, z / 57f + 7.1f) - 0.5f;
+                float patchSize = palette.moisturePatchMetres;
+                float rolling = Mathf.PerlinNoise(x / patchSize - 8.2f, z / patchSize + 7.1f) - 0.5f;
                 float snow = field.Surface("Snow", x, z), sourceRock = field.Surface("Rock", x, z);
                 float arid = field.Surface("Arid", x, z), sand = field.Surface("Sand", x, z);
                 float tundra = field.Surface("Tundra", x, z);
@@ -37,12 +42,18 @@ namespace MochiGrove.World.Editor.Ecosystem
                 if (total < 0.001f) total = meadow = 1f;
 
                 float uncovered = 1f;
-                for (int k = 0; k < stands.Count; k++)
-                    uncovered *= 1f - (estimateCanopy ? stands[k].ExpectedCanopy(x, z) : stands[k].CanopyCoverage(x, z));
-                float canopy = 1f - uncovered;
-                float litterShare = EcosystemScatter.SmoothStep(0.15f, 0.85f, canopy + breakup * 0.16f);
-                float mossShare = palette.mossCover * EcosystemScatter.SmoothStep(0.30f, 0.78f, topo.Moisture + breakup * 0.2f);
-                float wetness = Mathf.Clamp01(topo.Moisture + rolling * 0.68f + breakup * 0.13f + canopy * 0.1f);
+                float standCover = 0f;
+                foreach (var stand in stands)
+                {
+                    float potential = stand.ExpectedCanopy(x, z);
+                    standCover = Mathf.Max(standCover, potential);
+                    if (!estimateCanopy) uncovered *= 1f - stand.CanopyCoverage(x, z);
+                }
+                float canopy = estimateCanopy ? standCover : 1f - uncovered;
+                // Slow variation follows stands and landforms. Local canopy leaves a softer trace below it.
+                float litterShare = EcosystemScatter.SmoothStep(0.18f, 0.8f, Mathf.Lerp(standCover, canopy, 0.35f));
+                float mossShare = palette.mossCover * EcosystemScatter.SmoothStep(0.42f, 0.84f, topo.Moisture);
+                float wetness = Mathf.Clamp01(Mathf.Lerp(0.5f, topo.Moisture, 0.65f) + rolling * 0.38f + standCover * 0.07f);
                 float dry = 1f - EcosystemScatter.SmoothStep(0.22f, 0.48f, wetness);
                 float damp = EcosystemScatter.SmoothStep(0.5f, 0.8f, wetness);
 

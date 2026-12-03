@@ -27,8 +27,9 @@ namespace MochiGrove.TitanMission.Integration
             var service = new AgentRoutine(this);
             foreach (var route in tuning.witnesses)
             {
-                var definition = route.id == vendorWitnessId ? vendorRoutine :
-                    route.Military ? patrolRoutine : civilianRoutine;
+                var definition = route.routine;
+                if (!definition)
+                    definition = route.id == vendorWitnessId ? vendorRoutine : route.Military ? patrolRoutine : civilianRoutine;
                 Dictionary<string, RoutineCheckInAssignment> assignments = null;
                 if (route.Military)
                 {

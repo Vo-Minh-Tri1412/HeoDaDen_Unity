@@ -15,12 +15,13 @@ MonoBehaviour:
   surfaceForest: Forest
   surfaceOpen: Meadow
   requiredSurfaces: Meadow
+  biomeBlendRange: {x: 0.15, y: 0.85}
   snowCover: 0
   stands:
-    patchScaleMetres: 110
-    octaves: 3
-    biomeInfluence: 0
-    forestBias: -0.13
+    patchScaleMetres: 195
+    octaves: 2
+    biomeInfluence: 0.48
+    forestBias: -0.035
     shadedAspectInfluence: 0.075
     hollowInfluence: 0.12
     moistureInfluence: 0.12
@@ -201,7 +202,7 @@ MonoBehaviour:
       foliageMaterials: Cluster_Mat
       weight: 1
       targetHeightMetres: 13
-    densityPer100m2: 0.135
+    densityPer100m2: 0.065
     minSpacing: 5.5
     footprintRadius: 1
     crownRadius: 8
@@ -221,9 +222,9 @@ MonoBehaviour:
     faceAwayFromNear: 0
     ignoreFootprints: 0
     trailEdgeAffinity: 0
-    clusterScaleMetres: 30
+    clusterScaleMetres: 53
     clusterStrength: 1
-    clusterThreshold: 0.5
+    clusterThreshold: 0.56
     scaleRange: {x: 0.6, y: 1.35}
     leanDegrees: 5
     crownSpread: 0.25

@@ -8,6 +8,7 @@ namespace MochiGrove.Environment.Integration
     [CreateAssetMenu(menuName = "MochiGrove/Environment/Reactive Material Profile")]
     public sealed class ReactiveMaterialProfile : ScriptableObject
     {
+        [SerializeField, TextArea] private string authoringNote;
         [SerializeField] private EnvironmentalMaterialDefinition thermalMaterial;
         [Header("Combustion")]
         [SerializeField] private bool canBurn;
@@ -32,6 +33,7 @@ namespace MochiGrove.Environment.Integration
         [Header("State Visuals")]
         [SerializeField] private StateVisual[] visuals = Array.Empty<StateVisual>();
 
+        public string AuthoringNote => authoringNote;
         public EnvironmentalMaterialDefinition ThermalMaterial => thermalMaterial;
         public bool CanBurn => canBurn;
         public double IgnitionCelsius => ignitionCelsius;

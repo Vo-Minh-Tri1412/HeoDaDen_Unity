@@ -36,7 +36,7 @@ namespace MochiGrove.TitanMission.Tests.PlayMode
                 Time.timeScale = 0;
             }
             slot = Path.Combine(Path.GetTempPath(), "HeoDaDen-scenario-" + Guid.NewGuid().ToString("N"));
-            yield return LoadScene();
+            yield return LoadScene(requireCheckpoint: false);
         }
 
         internal IEnumerator Reload()
@@ -48,10 +48,10 @@ namespace MochiGrove.TitanMission.Tests.PlayMode
         internal IEnumerator ReloadCheckpoint()
         {
             yield return Host.CloseForShell();
-            yield return LoadScene();
+            yield return LoadScene(requireCheckpoint: true);
         }
 
-        private IEnumerator LoadScene()
+        private IEnumerator LoadScene(bool requireCheckpoint)
         {
             SceneManager.sceneLoaded += ConfigureSlot;
             try
@@ -68,23 +68,19 @@ namespace MochiGrove.TitanMission.Tests.PlayMode
                 Assert.That(Host.Ready, Is.True, "Sandbox did not become ready.");
             }
             finally { SceneManager.sceneLoaded -= ConfigureSlot; }
-        }
 
-        private void ConfigureSlot(Scene loaded, LoadSceneMode mode)
-        {
-            if (loaded.name != "TheBlueSandbox") return;
-            scene = loaded;
-            Host = UnityEngine.Object.FindAnyObjectByType<TitanMissionHost>();
-            if (Host)
+            void ConfigureSlot(Scene loaded, LoadSceneMode mode)
             {
-                Host.SaveDirectoryOverride = slot;
+                if (loaded.name != "TheBlueSandbox") return;
+                scene = loaded;
+                Host = loaded.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<TitanMissionHost>()).Single();
+                Host.ConfigureShell(slot, requireCheckpoint, null, null, null);
                 ConfigureHost?.Invoke(Host);
             }
         }
 
         internal IEnumerator Unload()
         {
-            SceneManager.sceneLoaded -= ConfigureSlot;
             try
             {
                 if (scene.IsValid() && scene.isLoaded)

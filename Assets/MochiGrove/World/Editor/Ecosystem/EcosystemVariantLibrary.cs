@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using MochiGrove.Environment.Integration;
 using MochiGrove.World.Runtime.Ecosystem;
 using UnityEditor;
 using UnityEngine;
@@ -17,8 +18,8 @@ namespace MochiGrove.World.Editor.Ecosystem
     /// </summary>
     public sealed class EcosystemVariantLibrary
     {
-        public const string Root = "Assets/MochiGrove/World/Generated/Ecosystem/Variants/AF";
-        public const string MaterialsRoot = "Assets/MochiGrove/World/Generated/Ecosystem/Materials/AF";
+        public const string Root = "Assets/MochiGrove/World/Generated/Ecosystem/Variants/ENV2";
+        public const string MaterialsRoot = "Assets/MochiGrove/World/Generated/Ecosystem/Materials/ENV2";
 
         public readonly struct Variant
         {
@@ -27,24 +28,32 @@ namespace MochiGrove.World.Editor.Ecosystem
             public Variant(GameObject prefab, float height) { Prefab = prefab; Height = height; }
         }
 
-        private readonly Dictionary<(GameObject, bool, string, float, bool, string), Variant[]> cache = new();
+        private readonly Dictionary<(GameObject, bool, string, float, bool, string, bool, bool, string), Variant[]> cache = new();
         private readonly Dictionary<(Material, float, bool, bool), Material> materials = new();
+        private readonly EcosystemReactiveBake reactive = new();
 
         private static readonly string[] HelperNodes = { "Back", "Ref_plane", "Ground", "Man ref", "Plane", "Plane.004", "Sun" };
 
         /// <param name="snow">0..1 snow cover baked into the variant's materials (a separate cached set when above 0).</param>
-        public Variant[] Get(EcosystemSpecies species, float snow = 0f, bool crownNormals = false)
+        public Variant[] Get(EcosystemSpecies species, float snow, EcosystemLayer layer)
         {
+            bool crownNormals = layer.crownRadius > 0f;
+            bool detail = layer.renderMode == EcosystemRenderMode.TerrainDetail;
+            bool solid = !detail && layer.footprintRadius > 0f;
+            EcosystemReactiveBake.ValidateSlots(species);
+            string slotSignature = EcosystemReactiveBake.SlotSignature(species);
             bool snowy = snow > 0.001f;
             var key = (species.model, species.splitVariants, (species.variantGroup ?? "") + "|" + (species.variantFilter ?? ""),
-                snow, crownNormals, species.foliageMaterials ?? "");
+                snow, crownNormals, species.foliageMaterials ?? "", detail, solid, slotSignature);
             if (cache.TryGetValue(key, out var variants)) return variants;
             string modelPath = AssetDatabase.GetAssetPath(species.model);
             if (string.IsNullOrEmpty(modelPath)) throw new InvalidDataException("Species model is not an asset: " + species.model.name);
-            string folder = Root + "/" + Sanitize(Path.GetFileNameWithoutExtension(modelPath)) +
+            string folder = Root + "/" + Sanitize(Path.GetFileNameWithoutExtension(modelPath)) + "_" + Hash(modelPath) +
                             (string.IsNullOrWhiteSpace(species.variantGroup) ? "" : "_" + Sanitize(species.variantGroup)) + (snowy ? "_snow_" + BitConverter.SingleToInt32Bits(snow).ToString("x8") : "")
                             + (crownNormals ? "_crown" : "")
-                            + (string.IsNullOrWhiteSpace(species.foliageMaterials) ? "" : "_" + Hash(species.foliageMaterials));
+                            + (string.IsNullOrWhiteSpace(species.foliageMaterials) ? "" : "_" + Hash(species.foliageMaterials))
+                            + (detail ? "_detail" : solid ? "_solid" : "")
+                            + (slotSignature.Length == 0 ? "" : "_" + Hash(slotSignature));
             WorldAssetFiles.EnsureFolder(folder);
 
             var sources = new List<Transform>();
@@ -75,7 +84,7 @@ namespace MochiGrove.World.Editor.Ecosystem
             }
 
             var leafSlots = (species.foliageMaterials ?? "").Split(',').Select(name => name.Trim()).Where(name => name.Length > 0).ToArray();
-            variants = sources.Select(source => Build(source, folder, split, snow, crownNormals, leafSlots)).ToArray();
+            variants = sources.Select(source => Build(source, folder, split, snow, crownNormals, leafSlots, species, detail, solid)).ToArray();
             cache.Add(key, variants);
             return variants;
         }
@@ -123,7 +132,16 @@ namespace MochiGrove.World.Editor.Ecosystem
             try
             {
                 root.AddComponent<MeshFilter>().sharedMesh = mesh;
-                root.AddComponent<MeshRenderer>().sharedMaterials = source.sharedMaterials;
+                var renderer = root.AddComponent<MeshRenderer>();
+                renderer.sharedMaterials = source.sharedMaterials;
+                var variantMap = variant.Prefab.GetComponent<ReactiveMaterialMap>();
+                if (variantMap)
+                {
+                    var slots = new ReactiveMaterialProfile[renderer.sharedMaterials.Length];
+                    for (int i = 0; i < slots.Length; i++) slots[i] = variantMap.ProfileFor(source, i);
+                    var primary = slots.FirstOrDefault(profile => profile);
+                    root.AddComponent<ReactiveMaterialMap>().Configure(primary, new[] { new ReactiveRendererSlots(renderer, slots) });
+                }
                 var prefab = PrefabUtility.SaveAsPrefabAsset(root, path, out bool success);
                 if (!success) throw new IOException("Could not save detail prototype " + path);
                 return prefab;
@@ -175,7 +193,8 @@ namespace MochiGrove.World.Editor.Ecosystem
             }
         }
 
-        private Variant Build(Transform source, string folder, bool split, float snow, bool crownNormals, string[] leafSlots)
+        private Variant Build(Transform source, string folder, bool split, float snow, bool crownNormals, string[] leafSlots,
+            EcosystemSpecies species, bool detail, bool solid)
         {
             string path = folder + "/" + Sanitize(split ? source.name : "whole") + ".prefab";
             var existing = AssetDatabase.LoadAssetAtPath<GameObject>(path);
@@ -231,6 +250,7 @@ namespace MochiGrove.World.Editor.Ecosystem
                 }
                 foreach (var collider in wrapper.GetComponentsInChildren<Collider>(true)) Object.DestroyImmediate(collider);
                 var renderers = wrapper.GetComponentsInChildren<Renderer>(true);
+                var profiles = new ReactiveRendererSlots[renderers.Length];
                 var foliage = Shader.Find("MochiGrove/Foliage") ?? throw new InvalidOperationException("No foliage shader found.");
                 var crown = new Bounds();
                 bool foundCrown = false;
@@ -265,7 +285,12 @@ namespace MochiGrove.World.Editor.Ecosystem
                         }
                     }
                     renderer.sharedMaterials = converted;
+                    var slots = new ReactiveMaterialProfile[imported.Length];
+                    for (int j = 0; j < slots.Length; j++)
+                        slots[j] = reactive.Resolve(species, imported[j], converted[j], j, crownNormals, detail);
+                    profiles[i] = new ReactiveRendererSlots(renderer, slots);
                 }
+                reactive.LabelVariant(wrapper, profiles, solid, path);
                 var prefab = PrefabUtility.SaveAsPrefabAsset(wrapper, path, out bool success);
                 if (!success || !prefab) throw new IOException("Could not save ecosystem variant " + path);
                 return new Variant(prefab, bounds.size.y);
@@ -282,8 +307,30 @@ namespace MochiGrove.World.Editor.Ecosystem
             var key = (source, snow, forceLeaf, crownNormals);
             if (materials.TryGetValue(key, out var material)) return material;
             var foliage = FoliageMaterial(source, forceLeaf, crownNormals);
-            material = snow > 0.001f ? SnowMaterial(source, foliage, snow, crownNormals) : foliage;
+            material = snow > 0.001f ? SnowMaterial(source, foliage, snow, crownNormals) :
+                foliage != source ? foliage : ReactiveOpaqueGltf(source);
             materials.Add(key, material);
+            return material;
+        }
+
+        private static Material ReactiveOpaqueGltf(Material source)
+        {
+            if (!source.shader || source.shader.name != "Shader Graphs/glTF-pbrMetallicRoughness" ||
+                source.renderQueue >= (int)RenderQueue.AlphaTest ||
+                source.IsKeywordEnabled("_ALPHATEST_ON") ||
+                (source.HasFloat("_Surface") && source.GetFloat("_Surface") > 0.5f)) return source;
+            WorldAssetFiles.EnsureFolder(MaterialsRoot);
+            string path = MaterialsRoot + "/" + Sanitize(source.name) + "_" + Identity(source) + "_reactivePbr.mat";
+            var material = AssetDatabase.LoadAssetAtPath<Material>(path);
+            if (material) return material;
+            var shader = Shader.Find("MochiGrove/ReactiveGltfOpaque")
+                ?? throw new InvalidOperationException("Reactive glTF shader not found.");
+            material = new Material(shader);
+            // The fork keeps the glTF graph property names, channel bindings, tiling and keywords.
+            material.CopyPropertiesFromMaterial(source);
+            material.name = source.name;
+            material.enableInstancing = true;
+            AssetDatabase.CreateAsset(material, path);
             return material;
         }
 

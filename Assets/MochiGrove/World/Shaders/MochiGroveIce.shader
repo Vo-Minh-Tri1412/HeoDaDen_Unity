@@ -63,6 +63,7 @@ Shader "MochiGrove/Ice"
             #pragma multi_compile_fragment _ _SHADOWS_SOFT _SHADOWS_SOFT_LOW _SHADOWS_SOFT_MEDIUM _SHADOWS_SOFT_HIGH
             #pragma multi_compile_fog
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
+            #include "Assets/MochiGrove/Environment/Shaders/MochiSurfaceState.hlsl"
 
             struct Attributes
             {
@@ -110,13 +111,18 @@ Shader "MochiGrove/Ice"
                 half3 ice = lerp(_DeepColor.rgb, _ShallowColor.rgb, saturate(height * 0.75h + fresnel * 0.5h + facet + veins - 0.1h));
 
                 half snowMask = smoothstep(0.45h, 0.8h, n.y) * smoothstep(0.35h, 0.65h, Noise(input.positionWS * 0.45) + n.y * 0.35h);
-                half snow = _SnowAmount * snowMask;
-                half3 albedo = lerp(ice, _SnowColor.rgb, snow);
+                half4 state = MochiSampleSurfaceState(GetAbsolutePositionWS(input.positionWS));
+                half snow = MochiSnowCover(state, _SnowAmount * snowMask);
+                half3 albedo = MochiSurfaceAlbedo(ice, _SnowColor.rgb, snow, state);
+                // The procedural facet changes the glint normal, leaving geometric lighting intact when dry.
+                float3 facetNormal = SafeNormalize(n + facet * float3(v.z, 0, -v.x));
+                float3 glintNormal = MochiSurfaceNormal(lerp(n, facetNormal, max(state.g, max(state.r, state.a))), n, state);
+                half smoothness = MochiSurfaceSmoothness(0.65h, state);
 
                 half ndl = dot(n, light.direction);
                 half diffuse = saturate((ndl + 0.35h) / 1.35h);
                 half3 h = normalize(light.direction + v);
-                half spec = pow(saturate(dot(n, h)), _Gloss) * _Glint * (1.0h - snow);
+                half spec = pow(saturate(dot(glintNormal, h)), _Gloss * (smoothness / 0.65h)) * _Glint * (1.0h - snow);
                 half3 scatter = _ScatterColor.rgb * (0.35h + 0.65h * pow(saturate(dot(-v, light.direction)), 4.0h)) * (1.0h - snow);
 
                 half3 color = light.color * shadow * (albedo * diffuse + spec) +

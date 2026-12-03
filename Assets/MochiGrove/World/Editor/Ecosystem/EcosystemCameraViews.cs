@@ -25,7 +25,7 @@ namespace MochiGrove.World.Editor.Ecosystem
             this.scatter = scatter;
             this.validateEyeLevel = validateEyeLevel;
             this.folder = folder;
-            string path = Environment.GetEnvironmentVariable("MOCHI_ECOSYSTEM_CAMERAS");
+            string path = System.Environment.GetEnvironmentVariable("MOCHI_ECOSYSTEM_CAMERAS");
             if (string.IsNullOrWhiteSpace(path)) return;
             foreach (string row in File.ReadLines(path))
             {

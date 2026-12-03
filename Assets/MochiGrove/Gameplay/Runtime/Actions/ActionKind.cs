@@ -1,4 +1,5 @@
 namespace MochiGrove.Gameplay.Runtime.Actions
 {
-    public enum ActionKind { None, Melee, Ability, Dodge }
+    /// <summary>The action coordinator classifies reservations for its gameplay callers.</summary>
+    public enum ActionKind { None, Melee, Ability, Dodge, Physical, Mount }
 }

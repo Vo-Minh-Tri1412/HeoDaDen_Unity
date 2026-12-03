@@ -95,6 +95,31 @@ namespace MochiGrove.TitanMission.Tests.PlayMode
             Assert.That(dropped.Revision, Is.GreaterThan(after.Revision));
         }
 
+        [UnityTest]
+        public IEnumerator TwoLivingCarryTargetsInPrimaryRecoverTheSingleTargetFromBackup()
+        {
+            yield return world.Load(manual: true);
+            var target = StartGrapple();
+            world.Advance(1.55);
+            world.Host.ReleaseSandboxVerb();
+            Assert.That(world.Host.TryStartSandboxVerb("carry", target), Is.True);
+            world.Advance(.05);
+            Assert.That(world.Host.SaveFromShell(), Is.True);
+            File.Copy(world.CheckpointPath, world.CheckpointPath + ".bak", overwrite: true);
+            var primary = JsonUtility.FromJson<MissionCheckpoint>(File.ReadAllText(world.CheckpointPath));
+            var agents = AgentMissionCheckpoint.Read(primary.mission.agentData, world.Host.AgentTick);
+            var second = agents.physicalActors.Single(row => row.id == "guard-companion");
+            second.carrier = TitanMissionHost.PlayerAgentId.Value;
+            primary.mission.agentData = JsonUtility.ToJson(agents);
+            File.WriteAllText(world.CheckpointPath, JsonUtility.ToJson(primary));
+
+            yield return world.ReloadCheckpoint();
+
+            Assert.That(world.Host.CarriesAgent, Is.True);
+            Assert.That(world.Witness(Guard).Physical.carrier, Is.EqualTo(TitanMissionHost.PlayerAgentId.Value));
+            Assert.That(world.Witness(second.id).Physical.carrier, Is.Null.Or.Empty);
+        }
+
         private MissionWitnessView StartGrapple()
         {
             var target = world.ApproachWitness(Guard);

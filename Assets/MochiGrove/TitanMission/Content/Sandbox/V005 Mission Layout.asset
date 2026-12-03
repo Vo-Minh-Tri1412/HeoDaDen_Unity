@@ -1,0 +1,130 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bcdaa210f47a4c64876f6d5aee394ebe, type: 3}
+  m_Name: V005 Mission Layout
+  m_EditorClassIdentifier: MochiGrove.TitanMission.Runtime::MochiGrove.TitanMission.Runtime.MissionLayout
+  contentId: the-blue.v005.east-edge
+  boundsX: {x: -638, y: 638}
+  boundsZ: {x: -638, y: 638}
+  nest: {x: -398.284, y: 299.576, z: 543.645}
+  eggStart: {x: -398.284, y: 299.576, z: 543.645}
+  eggStartsInNest: 1
+  openingCampId: field-spawn
+  camps:
+  - id: field-spawn
+    position: {x: -420.000, y: 298.000, z: 525.000}
+  - id: forest-edge-camp
+    position: {x: 240, y: 400, z: 525}
+  witnessRoutes:
+  - id: guard-route
+    label: Scout Guard
+    role: 2
+    people: 1
+    departure: 4
+    fieldDuration: 180
+    recurrence: 210
+    transit: 27
+    reactionDelay: 4
+    health: 10
+    post: {x: -458.183, y: 296.630, z: 445.804}
+    home: {x: -451.112, y: 296.097, z: 410.449}
+    useReturnWaypoint: 1
+    returnWaypoint: {x: -447.577, y: 295.934, z: 432.369}
+  - id: trusted-route
+    label: Route Guide
+    role: 1
+    people: 1
+    departure: 14
+    fieldDuration: 180
+    recurrence: 210
+    transit: 44
+    reactionDelay: 3
+    health: 10
+    post: {x: -549.400, y: 300.018, z: 510.151}
+    home: {x: -585.463, y: 298.683, z: 515.101}
+    useReturnWaypoint: 1
+    returnWaypoint: {x: -569.199, y: 299.429, z: 520.051}
+  - id: guard-companion
+    label: Companion Guard
+    role: 2
+    people: 1
+    departure: 4
+    fieldDuration: 180
+    recurrence: 210
+    transit: 27
+    reactionDelay: 4
+    health: 10
+    post: {x: -450.183, y: 296.394, z: 442.804}
+    home: {x: -451.112, y: 296.097, z: 410.449}
+    useReturnWaypoint: 1
+    returnWaypoint: {x: -447.577, y: 295.934, z: 432.369}
+  - id: civilian-farmers
+    label: Farmers
+    role: 0
+    people: 30
+    departure: 17
+    fieldDuration: 140
+    recurrence: 180
+    transit: 6
+    reactionDelay: 3
+    health: 10
+    post: {x: -466.284, y: 297.302, z: 465.645}
+    home: {x: -474.284, y: 297.302, z: 465.645}
+    useReturnWaypoint: 0
+    returnWaypoint: {x: 0, y: 0, z: 0}
+  - id: civilian-herders
+    label: Herders
+    role: 0
+    people: 34
+    departure: 21
+    fieldDuration: 140
+    recurrence: 180
+    transit: 6
+    reactionDelay: 4
+    health: 10
+    post: {x: -466.284, y: 297.302, z: 469.645}
+    home: {x: -474.284, y: 297.302, z: 469.645}
+    useReturnWaypoint: 0
+    returnWaypoint: {x: 0, y: 0, z: 0}
+  - id: civilian-traders
+    label: Traders
+    role: 0
+    people: 41
+    departure: 25
+    fieldDuration: 140
+    recurrence: 180
+    transit: 6
+    reactionDelay: 5
+    health: 10
+    post: {x: -466.284, y: 297.302, z: 473.645}
+    home: {x: -474.284, y: 297.302, z: 473.645}
+    useReturnWaypoint: 0
+    returnWaypoint: {x: 0, y: 0, z: 0}
+  - id: civilian-fishing-party
+    label: Fishing Party
+    role: 0
+    people: 46
+    departure: 29
+    fieldDuration: 140
+    recurrence: 180
+    transit: 6
+    reactionDelay: 6
+    health: 10
+    post: {x: -466.284, y: 297.302, z: 477.645}
+    home: {x: -474.284, y: 297.302, z: 477.645}
+    useReturnWaypoint: 0
+    returnWaypoint: {x: 0, y: 0, z: 0}
+  hasCitySites: 0
+  wallStart: {x: 0, y: 0, z: 0}
+  wallEnd: {x: 0, y: 0, z: 0}
+  wallVantage: {x: 0, y: 0, z: 0}
+  gate: {x: 0, y: 0, z: 0}

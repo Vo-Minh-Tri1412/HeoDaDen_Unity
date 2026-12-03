@@ -46,14 +46,14 @@ namespace MochiGrove.World.Editor.Ecosystem
         {
             int code = 0;
             int textureMipmapLimit = QualitySettings.globalTextureMipmapLimit;
-            bool limitTextures = Environment.GetEnvironmentVariable("MOCHI_ECOSYSTEM_FULL_TEXTURES") != "1";
+            bool limitTextures = System.Environment.GetEnvironmentVariable("MOCHI_ECOSYSTEM_FULL_TEXTURES") != "1";
             try
             {
                 if (limitTextures) QualitySettings.globalTextureMipmapLimit = Mathf.Max(2, textureMipmapLimit);
-                bool reset = Environment.GetEnvironmentVariable("MOCHI_ECOSYSTEM_RESET") == "1";
-                string output = Environment.GetEnvironmentVariable("MOCHI_ECOSYSTEM_OUT");
+                bool reset = System.Environment.GetEnvironmentVariable("MOCHI_ECOSYSTEM_RESET") == "1";
+                string output = System.Environment.GetEnvironmentVariable("MOCHI_ECOSYSTEM_OUT");
                 if (string.IsNullOrWhiteSpace(output)) output = DefaultCaptureFolder();
-                string kind = Environment.GetEnvironmentVariable("MOCHI_ECOSYSTEM_SLICE");
+                string kind = System.Environment.GetEnvironmentVariable("MOCHI_ECOSYSTEM_SLICE");
                 var slice = string.IsNullOrWhiteSpace(kind) || kind == "Forest"
                     ? EcosystemDefaults.EnsureSlice(reset)
                     : EcosystemDefaults.EnsureBiomeSlice(kind, reset);
@@ -121,7 +121,9 @@ namespace MochiGrove.World.Editor.Ecosystem
             terrain.detailObjectDistance = 140;
             terrain.detailObjectDensity = 1f;
             var material = AssetDatabase.LoadAssetAtPath<Material>(Authoring + "/Terrain.mat");
-            if (material) terrain.materialTemplate = material;
+            material = EcosystemReactiveBake.TerrainMaterial(material, folder);
+            terrain.materialTemplate = material;
+            EcosystemReactiveBake.LabelTerrain(terrain);
 
             var backdrop = BuildBackdrop(slice, folder, sourceField, baseHeight, material, palette);
             var counts = Instantiate(slice.profile, placements, library);
@@ -283,7 +285,7 @@ namespace MochiGrove.World.Editor.Ecosystem
             {
                 var layer = layers[placement.Layer];
                 var species = layer.species[placement.Species];
-                var variants = library.Get(species, profile.SnowCover, layer.crownRadius > 0f);
+                var variants = library.Get(species, profile.SnowCover, layer);
                 var variant = variants[(int)(placement.VariantSeed % (uint)variants.Length)];
                 float normalise = species.targetHeightMetres > 0 ? species.targetHeightMetres / variant.Height : 1f;
                 float scale = normalise * placement.Scale;
@@ -322,7 +324,7 @@ namespace MochiGrove.World.Editor.Ecosystem
                 float total = layer.species.Sum(s => s.weight);
                 foreach (var species in layer.species)
                 {
-                    var all = library.Get(species, profile.SnowCover, layer.crownRadius > 0f);
+                    var all = library.Get(species, profile.SnowCover, layer);
                     // Tiny, dead and flattened variants read as noise at eye level; keep them only if nothing else exists.
                     var preferred = all.Where(v => !IsWeakGroundCover(v.Prefab.name)).ToArray();
                     var chosen = (preferred.Length > 0 ? preferred : all).Take(maxVariantsPerSpecies).ToArray();
@@ -357,7 +359,11 @@ namespace MochiGrove.World.Editor.Ecosystem
                 layerPrototypes.Add((scatter, key, layerIndex, entries));
             }
             var counts = new Dictionary<string, int>(StringComparer.Ordinal);
-            if (prototypes.Count == 0) return counts;
+            if (prototypes.Count == 0)
+            {
+                data.detailPrototypes = Array.Empty<DetailPrototype>();
+                return counts;
+            }
 
             int resolution = Mathf.Clamp(Mathf.CeilToInt(data.size.x / cellMetres / 32f) * 32, 32, 4032);
             data.SetDetailScatterMode(DetailScatterMode.InstanceCountMode);
@@ -488,7 +494,7 @@ namespace MochiGrove.World.Editor.Ecosystem
             var views = new EcosystemCameraViews(camera, field, scatter, slice.validateEyeLevelCameras, folder);
             var terrains = Object.FindObjectsByType<Terrain>();
             var detailDistances = terrains.Select(t => t.detailObjectDistance).ToArray();
-            if (Application.isBatchMode && Environment.GetEnvironmentVariable("MOCHI_ECOSYSTEM_FULL_TEXTURES") != "1")
+            if (Application.isBatchMode && System.Environment.GetEnvironmentVariable("MOCHI_ECOSYSTEM_FULL_TEXTURES") != "1")
             {
                 foreach (var t in terrains) t.detailObjectDistance = 90;
             }

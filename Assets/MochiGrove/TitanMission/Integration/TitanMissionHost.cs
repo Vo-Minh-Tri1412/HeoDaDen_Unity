@@ -444,8 +444,9 @@ namespace MochiGrove.TitanMission.Integration
 
         private void AdvanceClock()
         {
+            double previousTickTime = Session.Data.clock;
             AdvanceSimulation(Time.unscaledDeltaTime * time.EffectiveScale);
-            if (Session.Data.clock >= nextSave)
+            if (Session.Data.clock > previousTickTime && Session.Data.clock >= nextSave)
             {
                 nextSave = Session.Data.clock + 60;
                 Save(false);

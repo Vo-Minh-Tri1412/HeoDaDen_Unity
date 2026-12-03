@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using MochiGrove.Gameplay.Runtime.Abilities;
 using MochiGrove.Gameplay.Runtime.WorldObjects;
+using MochiGrove.PlayerFoundation.Runtime.Burst;
 
 namespace MochiGrove.PlayerFoundation.Runtime
 {
@@ -46,6 +47,37 @@ namespace MochiGrove.PlayerFoundation.Runtime
             }
             spell = null;
             return false;
+        }
+
+        /// <summary>Resolve the same authored pairing for prediction, validation and execution.</summary>
+        public static AbilityFailure ResolveBurst(MagicElement element, CastMethod method, Func<string, bool> hasFlag,
+            out BurstOutcomeProfile outcome)
+        {
+            outcome = null;
+            if (!element || !method || !BurstId.Valid(element.Id) || method.Delivery != CastDelivery.Burst ||
+                !method.HasValidBurstSettings)
+                return AbilityFailure.InvalidRequest;
+
+            bool requiresOverride = element.PureMana;
+            foreach (var entry in element.Overrides)
+            {
+                if (entry.method != method) continue;
+                requiresOverride |= entry.requireBurstOverride;
+                if (!entry.burst || entry.spell || !entry.burst.IsValid(method) ||
+                    element.PureMana != entry.burst.IsPureMana)
+                    return AbilityFailure.InvalidRequest;
+                if (!string.IsNullOrEmpty(entry.requiredFlag) && (hasFlag == null || !hasFlag(entry.requiredFlag)))
+                    continue;
+                if (outcome) return AbilityFailure.InvalidRequest;
+                outcome = entry.burst;
+            }
+            if (outcome) return AbilityFailure.None;
+            if (requiresOverride || element.Influences.Count == 0)
+                return AbilityFailure.InvalidRequest;
+            foreach (var influence in element.Influences)
+                if (!influence) return AbilityFailure.InvalidRequest;
+            outcome = method.BurstSettings.Radial;
+            return AbilityFailure.None;
         }
 
         public static ProjectileSettings? Projectile(MagicElement element, CastMethod method)

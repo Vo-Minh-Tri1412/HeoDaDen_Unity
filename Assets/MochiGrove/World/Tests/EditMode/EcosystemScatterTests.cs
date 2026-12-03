@@ -12,6 +12,7 @@ namespace MochiGrove.World.Tests.EditMode
         {
             public float forest = 0.5f;
             public Vector3 normal = Vector3.up;
+            public float meadow = 1f;
             public float trailX = float.NaN;
             public EcosystemTopography topography = new EcosystemTopography(0, 0, 0.5f);
             public float Height(float x, float z) => 10f;
@@ -20,7 +21,7 @@ namespace MochiGrove.World.Tests.EditMode
             public float TrailDistance(float x, float z) => float.IsNaN(trailX) ? float.PositiveInfinity : Mathf.Abs(x - trailX);
             public float Moisture(float x, float z) => topography.Moisture;
             public EcosystemTopography Topography(float x, float z) => topography;
-            public float Surface(string surfaceId, float x, float z) => surfaceId == "Snow" ? 0f : 1f;
+            public float Surface(string surfaceId, float x, float z) => surfaceId == "Snow" ? 0f : meadow;
         }
 
         private GameObject model;
@@ -157,6 +158,26 @@ namespace MochiGrove.World.Tests.EditMode
             var placements = new EcosystemScatter(profile, new FlatField(), 4).Generate(Area, Area);
             Assert.That(placements.Any(p => p.Layer == 0), Is.True);
             Assert.That(placements.Any(p => p.Layer == 1), Is.False);
+        }
+
+        [TestCase(0.12f, 0f)]
+        [TestCase(0.50f, 0.5f)]
+        [TestCase(0.90f, 1f)]
+        public void BiomeBlendRangeFeathersTheEdge(float weight, float expected)
+        {
+            var layer = Layer("meadow", 5, 1);
+            var profile = Profile(layer);
+            try
+            {
+                profile.SetRequiredSurfaces("Meadow");
+                profile.SetBiomeBlendRange(new Vector2(0.15f, 0.85f));
+                var scatter = new EcosystemScatter(profile, new FlatField { meadow = weight }, 7);
+                Assert.That(scatter.Gate(layer, 0, 0), Is.EqualTo(expected).Within(1e-5f));
+            }
+            finally
+            {
+                Object.DestroyImmediate(profile);
+            }
         }
 
         [Test]

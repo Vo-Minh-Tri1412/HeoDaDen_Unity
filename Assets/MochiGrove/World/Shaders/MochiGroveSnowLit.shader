@@ -61,6 +61,7 @@ Shader "MochiGrove/SnowLit"
             #pragma multi_compile_fog
 
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
+            #include "Assets/MochiGrove/Environment/Shaders/MochiSurfaceState.hlsl"
 
             struct Attributes
             {
@@ -106,19 +107,22 @@ Shader "MochiGrove/SnowLit"
                 half4 albedo = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, input.uv) * _BaseColor;
                 clip(albedo.a - _Cutoff);
 
+                half4 state = MochiSampleSurfaceState(GetAbsolutePositionWS(input.positionWS));
                 float3 normalWS = normalize(input.normalWS);
                 // Some vendor meshes ship without tangents: keep the vertex normal instead of producing NaNs.
                 if (dot(input.tangentWS.xyz, input.tangentWS.xyz) > 1e-6)
                 {
                     half3 normalTS = UnpackNormalScale(SAMPLE_TEXTURE2D(_BumpMap, sampler_BumpMap, input.uv), _BumpScale);
+                    normalTS = MochiSurfaceNormalTS(normalTS, state);
                     float3 tangentWS = normalize(input.tangentWS.xyz);
                     float3 bitangentWS = input.tangentWS.w * cross(normalWS, tangentWS);
                     normalWS = normalize(mul(normalTS, float3x3(tangentWS, bitangentWS, normalWS)));
                 }
                 normalWS = frontFace ? normalWS : -normalWS;
                 // Snow settles on upward-facing needles and leaves.
-                half snow = _SnowAmount * smoothstep(0.35h, 0.75h, normalWS.y);
-                albedo.rgb = lerp(albedo.rgb, _SnowColor.rgb, snow);
+                half biomeSnow = _SnowAmount * smoothstep(0.35h, 0.75h, normalWS.y);
+                half snow = MochiSnowCover(state, biomeSnow);
+                albedo.rgb = MochiSurfaceAlbedo(albedo.rgb, _SnowColor.rgb, snow, state);
 
                 Light light = GetMainLight(TransformWorldToShadowCoord(input.positionWS));
                 half attenuation = light.shadowAttenuation * light.distanceAttenuation;
@@ -126,13 +130,23 @@ Shader "MochiGrove/SnowLit"
                 half diffuse = saturate((ndl + _Wrap) / (1.0h + _Wrap));
 
                 float3 viewWS = GetWorldSpaceNormalizeViewDir(input.positionWS);
+                half wet = max(state.r, state.a);
+                half wetGlint = 0;
+                UNITY_BRANCH
+                if (wet > 0)
+                {
+                    half smoothness = MochiSurfaceSmoothness(0.3h, state);
+                    half3 halfDirection = SafeNormalize(light.direction + viewWS);
+                    wetGlint = wet * saturate(ndl) * 0.12h *
+                        pow(saturate(dot(normalWS, halfDirection)), lerp(8.0h, 96.0h, smoothness));
+                }
                 half towardSun = saturate(dot(-viewWS, light.direction));
                 half transmission = pow(towardSun, 3.0h) * saturate(0.6h - ndl) * _Translucency;
 
                 half3 direct = light.color * attenuation *
                                (albedo.rgb * diffuse + albedo.rgb * _TranslucencyColor.rgb * transmission);
                 half3 ambient = SampleSH(normalWS) * albedo.rgb * _AmbientBoost;
-                half3 color = MixFog(direct + ambient, input.fog);
+                half3 color = MixFog(direct + ambient + wetGlint * light.color * attenuation, input.fog);
                 return half4(color, 1.0h);
             }
             ENDHLSL

@@ -279,7 +279,45 @@ namespace MochiGrove.TitanMission.Tests.EditMode
         }
 
         [Test]
-        public void NewerPrimaryRemainsSelectedForCompatibilityErrorEvenWithValidBackup()
+        public void InvalidInnerVersionRecoversAndBothInvalidCandidatesLeaveFilesIntact()
+        {
+            string directory = Path.Combine(Path.GetTempPath(), "HeoDaDen-invalid-checkpoint-" + System.Guid.NewGuid().ToString("N"));
+            try
+            {
+                using var store = new MissionStore(directory, includesWorldObjects: true);
+                string primary = Path.Combine(directory, "mission.json");
+                string backup = primary + ".bak";
+                var session = new MissionSession(sandbox, default, default);
+                session.Advance(1);
+                store.Save(session, System.Array.Empty<WorldObjectChange>());
+                File.Copy(primary, backup);
+                byte[] valid = File.ReadAllBytes(backup);
+                var invalid = new MissionCheckpoint
+                {
+                    version = MissionCheckpoint.CurrentVersion,
+                    mission = session.Capture(),
+                    worldObjects = System.Array.Empty<WorldObjectChange>()
+                };
+                invalid.mission.schemaVersion = 0;
+                File.WriteAllText(primary, JsonUtility.ToJson(invalid));
+                byte[] rejected = File.ReadAllBytes(primary);
+
+                Assert.That(store.Load(sandbox, default, default, requireCheckpoint: true).Data.clock, Is.EqualTo(1));
+                Assert.That(File.ReadAllBytes(primary), Is.EqualTo(rejected));
+                Assert.That(File.ReadAllBytes(backup), Is.EqualTo(valid));
+
+                File.WriteAllText(backup, "{}");
+                byte[] rejectedBackup = File.ReadAllBytes(backup);
+                Assert.Throws<InvalidDataException>(() => store.Load(sandbox, default, default, requireCheckpoint: true));
+                Assert.That(File.ReadAllBytes(primary), Is.EqualTo(rejected));
+                Assert.That(File.ReadAllBytes(backup), Is.EqualTo(rejectedBackup));
+            }
+            finally { Directory.Delete(directory, true); }
+        }
+
+        [TestCase(false)]
+        [TestCase(true)]
+        public void NewerPrimaryRemainsSelectedForCompatibilityErrorEvenWithValidBackup(bool newerAgentData)
         {
             string directory = Path.Combine(Path.GetTempPath(), "HeoDaDen-future-" + System.Guid.NewGuid().ToString("N"));
             try
@@ -292,13 +330,19 @@ namespace MochiGrove.TitanMission.Tests.EditMode
                 var newer = new MissionCheckpoint
                 {
                     version = MissionCheckpoint.CurrentVersion,
-                    mission = new MissionSnapshot { schemaVersion = MissionSnapshot.SandboxVersion + 1 },
+                    mission = mission.Capture(),
                     worldObjects = System.Array.Empty<WorldObjectChange>()
                 };
-                string bytes = JsonUtility.ToJson(newer);
-                File.WriteAllText(primary, bytes);
+                if (newerAgentData)
+                    newer.mission.agentData = "{\"version\":" + (AgentMissionCheckpoint.CurrentVersion + 1) + "}";
+                else
+                    newer.mission.schemaVersion = MissionSnapshot.SandboxVersion + 1;
+                File.WriteAllText(primary, JsonUtility.ToJson(newer));
+                byte[] original = File.ReadAllBytes(primary);
+                byte[] backup = File.ReadAllBytes(primary + ".bak");
                 Assert.Throws<System.NotSupportedException>(() => store.Load(sandbox, default, default));
-                Assert.That(File.ReadAllText(primary), Is.EqualTo(bytes));
+                Assert.That(File.ReadAllBytes(primary), Is.EqualTo(original));
+                Assert.That(File.ReadAllBytes(primary + ".bak"), Is.EqualTo(backup));
             }
             finally { Directory.Delete(directory, true); }
         }

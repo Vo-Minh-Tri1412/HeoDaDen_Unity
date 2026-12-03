@@ -15,6 +15,8 @@ namespace MochiGrove.World.Runtime.Ecosystem
         [SerializeField] private string surfaceOpen = "Meadow";
         [Tooltip("Comma-separated source surfaces this ecosystem lives on (e.g. Forest, or Snow,Tundra). Empty = everywhere.")]
         [SerializeField] private string requiredSurfaces = "";
+        [SerializeField, Tooltip("Source weight at which the biome fades in and reaches full density.")]
+        private Vector2 biomeBlendRange = new Vector2(0.12f, 0.4f);
         [Tooltip("0..1 snow lying on upward-facing leaves, bark and rock for every species of this ecosystem.")]
         [SerializeField, Range(0, 1)] private float snowCover;
         [SerializeField] private EcosystemStandSettings stands = new EcosystemStandSettings();
@@ -26,6 +28,8 @@ namespace MochiGrove.World.Runtime.Ecosystem
         public string SurfaceOpen => surfaceOpen;
         /// <summary>Biome gate shared by every layer that does not set its own.</summary>
         public string RequiredSurfaces => requiredSurfaces;
+        public Vector2 BiomeBlendRange => biomeBlendRange;
+        public void SetBiomeBlendRange(Vector2 range) => biomeBlendRange = range;
 
         public void SetRequiredSurfaces(string surfaces) => requiredSurfaces = surfaces ?? "";
         public float SnowCover => snowCover;
@@ -44,6 +48,8 @@ namespace MochiGrove.World.Runtime.Ecosystem
 
         public void Validate()
         {
+            if (biomeBlendRange.x < 0 || biomeBlendRange.y > 1 || !(biomeBlendRange.x < biomeBlendRange.y))
+                throw new InvalidOperationException("Invalid ecosystem biome blend range.");
             stands.Validate();
             var ids = new HashSet<string>(StringComparer.Ordinal);
             foreach (var layer in layers)
@@ -187,6 +193,10 @@ namespace MochiGrove.World.Runtime.Ecosystem
         public string variantGroup = "";
         [Tooltip("Comma-separated exact material names to treat as leaf cards when the importer loses their leaf settings.")]
         public string foliageMaterials = "";
+        [SerializeField] private List<EcosystemReactiveSlot> reactiveSlots = new();
+
+        public IReadOnlyList<EcosystemReactiveSlot> ReactiveSlots => reactiveSlots;
+
         public float weight = 1f;
         [Tooltip("Normalised height in metres before the layer scale range. 0 keeps the model's real-world size.")]
         public float targetHeightMetres;

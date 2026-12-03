@@ -15,12 +15,13 @@ MonoBehaviour:
   surfaceForest: Forest
   surfaceOpen: Meadow
   requiredSurfaces: Forest
+  biomeBlendRange: {x: 0.15, y: 0.85}
   snowCover: 0
   stands:
-    patchScaleMetres: 155
+    patchScaleMetres: 225
     octaves: 2
-    biomeInfluence: 0.85
-    forestBias: -0.015
+    biomeInfluence: 1.35
+    forestBias: 0.025
     shadedAspectInfluence: 0.12
     hollowInfluence: 0.17
     moistureInfluence: 0.17
@@ -328,8 +329,8 @@ MonoBehaviour:
       foliageMaterials:
       weight: 1.5
       targetHeightMetres: 17
-    densityPer100m2: 3.9
-    minSpacing: 4.1
+    densityPer100m2: 3.4
+    minSpacing: 3.6
     footprintRadius: 0.8
     crownRadius: 7.2
     includeMargin: 1
@@ -348,10 +349,10 @@ MonoBehaviour:
     faceAwayFromNear: 0
     ignoreFootprints: 0
     trailEdgeAffinity: 0
-    clusterScaleMetres: 30
-    clusterStrength: 0.12
+    clusterScaleMetres: 45
+    clusterStrength: 0.22
     clusterThreshold: 0.38
-    scaleRange: {x: 0.88, y: 1.25}
+    scaleRange: {x: 0.76, y: 1.28}
     leanDegrees: 4
     crownSpread: 0.2
     alignToSlope: 0
@@ -388,7 +389,7 @@ MonoBehaviour:
       foliageMaterials:
       weight: 0.5
       targetHeightMetres: 0
-    densityPer100m2: 2
+    densityPer100m2: 1.4
     minSpacing: 2.8
     footprintRadius: 0.5
     crownRadius: 2.2

@@ -27,6 +27,7 @@ namespace MochiGrove.TitanMission.Integration
         internal float VisibilityAt(Vector3 position) => Visibility * (environment ? environment.VisibilityMultiplier(position) : 1);
         internal void BindEnvironment(EnvironmentWorldHost host) => environment = host;
         internal bool HasThermalCrossing => thermalCrossing != null;
+        internal bool HasChannel => channel;
         private TerrainRouteGraph routes;
         internal int RouteRevision { get; private set; }
         internal Func<Vector3, Vector3, float, bool> PropObstructs { get; set; }
@@ -55,14 +56,15 @@ namespace MochiGrove.TitanMission.Integration
 
         internal void Begin(Vector3 location)
         {
-            if (!world || !bootFocus || !snowStart || !plainExit || !iceDeck || !channel ||
+            if (!world || !bootFocus || !snowStart || !plainExit || (iceDeck != null) != (channel != null) ||
                 (!layout && (axisBoundsX.x >= axisBoundsX.y || axisBoundsZ.x >= axisBoundsZ.y)) ||
                 !Contains(location) || world.enabled)
-                throw new InvalidOperationException("Invalid v004 field binding at startup.");
+                throw new InvalidOperationException("Invalid mission field binding at startup.");
             bootFocus.position = location;
             world.SetFocus(bootFocus);
-            world.CellReady += TuneLoadedTerrain;
+            if (!world.UsesResidentCell) world.CellReady += TuneLoadedTerrain;
             world.enabled = true;
+            if (world.UsesResidentCell) return;
             tunedCells.Clear();
             world.CopyReadyCells(tunedCells);
             foreach (var notice in tunedCells) TuneLoadedTerrain(notice);
@@ -195,13 +197,14 @@ namespace MochiGrove.TitanMission.Integration
 
         private bool InChannel(Vector3 point)
         {
+            if (!channel) return false;
             var local = channel.InverseTransformPoint(point);
             return Mathf.Abs(local.x) < .5f && Mathf.Abs(local.z) < .5f;
         }
 
         private bool OnDeck(Vector3 point)
         {
-            if (!iceDeck.enabled || !iceDeck.gameObject.activeInHierarchy) return false;
+            if (!iceDeck || !iceDeck.enabled || !iceDeck.gameObject.activeInHierarchy) return false;
             var local = iceDeck.transform.InverseTransformPoint(point) - iceDeck.center;
             return Mathf.Abs(local.x) <= iceDeck.size.x * .5f + .03f &&
                 Mathf.Abs(local.z) <= iceDeck.size.z * .5f + .03f;

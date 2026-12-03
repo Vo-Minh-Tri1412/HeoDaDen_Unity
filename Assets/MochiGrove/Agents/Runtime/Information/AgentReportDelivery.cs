@@ -1,10 +1,12 @@
 using System;
 using System.Collections.Generic;
+using MochiGrove.Agents.Runtime.Companions;
 
 namespace MochiGrove.Agents.Runtime
 {
     public sealed class AgentReportDelivery : IReportDelivery
     {
+        private const int CompanionAttemptsPerPair = 16;
         private readonly IReportChannelWorld world;
         private readonly Dictionary<string, ReportChannel> channels = new(StringComparer.Ordinal);
         private readonly Dictionary<string, AgentReport> reports = new(StringComparer.Ordinal);
@@ -13,8 +15,10 @@ namespace MochiGrove.Agents.Runtime
         private readonly HashSet<(string ReportId, AgentId Recipient)> queuedRecipients = new();
         private readonly HashSet<string> usedDeliveryIds = new(StringComparer.Ordinal);
         private readonly List<string> stepIds = new();
+        private readonly Dictionary<(AgentId Sender, AgentId Recipient), int> companionAttempts = new();
         private bool stepping;
         private long steppedThrough = -1;
+        private long lastHandoff = -1;
 
         public event Action<ReportReceipt> Received;
 
@@ -42,7 +46,7 @@ namespace MochiGrove.Agents.Runtime
                 delivery.ChannelId == null || !channels.TryGetValue(delivery.ChannelId, out var channel) ||
                 InformationReadings.AddTicks(delivery.QueuedTick, channel.DelayTicks) >= report.ExpiresTick ||
                 usedDeliveryIds.Contains(delivery.DeliveryId) || queuedRecipients.Contains(recipient) ||
-                received.ContainsKey(recipient) || !ValidRelay(delivery))
+                received.ContainsKey(recipient) || !ValidRelay(delivery) || !ValidPurpose(delivery))
                 return false;
 
             if (reports.TryGetValue(report.ReportId, out var original))
@@ -91,9 +95,40 @@ namespace MochiGrove.Agents.Runtime
         public bool TryGetReceipt(string reportId, AgentId recipient, out ReportReceipt receipt) =>
             received.TryGetValue((reportId, recipient), out receipt);
 
+        public bool TryReplacePending(string pendingDeliveryId, in ReportDelivery replacement, long tick)
+        {
+            if (pendingDeliveryId == null || !pending.TryGetValue(pendingDeliveryId, out var transit) ||
+                world is not ICompanionReportWorld meeting || tick < steppedThrough || replacement.QueuedTick != tick)
+                return false;
+
+            var earlier = transit.Delivery;
+            if (tick < earlier.QueuedTick || tick >= Deadline(earlier, channels[earlier.ChannelId]) ||
+                earlier.Report.ReportId != replacement.Report.ReportId ||
+                !earlier.Recipient.Equals(replacement.Recipient) || !earlier.Sender.Equals(replacement.Sender) ||
+                !SameReport(earlier.Report, replacement.Report) || !InformationReadings.HasId(replacement.DeliveryId) ||
+                usedDeliveryIds.Contains(replacement.DeliveryId) || replacement.ChannelId == null ||
+                !channels.TryGetValue(replacement.ChannelId, out var channel) || channel.DelayTicks != 0 ||
+                !ValidRelay(replacement) || !ValidPurpose(replacement) ||
+                !meeting.CanHandoff(replacement, tick) || !world.CanSend(replacement, channel, tick) ||
+                !world.CanReceive(replacement, channel, tick) ||
+                !pending.ContainsKey(pendingDeliveryId) || usedDeliveryIds.Contains(replacement.DeliveryId))
+                return false;
+
+            var stable = new ReportDelivery(replacement.DeliveryId, earlier.Report, replacement.ChannelId,
+                earlier.Sender, earlier.Recipient, tick, Copy(replacement.RelayChain));
+            pending.Remove(pendingDeliveryId);
+            usedDeliveryIds.Add(stable.DeliveryId);
+            queuedRecipients.Remove((earlier.Report.ReportId, earlier.Recipient));
+            var receipt = new ReportReceipt(stable, tick);
+            received.Add((earlier.Report.ReportId, earlier.Recipient), receipt);
+            lastHandoff = Math.Max(lastHandoff, tick);
+            Received?.Invoke(receipt);
+            return true;
+        }
+
         public ReportDeliverySnapshot CaptureSnapshot()
         {
-            if (stepping)
+            if (stepping || lastHandoff > steppedThrough)
                 throw new InvalidOperationException("Capture deliveries between simulation steps.");
             return new ReportDeliverySnapshot
             {
@@ -180,19 +215,63 @@ namespace MochiGrove.Agents.Runtime
             try
             {
                 stepIds.AddRange(pending.Keys);
-                stepIds.Sort(StringComparer.Ordinal);
+                stepIds.Sort(ComparePending);
                 foreach (var id in stepIds)
                 {
                     if (pending.TryGetValue(id, out var transit))
-                        Advance(transit, tick);
+                    {
+                        var delivery = transit.Delivery;
+                        if (delivery.QueuedTick > tick)
+                            continue;
+                        if (tick >= Deadline(delivery, channels[delivery.ChannelId]))
+                            TryCancel(id);
+                        else if ((!transit.ReceiveFromTick.HasValue || transit.ReceiveFromTick.Value <= tick) &&
+                            (!IsCompanion(delivery) || TryCountCompanionAttempt(delivery)))
+                            Advance(transit, tick);
+                    }
                 }
             }
             finally
             {
                 stepIds.Clear();
+                companionAttempts.Clear();
                 stepping = false;
             }
         }
+
+        private bool IsCompanion(in ReportDelivery delivery) =>
+            world is ICompanionReportWorld companionWorld && companionWorld.IsCompanionChannel(delivery.ChannelId);
+
+        private bool TryCountCompanionAttempt(in ReportDelivery delivery)
+        {
+            var key = (delivery.Sender, delivery.Recipient);
+            companionAttempts.TryGetValue(key, out var attempts);
+            if (attempts >= CompanionAttemptsPerPair)
+                return false;
+            companionAttempts[key] = attempts + 1;
+            return true;
+        }
+
+        private int ComparePending(string first, string second)
+        {
+            var left = pending[first].Delivery;
+            var right = pending[second].Delivery;
+            var companion = IsCompanion(left);
+            var channelOrder = companion.CompareTo(IsCompanion(right));
+            if (channelOrder != 0)
+                return channelOrder;
+            if (companion)
+            {
+                var byObserved = ObservedTick(right.Report).CompareTo(ObservedTick(left.Report));
+                if (byObserved != 0)
+                    return byObserved;
+            }
+            return StringComparer.Ordinal.Compare(first, second);
+        }
+
+        private static long ObservedTick(in AgentReport report) =>
+            report.Evidence?.ObservedTick ?? report.Encounter?.ObservedTick ?? report.Notice?.ObservedTick ??
+            report.CreatedTick;
 
         private void Advance(in ReportTransit transit, long tick)
         {
@@ -293,7 +372,8 @@ namespace MochiGrove.Agents.Runtime
         {
             if (!InformationReadings.HasId(report.ReportId) || !report.OriginalObserver.IsValid ||
                 report.CreatedTick < 0 || report.ExpiresTick <= report.CreatedTick ||
-                (!report.Evidence.HasValue && !report.Encounter.HasValue && !InformationReadings.HasId(report.CheckInId)) ||
+                (!report.Evidence.HasValue && !report.Encounter.HasValue && !report.Notice.HasValue &&
+                 !InformationReadings.HasId(report.CheckInId)) ||
                 (report.CheckInId != null && report.CheckInId.Length > 0 && !InformationReadings.HasId(report.CheckInId)))
                 return false;
 
@@ -311,7 +391,26 @@ namespace MochiGrove.Agents.Runtime
                  !encounter.RecognizedTarget.IsValid))
                 return false;
 
-            return true;
+            if (report.Notice is not CompanionNotice notice)
+                return true;
+
+            return !report.Evidence.HasValue && !report.Encounter.HasValue && string.IsNullOrEmpty(report.CheckInId) &&
+                InformationReadings.HasId(notice.NoticeId) && InformationReadings.HasId(notice.KindId) &&
+                notice.Author.Equals(report.OriginalObserver) && InformationReadings.HasPoint(notice.SubjectArea) &&
+                InformationReadings.NonNegative(notice.RadiusMeters) && notice.ObservedTick >= 0 &&
+                notice.ObservedTick <= report.CreatedTick;
+        }
+
+        private bool ValidPurpose(in ReportDelivery delivery)
+        {
+            var report = delivery.Report;
+            if (report.Notice.HasValue)
+                return delivery.Sender.Equals(report.OriginalObserver) &&
+                    world is ICompanionReportWorld noticeWorld && noticeWorld.IsCompanionChannel(delivery.ChannelId) &&
+                    noticeWorld.AllowsNotice(delivery);
+            return world is not ICompanionReportWorld companionWorld ||
+                !companionWorld.IsCompanionChannel(delivery.ChannelId) ||
+                (string.IsNullOrEmpty(report.CheckInId) && companionWorld.AllowsScoutReport(delivery));
         }
 
         private static AgentReport Snapshot(in AgentReport report)
@@ -322,7 +421,7 @@ namespace MochiGrove.Agents.Runtime
                     value.Location, value.ObservedTick, value.ExpiresTick, value.Confidence01,
                     Copy(value.DescriptionTags));
             return new AgentReport(report.ReportId, report.OriginalObserver, report.Evidence, encounter,
-                report.CheckInId, report.CreatedTick, report.ExpiresTick);
+                report.CheckInId, report.CreatedTick, report.ExpiresTick, report.Notice);
         }
 
         private static IReadOnlyList<T> Copy<T>(IReadOnlyList<T> source)
@@ -342,7 +441,17 @@ namespace MochiGrove.Agents.Runtime
             first.Evidence.HasValue == second.Evidence.HasValue &&
             (!first.Evidence.HasValue || InformationReadings.SameObservation(first.Evidence.Value, second.Evidence.Value)) &&
             first.Encounter.HasValue == second.Encounter.HasValue &&
-            (!first.Encounter.HasValue || SameEncounter(first.Encounter.Value, second.Encounter.Value));
+            (!first.Encounter.HasValue || SameEncounter(first.Encounter.Value, second.Encounter.Value)) &&
+            (first.Notice is CompanionNotice notice
+                ? second.Notice is CompanionNotice other && SameNotice(notice, other)
+                : !second.Notice.HasValue);
+
+        private static bool SameNotice(in CompanionNotice first, in CompanionNotice second) =>
+            first.NoticeId == second.NoticeId && first.KindId == second.KindId &&
+            (first.RequestId ?? string.Empty) == (second.RequestId ?? string.Empty) &&
+            (first.ReasonId ?? string.Empty) == (second.ReasonId ?? string.Empty) && first.Author.Equals(second.Author) &&
+            InformationReadings.SamePoint(first.SubjectArea, second.SubjectArea) &&
+            first.RadiusMeters == second.RadiusMeters && first.ObservedTick == second.ObservedTick;
 
         private static bool SameEncounter(in AgentEncounter first, in AgentEncounter second)
         {

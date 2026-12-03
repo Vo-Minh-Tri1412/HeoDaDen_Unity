@@ -16,6 +16,7 @@ namespace MochiGrove.TitanMission.Tests.PlayMode
     public sealed class SandboxCasualtyRouteTests
     {
         private const string SquadId = "fixture-route-guard-";
+        private const string PatrolId = "fixture-route-patrol";
         private readonly SandboxScenarioWorld world = new();
         private readonly List<ScriptableObject> definitions = new();
 
@@ -24,6 +25,7 @@ namespace MochiGrove.TitanMission.Tests.PlayMode
         {
             yield return world.Unload();
             foreach (var definition in definitions) Object.Destroy(definition);
+            definitions.Clear();
         }
 
         [UnityTest]
@@ -31,12 +33,49 @@ namespace MochiGrove.TitanMission.Tests.PlayMode
         {
             world.ConfigureHost = AddTestSquad;
             yield return world.Load(manual: true);
+            var information = ProduceCasualties(10);
+            world.Advance(81);
+            Assert.That(world.Mission.SearchActive, Is.False);
+            var due = information.Capture().orders.Single();
+            Assert.That(due.triggered, Is.LessThan(due.decided));
+            Assert.That(due.deployed, Is.GreaterThan(world.Host.AgentTick));
+            yield return world.Reload();
+
+            var restored = world.Host.AgentInformation.Capture().orders.Single();
+            Assert.That(restored.id, Is.EqualTo(due.id));
+            Assert.That(restored.position, Is.EqualTo(due.position));
+            Assert.That(restored.deployed, Is.EqualTo(due.deployed));
+            world.Advance((due.deployed - world.Host.AgentTick + 1) * SimulationClock.StepSeconds);
+            Assert.That(world.Mission.Data.searchCause, Is.EqualTo(MissionCause.MassCasualties));
+            Assert.That(world.Mission.Data.searchDeploymentTick, Is.EqualTo(due.deployed));
+            Assert.That(world.Host.AgentInformation.Capture().searchEvents, Is.Empty);
+        }
+
+        [UnityTest]
+        public IEnumerator NineWorldCasualtiesAndAMissedCheckInDoNotOrderSearch()
+        {
+            world.ConfigureHost = AddTestSquad;
+            yield return world.Load(manual: true);
+            var information = ProduceCasualties(9);
+            world.Advance(81);
+
+            var snapshot = information.Capture();
+            Assert.That(snapshot.missedCheckIns.Any(checkIn =>
+                checkIn.actor.StartsWith(SquadId, System.StringComparison.Ordinal) && checkIn.routine == PatrolId), Is.True);
+            Assert.That(snapshot.orders, Is.Empty);
+            Assert.That(world.Mission.SearchActive, Is.False);
+        }
+
+        private SandboxInformation ProduceCasualties(int count)
+        {
             world.Advance(.05);
             world.PlaceTitan(world.Mission.Tuning.sandboxNest);
-            var squad = world.Host.Witnesses.Where(witness => witness.Identity.StartsWith(SquadId)).ToArray();
+            var squad = world.Host.Witnesses.Where(witness =>
+                witness.Identity.StartsWith(SquadId, System.StringComparison.Ordinal)).ToArray();
             Assert.That(squad, Has.Length.EqualTo(10));
             Vector3 casualtySite = world.Witness("guard-route").Route.post;
-            foreach (var witness in squad)
+            var casualties = squad.Take(count).ToArray();
+            foreach (var witness in casualties)
             {
                 witness.transform.position = world.Ground(casualtySite) + Vector3.up * .86f;
                 var receiver = witness.GetComponentInChildren<MissionCombatTarget>();
@@ -47,7 +86,7 @@ namespace MochiGrove.TitanMission.Tests.PlayMode
             }
             var information = world.Host.AgentInformation;
             information.ScanDeaths();
-            foreach (var witness in squad)
+            foreach (var witness in casualties)
             {
                 Assert.That(information.Bodies.TryGetBody(SandboxInformation.BodyId(witness.Identity), out var body), Is.True);
                 // Remove discoverability for this case so that the actual routine's missed check-in supplies the trigger.
@@ -55,18 +94,9 @@ namespace MochiGrove.TitanMission.Tests.PlayMode
                     body.Rotation, body.MassKg, "burned", body.LootContainerId, BodyDisposition.Destroyed, default, null,
                     body.Revision + 1), body.Revision), Is.True);
             }
-            Assert.That(information.Capture().deaths.Count(row => row.deceased.StartsWith(SquadId)), Is.EqualTo(10));
-            world.Advance(81);
-            Assert.That(world.Mission.SearchActive, Is.False);
-            var due = information.Capture().orders.Single();
-            Assert.That(due.triggered, Is.LessThan(due.decided));
-            Assert.That(due.deployed, Is.GreaterThan(world.Host.AgentTick));
-            yield return world.Reload();
-
-            world.Advance((due.deployed - world.Host.AgentTick + 1) * SimulationClock.StepSeconds);
-            Assert.That(world.Mission.Data.searchCause, Is.EqualTo(MissionCause.MassCasualties));
-            Assert.That(world.Mission.Data.searchDeploymentTick, Is.EqualTo(due.deployed));
-            Assert.That(world.Host.AgentInformation.Capture().searchEvents, Is.Empty);
+            Assert.That(information.Capture().deaths.Count(row =>
+                row.deceased.StartsWith(SquadId, System.StringComparison.Ordinal)), Is.EqualTo(count));
+            return information;
         }
 
         private void AddTestSquad(TitanMissionHost host)
@@ -74,9 +104,14 @@ namespace MochiGrove.TitanMission.Tests.PlayMode
             var tuningField = Field(typeof(TitanMissionHost), "tuning");
             var policyField = Field(typeof(TitanMissionHost), "searchPolicy");
             var tuning = Object.Instantiate((MissionTuning)tuningField.GetValue(host));
+            var layout = Object.Instantiate(tuning.Layout);
+            var patrol = Object.Instantiate((AgentRoutineDefinition)Field(typeof(TitanMissionHost), "patrolRoutine").GetValue(host));
             var policy = Object.Instantiate((SearchPolicy)policyField.GetValue(host));
             definitions.Add(tuning);
+            definitions.Add(layout);
+            definitions.Add(patrol);
             definitions.Add(policy);
+            Field(typeof(AgentRoutineDefinition), "id").SetValue(patrol, PatrolId);
             Field(typeof(SearchPolicy), "deploymentDelayTicks").SetValue(policy, 240);
             policyField.SetValue(host, policy);
             var views = host.Witnesses.ToList();
@@ -93,10 +128,12 @@ namespace MochiGrove.TitanMission.Tests.PlayMode
                     Field(typeof(MissionCombatTarget), "witnessId").SetValue(damage, id);
                 var route = JsonUtility.FromJson<WitnessSchedule>(template);
                 route.id = id;
+                route.routine = patrol;
                 routes.Add(route);
                 views.Add(view);
             }
-            tuning.witnesses = routes.ToArray();
+            Field(typeof(MissionLayout), "witnessRoutes").SetValue(layout, routes.ToArray());
+            Field(typeof(MissionTuning), "layout").SetValue(tuning, layout);
             tuningField.SetValue(host, tuning);
             Field(typeof(TitanMissionHost), "witnesses").SetValue(host, views.ToArray());
         }

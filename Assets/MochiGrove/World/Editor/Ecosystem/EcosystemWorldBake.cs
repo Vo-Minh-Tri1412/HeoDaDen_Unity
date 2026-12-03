@@ -37,9 +37,9 @@ namespace MochiGrove.World.Editor.Ecosystem
             int code = 0;
             try
             {
-                bool reset = Environment.GetEnvironmentVariable("MOCHI_ECOSYSTEM_RESET") == "1";
+                bool reset = System.Environment.GetEnvironmentVariable("MOCHI_ECOSYSTEM_RESET") == "1";
                 var plan = EcosystemDefaults.EnsureWorldPlan(reset);
-                Bake(plan, Environment.GetEnvironmentVariable("MOCHI_ECOSYSTEM_OUT"));
+                Bake(plan, System.Environment.GetEnvironmentVariable("MOCHI_ECOSYSTEM_OUT"));
             }
             catch (Exception exception)
             {
@@ -77,6 +77,7 @@ namespace MochiGrove.World.Editor.Ecosystem
                     var worldCell = WorldPilotValidation.GetCell(scene);
                     string layerFolder = settings.GeneratedDirectory + "/Layers/" + TerrainCellBaker.CellName(cell);
                     var counts = BakeCell(plan, worldCell.Terrain, source, layerFolder);
+                    worldCell.Configure(cell, worldCell.Terrain, worldCell.Collider, EcosystemGroundPainter.PhysicalSurfaces);
                     TerrainProxyBaker.Bake(settings, worldCell);
                     if (!EditorSceneManager.SaveScene(scene)) throw new IOException("Could not save " + scenePath);
                     AssetDatabase.SaveAssets();
@@ -125,7 +126,7 @@ namespace MochiGrove.World.Editor.Ecosystem
             data.SetHeights(0, 0, heights);
         }
 
-        private static Dictionary<string, int> BakeCell(EcosystemWorldPlan plan, Terrain terrain, SourceRasterSet source,
+        internal static Dictionary<string, int> BakeCell(EcosystemWorldPlan plan, Terrain terrain, SourceRasterSet source,
             string layerFolder)
         {
             var data = terrain.terrainData;
@@ -158,7 +159,7 @@ namespace MochiGrove.World.Editor.Ecosystem
                     if (!rect.Contains(new Vector2(placement.Position.x, placement.Position.z))) continue;
                     var layer = profile.Layers[placement.Layer];
                     var species = layer.species[placement.Species];
-                    var variants = library.Get(species, profile.SnowCover, layer.crownRadius > 0f);
+                    var variants = library.Get(species, profile.SnowCover, layer);
                     var variant = variants[(int)(placement.VariantSeed % (uint)variants.Length)];
                     var treePrefab = library.TreePrefab(variant);
                     if (!prototypeIndex.TryGetValue(treePrefab, out int index))
@@ -200,6 +201,9 @@ namespace MochiGrove.World.Editor.Ecosystem
             foreach (var pair in EcosystemSliceBuilder.PaintDetails(data, origin, detailSources, library, plan.detailCellMetres, plan.seed))
                 counts["details/" + pair.Key] = pair.Value;
 
+            const string materialFolder = "Assets/MochiGrove/World/Authoring/v005/Ecosystem";
+            terrain.materialTemplate = EcosystemReactiveBake.TerrainMaterial(terrain.materialTemplate, materialFolder);
+            EcosystemReactiveBake.LabelTerrain(terrain);
             terrain.drawTreesAndFoliage = true;
             terrain.treeDistance = plan.treeDistance;
             terrain.treeBillboardDistance = plan.treeDistance;

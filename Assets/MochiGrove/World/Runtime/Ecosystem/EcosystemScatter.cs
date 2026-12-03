@@ -125,6 +125,12 @@ namespace MochiGrove.World.Runtime.Ecosystem
                 byLayer.TryGetValue(layer.nearLayer ?? "", out var parentLayer);
                 float cell = layer.minSpacing;
                 float expected = layer.densityPer100m2 / 100f * cell * cell;
+                // Subdivide dense placement grids. Sparse layers already leave most cells empty.
+                if (expected >= 0.45f)
+                {
+                    cell *= 0.5f;
+                    expected *= 0.25f;
+                }
                 if (expected <= 0) continue;
                 int candidates = Mathf.Max(1, Mathf.CeilToInt(expected));
                 float acceptance = expected / candidates;
@@ -148,7 +154,8 @@ namespace MochiGrove.World.Runtime.Ecosystem
                         float sinkRoll = rng.Value();
                         float speciesRoll = rng.Value() * totalWeight;
                         uint variant = rng.NextUInt();
-                        if (!area.Contains(new Vector2(x, z))) continue;
+                        uint shape = rng.NextUInt();
+                        if (roll >= acceptance || !area.Contains(new Vector2(x, z))) continue;
 
                         float probability = acceptance * Suitability(layer, x, z, clusterOffset, crowns);
                         if (roll >= probability) continue;
@@ -168,7 +175,6 @@ namespace MochiGrove.World.Runtime.Ecosystem
                         var normal = field.Normal(x, z);
                         var up = Vector3.Slerp(Vector3.up, normal, layer.alignToSlope);
                         var rotation = Quaternion.FromToRotation(Vector3.up, up) * Quaternion.Euler(0, yaw, 0);
-                        uint shape = rng.NextUInt();
                         if (layer.leanDegrees > 0)
                         {
                             float leanAngle = (shape & 0xFFFF) / 65535f * Mathf.PI * 2f;
@@ -222,7 +228,8 @@ namespace MochiGrove.World.Runtime.Ecosystem
             if (surfaces.Length == 0) return 1f;
             float sum = 0;
             foreach (string id in surfaces) sum += field.Surface(id, x, z);
-            return SmoothStep(0.12f, 0.4f, sum);
+            var blend = profile.BiomeBlendRange;
+            return SmoothStep(blend.x, blend.y, sum);
         }
 
         private static string[] SplitSurfaces(string value)

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 namespace MochiGrove.Agents.Runtime
 {
-    public sealed class AgentAppraisal : IAgentAppraisal
+    public sealed partial class AgentAppraisal : IAgentAppraisal
     {
         private static readonly IComparer<AgentAttention> ObserverOrder = Comparer<AgentAttention>.Create(
             (left, right) => StringComparer.Ordinal.Compare(left.Observer.Value, right.Observer.Value));
@@ -56,6 +56,10 @@ namespace MochiGrove.Agents.Runtime
             in AgentPerceptionSample perception, in AppraisalContext context, AppraisalProfile profile,
             string currentIntentId, IReadOnlyList<string> descriptionTags = null)
         {
+            if (episodePolicy != null)
+                return EvaluateSightEpisode(tick, perceivedActor, observerPosition, perception, context, profile,
+                    currentIntentId, descriptionTags);
+
             if (!perception.Observer.IsValid || !AppraisalReadings.IsId(perception.TrackId) ||
                 perception.SampleTick < oldestSampleTick || perception.SampleTick > tick)
                 return default;
@@ -106,6 +110,7 @@ namespace MochiGrove.Agents.Runtime
 
             long firstMissTick = exists && track.EndedTick >= 0 ? track.EndedTick : tick;
             tracks[key] = new AppraisalTrack(track.Attention, track.Decision, firstMissTick, tick);
+            if (episodes.TryGetValue(key, out var episode)) episode.EndBasis(tick);
         }
 
         /// <summary>Confirms an identifiable target only after sustained qualified sight.</summary>
@@ -185,6 +190,10 @@ namespace MochiGrove.Agents.Runtime
                 RemoveProjection(tracks[key].Attention.ObservedActor, key.Observer, key.TrackId);
                 tracks.Remove(key);
             }
+            foreach (var entry in episodes)
+                if (entry.Value.CanDiscard(tick)) discardedTracks.Add(entry.Key);
+            foreach (var key in discardedTracks)
+                if (episodes.TryGetValue(key, out var episode) && episode.CanDiscard(tick)) episodes.Remove(key);
         }
 
         private AppraisalContext Recall(long tick, in AgentPerceptionSample perception, in AppraisalContext context,

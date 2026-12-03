@@ -87,9 +87,10 @@ namespace MochiGrove.TitanMission.Integration
                         version = checkpoint.mission.schemaVersion;
                         return new MissionSession(tuning, titan, player);
                     }
-                    if (checkpoint.mission.schemaVersion is not (MissionSnapshot.ThermalSandboxVersion or
-                        MissionSnapshot.FlowSandboxVersion or MissionSnapshot.AgentSandboxVersion or MissionSnapshot.SandboxVersion))
+                    if (checkpoint.mission.schemaVersion > MissionSnapshot.SandboxVersion)
                         throw new NotSupportedException("Unsupported v004 world checkpoint mission version.");
+                    if (checkpoint.mission.schemaVersion < MissionSnapshot.ThermalSandboxVersion)
+                        throw new InvalidDataException("Invalid mission version in a v004 world checkpoint.");
                     var ids = new HashSet<Guid>();
                     foreach (var change in checkpoint.worldObjects)
                         if (change == null || !change.IsValid() || !ids.Add(Guid.ParseExact(change.id, "N")))
@@ -104,7 +105,9 @@ namespace MochiGrove.TitanMission.Integration
             version = saved.schemaVersion;
             if (tuning.sandbox && tuning.flow && IsOlderSandbox(version))
                 return new MissionSession(tuning, titan, player);
-            if (tuning.sandbox ? version < MissionSnapshot.LegacyEggVersion || version > MissionSnapshot.SandboxVersion :
+            if (tuning.sandbox && version < MissionSnapshot.LegacyEggVersion)
+                throw new InvalidDataException("Invalid sandbox mission version.");
+            if (tuning.sandbox ? version > MissionSnapshot.SandboxVersion :
                 saved.schemaVersion != MissionSnapshot.Version && saved.schemaVersion != MissionSnapshot.PreviousVersion)
                 throw new NotSupportedException("Save does not belong to the configured mission format: " + saved.schemaVersion);
             if (version >= MissionSnapshot.ThermalSandboxVersion && tuning.sandbox && (saved.sandbox?.portions == null ||
@@ -163,6 +166,7 @@ namespace MochiGrove.TitanMission.Integration
                 File.Move(backup + ".partial", backup);
                 migrationSource = null;
             }
+            // Replace archives the original file bytes and keeps the known-good .bak after recovery.
             if (File.Exists(primary))
                 File.Replace(temporary, primary, recovered ? primary + ".corrupt-" + Guid.NewGuid().ToString("N") : primary + ".bak");
             else

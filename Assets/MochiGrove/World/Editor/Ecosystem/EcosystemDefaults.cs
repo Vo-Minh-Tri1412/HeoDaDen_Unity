@@ -65,7 +65,7 @@ namespace MochiGrove.World.Editor.Ecosystem
         {
             var stands = new EcosystemStandSettings
             {
-                patchScaleMetres = 155, octaves = 2, biomeInfluence = 0.85f, forestBias = -0.015f,
+                patchScaleMetres = 225, octaves = 2, biomeInfluence = 1.35f, forestBias = 0.025f,
                 shadedAspectInfluence = 0.12f, hollowInfluence = 0.17f, moistureInfluence = 0.17f,
                 edgeSoftness = 0.08f, trailClearingMetres = 6, trailClearingFeatherMetres = 9
             };
@@ -114,9 +114,9 @@ namespace MochiGrove.World.Editor.Ecosystem
                 // ---- Woody structure
                 new EcosystemLayer
                 {
-                    id = "canopy", densityPer100m2 = 3.9f, minSpacing = 4.1f, footprintRadius = 0.8f, crownRadius = 7.2f,
+                    id = "canopy", densityPer100m2 = 3.4f, minSpacing = 3.6f, footprintRadius = 0.8f, crownRadius = 7.2f,
                     includeMargin = true, forestInterior = 1, forestEdge = 0.33f, openGround = 0, moistureAffinity = 0.10f,
-                    clusterScaleMetres = 30, clusterStrength = 0.12f, scaleRange = new Vector2(0.88f, 1.25f),
+                    clusterScaleMetres = 45, clusterStrength = 0.22f, scaleRange = new Vector2(0.76f, 1.28f),
                     slopeDegrees = new Vector2(0, 34), trailClearanceMetres = 3.5f,
                     leanDegrees = 4f, crownSpread = 0.2f,
                     species = List(Species("oak-tree-6468dd4d3eb240ef902b9057d9913606", 3, height: 19),
@@ -126,7 +126,7 @@ namespace MochiGrove.World.Editor.Ecosystem
                 },
                 new EcosystemLayer
                 {
-                    id = "edge-trees", densityPer100m2 = 2f, minSpacing = 2.8f, footprintRadius = 0.5f, crownRadius = 2.2f,
+                    id = "edge-trees", densityPer100m2 = 1.4f, minSpacing = 2.8f, footprintRadius = 0.5f, crownRadius = 2.2f,
                     includeMargin = true, forestInterior = 0.08f, forestEdge = 1, openGround = 0, habitatOffset = 0.02f,
                     clusterScaleMetres = 18, clusterStrength = 0.5f, scaleRange = new Vector2(0.8f, 1.25f),
                     slopeDegrees = new Vector2(0, 34), trailClearanceMetres = 2.5f,
@@ -410,6 +410,7 @@ namespace MochiGrove.World.Editor.Ecosystem
             });
             profile.Configure("Forest", "Meadow", stands, layers);
             profile.SetRequiredSurfaces("Forest");
+            profile.SetBiomeBlendRange(new Vector2(0.15f, 0.85f));
         }
 
         public const string PlainsProfilePath = Folder + "/CentralPlains.asset";
@@ -522,7 +523,7 @@ namespace MochiGrove.World.Editor.Ecosystem
         {
             var stands = new EcosystemStandSettings
             {
-                patchScaleMetres = 110, octaves = 3, biomeInfluence = 0f, forestBias = -0.13f,
+                patchScaleMetres = 195, octaves = 2, biomeInfluence = 0.48f, forestBias = -0.035f,
                 shadedAspectInfluence = 0.075f, hollowInfluence = 0.12f, moistureInfluence = 0.12f,
                 edgeSoftness = 0.08f, trailClearingMetres = 6, trailClearingFeatherMetres = 9
             };
@@ -552,9 +553,9 @@ namespace MochiGrove.World.Editor.Ecosystem
                 new EcosystemLayer
                 {
                     // Parkland: lone, spreading veterans standing in open meadow.
-                    id = "lone-trees", densityPer100m2 = 0.135f, minSpacing = 5.5f, footprintRadius = 1f, crownRadius = 8f,
+                    id = "lone-trees", densityPer100m2 = 0.065f, minSpacing = 5.5f, footprintRadius = 1f, crownRadius = 8f,
                     includeMargin = true,
-                    forestInterior = 0, forestEdge = 0.2f, openGround = 1, scaleRange = new Vector2(0.6f, 1.35f), clusterScaleMetres = 30, clusterStrength = 1f, clusterThreshold = 0.50f,
+                    forestInterior = 0, forestEdge = 0.2f, openGround = 1, scaleRange = new Vector2(0.6f, 1.35f), clusterScaleMetres = 53, clusterStrength = 1f, clusterThreshold = 0.56f,
                     slopeDegrees = new Vector2(0, 25), trailClearanceMetres = 4f,
                     leanDegrees = 5f, crownSpread = 0.25f,
                     species = List(Species("oak-tree-6468dd4d3eb240ef902b9057d9913606", 2, height: 16),
@@ -735,6 +736,7 @@ namespace MochiGrove.World.Editor.Ecosystem
             };
             profile.Configure("Forest", "Meadow", stands, layers);
             profile.SetRequiredSurfaces("Meadow");
+            profile.SetBiomeBlendRange(new Vector2(0.15f, 0.85f));
         }
 
         /// <summary>
@@ -963,13 +965,14 @@ namespace MochiGrove.World.Editor.Ecosystem
                 ?? throw new FileNotFoundException("Missing v005 terrain layer " + id);
 
             var meadow = Surface("Meadow");
-            TerrainLayer Grass(string name, Vector4 tint)
+            TerrainLayer Grass(string name, Vector4 tint, float tileMetres)
             {
                 string layerPath = folder + "/" + name + ".terrainlayer";
                 var layer = AssetDatabase.LoadAssetAtPath<TerrainLayer>(layerPath);
                 if (layer) return layer;
                 layer = UnityEngine.Object.Instantiate(meadow);
                 layer.diffuseRemapMax = tint;
+                layer.tileSize = Vector2.one * tileMetres;
                 AssetDatabase.CreateAsset(layer, layerPath);
                 return layer;
             }
@@ -981,9 +984,9 @@ namespace MochiGrove.World.Editor.Ecosystem
             palette.sand = Surface("Sand");
             palette.tundra = Surface("Tundra");
             // TODO(author): initial ground matching against the staged grass assets, for visual review.
-            palette.dryGrass = Grass("MeadowDry", new Vector4(0.68f, 0.56f, 0.46f, 1f));
-            palette.freshGrass = Grass("MeadowFresh", new Vector4(0.53f, 0.64f, 0.53f, 1f));
-            palette.dampGrass = Grass("MeadowDamp", new Vector4(0.35f, 0.47f, 0.42f, 1f));
+            palette.dryGrass = Grass("MeadowDry", new Vector4(0.62f, 0.56f, 0.48f, 1f), 6.4f);
+            palette.freshGrass = Grass("MeadowFresh", new Vector4(0.52f, 0.60f, 0.52f, 1f), 5f);
+            palette.dampGrass = Grass("MeadowDamp", new Vector4(0.42f, 0.49f, 0.44f, 1f), 8.1f);
             palette.litter = Ground(folder, "Litter", "forest_leaves_02/forest_leaves_02_diffuse_2k.jpg",
                 "forest_leaves_02/forest_leaves_02_nor_gl_2k.png", 3.2f, new Vector4(0.62f, 0.6f, 0.5f, 1f));
             palette.moss = Ground(folder, "Moss", "Moss001/Moss001_2K-JPG_Color.jpg",

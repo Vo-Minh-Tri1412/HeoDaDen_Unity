@@ -53,6 +53,28 @@ namespace MochiGrove.Agents.Runtime
                         (long)AgentAttitude.Normal, (long)AgentAttitude.Hostile);
             }
 
+            return ChooseResponse(attitude, perception.Detection01, currentIntentId);
+        }
+
+        internal AppraisalDecision DecideEpisode(AppraisalEpisode episode, long tick,
+            in AgentPerceptionSample perception, in AppraisalContext context, string currentIntentId,
+            AppraisalEpisodePolicy policy, bool witnessed)
+        {
+            for (int i = 0; i < rules.Length; i++)
+            {
+                var rule = rules[i];
+                bool matches = Matches(rule, perception, context);
+                int repeat = matches && witnessed ? policy.RepeatTicks(profile, rule) : 0;
+                string occurrence = matches && rule.Signal ? policy.Occurrence(perception, rule.Signal.Id) : null;
+                episode.EvaluateRule(i, tick, matches, rule.AttitudeSteps, repeat, occurrence, policy.RetentionTicks);
+            }
+            return ChooseResponse(episode.AttitudeAt(tick), perception.Detection01, currentIntentId);
+        }
+
+        internal int RuleCount => rules.Length;
+
+        private AppraisalDecision ChooseResponse(AgentAttitude attitude, float detection, string currentIntentId)
+        {
             int count = 0;
             foreach (var response in profile.Responses)
             {
@@ -60,7 +82,7 @@ namespace MochiGrove.Agents.Runtime
                     !MatchesCapability(response.RequiredCapabilityId))
                     continue;
 
-                float score = response.UtilityByDetection.Evaluate(perception.Detection01);
+                float score = response.UtilityByDetection.Evaluate(detection);
                 candidates[count++] = new AgentUtilityCandidate(response.IntentId, score);
             }
 

@@ -12,8 +12,9 @@ namespace MochiGrove.World.Editor
 
         public static void Bake(WorldImportSettings settings, WorldCell cell)
         {
-            if (cell.Terrain.materialTemplate == null || cell.Terrain.materialTemplate.shader.name != "Universal Render Pipeline/Terrain/Lit")
-                throw new InvalidOperationException("Distant albedo baker requires native URP Terrain Lit. A custom graph requires a verified custom baker.");
+            var shader = cell.Terrain.materialTemplate ? cell.Terrain.materialTemplate.shader : null;
+            if (!shader || (shader.name != "Universal Render Pipeline/Terrain/Lit" && shader.name != Ecosystem.EcosystemReactiveBake.TerrainShader))
+                throw new InvalidOperationException("Distant albedo baker requires a URP Terrain Lit splat layout.");
             var data = cell.Terrain.terrainData;
             Mesh mesh = TerrainProxyMesh.Build(data, settings.ProxyResolution, settings.ProxySkirtDepth);
             Store(mesh, AssetPath(settings, cell.Coordinate, "_Mesh.asset"));

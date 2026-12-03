@@ -1,7 +1,9 @@
+using System;
 using System.Collections.Generic;
 
 namespace MochiGrove.Agents.Runtime
 {
+    /// <summary>The physical world adapter supplies contact and body coverage for PhysicalActions and effect consumers.</summary>
     public readonly struct PhysicalContact
     {
         public string ActorPartId { get; }
@@ -15,7 +17,16 @@ namespace MochiGrove.Agents.Runtime
             ActorPartId = actorPartId;
             TargetPartId = targetPartId;
             TargetSocketId = targetSocketId;
-            ProtectiveEquipmentTags = protectiveEquipmentTags;
+            if (protectiveEquipmentTags == null)
+            {
+                ProtectiveEquipmentTags = null;
+                return;
+            }
+
+            var tags = new string[protectiveEquipmentTags.Count];
+            for (int i = 0; i < tags.Length; i++)
+                tags[i] = protectiveEquipmentTags[i];
+            ProtectiveEquipmentTags = Array.AsReadOnly(tags);
         }
     }
 }

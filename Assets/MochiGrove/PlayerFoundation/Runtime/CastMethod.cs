@@ -1,5 +1,6 @@
 using System;
 using MochiGrove.Gameplay.Runtime.Timing;
+using MochiGrove.PlayerFoundation.Runtime.Burst;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -15,7 +16,9 @@ namespace MochiGrove.PlayerFoundation.Runtime
         /// <summary>Apply the element's influences at the aimed point for a duration.</summary>
         Placed,
         /// <summary>Apply continuously at the aimed point while the trigger is held; costs mana per second.</summary>
-        Channelled
+        Channelled,
+        /// <summary>Release an effect centered on the caster.</summary>
+        Burst
     }
 
     /// <summary>
@@ -39,6 +42,9 @@ namespace MochiGrove.PlayerFoundation.Runtime
         [SerializeField, Min(.2f)] private float radius = 2.5f;
         [SerializeField, Min(.1f)] private float seconds = 4;
 
+        [SerializeField] private BurstMethodSettings burst;
+
+        public BurstMethodSettings BurstSettings => burst;
         public string Id => id;
         public string DisplayName => displayName;
         public CastDelivery Delivery => delivery;
@@ -50,6 +56,9 @@ namespace MochiGrove.PlayerFoundation.Runtime
         public float Range => range;
         public float Radius => radius;
         public float Seconds => seconds;
+        internal bool HasValidBurstSettings => BurstId.Valid(id) && !string.IsNullOrWhiteSpace(displayName) &&
+            float.IsFinite(cooldownSeconds) && cooldownSeconds is >= 0 and <= 600 &&
+            burst != null && burst.IsValid(baseMana, manaPerMetre);
 
         public void Validate()
         {
@@ -59,6 +68,8 @@ namespace MochiGrove.PlayerFoundation.Runtime
                 !(range > 0) || !(radius > 0) || !(seconds > 0) ||
                 (delivery is CastDelivery.Placed or CastDelivery.Channelled) && (trigger == null || trigger.bindings.Count == 0))
                 throw new InvalidOperationException("Invalid cast method: " + name);
+            if (delivery == CastDelivery.Burst && !HasValidBurstSettings)
+                throw new InvalidOperationException("Invalid Burst method: " + name);
         }
     }
 }

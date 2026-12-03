@@ -4,6 +4,7 @@ using UnityEngine;
 
 namespace MochiGrove.Agents.Runtime
 {
+    /// <summary>PhysicalActions authoring owns verb definitions consumed by admission and presentation.</summary>
     [CreateAssetMenu(menuName = "MochiGrove/Agents/Physical Verb")]
     public sealed class PhysicalVerbDefinition : ScriptableObject
     {
@@ -13,6 +14,7 @@ namespace MochiGrove.Agents.Runtime
         [SerializeField] private string targetPartId;
         [SerializeField] private string targetSocketId;
         [SerializeField] private bool requiresTargetAttachment;
+        [SerializeField] private bool requiresFreshSurprise;
         [SerializeField] private string[] blockingEquipmentTags = Array.Empty<string>();
         [SerializeField, Min(0)] private float minimumStrength;
         [SerializeField, Min(0)] private float targetStrengthFactor;
@@ -28,6 +30,7 @@ namespace MochiGrove.Agents.Runtime
         public string TargetPartId => targetPartId;
         public string TargetSocketId => targetSocketId;
         public bool RequiresTargetAttachment => requiresTargetAttachment;
+        public bool RequiresFreshSurprise => requiresFreshSurprise;
         public IReadOnlyList<string> BlockingEquipmentTags => blockingEquipmentTags;
         public float MinimumStrength => minimumStrength;
         public float TargetStrengthFactor => targetStrengthFactor;

@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.IO;
 using System.Reflection;
+using System.Text;
 using MochiGrove.Agents.Runtime;
 using MochiGrove.Gameplay.Runtime.Timing;
 using MochiGrove.TitanMission.Integration;
@@ -96,22 +97,22 @@ namespace MochiGrove.TitanMission.Tests.PlayMode
         {
             yield return world.Load(manual: true);
             Assert.That(world.Host.SaveFromShell(), Is.True);
-            string original = File.ReadAllText(world.CheckpointPath);
-            var outer = JsonUtility.FromJson<MissionCheckpoint>(original);
+            byte[] original = File.ReadAllBytes(world.CheckpointPath);
+            var outer = JsonUtility.FromJson<MissionCheckpoint>(File.ReadAllText(world.CheckpointPath));
             var agents = AgentMissionCheckpoint.Read(outer.mission.agentData, world.Host.AgentTick);
             agents.routines.progress[0].routine = "missing-routine";
             outer.mission.agentData = JsonUtility.ToJson(agents);
-            string incompatible = JsonUtility.ToJson(outer);
-            File.WriteAllText(world.CheckpointPath + ".bak", original);
-            File.WriteAllText(world.CheckpointPath, incompatible);
+            File.WriteAllBytes(world.CheckpointPath + ".bak", original);
+            File.WriteAllText(world.CheckpointPath, JsonUtility.ToJson(outer) + "\r\n", new UTF8Encoding(true));
+            byte[] incompatible = File.ReadAllBytes(world.CheckpointPath);
             yield return world.ReloadCheckpoint();
 
-            Assert.That(File.ReadAllText(world.CheckpointPath), Is.EqualTo(incompatible));
+            Assert.That(File.ReadAllBytes(world.CheckpointPath), Is.EqualTo(incompatible));
             Assert.That(world.Host.SaveFromShell(), Is.True);
             var archives = Directory.GetFiles(Path.GetDirectoryName(world.CheckpointPath), "mission.json.corrupt-*");
             Assert.That(archives, Has.Length.EqualTo(1));
-            Assert.That(File.ReadAllText(archives[0]), Is.EqualTo(incompatible));
-            Assert.That(File.ReadAllText(world.CheckpointPath + ".bak"), Is.EqualTo(original));
+            Assert.That(File.ReadAllBytes(archives[0]), Is.EqualTo(incompatible));
+            Assert.That(File.ReadAllBytes(world.CheckpointPath + ".bak"), Is.EqualTo(original));
             yield return world.ReloadCheckpoint();
         }
 

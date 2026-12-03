@@ -30,11 +30,11 @@ namespace MochiGrove.TitanMission.Integration
             try
             {
                 var state = JsonUtility.FromJson<AgentMissionCheckpoint>(json);
+                if (state != null && state.version > CurrentVersion)
+                    throw new NotSupportedException("Unsupported agent checkpoint version: " + state.version);
                 if (state == null || state.version < 0 || state.trades == null || state.routineDay < 0 ||
                     !float.IsFinite(state.routineHour) || state.routineHour < 0 || state.routineHour >= 24)
                     throw new InvalidDataException("Invalid agent checkpoint.");
-                if (state.version > CurrentVersion)
-                    throw new NotSupportedException("Unsupported agent checkpoint version: " + state.version);
                 state.RestoreMemory(new EncounterMemory(), tick);
                 if (state.version != 0 && state.information is { commandVersion: not 0 })
                     state.information?.ValidateClock(tick);

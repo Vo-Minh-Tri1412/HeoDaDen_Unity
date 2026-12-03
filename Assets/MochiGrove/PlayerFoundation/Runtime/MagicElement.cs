@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using MochiGrove.Gameplay.Runtime.Abilities;
 using MochiGrove.Gameplay.Runtime.WorldObjects;
+using MochiGrove.PlayerFoundation.Runtime.Burst;
 using UnityEngine;
 
 namespace MochiGrove.PlayerFoundation.Runtime
@@ -19,6 +20,9 @@ namespace MochiGrove.PlayerFoundation.Runtime
         {
             public CastMethod method;
             public FoundationSpell spell;
+            public BurstOutcomeProfile burst;
+            [Tooltip("Require this Burst override before using the element with this method.")]
+            public bool requireBurstOverride;
             [Tooltip("Optional progress flag that must be set for the override to apply.")]
             public string requiredFlag;
         }
