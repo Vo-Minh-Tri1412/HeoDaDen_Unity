@@ -37,7 +37,7 @@ namespace MochiGrove.Agents.Runtime
         {
             if (updating)
                 throw new InvalidOperationException("Physical actions are updating.");
-            var binding = new PhysicalVerbBinding(verb, releaseEffectId, requiresTargetAttachment);
+            var binding = new PhysicalVerbBinding(verb, releaseEffectId, requiresTargetAttachment || (verb && verb.RequiresTargetAttachment));
             verbs.Add(verb.Id, binding);
         }
 

@@ -50,8 +50,7 @@ namespace MochiGrove.TitanMission.Integration
             if (!Ready || sandbox.Orb.Active || actor.Interaction.IsCapturing || recovering) return PlayerCommandResult.Busy;
             if (!inventory.Items.TryGetValue(entry.ItemId, out var item) || item.Kind is not (ItemKind.Food or ItemKind.Drink))
                 return PlayerCommandResult.Invalid;
-            if (!inventory.Bag.Ledger.TryTake(entry, 1)) return PlayerCommandResult.Missing;
-            vitals.Consume(item, inventory.Stats);
+            if (!supplies.UseExact(entry, item, vitals)) return PlayerCommandResult.Missing;
             Say(GameStrings.Format(item.Kind == ItemKind.Food ? "notice.ate_item" : "notice.drank_item", item.View(1).Name));
             PublishFoundationView();
             return PlayerCommandResult.Ok;

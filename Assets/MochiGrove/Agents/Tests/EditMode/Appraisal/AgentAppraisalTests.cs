@@ -32,6 +32,22 @@ namespace MochiGrove.Agents.Tests.EditMode
         [TearDown]
         public void TearDown() => assets.Dispose();
 
+        [Test]
+        public void InterruptedSightResetsRecognitionAndLeavesOneAttributedMemory()
+        {
+            Assert.That(appraisal.ObserveKnownTarget(Guard, Traveller, TargetPosition, 1, 3, 10), Is.False);
+            appraisal.EndKnownTargetSight(Guard);
+            Assert.That(appraisal.ObserveKnownTarget(Guard, Traveller, TargetPosition, 4, 3, 10), Is.False);
+            Assert.That(appraisal.ObserveKnownTarget(Guard, Traveller, TargetPosition, 7, 3, 10), Is.True);
+            Assert.That(appraisal.ObserveKnownTarget(Guard, Traveller, TargetPosition, 8, 3, 10), Is.True);
+
+            var known = new List<AgentEncounter>();
+            memory.Collect(Guard, 8, known);
+            Assert.That(known, Has.Count.EqualTo(1));
+            Assert.That(known[0].RecognizedTarget, Is.EqualTo(Traveller));
+            Assert.That(known[0].ObservedTick, Is.EqualTo(7));
+        }
+
         [TestCase(StimulusChannel.Sight, StimulusChannel.Sight, "heat", "gesture", .8f, AgentAttitude.Alarmed)]
         [TestCase(StimulusChannel.Hearing, StimulusChannel.Sight, "heat", "gesture", .8f, AgentAttitude.Normal)]
         [TestCase(StimulusChannel.Sight, StimulusChannel.Hearing, "heat", "gesture", .8f, AgentAttitude.Normal)]

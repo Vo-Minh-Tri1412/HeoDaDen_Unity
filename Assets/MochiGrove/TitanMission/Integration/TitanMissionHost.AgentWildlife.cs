@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using MochiGrove.Agents.Runtime;
 using MochiGrove.Gameplay.Runtime.Timing;
 using MochiGrove.TitanMission.Runtime;
@@ -27,6 +28,22 @@ namespace MochiGrove.TitanMission.Integration
         private Transform[] birdSilhouettes;
         private Material birdMaterial;
         private long lastBirdCircleTick = -1;
+
+        private void ValidateWildlifeCheckpoint(MissionSession candidate, AgentMissionCheckpoint checkpoint)
+        {
+            if (checkpoint?.wildlife == null) return;
+            var ids = new HashSet<AgentId>();
+            foreach (var record in checkpoint.wildlife)
+            {
+                if (record == null || !record.Id.IsValid || !ids.Add(record.Id) ||
+                    record.regionId != candidate.TraceRegion || !field.Contains(record.position))
+                    throw new InvalidDataException("Invalid saved wildlife identity or placement.");
+                var profile = record.Id.Equals(BirdFlock) ? scavengerBirdProfile :
+                    Array.Find(wildlife, animal => animal && animal.Identity == record.Id.Value)?.BehaviourProfile;
+                if (!profile || !profile.Archetype || profile.Archetype.ContentId != record.ArchetypeId)
+                    throw new InvalidDataException("Saved wildlife requires a different archetype binding.");
+            }
+        }
 
         private void BindAgentWildlife()
         {
@@ -60,15 +77,24 @@ namespace MochiGrove.TitanMission.Integration
             var profile = animal.BehaviourProfile;
             if (!ReadTitanThreat(wildlifeObserver, sense))
             {
-                if (profile.Archetype.ContentId == "egg-forager" && Session.Data.sandbox.EggOnGround &&
+                if (AcceptsOpportunity(profile, EggOpportunity[0]) && Session.Data.sandbox.EggOnGround &&
                     Senses(wildlifeObserver.position, Session.Data.sandbox.eggPosition, animal.Spawn.species.foodSense))
                     AddWildlifeObservation("egg", EggOpportunity, Session.Data.sandbox.eggPosition, StimulusChannel.Scent);
-                if (profile.Archetype.ContentId == "body-predator" &&
+                if (AcceptsOpportunity(profile, BodyOpportunity[0]) &&
                     FindWildlifeBody(wildlifeObserver.position, animal.Spawn.species.foodSense, out var body))
                     AddWildlifeObservation(body.BodyId, BodyOpportunity, body.Location.Position, StimulusChannel.Scent);
             }
             wildlifeBehaviour.Step(new WildlifeReadings(wildlifeObserver, default, null, wildlifeObservations), profile, AgentTick);
             return wildlifeObservations.Count != 0;
+        }
+
+        private static bool AcceptsOpportunity(WildlifeProfile profile, string tag)
+        {
+            foreach (var intent in profile.Intents)
+                if (intent.RequiredPerceivedTags.Count == 1 && intent.RequiredPerceivedTags[0] == tag)
+                    foreach (var capability in profile.Archetype.Capabilities)
+                        if (capability == intent.RequiredCapabilityId) return true;
+            return false;
         }
 
         private void StepScavengerBirds()
@@ -85,8 +111,7 @@ namespace MochiGrove.TitanMission.Integration
 
         private string DiscoverCirclingBirds(MissionWitnessView witness)
         {
-            if (lastBirdCircleTick < 0 || AgentTick - lastBirdCircleTick >= 90 ||
-                information == null || !information.CanFindMoreEvidence(witness.Identity)) return null;
+            if (information == null || !information.CanFindMoreEvidence(witness.Identity)) return null;
             birdReadings.Clear();
             Session.TraceField.Collect(new AgentTraceQuery(AgentPoint(witness.transform.position), 85,
                 StimulusChannel.Sight, AgentTick, 64), birdReadings);

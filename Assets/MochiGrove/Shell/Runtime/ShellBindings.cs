@@ -79,6 +79,10 @@ namespace MochiGrove.Shell.Runtime
         {
             foreach (var action in training.FindActionMap("Gameplay", true).actions) yield return action;
             yield return training.FindAction("System/Pause", true);
+            foreach (var action in Ui.actions)
+                if (action.name is "CancelInventoryDrag" or "Secondary" or "RotateItem" or "Split" or "Unequip" or
+                    "PreviousTab" or "NextTab" or "RotateAvatar" or "MapWaypoint" or "MapFilters" or "CenterMap")
+                    yield return action;
             foreach (var action in mission.FindActionMap("The Blue", true).actions)
                 if (action.name is not ("Scout" or "Rise" or "Descend" or "DropSupplies")) yield return action;
             yield return place;
@@ -203,6 +207,7 @@ namespace MochiGrove.Shell.Runtime
                 {
                     foreach (var other in EditableActions())
                     {
+                        if ((action.actionMap == Ui) != (other.actionMap == Ui)) continue;
                         for (int i = 0; i < other.bindings.Count; i++)
                         {
                             if (other == action && i == index || !Eligible(other.bindings[i]) ||

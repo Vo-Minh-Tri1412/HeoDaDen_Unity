@@ -6,7 +6,6 @@ using MochiGrove.Gameplay.Runtime.Damage;
 using MochiGrove.Gameplay.Runtime.Feedback;
 using MochiGrove.Gameplay.Runtime.Localization;
 using MochiGrove.Gameplay.Runtime.Timing;
-using MochiGrove.NpcReaction.Runtime;
 using MochiGrove.PlayerFoundation.Contracts;
 using MochiGrove.PlayerFoundation.Runtime;
 using MochiGrove.PlayerUI;
@@ -47,7 +46,7 @@ namespace MochiGrove.TitanMission.Integration
 
         private void BindAgentHud()
         {
-            if (appraisal != null && foundationUiInstance.TryGetComponent<PlayerUiView>(out var playerUi))
+            if (observerIds != null && foundationUiInstance.TryGetComponent<PlayerUiView>(out var playerUi))
                 awarenessHud = playerUi.BindAwareness(view.Camera, witnesses.Length);
         }
 
@@ -68,25 +67,29 @@ namespace MochiGrove.TitanMission.Integration
         private void ShowAgentHit(Vector3 source) =>
             awarenessHud?.ShowHit(new AwarenessHit(PlayerAgentId, AgentPoint(source), AgentTick));
 
+        private AgentAppraisal PrepareAgentAppraisal(EncounterMemory memory, out AgentSignalSource source)
+        {
+            source = new AgentSignalSource();
+            var service = new AgentAppraisal(source, memory);
+            if (!castingSignal && !patrolAppraisal && !seniorAppraisal && !civilianAppraisal) return service;
+            source.Register(castingSignal);
+            service.RegisterProfile(patrolAppraisal);
+            service.RegisterProfile(seniorAppraisal);
+            service.RegisterProfile(civilianAppraisal);
+            return service;
+        }
+
         private void BindAgentAppraisal()
         {
-            if (!castingSignal && !patrolAppraisal && !seniorAppraisal && !civilianAppraisal) return;
-            signals = new AgentSignalSource();
-            signals.Register(castingSignal);
-            encounterMemory = new EncounterMemory();
-            appraisal = new AgentAppraisal(signals, encounterMemory);
-            appraisal.RegisterProfile(patrolAppraisal);
-            appraisal.RegisterProfile(seniorAppraisal);
-            appraisal.RegisterProfile(civilianAppraisal);
+            if (!castingSignal) return;
             observerIds = Array.ConvertAll(witnesses, witness => new AgentId(witness.Identity));
             witnessRecords = Array.ConvertAll(witnesses, witness =>
                 new AgentRecord(new AgentId(witness.Identity), WitnessAppraisalProfile(witness).Archetype.ContentId));
-            RestoreAgentEncounters();
         }
 
         internal void RecordAgentCast(string elementId, CastDelivery delivery)
         {
-            if (signals == null) return;
+            if (!castingSignal || signals == null) return;
             castExpiresTick = AgentTick + SimulationClock.TicksPerSecond;
             castQualifiers = new[] { elementId, DeliveryTag(delivery) };
         }
@@ -101,7 +104,7 @@ namespace MochiGrove.TitanMission.Integration
 
         private void StepAgentAppraisal()
         {
-            if (appraisal == null) return;
+            if (observerIds == null) return;
             using var sample = AppraisalMarker.Auto();
             long tick = AgentTick;
             Vector3 position = actor.transform.position;
@@ -180,7 +183,7 @@ namespace MochiGrove.TitanMission.Integration
             Vector3 offset = player - witness.transform.position;
             offset.y = 0;
             float distance = offset.magnitude;
-            bool approach = witness.Objective == GuardObjective.Patrol && !witness.Memory.Visible &&
+            bool approach = witness.Objective == GuardObjective.Patrol && !witness.HasKnownTargetInSight &&
                 decision.IntentId == "question" && distance <= ApproachDistance;
             bool flee = witness.Objective != GuardObjective.Report && decision.IntentId is ("panic" or "flee");
             bool attack = witness.Objective != GuardObjective.Report && decision.IntentId == "attack";

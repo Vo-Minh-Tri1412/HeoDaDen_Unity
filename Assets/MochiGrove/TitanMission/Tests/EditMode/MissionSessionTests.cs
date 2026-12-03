@@ -44,6 +44,26 @@ namespace MochiGrove.TitanMission.Tests.EditMode
         }
 
         [Test]
+        public void TraceOwnerKeepsContinuationIdentityAndExpiryAfterReload()
+        {
+            var mission = Campaign();
+            mission.Signal(MissionClue.Light, Vector3.zero, 10, 2);
+            string id = mission.Capture().clues.Single().traceId;
+            mission.Advance(.5);
+            mission.Signal(MissionClue.Light, Vector3.one, 10, 2);
+            var checkpoint = mission.Capture();
+            checkpoint.clues.Clear();
+
+            var restored = new MissionSession(tuning, default, default, checkpoint);
+            var trace = restored.Capture().clues.Single();
+            Assert.That(trace.traceId, Is.EqualTo(id));
+            Assert.That(trace.position, Is.EqualTo(Vector3.zero));
+            Assert.That(trace.expires, Is.EqualTo(2.5).Within(.0001));
+            restored.Advance(2);
+            Assert.That(restored.Capture().clues, Is.Empty);
+        }
+
+        [Test]
         public void SeenAndArrivedAndReportedAreDistinctWithUniqueIds()
         {
             var mission = Campaign();

@@ -251,5 +251,56 @@ namespace MochiGrove.TitanMission.Tests.EditMode
             saved.sandbox.portions.Add(portion);
             Assert.Throws<InvalidDataException>(() => new MissionSession(sandbox, default, default, saved));
         }
+
+        [Test]
+        public void VersionSevenArchiveRetainsTheExactSourceBytesAfterUpgrade()
+        {
+            string directory = Path.Combine(Path.GetTempPath(), "HeoDaDen-v7-" + System.Guid.NewGuid().ToString("N"));
+            using var store = new MissionStore(directory);
+            try
+            {
+                var checkpoint = new MissionSession(sandbox, default, default).Capture();
+                checkpoint.schemaVersion = MissionSnapshot.AgentSandboxVersion;
+                checkpoint.agentData = "{\"encounters\":[],\"trades\":[]}";
+                string original = JsonUtility.ToJson(checkpoint, true) + "\n";
+                string primary = Path.Combine(directory, "mission.json");
+                File.WriteAllText(primary, original);
+                var upgraded = store.Load(sandbox, default, default);
+                Assert.That(upgraded.Data.schemaVersion, Is.EqualTo(MissionSnapshot.SandboxVersion));
+                Assert.That(File.ReadAllText(primary), Is.EqualTo(original));
+                store.Save(upgraded);
+                Assert.That(File.ReadAllText(Directory.GetFiles(directory, "mission.json.pre-v8-*")[0]), Is.EqualTo(original));
+            }
+            finally
+            {
+                store.Dispose();
+                Directory.Delete(directory, true);
+            }
+        }
+
+        [Test]
+        public void NewerPrimaryRemainsSelectedForCompatibilityErrorEvenWithValidBackup()
+        {
+            string directory = Path.Combine(Path.GetTempPath(), "HeoDaDen-future-" + System.Guid.NewGuid().ToString("N"));
+            try
+            {
+                using var store = new MissionStore(directory, includesWorldObjects: true);
+                string primary = Path.Combine(directory, "mission.json");
+                var mission = new MissionSession(sandbox, default, default);
+                store.Save(mission, System.Array.Empty<WorldObjectChange>());
+                File.Copy(primary, primary + ".bak");
+                var newer = new MissionCheckpoint
+                {
+                    version = MissionCheckpoint.CurrentVersion,
+                    mission = new MissionSnapshot { schemaVersion = MissionSnapshot.SandboxVersion + 1 },
+                    worldObjects = System.Array.Empty<WorldObjectChange>()
+                };
+                string bytes = JsonUtility.ToJson(newer);
+                File.WriteAllText(primary, bytes);
+                Assert.Throws<System.NotSupportedException>(() => store.Load(sandbox, default, default));
+                Assert.That(File.ReadAllText(primary), Is.EqualTo(bytes));
+            }
+            finally { Directory.Delete(directory, true); }
+        }
     }
 }

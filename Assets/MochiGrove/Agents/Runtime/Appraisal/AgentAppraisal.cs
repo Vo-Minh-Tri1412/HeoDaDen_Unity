@@ -13,6 +13,8 @@ namespace MochiGrove.Agents.Runtime
         private readonly Dictionary<AppraisalProfile, AppraisalProfileBinding> bindings = new();
         private readonly Dictionary<string, AppraisalProfile> profiles = new(StringComparer.Ordinal);
         private readonly Dictionary<(AgentId Observer, string TrackId), AppraisalTrack> tracks = new();
+        private readonly Dictionary<AgentId, (AgentId Target, long FirstTick, long LatestTick, bool Confirmed)> knownSight = new();
+        private readonly Dictionary<AgentId, AgentEvidence> investigations = new();
         // Projection only. Appraisal state is looked up by the observer's local track.
         private readonly Dictionary<AgentId, Dictionary<AgentId, string>> projectedTracks = new();
         private readonly List<AgentEncounter> matches = new();
@@ -105,6 +107,43 @@ namespace MochiGrove.Agents.Runtime
             long firstMissTick = exists && track.EndedTick >= 0 ? track.EndedTick : tick;
             tracks[key] = new AppraisalTrack(track.Attention, track.Decision, firstMissTick, tick);
         }
+
+        /// <summary>Confirms an identifiable target only after sustained qualified sight.</summary>
+        public bool ObserveKnownTarget(AgentId observer, AgentId target, in AgentWorldPoint point, long tick,
+            int recognitionTicks, int memoryTicks)
+        {
+            if (!observer.IsValid || !target.IsValid || !AppraisalReadings.IsWorldPoint(point) ||
+                tick < oldestSampleTick || recognitionTicks < 0 || memoryTicks < 1)
+                return false;
+            if (knownSight.TryGetValue(observer, out var sight) && tick < sight.LatestTick) return false;
+            if (!sight.Target.Equals(target)) sight = (target, tick, tick, false);
+            if (!sight.Confirmed && tick - sight.FirstTick >= recognitionTicks)
+            {
+                sight.Confirmed = true;
+                memory.RecordFirsthand(new AgentEncounter($"sight:{target}:{sight.FirstTick}", observer, target,
+                    point, tick, tick + memoryTicks, 1, null));
+            }
+            sight.LatestTick = tick;
+            knownSight[observer] = sight;
+            return sight.Confirmed;
+        }
+
+        public bool HasKnownTargetInSight(AgentId observer) => knownSight.ContainsKey(observer);
+
+        public void EndKnownTargetSight(AgentId observer) => knownSight.Remove(observer);
+
+        public void Investigate(AgentId investigator, in AgentEvidence evidence)
+        {
+            if (!investigator.IsValid || evidence.Kind != AgentEvidenceKind.IndirectClue ||
+                !AppraisalReadings.IsWorldPoint(evidence.Location) || evidence.ObservedTick < oldestSampleTick ||
+                evidence.ExpiresTick <= evidence.ObservedTick ||
+                investigations.TryGetValue(investigator, out var current) && current.ObservedTick > evidence.ObservedTick)
+                return;
+            investigations[investigator] = evidence;
+        }
+
+        public bool TryGetInvestigation(AgentId investigator, long tick, out AgentEvidence evidence) =>
+            investigations.TryGetValue(investigator, out evidence) && evidence.ObservedTick <= tick && tick < evidence.ExpiresTick;
 
         public bool TryGetAttention(AgentId observer, AgentId actor, long tick, out AgentAttention attention)
         {

@@ -13,6 +13,7 @@ using MochiGrove.Gameplay.Runtime.Localization;
 using MochiGrove.Gameplay.Runtime.Timing;
 using MochiGrove.PlayerFoundation.Contracts;
 using MochiGrove.PlayerFoundation.Runtime;
+using MochiGrove.PlayerUI;
 using MochiGrove.TitanMission.Runtime;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -101,6 +102,7 @@ namespace MochiGrove.TitanMission.Integration
             if (saved?.hasWaypoint == true) waypoint = saved.waypointUv;
             if (foundationView == null) CreateFoundationView();
             PublishFoundationView();
+            if (foundationView is PlayerUiView playerUi) playerUi.BindActionMaps(controls.Actions, commands.Asset);
             foundationView.Bind(this);
         }
 

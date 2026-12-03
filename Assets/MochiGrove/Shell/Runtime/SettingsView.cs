@@ -124,7 +124,7 @@ namespace MochiGrove.Shell.Runtime
             string group = null;
             foreach (var action in bindings.EditableActions())
             {
-                string next = action.name switch
+                string next = action.actionMap == bindings.Ui ? "panel_group" : action.name switch
                 {
                     "Move" or "Look" or "Jump" or "Dodge" or "Sprint" => "move_group",
                     "Map" or "Inventory" or "Spellbook" or "Pause" or "Save" => "panel_group",

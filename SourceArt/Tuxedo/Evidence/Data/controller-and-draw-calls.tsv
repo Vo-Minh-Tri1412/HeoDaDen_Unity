@@ -1,0 +1,70 @@
+game_action	15-gameplay-jump-land	0	None	True	1968.984|770.8119|4734.381	0	0
+game_action	15-gameplay-jump-land	6	None	True	1968.984|770.8119|4734.381	0	0
+game_action	15-gameplay-jump-land	12	None	True	1968.984|770.8119|4734.381	0	0
+game_action	15-gameplay-jump-land	13	None	False	1968.984|770.987|4734.381	0	0
+game_action	15-gameplay-jump-land	18	None	False	1968.984|771.8599|4734.381	0	0
+game_action	15-gameplay-jump-land	24	None	False	1968.984|772.2947|4734.381	0	0
+game_action	15-gameplay-jump-land	30	None	False	1968.984|772.1165|4734.381	0	0
+game_action	15-gameplay-jump-land	36	None	False	1968.984|771.3251|4734.381	0	0
+game_action	15-gameplay-jump-land	42	None	True	1968.984|770.8118|4734.381	0	0
+game_action	15-gameplay-jump-land	48	None	True	1968.984|770.8118|4734.381	0	0
+game_action	15-gameplay-jump-land	54	None	True	1968.984|770.8118|4734.381	0	0
+game_action	15-gameplay-jump-land	60	None	True	1968.984|770.8118|4734.381	0	0
+game_action	15-gameplay-jump-land	66	None	True	1968.984|770.8118|4734.381	0	0
+game_action	15-gameplay-jump-land	72	None	True	1968.984|770.8118|4734.381	0	0
+game_action	15-gameplay-jump-land	78	None	True	1968.984|770.8118|4734.381	0	0
+game_action	15-gameplay-jump-land	84	None	True	1968.984|770.8118|4734.381	0	0
+game_action	16-gameplay-punch	0	None	True	1968.984|770.8119|4734.381	0	0
+game_action	16-gameplay-punch	6	None	True	1968.984|770.8119|4734.381	0	0
+game_action	16-gameplay-punch	12	None	True	1968.984|770.8119|4734.381	0	0
+game_action	16-gameplay-punch	13	Melee	True	1968.984|770.8119|4734.381	0	0
+game_action	16-gameplay-punch	18	Melee	True	1968.984|770.8119|4734.381	0	0
+game_action	16-gameplay-punch	24	Melee	True	1968.984|770.8119|4734.381	0	0
+game_action	16-gameplay-punch	30	Melee	True	1968.984|770.8119|4734.381	0	0
+game_action	16-gameplay-punch	36	None	True	1968.984|770.8119|4734.381	0	0
+game_action	16-gameplay-punch	42	None	True	1968.984|770.8119|4734.381	0	0
+game_action	16-gameplay-punch	48	None	True	1968.984|770.8119|4734.381	0	0
+game_action	16-gameplay-punch	54	None	True	1968.984|770.8119|4734.381	0	0
+game_action	16-gameplay-punch	60	None	True	1968.984|770.8119|4734.381	0	0
+game_action	16-gameplay-punch	66	None	True	1968.984|770.8119|4734.381	0	0
+game_action	16-gameplay-punch	72	None	True	1968.984|770.8119|4734.381	0	0
+game_action	16-gameplay-punch	78	None	True	1968.984|770.8119|4734.381	0	0
+game_action	16-gameplay-punch	84	None	True	1968.984|770.8119|4734.381	0	0
+game_action	17-gameplay-cast	0	None	True	1968.984|770.8119|4734.381	0	0
+game_action	17-gameplay-cast	6	None	True	1968.984|770.8119|4734.381	0	0
+game_action	17-gameplay-cast	12	None	True	1968.984|770.8119|4734.381	0	0
+game_action	17-gameplay-cast	13	Ability	True	1968.984|770.8119|4734.381	1	1
+game_action	17-gameplay-cast	18	Ability	True	1968.984|770.8119|4734.381	1	1
+game_action	17-gameplay-cast	24	None	True	1968.984|770.8119|4734.381	1	0
+game_action	17-gameplay-cast	30	None	True	1968.984|770.8119|4734.381	1	0
+game_action	17-gameplay-cast	36	None	True	1968.984|770.8119|4734.381	1	0
+game_action	17-gameplay-cast	42	None	True	1968.984|770.8119|4734.381	1	0
+game_action	17-gameplay-cast	48	None	True	1968.984|770.8119|4734.381	1	0
+game_action	17-gameplay-cast	54	None	True	1968.984|770.8119|4734.381	1	0
+game_action	17-gameplay-cast	60	None	True	1968.984|770.8119|4734.381	1	0
+game_action	17-gameplay-cast	66	None	True	1968.984|770.8119|4734.381	1	0
+game_action	17-gameplay-cast	72	None	True	1968.984|770.8119|4734.381	1	0
+game_action	17-gameplay-cast	78	None	True	1968.984|770.8119|4734.381	1	0
+game_action	17-gameplay-cast	84	None	True	1968.984|770.8119|4734.381	1	0
+game_action	18-gameplay-dodge	0	None	True	1968.984|770.8119|4734.381	1	0
+game_action	18-gameplay-dodge	6	None	True	1968.984|770.8119|4734.381	1	0
+game_action	18-gameplay-dodge	12	None	True	1968.984|770.8119|4734.381	1	0
+game_action	18-gameplay-dodge	13	Dodge	True	1969.07|770.8148|4734.435	1	0
+game_action	18-gameplay-dodge	18	Dodge	True	1970.533|770.8643|4735.348	1	0
+game_action	18-gameplay-dodge	24	None	True	1970.533|770.8643|4735.348	1	0
+game_action	18-gameplay-dodge	30	None	True	1970.533|770.8643|4735.348	1	0
+game_action	18-gameplay-dodge	36	None	True	1970.533|770.8643|4735.348	1	0
+game_action	18-gameplay-dodge	42	None	True	1970.533|770.8643|4735.348	1	0
+game_action	18-gameplay-dodge	48	None	True	1970.533|770.8643|4735.348	1	0
+game_action	18-gameplay-dodge	54	None	True	1970.533|770.8643|4735.348	1	0
+game_action	18-gameplay-dodge	60	None	True	1970.533|770.8643|4735.348	1	0
+game_action	18-gameplay-dodge	66	None	True	1970.533|770.8643|4735.348	1	0
+game_action	18-gameplay-dodge	72	None	True	1970.533|770.8643|4735.348	1	0
+game_action	18-gameplay-dodge	78	None	True	1970.533|770.8643|4735.348	1	0
+game_action	18-gameplay-dodge	84	None	True	1970.533|770.8643|4735.348	1	0
+isolated_draws	0	55	37	37
+isolated_draws	1	55	40	40
+isolated_draws	2	55	40	40
+isolated_draws	3	55	40	40
+isolated_draws	4	55	46	46
+cast_releases	1

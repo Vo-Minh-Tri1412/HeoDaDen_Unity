@@ -1,3 +1,4 @@
+using MochiGrove.Gameplay.Runtime.Localization;
 using TMPro;
 using System;
 using System.Collections.Generic;
@@ -181,17 +182,10 @@ namespace MochiGrove.PlayerUI
 
         internal void UpdateDrag()
         {
-            if (!_dragging) return;
-            var keyboard = Keyboard.current;
-            var mouse = Mouse.current;
-            if (keyboard != null && keyboard.escapeKey.wasPressedThisFrame ||
-                mouse != null && mouse.rightButton.wasPressedThisFrame)
-            {
-                CancelDrag();
-                return;
-            }
+            var input = _ui.Input;
+            if (!_dragging || input == null) return;
 
-            if (keyboard != null && keyboard.rKey.wasPressedThisFrame)
+            if (input.RotateItem.WasPressedThisFrame())
             {
                 _dragRotated = !_dragRotated;
                 int prevW = _dragWidth;
@@ -200,8 +194,8 @@ namespace MochiGrove.PlayerUI
                 ResizeGhost();
             }
 
-            if (mouse != null)
-                _lastPointerScreen = mouse.position.ReadValue();
+            if (input.Point.activeControl != null)
+                _lastPointerScreen = input.Point.ReadValue<Vector2>();
 
             UpdateGhostAndPreview(_lastPointerScreen);
         }
@@ -391,13 +385,13 @@ namespace MochiGrove.PlayerUI
         private void StartDrag(ContainerSection section, PlayerUiGridCell cell, PointerEventData data)
         {
             if (data.button != PointerEventData.InputButton.Left || cell?.Item == null) return;
-            bool shift = Keyboard.current != null && Keyboard.current.shiftKey.isPressed;
+            bool split = _ui.Input?.Split.IsPressed() == true;
             _ui.PlayCue?.Invoke("ui.item_lift");
             _dragging = true;
             _pendingRebuild = false;
             _dragCell = cell;
             _dragSourceContainerId = section.Container.Id;
-            _dragQuantity = shift && cell.Item.Quantity > 1 ? Mathf.Max(1, cell.Item.Quantity / 2) : cell.Item.Quantity;
+            _dragQuantity = split && cell.Item.Quantity > 1 ? Mathf.Max(1, cell.Item.Quantity / 2) : cell.Item.Quantity;
             _dragWidth = cell.Width;
             _dragHeight = cell.Height;
             _dragRotated = cell.Rotated;
@@ -468,7 +462,8 @@ namespace MochiGrove.PlayerUI
 
                 _ghostFrame.Style(PlayerUiFrame.WithAlpha(_ui.Cell, .95f), valid ? _ui.Pink : new Color32(255, 88, 118, 255),
                     PlayerUiFrame.WithAlpha(_ui.Pink, .45f), 6);
-                _ghostHint.text = isMerge ? "Merge" : _dragWidth != _dragHeight ? "R Rotate" : "";
+                _ghostHint.text = isMerge ? GameStrings.Get("inventory.merge") : _dragWidth != _dragHeight
+                    ? GameStrings.Format("inventory.rotate_hint", _ui.Input?.RotateItem.GetBindingDisplayString()) : "";
                 _ghostHint.color = _ui.Cyan;
             }
             else
@@ -476,7 +471,7 @@ namespace MochiGrove.PlayerUI
                 _previewRoot.gameObject.SetActive(false);
                 Color dropTint = new Color32(255, 166, 92, 255);
                 _ghostFrame.Style(new Color32(58, 24, 34, 240), dropTint, PlayerUiFrame.WithAlpha(dropTint, .65f), 6);
-                _ghostHint.text = "Drop on ground";
+                _ghostHint.text = GameStrings.Get("inventory.drop_on_ground");
                 _ghostHint.color = dropTint;
             }
         }

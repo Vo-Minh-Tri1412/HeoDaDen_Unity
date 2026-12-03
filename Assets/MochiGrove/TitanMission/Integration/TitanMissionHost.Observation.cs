@@ -1,5 +1,7 @@
 using System;
+using MochiGrove.Gameplay.Runtime.Localization;
 using System.Collections.Generic;
+using MochiGrove.Agents.Runtime;
 using MochiGrove.Gameplay.Runtime.Abilities;
 using MochiGrove.Gameplay.Runtime.Actions;
 using MochiGrove.Gameplay.Runtime.Damage;
@@ -46,7 +48,7 @@ namespace MochiGrove.TitanMission.Integration
             sandboxPlayerHealth = actor.GetComponent<FoundationHealthReceiver>();
             if (!sandboxPlayerHealth) throw new InvalidOperationException("The sandbox actor needs a bound combat damage receiver.");
             // Preserve the sandbox's flat armor mitigation. Health ownership and evasion are shared.
-            sandboxPlayerHealth.Bind(vitals, inventory, (damage, defense) => Mathf.Max(1, damage - defense));
+            sandboxPlayerHealth.Bind(vitals, inventory, DamageMitigation.SandboxFlat);
             int windup = Mathf.Max(1, ActionTiming.ToTicks(tuning.sandboxStrikeWindup));
             int recovery = Mathf.Max(1, ActionTiming.ToTicks(tuning.attackInterval));
             titanStrikeTiming = new ActionTiming(windup, windup + 1, windup + 1, recovery - 1);
@@ -193,7 +195,7 @@ namespace MochiGrove.TitanMission.Integration
             if (!canStrike)
             {
                 Feedback.Publish(new CombatFeedbackEvent(FeedbackKind.TitanMiss, data.titan));
-                Say("The Blue missed.");
+                Say(GameStrings.Get("notice.titan_missed"));
                 return;
             }
 
@@ -205,7 +207,7 @@ namespace MochiGrove.TitanMission.Integration
             {
                 Feedback.Publish(new CombatFeedbackEvent(FeedbackKind.Evaded, contact.Point, contact.Direction,
                     heavy: true));
-                Say("Dodged The Blue's strike.");
+                Say(GameStrings.Get("notice.titan_dodged"));
                 return;
             }
             if (!damage.Applied) return;
@@ -213,7 +215,7 @@ namespace MochiGrove.TitanMission.Integration
             ShowAgentHit(data.titan);
             Feedback.Publish(new CombatFeedbackEvent(FeedbackKind.DamageTaken, contact.Point, contact.Direction,
                 damage.AppliedDamage, isKill: lethal, heavy: true));
-            Say("The Blue counterattacked.");
+            Say(GameStrings.Get("notice.titan_countered"));
             if (damage.RemainingHealth > 0) return;
             behavior.titanPursuing = false;
             strike.Cancel();
@@ -345,15 +347,15 @@ namespace MochiGrove.TitanMission.Integration
                 if (!guard.CanInvestigate(Session) || !guard.SeesObject(sandboxEggTarget)) continue;
                 state.guardCheckedEgg = true;
                 state.guardCheckedPosition = state.eggPosition;
-                guard.Investigate(state.eggPosition, now, ClueOrigin.Perceived);
+                guard.Investigate(state.eggPosition, now);
                 bool companion = RelayInvestigation(guard, state.eggPosition, now);
-                Say(companion ? "Guard spotted something strange and called backup." : "Guard is inspecting something strange.");
+                Say(GameStrings.Get(companion ? "notice.guard_called_backup" : "notice.guard_inspecting"));
                 return;
             }
         }
 
-        private void RelayFieldStimulus(MissionWitnessView origin, MissionSignal signal) =>
-            RelayInvestigation(origin, signal.position, Session.Data.clock);
+        private void RelayFieldStimulus(MissionWitnessView origin, AgentTrace signal) =>
+            RelayInvestigation(origin, signal.Location.Position, Session.Data.clock);
 
         private bool RelayInvestigation(MissionWitnessView origin, Vector3 point, double now)
         {
@@ -369,7 +371,7 @@ namespace MochiGrove.TitanMission.Integration
                 nearest = distance;
             }
             if (!recipient) return false;
-            recipient.Investigate(point, now, ClueOrigin.Reported, origin.Identity);
+            recipient.Investigate(point, now, origin.Identity);
             return true;
         }
 

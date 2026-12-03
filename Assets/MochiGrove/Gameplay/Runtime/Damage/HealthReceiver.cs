@@ -28,7 +28,7 @@ namespace MochiGrove.Gameplay.Runtime.Damage
         {
             if (!CanReceiveHits || !request.IsValid) return new DamageResult(0, CurrentHealth);
             if (actor && actor.EvadesHits) return new DamageResult(0, CurrentHealth, evaded: true);
-            float amount = Mathf.Min(CurrentHealth, request.Damage);
+            float amount = DamageRules.Resolve(request.Damage, CurrentHealth);
             CurrentHealth -= amount;
             var result = new DamageResult(amount, CurrentHealth);
             Damaged?.Invoke(request, result);

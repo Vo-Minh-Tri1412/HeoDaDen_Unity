@@ -23,6 +23,9 @@ MonoBehaviour:
     terraceStepMetres: 24
     terraceCoverage: 0.42
     terraceRiser: 0.3
+    coldTerraceRetention: 0
+    alpineElevationMetres: {x: 950, y: 1150}
+    coldGullyRetention: 0.52
     gullyScaleMetres: 420
     gullyDepthMetres: 12
     knollScaleMetres: 55

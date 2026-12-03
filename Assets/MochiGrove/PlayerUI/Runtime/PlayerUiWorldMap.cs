@@ -177,21 +177,20 @@ namespace MochiGrove.PlayerUI
             LayoutMap();
         }
 
-        internal void UpdateInput(Keyboard keyboard)
+        internal void UpdateInput(PlayerUiActionBindings input)
         {
-            if (keyboard == null || _map?.Texture == null) return;
-            if (keyboard.gKey.wasPressedThisFrame) Recenter();
-            if (keyboard.rKey.wasPressedThisFrame)
+            if (_map?.Texture == null) return;
+            if (input.CenterMap.WasPressedThisFrame()) Recenter();
+            if (input.MapWaypoint.WasPressedThisFrame())
             {
-                var mouse = Mouse.current;
-                if (_selected == null && mouse != null && RectTransformUtility.RectangleContainsScreenPoint(_viewport, mouse.position.ReadValue(), _ui.Camera) &&
-                    Local(mouse.position.ReadValue(), _ui.Camera, out var local))
+                Vector2 pointer = input.Point.ReadValue<Vector2>();
+                if (_selected == null && input.Point.activeControl != null && RectTransformUtility.RectangleContainsScreenPoint(_viewport, pointer, _ui.Camera) &&
+                    Local(pointer, _ui.Camera, out var local))
                     _point = _center + local / (MapSize * _zoom);
                 SetWaypoint();
             }
-            if (keyboard.fKey.wasPressedThisFrame) EventSystem.current?.SetSelectedGameObject(_filterButtons[0].gameObject);
-            var axis = new Vector2((keyboard.dKey.isPressed ? 1 : 0) - (keyboard.aKey.isPressed ? 1 : 0),
-                (keyboard.wKey.isPressed ? 1 : 0) - (keyboard.sKey.isPressed ? 1 : 0));
+            if (input.MapFilters.WasPressedThisFrame()) EventSystem.current?.SetSelectedGameObject(_filterButtons[0].gameObject);
+            var axis = input.Navigate.ReadValue<Vector2>();
             if (axis.sqrMagnitude == 0) return;
             _center += axis.normalized * (Time.unscaledDeltaTime * .46f / _zoom);
             Clamp();

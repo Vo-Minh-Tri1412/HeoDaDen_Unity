@@ -11,96 +11,116 @@ namespace MochiGrove.TitanMission.Runtime
     public sealed partial class MissionSession
     {
         private const int MaxClues = 64;
-        private readonly AgentTraceField missionTraces = new();
-        private readonly Dictionary<string, MissionSignal> traceRecords = new(StringComparer.Ordinal);
-        private readonly List<AgentTrace> traceReadings = new(MaxClues);
+        private AgentTraceField missionTraces = new();
+        private readonly List<AgentTrace> activeTraces = new(MaxClues);
         internal AgentTraceField TraceField => missionTraces;
         internal string TraceRegion => Tuning.Layout ? Tuning.Layout.ContentId : "sandbox";
-        private long TraceTick => ToTraceTick(Data.clock);
+        internal long TraceTick => ToTraceTick(Data.clock);
 
-        public void Signal(MissionClue kind, Vector3 position, float range, float lifetime = 0)
+        public void Signal(MissionClue kind, Vector3 position, float range, float lifetime = 0) =>
+            Signal(kind, position, range, lifetime, default);
+
+        internal void Signal(MissionClue kind, Vector3 position, float range, float lifetime,
+            AgentId source, bool continuous = true)
         {
             if (!Finite(position) || !Positive(range) || !Nonnegative(lifetime)) return;
-            double expires = Data.clock + (lifetime > 0 ? lifetime : Tuning.clueLifetime);
-            foreach (var existing in Data.clues)
+            long tick = TraceTick;
+            long expires = Expiry(Data.clock + (lifetime > 0 ? lifetime : Tuning.clueLifetime), tick);
+            string kindId = kind.ToString();
+            missionTraces.RetireExpired(tick);
+            activeTraces.Clear();
+            missionTraces.CollectActive(TraceRegion, tick, activeTraces);
+            int authoredClues = 0;
+            var retiring = default(AgentTrace);
+            var continuing = default(AgentTrace);
+            foreach (var trace in activeTraces)
             {
-                if (existing.kind != kind || existing.covered ||
-                    (existing.position - position).sqrMagnitude > range * range * .09f) continue;
-                if (PublishTrace(existing, TraceTick, Math.Max(expires, existing.expires), Math.Max(range, existing.range)))
-                    return;
+                if (!Enum.TryParse<MissionClue>(trace.KindId, out _)) continue;
+                authoredClues++;
+                if (EarlierExpiry(trace, retiring)) retiring = trace;
+                if (continuous && trace.KindId == kindId && trace.Source.Equals(source) && trace.Cover01 <= 0 &&
+                    (trace.Location.Position - position).sqrMagnitude <= range * range * .09f &&
+                    (continuing.TraceId == null || Older(trace, continuing)))
+                    continuing = trace;
             }
-            if (Data.clues.Count >= MaxClues)
+            if (continuing.TraceId != null)
             {
-                int oldest = 0;
-                for (int i = 1; i < Data.clues.Count; i++)
-                    if (Data.clues[i].expires < Data.clues[oldest].expires) oldest = i;
-                var retiring = Data.clues[oldest];
-                if (!missionTraces.TryRemove(retiring.traceId, TraceTick))
-                    missionTraces.RetireExpired(retiring.traceId, TraceTick);
-                traceRecords.Remove(retiring.traceId);
-                Data.clues.RemoveAt(oldest);
+                var update = new AgentTrace(continuing.TraceId, kindId, continuing.Location, source,
+                    continuing.CreatedTick, tick, Math.Max(expires, continuing.ExpiresTick), Channels(kind),
+                    1, Math.Max(range, continuing.RangeMeters), 0);
+                missionTraces.TryPublish(update, allowSameTickRefresh: true);
+                return;
             }
-            var created = new MissionSignal { traceId = NewTraceId(), kind = kind, position = position, created = Data.clock };
-            if (!PublishTrace(created, TraceTick, expires, range)) return;
-            Data.clues.Add(created);
-            traceRecords.Add(created.traceId, created);
+            if (authoredClues >= MaxClues) missionTraces.TryRemove(retiring.TraceId, tick);
+            missionTraces.TryPublish(new AgentTrace(NewTraceId(), kindId, new AgentWorldPoint(TraceRegion, position),
+                source, tick, tick, expires, Channels(kind), 1, range, 0));
         }
 
-        internal void CollectTraces(Vector3 center, float radius, StimulusChannel channels, List<MissionSignal> destination)
+        private static bool EarlierExpiry(in AgentTrace first, in AgentTrace second) =>
+            second.TraceId == null || first.ExpiresTick < second.ExpiresTick ||
+            first.ExpiresTick == second.ExpiresTick && Older(first, second);
+
+        private static bool Older(in AgentTrace first, in AgentTrace second) =>
+            first.CreatedTick < second.CreatedTick || first.CreatedTick == second.CreatedTick &&
+            StringComparer.Ordinal.Compare(first.TraceId, second.TraceId) < 0;
+
+        private void CaptureMissionTraces(MissionSnapshot copy)
         {
-            traceReadings.Clear();
-            missionTraces.Collect(new AgentTraceQuery(new AgentWorldPoint(TraceRegion, center), radius, channels,
-                TraceTick, MaxClues), traceReadings);
-            foreach (var reading in traceReadings)
-                if (traceRecords.TryGetValue(reading.TraceId, out var record)) destination.Add(record);
+            missionTraces.RetireExpired(TraceTick);
+            var snapshot = missionTraces.CaptureSnapshot();
+            copy.traceData = JsonUtility.ToJson(new MissionTraceCheckpoint(snapshot));
+            // Compatibility projection for callers of Capture. The store writes the owner snapshot.
+            foreach (var row in snapshot.Traces)
+                if (Enum.TryParse<MissionClue>(row.Trace.KindId, out var kind))
+                    copy.clues.Add(ProjectClue(row.Trace, kind));
         }
 
-        private bool PublishTrace(MissionSignal signal, long tick, double expires, float range)
+        private static MissionSignal ProjectClue(in AgentTrace trace, MissionClue kind) => new()
         {
-            var channels = signal.kind switch
-            {
-                MissionClue.Sound => StimulusChannel.Hearing,
-                MissionClue.Scent => StimulusChannel.Scent,
-                _ => StimulusChannel.Sight
-            };
-            if (traceRecords.ContainsKey(signal.traceId) && signal.refreshedTick == tick &&
-                signal.range >= range && signal.expires >= expires) return true;
-            var trace = new AgentTrace(signal.traceId, signal.kind.ToString(), new AgentWorldPoint(TraceRegion, signal.position),
-                default, ToTraceTick(signal.created), tick, Math.Max(tick + 1, (long)Math.Ceiling(expires * SimulationClock.TicksPerSecond)),
-                channels, 1, range, signal.covered ? .82f : 0);
-            if (!missionTraces.TryPublish(trace, allowSameTickRefresh: true)) return false;
-            signal.refreshedTick = tick;
-            signal.expires = expires;
-            signal.range = range;
-            return true;
-        }
+            traceId = trace.TraceId,
+            kind = kind,
+            position = trace.Location.Position,
+            created = trace.CreatedTick * SimulationClock.StepSeconds,
+            expires = trace.ExpiresTick * SimulationClock.StepSeconds,
+            range = trace.RangeMeters,
+            covered = trace.Cover01 > 0,
+            refreshedTick = trace.RefreshedTick
+        };
 
         private void RestoreMissionTraces()
         {
-            foreach (var trace in Data.clues)
+            if (!string.IsNullOrEmpty(Data.traceData))
             {
-                if (trace.expires <= Data.clock) continue;
-                if (string.IsNullOrEmpty(trace.traceId)) trace.traceId = NewTraceId();
-                if (!PublishTrace(trace, Math.Max(trace.refreshedTick, ToTraceTick(trace.created)), trace.expires, trace.range) ||
-                    !traceRecords.TryAdd(trace.traceId, trace))
+                missionTraces = MissionTraceCheckpoint.Restore(Data.traceData, TraceRegion, TraceTick);
+                Data.traceData = null;
+                Data.clues.Clear();
+                return;
+            }
+            foreach (var clue in Data.clues)
+            {
+                if (clue.expires <= Data.clock) continue;
+                string id = string.IsNullOrEmpty(clue.traceId) ? NewTraceId() : clue.traceId;
+                long created = ToTraceTick(clue.created);
+                long refreshed = Math.Max(clue.refreshedTick, created);
+                var trace = new AgentTrace(id, clue.kind.ToString(), new AgentWorldPoint(TraceRegion, clue.position),
+                    default, created, refreshed, Expiry(clue.expires, refreshed), Channels(clue.kind),
+                    1, clue.range, clue.covered ? .82f : 0);
+                if (refreshed > TraceTick || missionTraces.IsActive(id, TraceTick) || !missionTraces.TryPublish(trace))
                     throw new InvalidDataException("Invalid or duplicate mission trace.");
             }
-            ExpireMissionTraces();
+            Data.clues.Clear();
         }
 
-        private void ExpireMissionTraces()
+        private static StimulusChannel Channels(MissionClue kind) => kind switch
         {
-            for (int i = Data.clues.Count - 1; i >= 0; i--)
-            {
-                var trace = Data.clues[i];
-                if (trace.expires > Data.clock) continue;
-                missionTraces.RetireExpired(trace.traceId, (long)Math.Ceiling(Data.clock * SimulationClock.TicksPerSecond));
-                traceRecords.Remove(trace.traceId);
-                Data.clues.RemoveAt(i);
-            }
-        }
+            MissionClue.Sound => StimulusChannel.Hearing,
+            MissionClue.Scent => StimulusChannel.Scent,
+            _ => StimulusChannel.Sight
+        };
 
-        private string NewTraceId() => "mission-trace:" + (++Data.nextTraceId).ToString(CultureInfo.InvariantCulture);
+        private string NewTraceId() => "mission-trace:" + (++Data.nextTraceId).ToString("D19", CultureInfo.InvariantCulture);
         private static long ToTraceTick(double seconds) => (long)Math.Round(seconds * SimulationClock.TicksPerSecond);
+        private static long Expiry(double seconds, long tick) =>
+            Math.Max(tick + 1, (long)Math.Ceiling(seconds * SimulationClock.TicksPerSecond));
     }
 }

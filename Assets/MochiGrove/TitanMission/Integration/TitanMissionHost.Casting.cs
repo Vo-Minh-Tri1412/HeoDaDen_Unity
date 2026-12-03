@@ -1,4 +1,5 @@
 using System;
+using MochiGrove.Gameplay.Runtime.Localization;
 using System.Collections.Generic;
 using MochiGrove.Gameplay.Runtime.Abilities;
 using MochiGrove.Gameplay.Runtime.WorldObjects;
@@ -83,17 +84,17 @@ namespace MochiGrove.TitanMission.Integration
         {
             if (SpellComposer.TryOverride(element, method, HasProgressFlag, out var special))
             {
-                if (!inventory.Unlocked(special.Id)) { Say("Spell is not unlocked yet."); return; }
+                if (!inventory.Unlocked(special.Id)) { Say(GameStrings.Get("notice.cast_spell_locked")); return; }
                 sandbox.ReleaseMatter();
                 var outcome = sandbox.CastUtility(special);
                 if (outcome != AbilityFailure.None) OnAimedCastRejected(outcome);
                 else RecordAgentCast(element.Id, CastDelivery.Placed);
                 return;
             }
-            if (!element.Drawing || !inventory.Unlocked(element.Drawing.Id)) { Say("Element not learned yet."); return; }
+            if (!element.Drawing || !inventory.Unlocked(element.Drawing.Id)) { Say(GameStrings.Get("notice.cast_element_locked")); return; }
             var cast = SpellComposer.Placed(element, method);
-            if (!cast.HasValue) { Say(element.DisplayName + " has nothing to place."); return; }
-            if (!AimPoint(cast.Value.Range, out var point, out var heading)) { Say("Aim at something within reach."); return; }
+            if (!cast.HasValue) { Say(GameStrings.Format("notice.cast_no_placement", element.DisplayName)); return; }
+            if (!AimPoint(cast.Value.Range, out var point, out var heading)) { Say(GameStrings.Get("notice.cast_target_out_of_reach")); return; }
             var result = actor.TryExecuteUtility(cast.Value.SkillId, cast.Value.Mana, cast.Value.CooldownTicks,
                 (out PlacedInfluence effect) => Open(cast.Value, point, heading, out effect), out var opened);
             if (result != AbilityFailure.None) { OnAimedCastRejected(result); return; }
@@ -105,7 +106,7 @@ namespace MochiGrove.TitanMission.Integration
         private void BeginChannel(MagicElement element, CastMethod method)
         {
             EndChannel();
-            if (!element.Drawing || !inventory.Unlocked(element.Drawing.Id)) { Say("Element not learned yet."); return; }
+            if (!element.Drawing || !inventory.Unlocked(element.Drawing.Id)) { Say(GameStrings.Get("notice.cast_element_locked")); return; }
             var cast = SpellComposer.Placed(element, method);
             if (!cast.HasValue || !AimPoint(cast.Value.Range, out var point, out var heading)) return;
             var result = actor.TryExecuteUtility(cast.Value.SkillId, cast.Value.Mana, cast.Value.CooldownTicks,
@@ -132,7 +133,7 @@ namespace MochiGrove.TitanMission.Integration
             }
             if (channel == null) return;
             if (actor.TryCommitUtility(channelCast.SkillId + ".hold", channelCast.ManaPerSecond * dt, 0) != AbilityFailure.None)
-            { Say("Not enough mana to keep channelling."); EndChannel(); return; }
+            { Say(GameStrings.Get("notice.cast_channel_mana")); EndChannel(); return; }
             if (AimPoint(channelCast.Range, out var point, out var heading)) channel.MoveTo(point, heading);
             channel.Step(dt);
             if (!channel.IsActive)
@@ -192,7 +193,7 @@ namespace MochiGrove.TitanMission.Integration
             foreach (string trace in element.Traces)
             {
                 if (!Enum.TryParse(trace, true, out MissionClue clue)) continue;
-                Session.Signal(clue, point, element.TraceRange, (float)Math.Max(seconds, 0));
+                Session.Signal(clue, point, element.TraceRange, (float)Math.Max(seconds, 0), PlayerAgentId);
                 if (clue == MissionClue.Darkness) Session.Darken(point, Math.Max(seconds, 1));
             }
         }

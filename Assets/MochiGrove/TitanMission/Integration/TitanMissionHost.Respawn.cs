@@ -1,6 +1,7 @@
 using MochiGrove.Gameplay.Runtime.Timing;
 using MochiGrove.PlayerFoundation.Contracts;
 using MochiGrove.TitanMission.Runtime;
+using MochiGrove.Gameplay.Runtime.Localization;
 using UnityEngine;
 
 namespace MochiGrove.TitanMission.Integration
@@ -51,7 +52,7 @@ namespace MochiGrove.TitanMission.Integration
             Place(Session.Data.hasRestPoint ? Session.Data.restPoint : FieldStart);
             recovering = true;
             recoveryLeft = respawnSkipSeconds;
-            Say("Tuxedo collapsed. Time passes...");
+            Say(GameStrings.Get("notice.player_collapsed"));
         }
 
         private void StepRecovery(float dt)
@@ -62,7 +63,7 @@ namespace MochiGrove.TitanMission.Integration
             recovering = false;
             vitals.Revive(respawnHealth, respawnRest, respawnSkipSeconds, inventory.Stats.MaxHealth);
             actor.RestoreResources(inventory.Stats.MaxMana * respawnMana);
-            Say("Tuxedo comes to, exhausted. Much may have changed.");
+            Say(GameStrings.Get("notice.player_woke"));
         }
 
         /// <summary>Extra simulated time this frame while the world catches up after a death.</summary>

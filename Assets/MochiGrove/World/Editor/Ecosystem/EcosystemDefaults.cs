@@ -65,7 +65,8 @@ namespace MochiGrove.World.Editor.Ecosystem
         {
             var stands = new EcosystemStandSettings
             {
-                patchScaleMetres = 150, octaves = 3, biomeInfluence = 1.1f, forestBias = -0.06f,
+                patchScaleMetres = 155, octaves = 2, biomeInfluence = 0.85f, forestBias = -0.015f,
+                shadedAspectInfluence = 0.12f, hollowInfluence = 0.17f, moistureInfluence = 0.17f,
                 edgeSoftness = 0.08f, trailClearingMetres = 6, trailClearingFeatherMetres = 9
             };
             var layers = new List<EcosystemLayer>
@@ -113,9 +114,9 @@ namespace MochiGrove.World.Editor.Ecosystem
                 // ---- Woody structure
                 new EcosystemLayer
                 {
-                    id = "canopy", densityPer100m2 = 2.4f, minSpacing = 5f, footprintRadius = 0.9f, crownRadius = 6f,
-                    includeMargin = true, forestInterior = 1, forestEdge = 0.45f, openGround = 0.015f, moistureAffinity = 0.15f,
-                    clusterScaleMetres = 30, clusterStrength = 0.35f, scaleRange = new Vector2(0.8f, 1.2f),
+                    id = "canopy", densityPer100m2 = 3.9f, minSpacing = 4.1f, footprintRadius = 0.8f, crownRadius = 7.2f,
+                    includeMargin = true, forestInterior = 1, forestEdge = 0.33f, openGround = 0, moistureAffinity = 0.10f,
+                    clusterScaleMetres = 30, clusterStrength = 0.12f, scaleRange = new Vector2(0.88f, 1.25f),
                     slopeDegrees = new Vector2(0, 34), trailClearanceMetres = 3.5f,
                     leanDegrees = 4f, crownSpread = 0.2f,
                     species = List(Species("oak-tree-6468dd4d3eb240ef902b9057d9913606", 3, height: 19),
@@ -125,8 +126,8 @@ namespace MochiGrove.World.Editor.Ecosystem
                 },
                 new EcosystemLayer
                 {
-                    id = "edge-trees", densityPer100m2 = 1.2f, minSpacing = 3.2f, footprintRadius = 0.5f, crownRadius = 2.2f,
-                    includeMargin = true, forestInterior = 0.1f, forestEdge = 1, openGround = 0.06f,
+                    id = "edge-trees", densityPer100m2 = 2f, minSpacing = 2.8f, footprintRadius = 0.5f, crownRadius = 2.2f,
+                    includeMargin = true, forestInterior = 0.08f, forestEdge = 1, openGround = 0, habitatOffset = 0.02f,
                     clusterScaleMetres = 18, clusterStrength = 0.5f, scaleRange = new Vector2(0.8f, 1.25f),
                     slopeDegrees = new Vector2(0, 34), trailClearanceMetres = 2.5f,
                     leanDegrees = 6f, crownSpread = 0.25f,
@@ -141,8 +142,8 @@ namespace MochiGrove.World.Editor.Ecosystem
                     moistureAffinity = 0.15f, clusterScaleMetres = 14, clusterStrength = 0.5f, scaleRange = new Vector2(0.75f, 1.2f),
                     slopeDegrees = new Vector2(0, 34), trailClearanceMetres = 2.2f,
                     leanDegrees = 6f, crownSpread = 0.25f,
-                    species = List(Species("sf_maple_pack", 2, height: 8, split: true, filter: "Acer_medium,Acer_small"),
-                        Species("sf_maple_pack", 1, height: 9, split: true, filter: "Acer_medium"), Species("sf_hazel_bush", 0.5f, height: 3.5f),
+                    species = List(Species("sf_maple_pack", 2, height: 8, split: true, filter: "Acer_medium,Acer_small", foliage: "Cluster_Mat"),
+                        Species("sf_maple_pack", 1, height: 9, split: true, filter: "Acer_medium", foliage: "Cluster_Mat"), Species("sf_hazel_bush", 0.5f, height: 3.5f),
                         Species("sf_hazel_bush", 1.5f, height: 4.5f))
                 },
                 new EcosystemLayer
@@ -167,7 +168,7 @@ namespace MochiGrove.World.Editor.Ecosystem
                 new EcosystemLayer
                 {
                     id = "shrubs", densityPer100m2 = 3f, minSpacing = 1.6f, footprintRadius = 0.4f,
-                    forestInterior = 0.35f, forestEdge = 1, openGround = 0.08f, shadeAffinity = -0.3f,
+                    forestInterior = 0.10f, forestEdge = 1, openGround = 0.03f, habitatOffset = 0.11f, shadeAffinity = -0.35f,
                     clusterScaleMetres = 12, clusterStrength = 0.6f, scaleRange = new Vector2(0.8f, 1.35f),
                     slopeDegrees = new Vector2(0, 34), trailClearanceMetres = 1.8f,
                     leanDegrees = 6f, crownSpread = 0.3f,
@@ -396,6 +397,17 @@ namespace MochiGrove.World.Editor.Ecosystem
                         Species("daisies-c914e2eb8bab46e0b60b891aa4b125fe", 1, height: 0.35f))
                 },
             };
+            // The fringe takes the open side of the same stand boundary as edge-trees and shrubs.
+            layers.Add(new EcosystemLayer
+            {
+                id = "forest-fringe", renderMode = EcosystemRenderMode.TerrainDetail,
+                densityPer100m2 = 290f, minSpacing = 0.4f, habitatOffset = 0.29f,
+                forestInterior = 0, forestEdge = 1, openGround = 0, shadeAffinity = -0.4f,
+                clusterScaleMetres = 12f, clusterStrength = 0.38f, slopeDegrees = new Vector2(0, 35),
+                trailClearanceMetres = 1.5f, scaleRange = new Vector2(0.95f, 1.45f),
+                species = List(Plant("grass_tall_2", 2), Plant("grass_cocksfoot", 1),
+                    Plant("grass_rough_meadow", 1))
+            });
             profile.Configure("Forest", "Meadow", stands, layers);
             profile.SetRequiredSurfaces("Forest");
         }
@@ -434,12 +446,12 @@ namespace MochiGrove.World.Editor.Ecosystem
                     AssetDatabase.CreateAsset(slice, path);
                 }
                 slice.profile = profile;
-                slice.groundFromSource = true;
                 slice.centerXZ = snow ? new Vector2(600, 4000) : new Vector2(-1600, -850);
                 slice.coreSizeMetres = snow ? 300 : 280;
                 slice.marginMetres = 160;
                 slice.detailCellMetres = 0.55f;
                 slice.trailWidthMetres = snow ? 2.6f : 2.4f;
+                slice.validateEyeLevelCameras = snow;
                 slice.trail = new List<Vector2>
                 {
                     new Vector2(-170, -40), new Vector2(-110, -10), new Vector2(-60, -25), new Vector2(-10, 5),
@@ -459,9 +471,7 @@ namespace MochiGrove.World.Editor.Ecosystem
         /// </summary>
         public static EcosystemWorldPlan EnsureWorldPlan(bool reset)
         {
-            var forest = EnsureSlice(reset).profile;
-            var plains = EnsureProfile(PlainsProfilePath, reset, ConfigureCentralPlains);
-            var snow = EnsureProfile(SnowProfilePath, reset, ConfigureSnowPlateau);
+            var profiles = EnsureProfiles(reset);
             var plan = AssetDatabase.LoadAssetAtPath<EcosystemWorldPlan>(WorldPlanPath);
             if (!plan || reset)
             {
@@ -470,7 +480,7 @@ namespace MochiGrove.World.Editor.Ecosystem
                     plan = ScriptableObject.CreateInstance<EcosystemWorldPlan>();
                     AssetDatabase.CreateAsset(plan, WorldPlanPath);
                 }
-                plan.profiles = new List<EcosystemProfile> { forest, plains, snow };
+                plan.profiles = new List<EcosystemProfile>(profiles);
                 plan.cells = new List<Vector2Int>();
                 for (int z = 3; z <= 6; z++)
                     for (int x = 3; x <= 4; x++)
@@ -482,6 +492,13 @@ namespace MochiGrove.World.Editor.Ecosystem
             AssetDatabase.SaveAssets();
             return plan;
         }
+
+        internal static EcosystemProfile[] EnsureProfiles(bool reset) => new[]
+        {
+            EnsureProfile(ProfilePath, reset, ConfigureEasternForestEdge),
+            EnsureProfile(PlainsProfilePath, reset, ConfigureCentralPlains),
+            EnsureProfile(SnowProfilePath, reset, ConfigureSnowPlateau)
+        };
 
         private static EcosystemProfile EnsureProfile(string path, bool reset, System.Action<EcosystemProfile> configure)
         {
@@ -506,6 +523,7 @@ namespace MochiGrove.World.Editor.Ecosystem
             var stands = new EcosystemStandSettings
             {
                 patchScaleMetres = 110, octaves = 3, biomeInfluence = 0f, forestBias = -0.13f,
+                shadedAspectInfluence = 0.075f, hollowInfluence = 0.12f, moistureInfluence = 0.12f,
                 edgeSoftness = 0.08f, trailClearingMetres = 6, trailClearingFeatherMetres = 9
             };
             var layers = new List<EcosystemLayer>
@@ -523,25 +541,25 @@ namespace MochiGrove.World.Editor.Ecosystem
                 },
                 new EcosystemLayer
                 {
-                    id = "groves", densityPer100m2 = 2.2f, minSpacing = 5.5f, footprintRadius = 0.9f, crownRadius = 6f,
+                    id = "groves", densityPer100m2 = 3.2f, minSpacing = 4.6f, footprintRadius = 0.9f, crownRadius = 6.8f,
                     includeMargin = true, forestInterior = 1, forestEdge = 0.5f, openGround = 0, clusterScaleMetres = 25, clusterStrength = 0.4f,
                     scaleRange = new Vector2(0.55f, 1.35f), slopeDegrees = new Vector2(0, 32), trailClearanceMetres = 3.5f,
                     leanDegrees = 4f, crownSpread = 0.2f,
                     species = List(Species("oak-tree-6468dd4d3eb240ef902b9057d9913606", 3, height: 18),
                         Species("sf_linden_tree", 2, height: 19), Species("elm-tree-f36443d3e59946bfa38b3f5cb90ea5fa", 1, height: 20),
-                        Species("pc_horse_chestnut_b", 1), Species("sf_maple_pack", 2, height: 15, split: true, filter: "Acer_large"))
+                        Species("pc_horse_chestnut_b", 1), Species("sf_maple_pack", 2, height: 15, split: true, filter: "Acer_large", foliage: "Cluster_Mat"))
                 },
                 new EcosystemLayer
                 {
                     // Parkland: lone, spreading veterans standing in open meadow.
-                    id = "lone-trees", densityPer100m2 = 0.14f, minSpacing = 7f, footprintRadius = 1f, crownRadius = 8f,
+                    id = "lone-trees", densityPer100m2 = 0.135f, minSpacing = 5.5f, footprintRadius = 1f, crownRadius = 8f,
                     includeMargin = true,
-                    forestInterior = 0, forestEdge = 0.2f, openGround = 1, scaleRange = new Vector2(0.6f, 1.35f), clusterScaleMetres = 16, clusterStrength = 0.97f,
+                    forestInterior = 0, forestEdge = 0.2f, openGround = 1, scaleRange = new Vector2(0.6f, 1.35f), clusterScaleMetres = 30, clusterStrength = 1f, clusterThreshold = 0.50f,
                     slopeDegrees = new Vector2(0, 25), trailClearanceMetres = 4f,
                     leanDegrees = 5f, crownSpread = 0.25f,
                     species = List(Species("oak-tree-6468dd4d3eb240ef902b9057d9913606", 2, height: 16),
                         Species("sf_linden_tree", 1, height: 17), Species("pc_lombardy_poplar_a", 1, height: 22),
-                        Species("sf_maple_pack", 1, height: 13, split: true, filter: "Acer_large"))
+                        Species("sf_maple_pack", 1, height: 13, split: true, filter: "Acer_large", foliage: "Cluster_Mat"))
                 },
                 new EcosystemLayer
                 {
@@ -551,8 +569,8 @@ namespace MochiGrove.World.Editor.Ecosystem
                     moistureAffinity = 0.15f, clusterScaleMetres = 14, clusterStrength = 0.5f, scaleRange = new Vector2(0.75f, 1.2f),
                     slopeDegrees = new Vector2(0, 34), trailClearanceMetres = 2.2f,
                     leanDegrees = 6f, crownSpread = 0.25f,
-                    species = List(Species("sf_maple_pack", 2, height: 8, split: true, filter: "Acer_medium,Acer_small"),
-                        Species("sf_maple_pack", 1, height: 9, split: true, filter: "Acer_medium"), Species("sf_hazel_bush", 0.5f, height: 3.5f),
+                    species = List(Species("sf_maple_pack", 2, height: 8, split: true, filter: "Acer_medium,Acer_small", foliage: "Cluster_Mat"),
+                        Species("sf_maple_pack", 1, height: 9, split: true, filter: "Acer_medium", foliage: "Cluster_Mat"), Species("sf_hazel_bush", 0.5f, height: 3.5f),
                         Species("sf_hazel_bush", 1.5f, height: 4.5f))
                 },
                 new EcosystemLayer
@@ -579,7 +597,7 @@ namespace MochiGrove.World.Editor.Ecosystem
                 {
                     // Glacial erratics: rare, clustered, mostly in open ground.
                     id = "erratics", densityPer100m2 = 0.12f, minSpacing = 6f, footprintRadius = 1.2f,
-                    forestInterior = 0.3f, forestEdge = 0.5f, openGround = 1, clusterScaleMetres = 60, clusterStrength = 0.9f,
+                    forestInterior = 0.3f, forestEdge = 0.5f, openGround = 1, clusterScaleMetres = 32, clusterStrength = 1f, clusterThreshold = 0.50f,
                     scaleRange = new Vector2(0.7f, 1.6f), alignToSlope = 0.6f, sinkFraction = new Vector2(0.15f, 0.35f),
                     slopeDegrees = new Vector2(0, 40), trailClearanceMetres = 2.5f,
                     species = List(Mega("mossy_forest_boulder_1", 2, 1.6f), Mega("mossy_forest_boulder_2", 2, 1.3f),
@@ -593,7 +611,7 @@ namespace MochiGrove.World.Editor.Ecosystem
                 {
                     id = "stones", densityPer100m2 = 1.2f, minSpacing = 1.4f, footprintRadius = 0.15f,
                     forestInterior = 0.4f, forestEdge = 0.4f, openGround = 0.4f,
-                    nearLayer = "erratics", nearDistance = new Vector2(0.8f, 6f), nearStrength = 0.8f,
+                    nearLayer = "erratics", nearDistance = new Vector2(0.8f, 7f), nearStrength = 0.98f,
                     scaleRange = new Vector2(0.8f, 1.4f), alignToSlope = 0.9f, sinkFraction = new Vector2(0.1f, 0.25f),
                     slopeDegrees = new Vector2(0, 45), trailClearanceMetres = 1.2f,
                     species = List(Species("sf_stone_pack", 2, height: 0.6f, split: true, filter: "Mid"),
@@ -730,6 +748,7 @@ namespace MochiGrove.World.Editor.Ecosystem
             var stands = new EcosystemStandSettings
             {
                 patchScaleMetres = 110, octaves = 3, biomeInfluence = 0f, forestBias = 0.03f,
+                shadedAspectInfluence = 0.055f, hollowInfluence = 0.09f, moistureInfluence = 0.08f,
                 edgeSoftness = 0.09f, trailClearingMetres = 6, trailClearingFeatherMetres = 8
             };
             var layers = new List<EcosystemLayer>
@@ -757,7 +776,7 @@ namespace MochiGrove.World.Editor.Ecosystem
                 new EcosystemLayer
                 {
                     // Crags: scanned granite and tundra cliffs rising out of snow and forest.
-                    id = "crags", densityPer100m2 = 0.016f, minSpacing = 26f, footprintRadius = 7f, includeMargin = true,
+                    id = "crags", densityPer100m2 = 0.012f, minSpacing = 30f, footprintRadius = 7f, includeMargin = true,
                     forestInterior = 0.5f, forestEdge = 0.9f, openGround = 1, moistureAffinity = -0.4f,
                     clusterScaleMetres = 120, clusterStrength = 0.8f, scaleRange = new Vector2(0.8f, 1.5f), alignToSlope = 0.2f,
                     sinkFraction = new Vector2(0.05f, 0.15f), slopeDegrees = new Vector2(0, 50), trailClearanceMetres = 8f,
@@ -768,9 +787,10 @@ namespace MochiGrove.World.Editor.Ecosystem
                 new EcosystemLayer
                 {
                     // Cliff faces: scanned rock walls set into every steep riser and gully wall.
-                    id = "cliff-faces", requiredSurfaces = "Snow,Tundra,Rock", densityPer100m2 = 0.09f, minSpacing = 9f, footprintRadius = 4f, includeMargin = true,
+                    id = "cliff-faces", requiredSurfaces = "Snow,Tundra,Rock", densityPer100m2 = 0.043f, minSpacing = 15f, footprintRadius = 4f, includeMargin = true,
                     forestInterior = 1, forestEdge = 1, openGround = 1, scaleRange = new Vector2(0.7f, 1.5f), alignToSlope = 0.35f,
-                    sinkFraction = new Vector2(0.25f, 0.45f), slopeDegrees = new Vector2(34, 85), trailClearanceMetres = 4f,
+                    sinkFraction = new Vector2(0.34f, 0.55f), slopeDegrees = new Vector2(33, 78), trailClearanceMetres = 8f,
+                    ridgeAffinity = 0.72f, clusterScaleMetres = 75, clusterStrength = 0.72f,
                     species = List(Mega("granite_cliff", 2, 12f), Mega("sharp_cliff_1", 2, 10f), Mega("sharp_cliff_2", 2, 9f), Mega("nordic_coastal_cliff_massive_3", 1, 14f), Mega("massive_tundra_rock_formation", 1, 8f), Mega("large_ice_cliff", 1, 12f))
                 },
                 new EcosystemLayer
@@ -855,7 +875,7 @@ namespace MochiGrove.World.Editor.Ecosystem
                 new EcosystemLayer
                 {
                     // Bedrock outcrops and frost-split cliff blocks, mostly on breaks of slope.
-                    id = "outcrops", densityPer100m2 = 0.35f, minSpacing = 9f, footprintRadius = 2.2f,
+                    id = "outcrops", densityPer100m2 = 0.32f, minSpacing = 9f, footprintRadius = 2.2f, ridgeAffinity = 0.55f,
                     forestInterior = 0.5f, forestEdge = 0.8f, openGround = 1, moistureAffinity = -0.4f,
                     clusterScaleMetres = 60, clusterStrength = 0.8f, scaleRange = new Vector2(0.7f, 1.8f),
                     alignToSlope = 0.5f, sinkFraction = new Vector2(0.2f, 0.4f), slopeDegrees = new Vector2(4, 65),
@@ -930,29 +950,55 @@ namespace MochiGrove.World.Editor.Ecosystem
             profile.SetSnowCover(0.75f);
         }
 
-        /// <summary>Broadleaf leaf litter, moss and trail-soil terrain layers (created once, then editable).</summary>
-        public static (TerrainLayer litter, TerrainLayer moss, TerrainLayer path) EnsureGroundLayers()
+        public static EcosystemGroundPalette EnsureGroundPalette()
         {
+            string path = Folder + "/GroundPalette.asset";
+            var palette = AssetDatabase.LoadAssetAtPath<EcosystemGroundPalette>(path);
+            if (palette) return palette;
+
             string folder = Folder + "/Layers";
             WorldAssetFiles.EnsureFolder(folder);
-            // Summer broadleaf litter is brown, not autumn orange: the scanned leaves are toned down via the remap.
-            return (Ground(folder, "Litter", "forest_leaves_02/forest_leaves_02_diffuse_2k.jpg", "forest_leaves_02/forest_leaves_02_nor_gl_2k.png", 3.2f,
-                    new Vector4(0.62f, 0.6f, 0.5f, 1f)),
-                Ground(folder, "Moss", "Moss001/Moss001_2K-JPG_Color.jpg", "Moss001/Moss001_2K-JPG_NormalGL.jpg", 2.6f, Vector4.one),
-                Ground(folder, "TrailSoil", "forest_floor/forest_floor_diff_2k.jpg", "forest_floor/forest_floor_nor_gl_2k.png", 2.4f,
-                    new Vector4(0.9f, 0.85f, 0.78f, 1f)));
+            TerrainLayer Surface(string id) =>
+                AssetDatabase.LoadAssetAtPath<TerrainLayer>("Assets/MochiGrove/World/Authoring/v005/Surfaces/" + id + ".terrainlayer")
+                ?? throw new FileNotFoundException("Missing v005 terrain layer " + id);
+
+            var meadow = Surface("Meadow");
+            TerrainLayer Grass(string name, Vector4 tint)
+            {
+                string layerPath = folder + "/" + name + ".terrainlayer";
+                var layer = AssetDatabase.LoadAssetAtPath<TerrainLayer>(layerPath);
+                if (layer) return layer;
+                layer = UnityEngine.Object.Instantiate(meadow);
+                layer.diffuseRemapMax = tint;
+                AssetDatabase.CreateAsset(layer, layerPath);
+                return layer;
+            }
+
+            palette = ScriptableObject.CreateInstance<EcosystemGroundPalette>();
+            palette.snow = Surface("Snow");
+            palette.rock = Surface("Rock");
+            palette.arid = Surface("Arid");
+            palette.sand = Surface("Sand");
+            palette.tundra = Surface("Tundra");
+            // TODO(author): initial ground matching against the staged grass assets, for visual review.
+            palette.dryGrass = Grass("MeadowDry", new Vector4(0.68f, 0.56f, 0.46f, 1f));
+            palette.freshGrass = Grass("MeadowFresh", new Vector4(0.53f, 0.64f, 0.53f, 1f));
+            palette.dampGrass = Grass("MeadowDamp", new Vector4(0.35f, 0.47f, 0.42f, 1f));
+            palette.litter = Ground(folder, "Litter", "forest_leaves_02/forest_leaves_02_diffuse_2k.jpg",
+                "forest_leaves_02/forest_leaves_02_nor_gl_2k.png", 3.2f, new Vector4(0.62f, 0.6f, 0.5f, 1f));
+            palette.moss = Ground(folder, "Moss", "Moss001/Moss001_2K-JPG_Color.jpg",
+                "Moss001/Moss001_2K-JPG_NormalGL.jpg", 2.6f, Vector4.one);
+            palette.trail = Ground(folder, "TrailSoil", "forest_floor/forest_floor_diff_2k.jpg",
+                "forest_floor/forest_floor_nor_gl_2k.png", 2.4f, new Vector4(0.9f, 0.85f, 0.78f, 1f));
+            AssetDatabase.CreateAsset(palette, path);
+            return palette;
         }
 
         private static TerrainLayer Ground(string folder, string name, string albedo, string normal, float tile, Vector4 tint)
         {
             string path = folder + "/" + name + ".terrainlayer";
             var layer = AssetDatabase.LoadAssetAtPath<TerrainLayer>(path);
-            if (layer)
-            {
-                layer.diffuseRemapMax = tint;
-                EditorUtility.SetDirty(layer);
-                return layer;
-            }
+            if (layer) return layer;
             string normalPath = Models + normal;
             var importer = (TextureImporter)AssetImporter.GetAtPath(normalPath)
                            ?? throw new FileNotFoundException("Normal map not imported: " + normalPath);
@@ -1010,7 +1056,7 @@ namespace MochiGrove.World.Editor.Ecosystem
         private static List<EcosystemSpecies> List(params EcosystemSpecies[] species) => new List<EcosystemSpecies>(species);
 
         private static EcosystemSpecies Species(string folder, float weight, float height = 0, bool split = false, string filter = "",
-            string group = "")
+            string group = "", string foliage = "")
         {
             string directory = Models + folder;
             string file = null;
@@ -1019,7 +1065,7 @@ namespace MochiGrove.World.Editor.Ecosystem
             var model = file == null ? null : AssetDatabase.LoadAssetAtPath<GameObject>(file);
             if (!model) throw new FileNotFoundException("Ecosystem model is missing or not imported: " + directory);
             return new EcosystemSpecies { model = model, weight = weight, targetHeightMetres = height, splitVariants = split, variantFilter = filter,
-                variantGroup = group };
+                variantGroup = group, foliageMaterials = foliage };
         }
     }
 }

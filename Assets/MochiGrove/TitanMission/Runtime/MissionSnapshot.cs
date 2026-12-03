@@ -13,7 +13,8 @@ namespace MochiGrove.TitanMission.Runtime
         public const int PreviousSandboxVersion = 4;
         public const int ThermalSandboxVersion = 5;
         public const int FlowSandboxVersion = 6;
-        public const int SandboxVersion = 7;
+        public const int AgentSandboxVersion = 7;
+        public const int SandboxVersion = 8;
         public int schemaVersion = Version;
         public MissionStage stage;
         public MissionLesson lessons; // reserved
@@ -30,6 +31,7 @@ namespace MochiGrove.TitanMission.Runtime
         public double nestGuardStartedAt;
         public List<WitnessFact> witnesses = new List<WitnessFact>();
         public List<MissionSignal> clues = new List<MissionSignal>();
+        public string traceData;
         public long nextTraceId;
         public int eggSlot = -1; // reserved
         public Vector3 titan, player;

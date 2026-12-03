@@ -70,6 +70,9 @@ namespace MochiGrove.World.Runtime.Ecosystem
         public float biomeInfluence = 1.1f;
         [Tooltip("Positive values favour forest everywhere.")]
         public float forestBias;
+        [Min(0)] public float shadedAspectInfluence;
+        [Min(0)] public float hollowInfluence;
+        [Min(0)] public float moistureInfluence;
         [Tooltip("Half-width of the forest edge band in stand-noise units (smaller = sharper edge).")]
         [Range(0.01f, 0.4f)] public float edgeSoftness = 0.09f;
         [Tooltip("Forest is pushed back this far from trails, in metres.")]
@@ -116,6 +119,8 @@ namespace MochiGrove.World.Runtime.Ecosystem
         [Range(0, 1)] public float forestInterior = 1f;
         [Range(0, 1)] public float forestEdge = 1f;
         [Range(0, 1)] public float openGround = 1f;
+        [Tooltip("Positive values move the habitat band towards the open side of a stand.")]
+        [Range(-0.5f, 0.5f)] public float habitatOffset;
         [Tooltip("-1 avoids shade under earlier crowns, +1 seeks it.")]
         [Range(-1, 1)] public float shadeAffinity;
         public Vector2 slopeDegrees = new Vector2(0, 30);
@@ -124,6 +129,8 @@ namespace MochiGrove.World.Runtime.Ecosystem
         [Header("Ecology")]
         [Tooltip("-1 prefers dry convex ground, +1 prefers moist hollows.")]
         [Range(-1, 1)] public float moistureAffinity;
+        [Tooltip("How strongly convex crests are preferred over hollows.")]
+        [Range(0, 1)] public float ridgeAffinity;
         [Tooltip("Association with an earlier layer (roots near trunks, debris near deadwood, scree near boulders).")]
         public string nearLayer = "";
         public Vector2 nearDistance = new Vector2(0, 3);
@@ -140,6 +147,8 @@ namespace MochiGrove.World.Runtime.Ecosystem
         [Tooltip("Size of clumps in metres. 0 disables clustering.")]
         public float clusterScaleMetres;
         [Range(0, 1)] public float clusterStrength;
+        [Tooltip("Noise threshold where clumps begin. Higher values concentrate them into fewer patches.")]
+        [Range(0.2f, 0.65f)] public float clusterThreshold = 0.38f;
 
         [Header("Transform")]
         public Vector2 scaleRange = new Vector2(0.85f, 1.15f);
@@ -176,6 +185,8 @@ namespace MochiGrove.World.Runtime.Ecosystem
         public string variantFilter = "";
         [Tooltip("Name of a child group whose children are the variants (packs that group variants, e.g. Grass_tall).")]
         public string variantGroup = "";
+        [Tooltip("Comma-separated exact material names to treat as leaf cards when the importer loses their leaf settings.")]
+        public string foliageMaterials = "";
         public float weight = 1f;
         [Tooltip("Normalised height in metres before the layer scale range. 0 keeps the model's real-world size.")]
         public float targetHeightMetres;

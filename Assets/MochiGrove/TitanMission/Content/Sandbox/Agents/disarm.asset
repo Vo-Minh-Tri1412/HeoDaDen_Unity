@@ -16,6 +16,7 @@ MonoBehaviour:
   capabilityId: physical
   targetPartId: hand
   targetSocketId: weapon
+  requiresTargetAttachment: 1
   blockingEquipmentTags: []
   minimumStrength: 0
   targetStrengthFactor: 0

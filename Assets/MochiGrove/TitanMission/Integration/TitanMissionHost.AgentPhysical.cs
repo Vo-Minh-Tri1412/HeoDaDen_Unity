@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using MochiGrove.Agents.Runtime;
 using MochiGrove.Gameplay.Runtime.Input;
 using MochiGrove.Gameplay.Runtime.Interaction;
@@ -20,18 +21,96 @@ namespace MochiGrove.TitanMission.Integration
         private PhysicalActions physical;
         private long physicalExecution;
         private long heldPhysicalExecution;
+        private bool restoredHoldAwaitingRelease;
         private bool sneaking;
         private MissionWitnessView carriedWitness;
         private string carriedBodyId;
         internal bool CarriesAgent => carriedWitness || carriedBodyId != null;
 
+        private PhysicalActions PreparePhysicalActions(MissionSession candidate, AgentMissionCheckpoint checkpoint,
+            AgentAppraisal attention, SandboxInformation reports, long tick)
+        {
+            var snapshot = checkpoint?.physicalActions;
+            if (!playerPhysicalArchetype || attention == null || reports == null)
+            {
+                if (snapshot?.executions?.Length > 0 || checkpoint?.physicalActors?.Length > 0)
+                    throw new InvalidDataException("The checkpoint requires missing physical action bindings.");
+                return null;
+            }
+            playerPhysicalArchetype.Validate();
+            var service = new PhysicalActions(this, attention, reports.Bodies);
+            foreach (var verb in physicalVerbs)
+                service.Register(verb);
+            if (snapshot == null) return service;
+            if (snapshot.tick > tick || snapshot.executions == null || !service.TryRestore(snapshot) ||
+                checkpoint.physicalExecution < 0 || checkpoint.heldPhysicalExecution < 0)
+                throw new InvalidDataException("The physical action checkpoint does not match the authored verbs or clock.");
+            foreach (var progress in snapshot.executions)
+                if (!IsPhysicalActor(candidate, progress.actor) || progress.execution > checkpoint.physicalExecution ||
+                    (progress.targetActor.IsValid ? !IsPhysicalActor(candidate, progress.targetActor) :
+                        !reports.Bodies.TryGetBody(progress.bodyId, out _)))
+                    throw new InvalidDataException("A saved physical execution refers to an unknown actor or body.");
+            if (checkpoint.heldPhysicalExecution > 0 && !Array.Exists(snapshot.executions,
+                progress => progress.actor.Equals(PlayerAgentId) && progress.execution == checkpoint.heldPhysicalExecution &&
+                    progress.verbId == "chokehold"))
+                throw new InvalidDataException("The saved held contact has no matching execution.");
+            return service;
+        }
+
+        private static bool IsPhysicalActor(MissionSession candidate, AgentId id) =>
+            id.Equals(PlayerAgentId) || candidate.Fact(id.Value) != null;
+
+        private void ValidatePhysicalCustody(MissionSession candidate, AgentMissionCheckpoint checkpoint, InventoryLedger ledger,
+            SandboxInformation reports)
+        {
+            var actors = new HashSet<string>(StringComparer.Ordinal);
+            var bodyContainers = new HashSet<string>(StringComparer.Ordinal);
+            int heldByPlayer = 0;
+            if (checkpoint?.physicalActors != null)
+            {
+                foreach (var state in checkpoint.physicalActors)
+                {
+                    var fact = candidate.Fact(state?.id);
+                    if (fact == null || !actors.Add(state.id) || state.wakeAt < -1 || state.fireTicks < 0 ||
+                        state.hasPose && (!field.Contains(state.position) || !FiniteRotation(state.rotation)))
+                        throw new InvalidDataException("Invalid saved physical condition or pose.");
+                    if (!string.IsNullOrEmpty(state.carrier))
+                    {
+                        if (state.carrier != PlayerAgentId.Value || fact.diedAt >= 0 || fact.arrivedAt >= 0 ||
+                            fact.escapedAt >= 0 || fact.role == WitnessRole.WallPublic)
+                            throw new InvalidDataException("Invalid saved living carry target.");
+                        heldByPlayer++;
+                    }
+                }
+            }
+            if (reports != null)
+            {
+                foreach (var row in reports.Bodies.CaptureSnapshot().Bodies)
+                {
+                    var body = row.Body;
+                    var fact = candidate.Fact(body.Deceased.Value);
+                    if (fact == null || fact.diedAt < 0 || !bodyContainers.Add(body.LootContainerId) ||
+                        body.Location.RegionId != candidate.TraceRegion || !field.Contains(body.Location.Position) ||
+                        ledger.TryGet(body.LootContainerId, out var loot) && !ledger.LocationOf(loot).IsHeldBy(body.BodyId))
+                        throw new InvalidDataException("Body evidence or its loot container has invalid custody.");
+                    if (body.Disposition != BodyDisposition.Carried) continue;
+                    if (!body.Carrier.Equals(PlayerAgentId))
+                        throw new InvalidDataException("The saved body is carried by an unsupported holder.");
+                    heldByPlayer++;
+                }
+            }
+            if (heldByPlayer > 1 || heldByPlayer != 0 && (candidate.Expedition?.State.mounted == true ||
+                candidate.Data.sandbox.eggOwner == SandboxEggOwner.Player))
+                throw new InvalidDataException("The player has conflicting carried targets.");
+        }
+
+        private static bool FiniteRotation(Quaternion value) =>
+            float.IsFinite(value.x) && float.IsFinite(value.y) && float.IsFinite(value.z) && float.IsFinite(value.w) &&
+            Quaternion.Dot(value, value) > 0;
+
         private void BindPhysicalActions()
         {
-            if (!playerPhysicalArchetype) return;
-            playerPhysicalArchetype.Validate();
-            physical = new PhysicalActions(this, appraisal, information.Bodies);
-            foreach (var verb in physicalVerbs)
-                physical.Register(verb, requiresTargetAttachment: verb.Id == "disarm");
+            if (physical == null) return;
             var saved = agentCheckpoint?.physicalActors;
             foreach (var witness in witnesses)
             {
@@ -40,16 +119,26 @@ namespace MochiGrove.TitanMission.Integration
                 witness.Physical ??= new AgentPhysicalState { id = id.Value };
                 physicalWitnesses.Add(id, witness);
                 if (witness.Physical.carrier == PlayerAgentId.Value) carriedWitness = witness;
+                else if (witness.Physical.hasPose && Session.Fact(witness.Identity).diedAt < 0 &&
+                    (witness.Physical.bound || witness.Physical.wakeAt >= 0))
+                    witness.transform.SetPositionAndRotation(witness.Physical.position, witness.Physical.rotation);
                 if (information.Bodies.TryGetBody(SandboxInformation.BodyId(id.Value), out var body) &&
                     body.Disposition == BodyDisposition.Carried && body.Carrier.Equals(PlayerAgentId))
+                {
                     carriedBodyId = body.BodyId;
+                    witness.PresentBody(Session.Fact(witness.Identity));
+                }
             }
             if (agentCheckpoint?.physicalActions == null) return;
-            if (!physical.TryRestore(agentCheckpoint.physicalActions))
-                throw new InvalidOperationException("The physical action checkpoint does not match the authored verbs.");
             physicalExecution = agentCheckpoint.physicalExecution;
-            heldPhysicalExecution = agentCheckpoint.heldPhysicalExecution;
             sneaking = agentCheckpoint.sneaking;
+            if (carriedWitness) carriedWitness.transform.position = CarryPoint();
+            if (agentCheckpoint.heldPhysicalExecution > 0)
+            {
+                // A checkpoint keeps committed stages and recovery, but never restores a button press.
+                physical.TryRelease(PlayerAgentId, agentCheckpoint.heldPhysicalExecution, AgentTick);
+                restoredHoldAwaitingRelease = true;
+            }
         }
 
         internal bool TryStartSandboxVerb(string verbId, MissionWitnessView target)
@@ -81,7 +170,9 @@ namespace MochiGrove.TitanMission.Integration
         {
             if (physical == null) return;
             bool focus = CanUsePhysicalActions();
-            bool hold = focus && commands.Held(MissionAction.PhysicalContact);
+            bool contactHeld = commands.Held(MissionAction.PhysicalContact);
+            if (!contactHeld) restoredHoldAwaitingRelease = false;
+            bool hold = focus && contactHeld && !restoredHoldAwaitingRelease;
             bool sneak = focus && commands.Held(MissionAction.Sneak);
             if (heldPhysicalExecution != 0 && !hold) ReleaseSandboxVerb();
             if (sneak != sneaking && heldPhysicalExecution == 0)
@@ -153,6 +244,7 @@ namespace MochiGrove.TitanMission.Integration
         private void StepPhysicalActions()
         {
             if (physical == null) return;
+            TransferCarriedDeath();
             long tick = AgentTick;
             physical.Step(PlayerAgentId, tick);
             foreach (var pair in physicalWitnesses)
@@ -165,7 +257,21 @@ namespace MochiGrove.TitanMission.Integration
                 else if (body.Disposition == BodyDisposition.AtRest)
                     StepBodyHeat(witness, body);
             }
+            TransferCarriedDeath();
             if (carriedWitness) carriedWitness.transform.position = CarryPoint();
+        }
+
+        private void TransferCarriedDeath()
+        {
+            if (!carriedWitness || Session.Fact(carriedWitness.Identity).diedAt < 0) return;
+            information.ScanDeaths();
+            string id = SandboxInformation.BodyId(carriedWitness.Identity);
+            if (!information.Bodies.TryGetBody(id, out var body) ||
+                !MoveBody(body, carry: true, CarryPoint(), body.MaterialStateId))
+                throw new InvalidOperationException("Failed to transfer a carried witness to body evidence.");
+            carriedWitness.Physical.carrier = null;
+            carriedWitness = null;
+            carriedBodyId = body.BodyId;
         }
 
         private Vector3 CarryPoint() => actor.transform.position + (sneaking
@@ -274,7 +380,6 @@ namespace MochiGrove.TitanMission.Integration
                     break;
                 case "kill":
                     if (!Session.Kill(witness.Identity, witness.transform.position)) return false;
-                    if (carriedWitness == witness) carriedWitness = null;
                     break;
                 case "gag":
                     if (state.wakeAt < 0 && !state.bound || state.gagged) return false;
@@ -292,6 +397,7 @@ namespace MochiGrove.TitanMission.Integration
                 case "put-down":
                     if (carriedWitness != witness || !TryAgentDropPoint(out var drop)) return false;
                     state.carrier = null;
+                    state.hasPose = true;
                     carriedWitness = null;
                     witness.transform.position = drop + Vector3.up * .86f;
                     break;

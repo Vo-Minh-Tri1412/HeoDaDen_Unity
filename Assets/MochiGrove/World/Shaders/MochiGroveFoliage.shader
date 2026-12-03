@@ -16,6 +16,7 @@ Shader "MochiGrove/Foliage"
         _Translucency("Sun transmission", Range(0, 3)) = 1.1
         _TranslucencyColor("Transmission tint", Color) = (1, 0.95, 0.78, 1)
         _AmbientBoost("Ambient boost", Range(0.5, 2)) = 1.15
+        [HideInInspector] _CrownNormals("Crown normals baked", Float) = 0
         _SnowAmount("Snow cover", Range(0, 1)) = 0
         _SnowColor("Snow colour", Color) = (0.93, 0.96, 1, 1)
     }
@@ -40,6 +41,7 @@ Shader "MochiGrove/Foliage"
             half _Translucency;
             half4 _TranslucencyColor;
             half _AmbientBoost;
+            half _CrownNormals;
             half _SnowAmount;
             half4 _SnowColor;
         CBUFFER_END
@@ -119,7 +121,8 @@ Shader "MochiGrove/Foliage"
                     float3 bitangentWS = input.tangentWS.w * cross(normalWS, tangentWS);
                     normalWS = normalize(mul(normalTS, float3x3(tangentWS, bitangentWS, normalWS)));
                 }
-                normalWS = frontFace ? normalWS : -normalWS;
+                // Terrain-scale crown normals describe the outer canopy on both sides of a leaf card.
+                if (!frontFace && _CrownNormals < 0.5h) normalWS = -normalWS;
                 // Snow settles on upward-facing needles and leaves.
                 half snow = _SnowAmount * smoothstep(0.1h, 0.55h, normalWS.y);
                 albedo.rgb = lerp(albedo.rgb, _SnowColor.rgb, snow);
@@ -133,9 +136,12 @@ Shader "MochiGrove/Foliage"
                 half towardSun = saturate(dot(-viewWS, light.direction));
                 half transmission = pow(towardSun, 3.0h) * saturate(0.6h - ndl) * _Translucency;
 
-                half3 direct = light.color * attenuation *
-                               (albedo.rgb * diffuse + albedo.rgb * _TranslucencyColor.rgb * transmission);
-                half3 ambient = SampleSH(normalWS) * albedo.rgb * _AmbientBoost;
+                half scatterShadow = _CrownNormals > 0.5h ? lerp(0.34h, 1.0h, light.shadowAttenuation) : light.shadowAttenuation;
+                half3 direct = albedo.rgb * light.color *
+                    (attenuation * diffuse + light.distanceAttenuation * scatterShadow * _TranslucencyColor.rgb * transmission);
+                half3 sky = SampleSH(normalWS) * _AmbientBoost;
+                if (_CrownNormals > 0.5h) sky = max(sky, half3(0.17h, 0.20h, 0.23h));
+                half3 ambient = sky * albedo.rgb;
                 half3 color = MixFog(direct + ambient, input.fog);
                 return half4(color, 1.0h);
             }

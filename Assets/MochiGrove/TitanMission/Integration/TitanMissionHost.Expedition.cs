@@ -71,7 +71,7 @@ namespace MochiGrove.TitanMission.Integration
             modelFootY = actor.ModelRoot.localPosition.y;
             foreach (var animal in wildlife)
             {
-                animal.Bind(Session);
+                animal.Bind(Session, sandbox);
                 animal.gameObject.SetActive(Session.IsField);
             }
             horse.position = Session.Expedition.State.mount;

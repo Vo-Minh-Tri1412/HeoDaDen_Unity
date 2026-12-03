@@ -17,8 +17,8 @@ namespace MochiGrove.World.Editor.Ecosystem
     /// </summary>
     public sealed class EcosystemVariantLibrary
     {
-        public const string Root = "Assets/MochiGrove/World/Generated/Ecosystem/Variants";
-        public const string MaterialsRoot = "Assets/MochiGrove/World/Generated/Ecosystem/Materials";
+        public const string Root = "Assets/MochiGrove/World/Generated/Ecosystem/Variants/AF";
+        public const string MaterialsRoot = "Assets/MochiGrove/World/Generated/Ecosystem/Materials/AF";
 
         public readonly struct Variant
         {
@@ -27,21 +27,24 @@ namespace MochiGrove.World.Editor.Ecosystem
             public Variant(GameObject prefab, float height) { Prefab = prefab; Height = height; }
         }
 
-        private readonly Dictionary<(GameObject, bool, string, bool), Variant[]> cache =
-            new Dictionary<(GameObject, bool, string, bool), Variant[]>();
+        private readonly Dictionary<(GameObject, bool, string, float, bool, string), Variant[]> cache = new();
+        private readonly Dictionary<(Material, float, bool, bool), Material> materials = new();
 
         private static readonly string[] HelperNodes = { "Back", "Ref_plane", "Ground", "Man ref", "Plane", "Plane.004", "Sun" };
 
         /// <param name="snow">0..1 snow cover baked into the variant's materials (a separate cached set when above 0).</param>
-        public Variant[] Get(EcosystemSpecies species, float snow = 0f)
+        public Variant[] Get(EcosystemSpecies species, float snow = 0f, bool crownNormals = false)
         {
             bool snowy = snow > 0.001f;
-            var key = (species.model, species.splitVariants, (species.variantGroup ?? "") + "|" + (species.variantFilter ?? ""), snowy);
+            var key = (species.model, species.splitVariants, (species.variantGroup ?? "") + "|" + (species.variantFilter ?? ""),
+                snow, crownNormals, species.foliageMaterials ?? "");
             if (cache.TryGetValue(key, out var variants)) return variants;
             string modelPath = AssetDatabase.GetAssetPath(species.model);
             if (string.IsNullOrEmpty(modelPath)) throw new InvalidDataException("Species model is not an asset: " + species.model.name);
             string folder = Root + "/" + Sanitize(Path.GetFileNameWithoutExtension(modelPath)) +
-                            (string.IsNullOrWhiteSpace(species.variantGroup) ? "" : "_" + Sanitize(species.variantGroup)) + (snowy ? "_snow" : "");
+                            (string.IsNullOrWhiteSpace(species.variantGroup) ? "" : "_" + Sanitize(species.variantGroup)) + (snowy ? "_snow_" + BitConverter.SingleToInt32Bits(snow).ToString("x8") : "")
+                            + (crownNormals ? "_crown" : "")
+                            + (string.IsNullOrWhiteSpace(species.foliageMaterials) ? "" : "_" + Hash(species.foliageMaterials));
             WorldAssetFiles.EnsureFolder(folder);
 
             var sources = new List<Transform>();
@@ -71,7 +74,8 @@ namespace MochiGrove.World.Editor.Ecosystem
                 sources.Add(species.model.transform);
             }
 
-            variants = sources.Select(source => Build(source, folder, split, snow)).ToArray();
+            var leafSlots = (species.foliageMaterials ?? "").Split(',').Select(name => name.Trim()).Where(name => name.Length > 0).ToArray();
+            variants = sources.Select(source => Build(source, folder, split, snow, crownNormals, leafSlots)).ToArray();
             cache.Add(key, variants);
             return variants;
         }
@@ -171,7 +175,7 @@ namespace MochiGrove.World.Editor.Ecosystem
             }
         }
 
-        private static Variant Build(Transform source, string folder, bool split, float snow)
+        private Variant Build(Transform source, string folder, bool split, float snow, bool crownNormals, string[] leafSlots)
         {
             string path = folder + "/" + Sanitize(split ? source.name : "whole") + ".prefab";
             var existing = AssetDatabase.LoadAssetAtPath<GameObject>(path);
@@ -226,9 +230,42 @@ namespace MochiGrove.World.Editor.Ecosystem
                     group.RecalculateBounds();
                 }
                 foreach (var collider in wrapper.GetComponentsInChildren<Collider>(true)) Object.DestroyImmediate(collider);
-                foreach (var renderer in wrapper.GetComponentsInChildren<Renderer>(true))
-                    renderer.sharedMaterials = renderer.sharedMaterials
-                        .Select(m => snow > 0.001f ? SnowMaterial(m, snow) : FoliageMaterial(m)).ToArray();
+                var renderers = wrapper.GetComponentsInChildren<Renderer>(true);
+                var foliage = Shader.Find("MochiGrove/Foliage") ?? throw new InvalidOperationException("No foliage shader found.");
+                var crown = new Bounds();
+                bool foundCrown = false;
+                if (crownNormals)
+                {
+                    foreach (var renderer in body.GetComponentsInChildren<MeshRenderer>(true))
+                    {
+                        if (!renderer.sharedMaterials.Any(m => ConvertMaterial(m, 0, leafSlots.Contains(m ? m.name : ""), false)?.shader == foliage)) continue;
+                        if (foundCrown) crown.Encapsulate(renderer.bounds);
+                        else crown = renderer.bounds;
+                        foundCrown = true;
+                    }
+                }
+
+                for (int i = 0; i < renderers.Length; i++)
+                {
+                    var renderer = renderers[i];
+                    var imported = renderer.sharedMaterials;
+                    var leaves = Array.ConvertAll(imported, m => leafSlots.Contains(m ? m.name : ""));
+                    var converted = new Material[imported.Length];
+                    for (int j = 0; j < imported.Length; j++)
+                        converted[j] = ConvertMaterial(imported[j], snow, leaves[j], false);
+                    if (foundCrown && converted.Any(m => m && m.shader == foliage) && renderer is MeshRenderer && renderer.TryGetComponent<MeshFilter>(out var filter) &&
+                        filter.sharedMesh && filter.sharedMesh.isReadable)
+                    {
+                        bool[] leafSubmeshes = Array.ConvertAll(converted, m => m && m.shader == foliage);
+                        string meshPath = folder + "/" + wrapper.name + "_crown_" + i + ".asset";
+                        if (EcosystemCrownMesh.Bake(filter, crown.center, leafSubmeshes, meshPath))
+                        {
+                            for (int j = 0; j < imported.Length; j++)
+                                if (leafSubmeshes[j]) converted[j] = ConvertMaterial(imported[j], snow, leaves[j], true);
+                        }
+                    }
+                    renderer.sharedMaterials = converted;
+                }
                 var prefab = PrefabUtility.SaveAsPrefabAsset(wrapper, path, out bool success);
                 if (!success || !prefab) throw new IOException("Could not save ecosystem variant " + path);
                 return new Variant(prefab, bounds.size.y);
@@ -239,30 +276,35 @@ namespace MochiGrove.World.Editor.Ecosystem
             }
         }
 
-        /// <summary>
-        /// glTFast emits alpha-masked foliage with alpha-to-coverage, which only cuts leaves when MSAA is enabled
-        /// (the project's URP assets run without MSAA, so leaf cards render solid), and alpha-blended grass, which
-        /// casts no shadow and sorts badly. Disabling alpha-to-coverage on a copy does not survive saving (the material
-        /// postprocessor re-derives it), so foliage is rebuilt on URP/Lit with alpha clipping, which falls back to a
-        /// plain clip when MSAA is off. Opaque materials are returned unchanged.
-        /// </summary>
-        private static Material FoliageMaterial(Material source)
+        private Material ConvertMaterial(Material source, float snow, bool forceLeaf, bool crownNormals)
         {
             if (!source) return source;
-            bool coverage = source.HasFloat("_AlphaToMask") && source.GetFloat("_AlphaToMask") > 0.5f;
-            bool blended = source.HasFloat("_Surface") && source.GetFloat("_Surface") > 0.5f;
+            var key = (source, snow, forceLeaf, crownNormals);
+            if (materials.TryGetValue(key, out var material)) return material;
+            var foliage = FoliageMaterial(source, forceLeaf, crownNormals);
+            material = snow > 0.001f ? SnowMaterial(source, foliage, snow, crownNormals) : foliage;
+            materials.Add(key, material);
+            return material;
+        }
+
+        // glTF cutout cards use alpha-to-coverage and blended cards skip the shadow/depth passes.
+        // Use the same clipped material for both, including leaf slots identified by the species author.
+        private static Material FoliageMaterial(Material source, bool forceLeaf, bool crownNormals)
+        {
+            bool coverage = (source.HasFloat("_AlphaToMask") && source.GetFloat("_AlphaToMask") > 0.5f)
+                || (source.HasFloat("alphaCutoff") && source.IsKeywordEnabled("_ALPHATEST_ON"));
+            bool blended = (source.HasFloat("_Surface") && source.GetFloat("_Surface") > 0.5f)
+                || source.renderQueue >= (int)RenderQueue.Transparent;
             var albedo = Texture(source, "baseColorTexture", "diffuseTexture", "_BaseMap", "_MainTex");
-            // Opaque-declared cards (e.g. grass_bermuda) need a much higher black share than mossy rock atlases.
-            // Some exports declare leaf cards OPAQUE although the texture carries an alpha mask (white squares in game).
-            if (!coverage && !blended && LooksLikeFoliage(source.name + " " + (albedo ? albedo.name : "")) && HasTransparency(albedo))
-                coverage = true;
-            var cutout = CutoutFromBlackBackground(albedo, coverage || blended ? 0.3f : 0.6f);
-            if (!coverage && !blended && !cutout) return source;
+            bool useAlpha = (forceLeaf || coverage || blended || LooksLikeFoliage(source.name + " " + (albedo ? albedo.name : "")))
+                && HasTransparency(albedo);
+            var cutout = useAlpha ? null : CutoutFromBlackBackground(albedo, forceLeaf || coverage || blended ? 0.3f : 0.6f);
+            if (!forceLeaf && !coverage && !blended && !useAlpha && !cutout) return source;
 
             string folder = MaterialsRoot;
             WorldAssetFiles.EnsureFolder(folder);
-            string path = folder + "/" + Sanitize(source.name) + "_" + Identity(source) + "_lit.mat";
-            var lit = Shader.Find("MochiGrove/Foliage") ?? Shader.Find("Universal Render Pipeline/Lit")
+            string path = folder + "/" + Sanitize(source.name) + "_" + Identity(source) + (forceLeaf ? "_leaf" : "") + (crownNormals ? "_crown.mat" : "_lit.mat");
+            var lit = Shader.Find("MochiGrove/Foliage")
                       ?? throw new InvalidOperationException("No foliage shader found.");
             var copy = AssetDatabase.LoadAssetAtPath<Material>(path);
             bool created = !copy;
@@ -271,36 +313,19 @@ namespace MochiGrove.World.Editor.Ecosystem
             copy.name = source.name;
             copy.enableInstancing = true;
             var normal = Texture(source, "normalTexture", "_BumpMap");
-            if (cutout) blended = false;
             copy.SetTexture("_BaseMap", cutout ? cutout : albedo);
             var tint = source.HasColor("baseColorFactor") ? source.GetColor("baseColorFactor") : Color.white;
             copy.SetColor("_BaseColor", new Color(tint.r, tint.g, tint.b, 1f));
-            if (normal)
-            {
-                copy.SetTexture("_BumpMap", normal);
-                copy.SetFloat("_BumpScale", source.HasFloat("normalTexture_scale") ? source.GetFloat("normalTexture_scale") : 1f);
-                copy.EnableKeyword("_NORMALMAP");
-            }
+            copy.SetTexture("_BumpMap", normal);
+            float bump = source.HasFloat("normalTexture_scale") ? source.GetFloat("normalTexture_scale") : 1f;
+            copy.SetFloat("_BumpScale", normal ? bump * (crownNormals ? 0.32f : 1f) : 0f);
             float cutoff = cutout ? 0.5f : !blended && source.HasFloat("alphaCutoff") ? source.GetFloat("alphaCutoff") : 0.28f;
-            copy.SetFloat("_Surface", 0f);
-            copy.SetFloat("_AlphaClip", 1f);
             copy.SetFloat("_Cutoff", Mathf.Clamp(cutoff, 0.1f, 0.6f));
-            copy.SetFloat("_Cull", 0f);
-            copy.SetFloat("_Metallic", 0f);
-            // Thin leaves are rough and scatter light; specular at grazing angles turned backlit canopies white.
-            copy.SetFloat("_Smoothness", 0f);
-            copy.SetFloat("_SpecularHighlights", 0f);
-            copy.SetFloat("_EnvironmentReflections", 0f);
-            if (copy.HasFloat("_Translucency"))
-            {
-                copy.SetFloat("_Wrap", 0.55f);
-                copy.SetFloat("_Translucency", 1.0f);
-                copy.SetColor("_TranslucencyColor", new Color(1f, 0.95f, 0.78f));
-                copy.SetFloat("_AmbientBoost", 1.35f);
-            }
-            copy.EnableKeyword("_ALPHATEST_ON");
-            copy.EnableKeyword("_SPECULARHIGHLIGHTS_OFF");
-            copy.EnableKeyword("_ENVIRONMENTREFLECTIONS_OFF");
+            copy.SetFloat("_CrownNormals", crownNormals ? 1f : 0f);
+            copy.SetFloat("_Wrap", crownNormals ? 0.64f : 0.55f);
+            copy.SetFloat("_Translucency", crownNormals ? 1.18f : 1f);
+            copy.SetColor("_TranslucencyColor", new Color(1f, 0.95f, 0.78f));
+            copy.SetFloat("_AmbientBoost", 1.35f);
             copy.SetOverrideTag("RenderType", "TransparentCutout");
             copy.renderQueue = (int)RenderQueue.AlphaTest;
             if (created) AssetDatabase.CreateAsset(copy, path);
@@ -434,16 +459,16 @@ namespace MochiGrove.World.Editor.Ecosystem
         /// Snow-covered copy of a material: foliage keeps the foliage shader with snow on upward-facing needles and
         /// leaves; opaque bark, wood and rock move to the SnowLit shader with snow on their upper surfaces.
         /// </summary>
-        private static Material SnowMaterial(Material source, float snow)
+        private static Material SnowMaterial(Material source, Material foliage, float snow, bool crownNormals)
         {
             if (!source) return source;
             // Ice carries its own snow on top; never convert it to snow-lit rock.
             if (source.shader && source.shader.name == "MochiGrove/Ice") return source;
-            var foliage = FoliageMaterial(source);
             string folder = MaterialsRoot;
             WorldAssetFiles.EnsureFolder(folder);
             bool isFoliage = foliage != source;
-            string path = folder + "/" + Sanitize(source.name) + "_" + Identity(source) + (isFoliage ? "_snowleaf.mat" : "_snowlit.mat");
+            string path = folder + "/" + Sanitize(source.name) + "_" + Identity(isFoliage ? foliage : source)
+                + "_" + BitConverter.SingleToInt32Bits(snow).ToString("x8") + (isFoliage && crownNormals ? "_snowcrown.mat" : "_snow.mat");
             var copy = AssetDatabase.LoadAssetAtPath<Material>(path);
             bool created = !copy;
             if (isFoliage)

@@ -39,6 +39,7 @@ namespace MochiGrove.PlayerUI
         internal void ResetZoom() => _zoom = 1f;
         internal void UpdateInput() => _grid.UpdateDrag();
         internal void CancelDrag() => _grid.CancelDrag();
+        internal bool IsDragging => _grid.IsDragging;
 
         internal void Unequip()
         {

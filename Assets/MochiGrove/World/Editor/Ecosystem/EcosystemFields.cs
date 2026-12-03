@@ -61,73 +61,93 @@ namespace MochiGrove.World.Editor.Ecosystem
     /// <summary>A terrain is the ground truth for placement heights and normals; moisture is derived from it.</summary>
     internal sealed class TerrainField : IEcosystemField
     {
-        private const float MoistureCell = 2f;
         private readonly TerrainData data;
         private readonly Vector3 origin;
         private readonly SourceField source;
         private readonly List<Vector2> trail;
-        private readonly float[,] moisture;
+        private readonly Vector3[,] topography;
+        private readonly Vector2 gridOrigin;
+        private readonly float gridStep;
+        private readonly float padding;
+        private readonly TerrainRelief relief;
 
-        public TerrainField(TerrainData data, Vector3 origin, SourceField source, List<Vector2> trail)
+        public TerrainField(TerrainData data, Vector3 origin, SourceField source, List<Vector2> trail,
+            TerrainField shared = null, float gridStep = 4f, float padding = 0f, TerrainRelief relief = null)
         {
-            this.data = data; this.origin = origin; this.source = source; this.trail = trail ?? new List<Vector2>();
-            moisture = BuildMoisture();
+            this.data = data;
+            this.origin = origin;
+            this.source = source;
+            this.trail = trail;
+            this.gridStep = shared?.gridStep ?? gridStep;
+            this.padding = shared?.padding ?? padding;
+            this.relief = shared?.relief ?? relief;
+            gridOrigin = new Vector2(Mathf.Floor((origin.x - this.padding) / this.gridStep),
+                Mathf.Floor((origin.z - this.padding) / this.gridStep)) * this.gridStep;
+            topography = shared?.topography ?? BuildTopography();
         }
 
-        /// <summary>Same terrain, different biome source: reuses the moisture grid of an existing field.</summary>
-        public TerrainField(TerrainData data, Vector3 origin, SourceField source, List<Vector2> trail, TerrainField shared)
+        // A world-aligned stencil on the source elevation reads past tile boundaries. Tile resolution, relief
+        // noise and preview trails cannot move a ridge into a hollow in a different bake.
+        private Vector3[,] BuildTopography()
         {
-            this.data = data; this.origin = origin; this.source = source; this.trail = trail ?? new List<Vector2>();
-            moisture = shared.moisture;
-        }
-
-        /// <summary>
-        /// Topographic wetness proxy: hollows (lower than their surroundings at 16 m and 40 m) and gentle slopes
-        /// hold water; ridges and steep ground drain. A broad noise term stands in for soil variation.
-        /// </summary>
-        private float[,] BuildMoisture()
-        {
-            int n = Mathf.CeilToInt(data.size.x / MoistureCell) + 1;
-            var grid = new float[n, n];
-            for (int j = 0; j < n; j++)
-            for (int i = 0; i < n; i++)
+            int nx = Mathf.CeilToInt((origin.x + data.size.x + padding - gridOrigin.x) / gridStep) + 1;
+            int nz = Mathf.CeilToInt((origin.z + data.size.z + padding - gridOrigin.y) / gridStep) + 1;
+            var grid = new Vector3[nz, nx];
+            for (int j = 0; j < nz; j++)
+            for (int i = 0; i < nx; i++)
             {
-                float x = origin.x + i * MoistureCell, z = origin.z + j * MoistureCell;
-                float h = Height(x, z), ring = 0;
-                for (int k = 0; k < 8; k++)
-                {
-                    float a = k * Mathf.PI / 4f;
-                    ring += Height(x + Mathf.Cos(a) * 16f, z + Mathf.Sin(a) * 16f) * 0.6f
-                          + Height(x + Mathf.Cos(a) * 40f, z + Mathf.Sin(a) * 40f) * 0.4f;
-                }
-                float concavity = ring / 8f - h;
-                float slope = Vector3.Angle(Vector3.up, Normal(x, z));
+                float x = gridOrigin.x + i * gridStep, z = gridOrigin.y + j * gridStep;
+                float h = source.Elevation(x, z);
+                const float near = 12f, far = 36f;
+                float west = source.Elevation(x - near, z), east = source.Elevation(x + near, z);
+                float south = source.Elevation(x, z - near), north = source.Elevation(x, z + near);
+                float nearRing = (west + east + south + north) * 0.25f;
+                float farRing = (source.Elevation(x - far, z) + source.Elevation(x + far, z)
+                               + source.Elevation(x, z - far) + source.Elevation(x, z + far)) * 0.25f;
+                float hollow = Mathf.Clamp(((nearRing - h) * 0.7f + (farRing - h) * 0.3f) / 3f, -1f, 1f);
+                var gradient = new Vector2(east - west, north - south) / (2f * near);
+                float aspect = Mathf.Clamp(-gradient.y * 2.5f, -1f, 1f);
                 float soil = Mathf.PerlinNoise(x / 70f + 41.2f, z / 70f - 13.7f) - 0.5f;
-                grid[j, i] = Mathf.Clamp01(EcosystemScatter.SmoothStep(-1.5f, 2.5f, concavity)
-                    * (1f - 0.5f * EcosystemScatter.SmoothStep(16f, 34f, slope)) + soil * 0.35f);
+                float moisture = Mathf.Clamp01(0.48f + hollow * 0.36f + aspect * 0.17f + soil * 0.32f
+                    - 0.2f * EcosystemScatter.SmoothStep(0.28f, 0.7f, gradient.magnitude));
+                grid[j, i] = new Vector3(aspect, hollow, moisture);
             }
             return grid;
         }
 
-        public float Height(float x, float z) =>
-            origin.y + data.GetInterpolatedHeight((x - origin.x) / data.size.x, (z - origin.z) / data.size.z);
+        public float Height(float x, float z)
+        {
+            float u = (x - origin.x) / data.size.x, v = (z - origin.z) / data.size.z;
+            return relief != null && Outside(u, v) ? source.ReliefElevation(x, z, relief) : origin.y + data.GetInterpolatedHeight(u, v);
+        }
 
-        public Vector3 Normal(float x, float z) =>
-            data.GetInterpolatedNormal((x - origin.x) / data.size.x, (z - origin.z) / data.size.z);
+        public Vector3 Normal(float x, float z)
+        {
+            float u = (x - origin.x) / data.size.x, v = (z - origin.z) / data.size.z;
+            if (relief == null || !Outside(u, v)) return data.GetInterpolatedNormal(u, v);
+            float step = data.heightmapScale.x;
+            float dx = source.ReliefElevation(x - step, z, relief) - source.ReliefElevation(x + step, z, relief);
+            float dz = source.ReliefElevation(x, z - step, relief) - source.ReliefElevation(x, z + step, relief);
+            return new Vector3(dx, 2f * step, dz).normalized;
+        }
+
+        private static bool Outside(float u, float v) => u < 0 || u > 1 || v < 0 || v > 1;
 
         public float ForestBiome(float x, float z) => source.ForestBiome(x, z);
         public float Surface(string id, float x, float z) => source.Surface(id, x, z);
         public float TrailDistance(float x, float z) => EcosystemFieldMath.TrailDistance(trail, x, z);
 
-        public float Moisture(float x, float z)
+        public float Moisture(float x, float z) => Topography(x, z).Moisture;
+
+        public EcosystemTopography Topography(float x, float z)
         {
-            int n = moisture.GetLength(0);
-            float gx = Mathf.Clamp((x - origin.x) / MoistureCell, 0, n - 1.001f);
-            float gz = Mathf.Clamp((z - origin.z) / MoistureCell, 0, n - 1.001f);
+            float gx = Mathf.Clamp((x - gridOrigin.x) / gridStep, 0, topography.GetLength(1) - 1.001f);
+            float gz = Mathf.Clamp((z - gridOrigin.y) / gridStep, 0, topography.GetLength(0) - 1.001f);
             int x0 = (int)gx, z0 = (int)gz;
             float tx = gx - x0, tz = gz - z0;
-            return Mathf.Lerp(Mathf.Lerp(moisture[z0, x0], moisture[z0, x0 + 1], tx),
-                Mathf.Lerp(moisture[z0 + 1, x0], moisture[z0 + 1, x0 + 1], tx), tz);
+            var value = Vector3.Lerp(Vector3.Lerp(topography[z0, x0], topography[z0, x0 + 1], tx),
+                Vector3.Lerp(topography[z0 + 1, x0], topography[z0 + 1, x0 + 1], tx), tz);
+            return new EcosystemTopography(value.x, value.y, value.z);
         }
     }
 
@@ -142,7 +162,7 @@ namespace MochiGrove.World.Editor.Ecosystem
             {
                 var a = trail[i - 1];
                 var ab = trail[i] - a;
-                float t = Mathf.Clamp01(Vector2.Dot(p - a, ab) / ab.sqrMagnitude);
+                float t = ab.sqrMagnitude > 0 ? Mathf.Clamp01(Vector2.Dot(p - a, ab) / ab.sqrMagnitude) : 0;
                 best = Mathf.Min(best, Vector2.Distance(p, a + ab * t));
             }
             return best;

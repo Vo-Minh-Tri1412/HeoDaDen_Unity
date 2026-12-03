@@ -12,8 +12,8 @@ namespace MochiGrove.TitanMission.Integration
     {
         internal static readonly ProfilerMarker StepMarker = new("MochiGrove.TitanMission.Wildlife.Step");
         internal static readonly ProfilerMarker ScanMarker = new("MochiGrove.TitanMission.Wildlife.Scan");
-        private static readonly Predicate<MissionSignal> FoodScent = signal => signal.kind == MissionClue.Scent;
-        private static readonly Predicate<MissionSignal> WarningSound = signal => signal.kind == MissionClue.Sound;
+        private static readonly Predicate<AgentTrace> FoodScent = signal => signal.KindId == nameof(MissionClue.Scent);
+        private static readonly Predicate<AgentTrace> WarningSound = signal => signal.KindId == nameof(MissionClue.Sound);
         [SerializeField] private string identity;
         [SerializeField] private Transform body;
         [SerializeField] private GameObject lootMarker;
@@ -24,9 +24,9 @@ namespace MochiGrove.TitanMission.Integration
         private MissionNavigation navigator;
         private double nextInterest;
         private float hunger = .65f;
-        private MissionSignal sensedFood;
-        private MissionSignal sensedSound;
-        private readonly List<MissionSignal> sampledClues = new();
+        private AgentTrace sensedFood;
+        private AgentTrace sensedSound;
+        private readonly List<AgentTrace> sampledClues = new();
         private ElementalActorState elemental;
         internal WildlifeObjective Objective { get; private set; }
         internal WildlifeRecord Record { get; private set; }
@@ -34,7 +34,7 @@ namespace MochiGrove.TitanMission.Integration
         internal WildlifeProfile BehaviourProfile => behaviourProfile;
         internal WildlifeSpawn Spawn => spawn;
 
-        internal void Bind(MissionSession session)
+        internal void Bind(MissionSession session, TitanSandbox sandbox)
         {
             mission = session;
             spawn = session.Expedition.Spawn(identity);
@@ -42,6 +42,7 @@ namespace MochiGrove.TitanMission.Integration
             if (!body || !lootMarker || !hitbox) throw new InvalidOperationException("Invalid wildlife scene binding.");
             if (!TryGetComponent(out elemental)) elemental = gameObject.AddComponent<ElementalActorState>();
             elemental.Configure(1f, .45f, .5f, 6f);
+            sandbox.BindCreatureThermal(elemental);
             ApplyView();
         }
 
@@ -99,32 +100,34 @@ namespace MochiGrove.TitanMission.Integration
             {
                 using var scanSample = ScanMarker.Auto();
                 nextInterest = now + .35;
-                sensedFood = hunger >= .4f ? FieldStimulus.Strongest(mission, field, eyes, blockers, FoodScent, sampledClues) : null;
-                sensedSound = FieldStimulus.Strongest(mission, field, eyes, blockers, WarningSound, sampledClues);
+                if (hunger >= .4f)
+                    FieldStimulus.TryStrongest(mission, field, eyes, blockers, FoodScent, sampledClues, out sensedFood);
+                else sensedFood = default;
+                FieldStimulus.TryStrongest(mission, field, eyes, blockers, WarningSound, sampledClues, out sensedSound);
             }
 
             Vector3 target = spawn.origin;
             bool elementalAlert = elemental != null && elemental.IsAlerted;
-            if (nearTitan || nearPlayer || elementalAlert || sensedSound != null && sensedSound.expires > now)
+            if (nearTitan || nearPlayer || elementalAlert || mission.TraceField.IsActive(sensedSound.TraceId, mission.TraceTick))
             {
                 Objective = WildlifeObjective.Flee;
                 Vector3 away = nearTitan ? titanOffset : nearPlayer ? playerOffset :
-                    elementalAlert ? Flat(here - elemental.LastStimulusPoint) : Flat(here - sensedSound.position);
+                    elementalAlert ? Flat(here - elemental.LastStimulusPoint) : Flat(here - sensedSound.Location.Position);
                 if (away.sqrMagnitude < .001f) away = transform.forward;
                 target = here + away.normalized * 4;
             }
             else
             {
-                if (sensedFood != null && sensedFood.expires > now && hunger >= .4f &&
-                    Flat(sensedFood.position - here).sqrMagnitude <= profile.foodSense * profile.foodSense &&
-                    Flat(sensedFood.position - spawn.origin).sqrMagnitude <= profile.forageRadius * profile.forageRadius)
+                if (mission.TraceField.IsActive(sensedFood.TraceId, mission.TraceTick) && hunger >= .4f &&
+                    Flat(sensedFood.Location.Position - here).sqrMagnitude <= profile.foodSense * profile.foodSense &&
+                    Flat(sensedFood.Location.Position - spawn.origin).sqrMagnitude <= profile.forageRadius * profile.forageRadius)
                 {
                     Objective = WildlifeObjective.Forage;
-                    target = sensedFood.position;
+                    target = sensedFood.Location.Position;
                     if (Flat(here - target).sqrMagnitude <= .45f)
                     {
                         if (sandbox.TryAnimalEat(here)) hunger = 0;
-                        sensedFood = null;
+                        sensedFood = default;
                         return;
                     }
                 }

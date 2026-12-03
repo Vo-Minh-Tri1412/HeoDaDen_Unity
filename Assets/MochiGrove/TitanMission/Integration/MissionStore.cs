@@ -36,13 +36,15 @@ namespace MochiGrove.TitanMission.Integration
             }
             catch (InvalidDataException) when (File.Exists(primary + ".bak"))
             {
+                var candidate = LoadFile(primary + ".bak", tuning, titan, player, validatePayload);
                 recovered = true;
-                return LoadFile(primary + ".bak", tuning, titan, player, validatePayload);
+                return candidate;
             }
             if (File.Exists(primary + ".bak"))
             {
+                var candidate = LoadFile(primary + ".bak", tuning, titan, player, validatePayload);
                 recovered = true;
-                return LoadFile(primary + ".bak", tuning, titan, player, validatePayload);
+                return candidate;
             }
             if (File.Exists(primary + ".tmp")) throw new InvalidDataException("Interrupted first save requires recovery.");
             if (requireCheckpoint) throw new FileNotFoundException("The selected checkpoint is missing.", primary);
@@ -75,6 +77,8 @@ namespace MochiGrove.TitanMission.Integration
                 if (includesWorldObjects)
                 {
                     var checkpoint = JsonUtility.FromJson<MissionCheckpoint>(text);
+                    if (checkpoint != null && checkpoint.version > MissionCheckpoint.CurrentVersion)
+                        throw new NotSupportedException("Unsupported world checkpoint version.");
                     if (checkpoint == null || checkpoint.version != MissionCheckpoint.CurrentVersion ||
                         checkpoint.worldObjects == null || checkpoint.mission == null)
                         throw new InvalidDataException("Invalid v004 world checkpoint.");
@@ -84,8 +88,8 @@ namespace MochiGrove.TitanMission.Integration
                         return new MissionSession(tuning, titan, player);
                     }
                     if (checkpoint.mission.schemaVersion is not (MissionSnapshot.ThermalSandboxVersion or
-                        MissionSnapshot.FlowSandboxVersion or MissionSnapshot.SandboxVersion))
-                        throw new InvalidDataException("Unsupported v004 world checkpoint mission version.");
+                        MissionSnapshot.FlowSandboxVersion or MissionSnapshot.AgentSandboxVersion or MissionSnapshot.SandboxVersion))
+                        throw new NotSupportedException("Unsupported v004 world checkpoint mission version.");
                     var ids = new HashSet<Guid>();
                     foreach (var change in checkpoint.worldObjects)
                         if (change == null || !change.IsValid() || !ids.Add(Guid.ParseExact(change.id, "N")))
@@ -100,12 +104,12 @@ namespace MochiGrove.TitanMission.Integration
             version = saved.schemaVersion;
             if (tuning.sandbox && tuning.flow && IsOlderSandbox(version))
                 return new MissionSession(tuning, titan, player);
-            if (version >= MissionSnapshot.ThermalSandboxVersion && tuning.sandbox && (saved.sandbox?.portions == null ||
-                saved.sandbox.portions.Exists(portion => portion == null || !portion.hasThermalSample)))
-                throw new InvalidDataException("A v5 save must include the thermal sample for every placed portion.");
             if (tuning.sandbox ? version < MissionSnapshot.LegacyEggVersion || version > MissionSnapshot.SandboxVersion :
                 saved.schemaVersion != MissionSnapshot.Version && saved.schemaVersion != MissionSnapshot.PreviousVersion)
                 throw new NotSupportedException("Save does not belong to the configured mission format: " + saved.schemaVersion);
+            if (version >= MissionSnapshot.ThermalSandboxVersion && tuning.sandbox && (saved.sandbox?.portions == null ||
+                saved.sandbox.portions.Exists(portion => portion == null || !portion.hasThermalSample)))
+                throw new InvalidDataException("A v5 or later save must include the thermal sample for every placed portion.");
             if (saved.schemaVersion == MissionSnapshot.PreviousVersion) saved.expedition = null;
             if (!tuning.sandbox) saved.sandbox = null;
             if (tuning.sandbox)
@@ -116,10 +120,12 @@ namespace MochiGrove.TitanMission.Integration
         private static bool IsOlderSandbox(int version) =>
             version >= MissionSnapshot.LegacyEggVersion && version < MissionSnapshot.FlowSandboxVersion;
 
-        internal void Save(MissionSession session, WorldObjectChange[] changes = null)
+        internal void Save(MissionSession session, WorldObjectChange[] changes = null,
+            Action<MissionSession> validatePayload = null)
         {
             string temporary = primary + ".tmp";
             var mission = session.Capture();
+            mission.clues.Clear(); // Current checkpoints carry the trace owner's data.
             string text = includesWorldObjects
                 ? JsonUtility.ToJson(new MissionCheckpoint
                 {
@@ -136,12 +142,17 @@ namespace MochiGrove.TitanMission.Integration
                 file.Flush(true);
             }
             if (File.ReadAllText(temporary) != text) throw new IOException("Mission save verification failed.");
-            Read(temporary, session.Tuning, default, default, out _, out _);
+            var written = Read(temporary, session.Tuning, default, default, out _, out _);
+            validatePayload?.Invoke(written);
             if (migrationSource != null)
             {
                 // Keep the validated input even when it came from .bak. Ordinary autosaves rotate .bak.
-                string boundary = migrationVersion == MissionSnapshot.FlowSandboxVersion ? "v7" :
-                    session.Tuning.flow ? "v6" : "v5";
+                string boundary = migrationVersion switch
+                {
+                    MissionSnapshot.AgentSandboxVersion => "v8",
+                    MissionSnapshot.FlowSandboxVersion => "v7",
+                    _ => session.Tuning.flow ? "v6" : "v5"
+                };
                 string backup = primary + ".pre-" + boundary + "-" + Guid.NewGuid().ToString("N");
                 using (var input = File.OpenRead(migrationSource))
                 using (var output = new FileStream(backup + ".partial", FileMode.CreateNew, FileAccess.Write, FileShare.None))

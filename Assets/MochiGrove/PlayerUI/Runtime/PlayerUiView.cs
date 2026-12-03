@@ -34,6 +34,7 @@ namespace MochiGrove.PlayerUI
         private PlayerUiRecoveryOverlay _recoveryOverlay;
         private PlayerUiStyleGuide _styleGuide;
         private bool _showStyleGuide;
+        private int _inventoryCancelFrame = -1;
 
         public void ToggleStyleGuide()
         {
@@ -65,6 +66,7 @@ namespace MochiGrove.PlayerUI
         private void Awake() => Build();
         private void OnEnable()
         {
+            _layout?.Input?.Map.Enable();
             if (quickWheelAction != null && quickWheelAction.action != null)
                 quickWheelAction.action.Enable();
         }
@@ -72,6 +74,7 @@ namespace MochiGrove.PlayerUI
         {
             _radialWheel?.Hide();
             _gear?.CancelDrag();
+            _layout?.Input?.Map.Disable();
             if (quickWheelAction != null && quickWheelAction.action != null)
                 quickWheelAction.action.Disable();
         }
@@ -79,6 +82,25 @@ namespace MochiGrove.PlayerUI
         {
             Unbind();
             _layout?.Dispose();
+        }
+
+        public void BindActionMaps(InputActionAsset training, InputActionAsset mission)
+        {
+            Build();
+            _layout.Input?.Map.Disable();
+            _layout.Input = new PlayerUiActionBindings(training, mission);
+            if (isActiveAndEnabled) _layout.Input.Map.Enable();
+        }
+
+        public bool ConsumeInventoryCancel()
+        {
+            if (_inventoryCancelFrame == Time.frameCount) return true;
+            if (_active != PlayerUiScreen.Equipment || !_gear.IsDragging || _layout.Input == null ||
+                !_layout.Input.CancelDrag.WasPressedThisFrame() && !_layout.Input.Secondary.WasPressedThisFrame())
+                return false;
+            _gear.CancelDrag();
+            _inventoryCancelFrame = Time.frameCount;
+            return true;
         }
 
         public void Bind(IPlayerFoundation session)
@@ -408,15 +430,16 @@ namespace MochiGrove.PlayerUI
                 if (!current && alpha <= 0) SetVisibility(screen, false);
             }
 
-            var keyboard = Keyboard.current;
+            var input = _layout.Input;
             if (_active == PlayerUiScreen.Hud)
             {
                 bool canWheel = !_session.State.Recovering && !_session.State.IsPaused && !_showStyleGuide && Time.timeScale > 0f;
-                bool wheelHeld = canWheel && IsQuickWheelHeld(keyboard);
+                var wheel = input?.QuickWheel ?? quickWheelAction?.action;
+                bool wheelHeld = canWheel && wheel?.IsPressed() == true;
                 if (wheelHeld)
                 {
                     if (!_radialWheel.IsOpen) _radialWheel.Open();
-                    _radialWheel.UpdatePointer(quickWheelAction?.action?.activeControl?.device as Gamepad);
+                    _radialWheel.UpdatePointer(wheel.activeControl?.device as Gamepad);
                 }
                 else if (_radialWheel.IsOpen)
                 {
@@ -426,24 +449,23 @@ namespace MochiGrove.PlayerUI
                 return;
             }
             if (_radialWheel.IsOpen) _radialWheel.Close();
-            if (keyboard == null) return;
-            if (keyboard.tabKey.wasPressedThisFrame) FocusNext(keyboard.shiftKey.isPressed);
-            if (_active == PlayerUiScreen.WorldMap) _map.UpdateInput(keyboard);
+            if (input == null || ConsumeInventoryCancel()) return;
+            if (input.PreviousTab.WasPressedThisFrame()) FocusNext(true);
+            else if (input.NextTab.WasPressedThisFrame()) FocusNext(false);
+            if (_active == PlayerUiScreen.WorldMap) _map.UpdateInput(input);
             if (_active == PlayerUiScreen.Equipment)
             {
+                bool dragging = _gear.IsDragging;
                 _gear.UpdateInput();
-                float axis = (keyboard.dKey.isPressed ? 1 : 0) - (keyboard.aKey.isPressed ? 1 : 0);
-                if (axis != 0) _session.RotateEquipmentPreview(axis * 80 * Time.unscaledDeltaTime);
-                if (keyboard.fKey.wasPressedThisFrame) _gear.Unequip();
+                float axis = input.RotateAvatar.ReadValue<Vector2>().x;
+                if (axis != 0) _session.RotateEquipmentPreview(axis * 80 * dt);
+                if (!dragging && input.Unequip.WasPressedThisFrame()) _gear.Unequip();
             }
             if (_active != PlayerUiScreen.Spellbook && _active != PlayerUiScreen.Equipment) return;
-            for (int i = 0; i < 8; i++)
-            {
-                if (!keyboard[(Key)((int)Key.Digit1 + i)].wasPressedThisFrame) continue;
-                if (_active == PlayerUiScreen.Spellbook) _spellbook.Assign(i);
-                else _gear.Assign(i);
-                break;
-            }
+            int slot = input.PressedHotbar();
+            if (slot < 0) return;
+            if (_active == PlayerUiScreen.Spellbook) _spellbook.Assign(slot);
+            else _gear.Assign(slot);
         }
 
         private void TickLoading(float dt)
@@ -458,13 +480,6 @@ namespace MochiGrove.PlayerUI
             _loadingGroup.alpha = Mathf.MoveTowards(_loadingGroup.alpha, visible ? 1 : 0, dt / (visible ? .16f : .3f));
             if (!visible && _loadingGroup.alpha == 0 && _loadingGroup.gameObject.activeSelf)
                 _loadingGroup.gameObject.SetActive(false);
-        }
-
-        private bool IsQuickWheelHeld(Keyboard keyboard)
-        {
-            if (quickWheelAction != null && quickWheelAction.action != null)
-                return quickWheelAction.action.IsPressed();
-            return keyboard != null && keyboard.tabKey.isPressed;
         }
 
         private void FocusActiveTab(PlayerUiScreen selectedTab)

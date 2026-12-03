@@ -79,6 +79,13 @@ namespace MochiGrove.Agents.Runtime
             if (records.TryGetValue(observer, out var history)) destination.AddRange(history);
         }
 
+        public void CollectRecords(List<EncounterMemoryRecord> destination)
+        {
+            var holders = new List<AgentId>(records.Keys);
+            holders.Sort((left, right) => StringComparer.Ordinal.Compare(left.Value, right.Value));
+            foreach (var holder in holders) CollectRecords(holder, destination);
+        }
+
         private bool TryStore(in EncounterMemoryRecord record)
         {
             var encounter = record.Encounter;

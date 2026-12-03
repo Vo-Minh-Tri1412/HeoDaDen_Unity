@@ -9,6 +9,26 @@ namespace MochiGrove.Agents.Runtime
         private readonly Dictionary<string, AgentTrace> traces = new(StringComparer.Ordinal);
         private readonly Dictionary<string, long> changedAt = new(StringComparer.Ordinal);
         private readonly HashSet<string> removed = new(StringComparer.Ordinal);
+        private readonly List<string> expired = new();
+
+        /// <summary>Maintenance on the publishing side. Readers can still query any unexpired trace.</summary>
+        public void RetireExpired(long tick)
+        {
+            foreach (var trace in traces.Values)
+                if (tick >= trace.ExpiresTick) expired.Add(trace.TraceId);
+            foreach (string id in expired) RetireExpired(id, tick);
+            expired.Clear();
+        }
+
+        public bool IsActive(string id, long tick) => TryChange(id, tick, out _);
+
+        /// <summary>Owner-side view used to continue emissions. Perception uses Collect.</summary>
+        public void CollectActive(string regionId, long tick, List<AgentTrace> destination)
+        {
+            foreach (var trace in traces.Values)
+                if (trace.Location.RegionId == regionId && tick >= changedAt[trace.TraceId] && tick < trace.ExpiresTick)
+                    destination.Add(trace);
+        }
 
         // Active traces have a session-bounded lifetime. Keep retired IDs as replay guards.
         public void RetireExpired(string traceId, long tick)

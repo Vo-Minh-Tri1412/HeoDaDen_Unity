@@ -44,6 +44,13 @@ namespace MochiGrove.World.Runtime.Ecosystem
         [Tooltip("How much of each step is a steep riser (smaller = taller cliffs, wider benches).")]
         [Range(0.05f, 0.6f)] public float terraceRiser = 0.3f;
 
+        [Tooltip("Terrace weight retained in snow and tundra.")]
+        [Range(0, 1)] public float coldTerraceRetention;
+        [Tooltip("Elevation range (metres) over which neighbouring high rock also loses terracing.")]
+        public Vector2 alpineElevationMetres = new Vector2(950f, 1150f);
+        [Tooltip("Fraction of gully depth retained on cold slopes.")]
+        [Range(0, 1)] public float coldGullyRetention = 0.52f;
+
         [Header("Gullies")]
         public float gullyScaleMetres = 420f;
         public float gullyDepthMetres = 12f;
@@ -63,6 +70,8 @@ namespace MochiGrove.World.Runtime.Ecosystem
         public float Apply(float x, float z, float baseElevation, ReliefBiomes biomes)
         {
             float rugged = Ruggedness(biomes);
+            float cold = Mathf.Max(Mathf.Clamp01(biomes.Snow + biomes.Tundra),
+                Smooth(alpineElevationMetres.x, alpineElevationMetres.y, baseElevation));
 
             // Domain warp keeps ridges and gullies from looking like noise stripes.
             float wx = x + (Mathf.PerlinNoise(x / 310f + 3.1f, z / 310f - 7.4f) - 0.5f) * 160f;
@@ -84,7 +93,8 @@ namespace MochiGrove.World.Runtime.Ecosystem
 
             // Gullies: narrow channels along the zero lines of a warped noise.
             float g = 1f - Mathf.Abs(2f * Mathf.PerlinNoise(wx / gullyScaleMetres + 41f, wz / gullyScaleMetres - 23f) - 1f);
-            h -= Smooth(0.9f, 1f, g) * gullyDepthMetres * rugged;
+            h -= Smooth(Mathf.Lerp(0.9f, 0.80f, cold), 1f, g) * gullyDepthMetres * rugged
+                * Mathf.Lerp(1f, coldGullyRetention, cold);
 
             // Knolls and tors.
             float k = Mathf.PerlinNoise(x / knollScaleMetres + 71f, z / knollScaleMetres - 13f);
@@ -93,7 +103,8 @@ namespace MochiGrove.World.Runtime.Ecosystem
             // Cliff bands: terrace part of the mountainous ground into benches and steep risers.
             float coverage = Smooth(1f - terraceCoverage - 0.08f, 1f - terraceCoverage + 0.08f,
                 Mathf.PerlinNoise(x / 520f - 33f, z / 520f + 17f));
-            float terraceWeight = coverage * Smooth(0.35f, 0.7f, rugged);
+            float terraceWeight = coverage * Smooth(0.35f, 0.7f, rugged)
+                * Mathf.Lerp(1f, coldTerraceRetention, cold);
             if (terraceWeight > 0.001f)
             {
                 float step = terraceStepMetres * Mathf.Lerp(0.7f, 1.3f, Mathf.PerlinNoise(x / 700f + 5f, z / 700f + 9f));

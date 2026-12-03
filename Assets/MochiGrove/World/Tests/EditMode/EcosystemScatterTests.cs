@@ -13,11 +13,13 @@ namespace MochiGrove.World.Tests.EditMode
             public float forest = 0.5f;
             public Vector3 normal = Vector3.up;
             public float trailX = float.NaN;
+            public EcosystemTopography topography = new EcosystemTopography(0, 0, 0.5f);
             public float Height(float x, float z) => 10f;
             public Vector3 Normal(float x, float z) => normal;
             public float ForestBiome(float x, float z) => forest;
             public float TrailDistance(float x, float z) => float.IsNaN(trailX) ? float.PositiveInfinity : Mathf.Abs(x - trailX);
-            public float Moisture(float x, float z) => 0.5f;
+            public float Moisture(float x, float z) => topography.Moisture;
+            public EcosystemTopography Topography(float x, float z) => topography;
             public float Surface(string surfaceId, float x, float z) => surfaceId == "Snow" ? 0f : 1f;
         }
 
@@ -103,6 +105,24 @@ namespace MochiGrove.World.Tests.EditMode
         }
 
         [Test]
+        public void ShadedMoistHollowsSupportDenserStandsThanExposedRidges()
+        {
+            var trees = Layer("trees", 3, 4);
+            trees.openGround = 0;
+            trees.forestEdge = 0.3f;
+            var profile = Profile(trees);
+            profile.Stands.shadedAspectInfluence = 0.08f;
+            profile.Stands.hollowInfluence = 0.12f;
+            profile.Stands.moistureInfluence = 0.1f;
+            var hollow = new FlatField { topography = new EcosystemTopography(0.55f, 0.6f, 0.8f) };
+            var ridge = new FlatField { topography = new EcosystemTopography(-0.55f, -0.6f, 0.2f) };
+            var sheltered = new EcosystemScatter(profile, hollow, 8);
+            var exposed = new EcosystemScatter(profile, ridge, 8);
+            Assert.That(sheltered.Generate(Area, Area).Count, Is.GreaterThan(exposed.Generate(Area, Area).Count));
+            Assert.That(sheltered.Forestness(40, 40), Is.GreaterThan(exposed.Forestness(40, 40)));
+        }
+
+        [Test]
         public void AssociatedLayerStaysNearItsParentAndFacesAway()
         {
             var trees = Layer("trees", 2, 6, 0.8f);
@@ -155,6 +175,24 @@ namespace MochiGrove.World.Tests.EditMode
             }
             Assert.That(meadowRange, Is.LessThan(6f));
             Assert.That(snowRange, Is.GreaterThan(meadowRange * 3f));
+        }
+
+        [Test]
+        public void SnowAndHighRockLoseTerracingWhileLowRockKeepsIt()
+        {
+            var relief = new TerrainRelief { terraceCoverage = 1f };
+            var withoutTerraces = new TerrainRelief { terraceCoverage = 0f };
+            var snow = new ReliefBiomes(1, 0, 0, 0, 0);
+            var rock = new ReliefBiomes(0, 0, 0, 1, 0);
+            bool lowRockChanged = false;
+            for (int i = 0; i < 20; i++)
+            {
+                float x = i * 30f, z = i * 11.9f;
+                Assert.That(relief.Apply(x, z, 500, snow), Is.EqualTo(withoutTerraces.Apply(x, z, 500, snow)));
+                Assert.That(relief.Apply(x, z, 1400, rock), Is.EqualTo(withoutTerraces.Apply(x, z, 1400, rock)));
+                lowRockChanged |= !Mathf.Approximately(relief.Apply(x, z, 500, rock), withoutTerraces.Apply(x, z, 500, rock));
+            }
+            Assert.That(lowRockChanged, Is.True);
         }
 
         [Test]

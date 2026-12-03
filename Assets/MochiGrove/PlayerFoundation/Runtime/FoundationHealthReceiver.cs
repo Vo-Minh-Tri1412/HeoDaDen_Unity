@@ -10,15 +10,16 @@ namespace MochiGrove.PlayerFoundation.Runtime
         private FoundationVitals vitals;
         private FoundationProgress progress;
         private GameplayActor actor;
-        private Func<float, float, float> mitigate;
+        private DamageMitigation mitigation;
         public bool CanReceiveHits => isActiveAndEnabled && vitals != null && vitals.Health > 0;
 
-        public void Bind(FoundationVitals runtimeVitals, FoundationProgress runtimeProgress, Func<float, float, float> mitigation = null)
+        public void Bind(FoundationVitals runtimeVitals, FoundationProgress runtimeProgress,
+            DamageMitigation mitigation = DamageMitigation.Proportional)
         {
             vitals = runtimeVitals ?? throw new ArgumentNullException(nameof(runtimeVitals));
             progress = runtimeProgress ?? throw new ArgumentNullException(nameof(runtimeProgress));
             actor = GetComponentInParent<GameplayActor>();
-            mitigate = mitigation;
+            this.mitigation = mitigation;
         }
 
         public DamageResult ReceiveHit(HitRequest request)
@@ -26,9 +27,7 @@ namespace MochiGrove.PlayerFoundation.Runtime
             if (!CanReceiveHits || !request.IsValid) return new DamageResult(0, vitals?.Health ?? 0);
             if (actor && actor.EvadesHits) return new DamageResult(0, vitals.Health, evaded: true);
             var stats = progress.Stats;
-            float adjusted = mitigate == null ? CombatRules.Mitigate(request.Damage, stats.Defense) : mitigate(request.Damage, stats.Defense);
-            if (!float.IsFinite(adjusted) || adjusted < 0) throw new InvalidOperationException("Invalid armor mitigation.");
-            float damage = Mathf.Min(vitals.Health, adjusted);
+            float damage = DamageRules.Resolve(request.Damage, vitals.Health, stats.Defense, mitigation);
             vitals.ChangeHealth(-damage, stats.MaxHealth);
             return new DamageResult(damage, vitals.Health);
         }

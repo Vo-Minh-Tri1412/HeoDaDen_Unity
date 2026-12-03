@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using MochiGrove.Agents.Runtime;
 using MochiGrove.TitanMission.Runtime;
 using UnityEngine;
@@ -15,37 +16,50 @@ namespace MochiGrove.TitanMission.Integration
         private MissionWitnessView routeActor;
         private bool routePresent;
 
-        private void BindAgentRoutines()
+        private AgentRoutine PrepareAgentRoutines(AgentMissionCheckpoint checkpoint, long tick)
         {
-            if (!patrolRoutine || !civilianRoutine || !vendorRoutine) return;
-            routines = new AgentRoutine(this);
-            for (int i = 0; i < witnesses.Length; i++)
+            if (!patrolRoutine || !civilianRoutine || !vendorRoutine)
             {
-                var witness = witnesses[i];
-                var definition = witness.Identity == vendorWitnessId ? vendorRoutine :
-                    witness.Route.Military ? patrolRoutine : civilianRoutine;
+                if (checkpoint?.routines?.progress?.Length > 0)
+                    throw new InvalidDataException("The saved routines require missing sandbox definitions.");
+                return null;
+            }
+            var service = new AgentRoutine(this);
+            foreach (var route in tuning.witnesses)
+            {
+                var definition = route.id == vendorWitnessId ? vendorRoutine :
+                    route.Military ? patrolRoutine : civilianRoutine;
                 Dictionary<string, RoutineCheckInAssignment> assignments = null;
-                if (witness.Route.Military)
+                if (route.Military)
                 {
                     assignments = new Dictionary<string, RoutineCheckInAssignment>(StringComparer.Ordinal);
                     foreach (var block in definition.Blocks)
                         if (!string.IsNullOrEmpty(block.CheckInNodeId))
                             assignments.Add(block.Id, new RoutineCheckInAssignment(SandboxInformation.Unit,
-                                SandboxInformation.CommandSite, SandboxInformation.Commander, AgentPoint(witness.Route.post)));
+                                SandboxInformation.CommandSite, SandboxInformation.Commander, AgentPoint(route.post)));
                 }
-                if (!routines.TryBind(observerIds[i], definition, out string error, assignments))
-                    throw new InvalidOperationException($"{witness.Identity}: {error}");
-                witness.BindRoutine(StepWitnessRoutine);
+                if (!service.TryBind(new AgentId(route.id), definition, out string error, assignments))
+                    throw new InvalidOperationException($"{route.id}: {error}");
             }
-            var savedRoutines = agentCheckpoint?.routines?.ToSnapshot();
-            if (savedRoutines != null && !routines.TryRestore(savedRoutines))
-                throw new InvalidOperationException("The saved routines do not match the sandbox route.");
+            var saved = checkpoint?.routines;
+            if (saved != null && (saved.progress == null || saved.checkIns == null ||
+                Array.Exists(saved.progress, value => value == null || value.lastTick > tick) ||
+                Array.Exists(saved.checkIns, value => value == null || value.missed > tick || value.received > tick) ||
+                !service.TryRestore(saved.ToSnapshot())))
+                throw new InvalidDataException("The saved routines do not match the sandbox route or clock.");
+            return service;
+        }
+
+        private void BindAgentRoutines()
+        {
+            if (routines == null) return;
+            foreach (var witness in witnesses) witness.BindRoutine(StepWitnessRoutine);
             if (information == null) return;
             routines.CheckInOpened += QueueRoutineCheckIn;
             routines.CheckInMissed += MissRoutineCheckIn;
             information.CheckInReceived += ReceiveRoutineCheckIn;
-            if (savedRoutines != null)
-                foreach (var saved in savedRoutines.CheckIns)
+            if (agentCheckpoint?.routines != null && agentCheckpoint.version == 0)
+                foreach (var saved in routines.CaptureSnapshot().CheckIns)
                     if (!saved.ReceivedTick.HasValue && saved.CheckIn.MissedTick < 0 && saved.CheckIn.DueTick >= AgentTick)
                         QueueRoutineCheckIn(saved.CheckIn);
         }

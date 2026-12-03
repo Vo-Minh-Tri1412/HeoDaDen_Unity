@@ -28,6 +28,7 @@ namespace MochiGrove.PlayerUI
         private readonly CanvasGroup _tooltipGroup;
         private bool _tooltipVisible;
         internal Action<string> PlayCue;
+        internal PlayerUiActionBindings Input;
         private float _nextHoverCue;
 
         internal void HoverCue()

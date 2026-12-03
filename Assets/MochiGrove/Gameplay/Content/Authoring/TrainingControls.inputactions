@@ -86,7 +86,10 @@
                 {"name":"ZoomOut","type":"Button","id":"8559c972-2652-4a54-9a7e-000000000031","expectedControlType":"Button","processors":"","interactions":"","initialStateCheck":false},
                 {"name":"CenterMap","type":"Button","id":"8559c972-2652-4a54-9a7e-000000000032","expectedControlType":"Button","processors":"","interactions":"","initialStateCheck":false},
                 {"name":"RotateAvatar","type":"Value","id":"8559c972-2652-4a54-9a7e-000000000033","expectedControlType":"Vector2","processors":"","interactions":"","initialStateCheck":true},
-                {"name":"Split","type":"Button","id":"8559c972-2652-4a54-9a7e-000000000034","expectedControlType":"Button","processors":"","interactions":"","initialStateCheck":false}
+                {"name":"Split","type":"Button","id":"8559c972-2652-4a54-9a7e-000000000034","expectedControlType":"Button","processors":"","interactions":"","initialStateCheck":false},
+                {"name":"CancelInventoryDrag","type":"Button","id":"8559c972-2652-4a54-9a7e-000000000090","expectedControlType":"Button","processors":"","interactions":"","initialStateCheck":false},
+                {"name":"MapWaypoint","type":"Button","id":"8559c972-2652-4a54-9a7e-000000000091","expectedControlType":"Button","processors":"","interactions":"","initialStateCheck":false},
+                {"name":"MapFilters","type":"Button","id":"8559c972-2652-4a54-9a7e-000000000092","expectedControlType":"Button","processors":"","interactions":"","initialStateCheck":false}
             ],
             "bindings": [
                 {"name":"","id":"f7d18924-9a4d-40be-81d5-8ac7a9b76583","path":"<Pointer>/position","interactions":"","processors":"","groups":"KeyboardMouse","action":"Point","isComposite":false,"isPartOfComposite":false},
@@ -132,7 +135,20 @@
                 {"name":"","id":"8559c972-2652-4a54-9a7e-000000000066","path":"<Gamepad>/leftTrigger","interactions":"","processors":"","groups":"Gamepad","action":"ZoomOut","isComposite":false,"isPartOfComposite":false},
                 {"name":"","id":"8559c972-2652-4a54-9a7e-000000000067","path":"<Gamepad>/rightStick","interactions":"","processors":"","groups":"Gamepad","action":"RotateAvatar","isComposite":false,"isPartOfComposite":false},
                 {"name":"","id":"8559c972-2652-4a54-9a7e-000000000068","path":"<Keyboard>/g","interactions":"","processors":"","groups":"KeyboardMouse","action":"CenterMap","isComposite":false,"isPartOfComposite":false},
-                {"name":"","id":"8559c972-2652-4a54-9a7e-000000000069","path":"<Gamepad>/rightStickPress","interactions":"","processors":"","groups":"Gamepad","action":"CenterMap","isComposite":false,"isPartOfComposite":false}
+                {"name":"","id":"8559c972-2652-4a54-9a7e-000000000069","path":"<Gamepad>/rightStickPress","interactions":"","processors":"","groups":"Gamepad","action":"CenterMap","isComposite":false,"isPartOfComposite":false},
+                {"name":"","id":"8559c972-2652-4a54-9a7e-000000000093","path":"<Keyboard>/escape","interactions":"","processors":"","groups":"KeyboardMouse","action":"CancelInventoryDrag","isComposite":false,"isPartOfComposite":false},
+                {"name":"","id":"8559c972-2652-4a54-9a7e-000000000094","path":"<Gamepad>/buttonEast","interactions":"","processors":"","groups":"Gamepad","action":"CancelInventoryDrag","isComposite":false,"isPartOfComposite":false},
+                {"name":"","id":"8559c972-2652-4a54-9a7e-000000000095","path":"<Keyboard>/r","interactions":"","processors":"","groups":"KeyboardMouse","action":"MapWaypoint","isComposite":false,"isPartOfComposite":false},
+                {"name":"","id":"8559c972-2652-4a54-9a7e-000000000096","path":"<Keyboard>/f","interactions":"","processors":"","groups":"KeyboardMouse","action":"MapFilters","isComposite":false,"isPartOfComposite":false},
+                {"name":"Unmodified","id":"8559c972-2652-4a54-9a7e-000000000097","path":"MochiUnmodified","interactions":"","processors":"","groups":"","action":"NextTab","isComposite":true,"isPartOfComposite":false},
+                {"name":"Modifier","id":"8559c972-2652-4a54-9a7e-000000000098","path":"<Keyboard>/shift","interactions":"","processors":"","groups":"KeyboardMouse","action":"NextTab","isComposite":false,"isPartOfComposite":true},
+                {"name":"Binding","id":"8559c972-2652-4a54-9a7e-000000000099","path":"<Keyboard>/tab","interactions":"","processors":"","groups":"KeyboardMouse","action":"NextTab","isComposite":false,"isPartOfComposite":true},
+                {"name":"Shifted","id":"8559c972-2652-4a54-9a7e-000000000100","path":"MochiUnmodified(shifted=true)","interactions":"","processors":"","groups":"","action":"PreviousTab","isComposite":true,"isPartOfComposite":false},
+                {"name":"Modifier","id":"8559c972-2652-4a54-9a7e-000000000101","path":"<Keyboard>/shift","interactions":"","processors":"","groups":"KeyboardMouse","action":"PreviousTab","isComposite":false,"isPartOfComposite":true},
+                {"name":"Binding","id":"8559c972-2652-4a54-9a7e-000000000102","path":"<Keyboard>/tab","interactions":"","processors":"","groups":"KeyboardMouse","action":"PreviousTab","isComposite":false,"isPartOfComposite":true},
+                {"name":"2DVector","id":"8559c972-2652-4a54-9a7e-000000000103","path":"2DVector","interactions":"","processors":"","groups":"","action":"RotateAvatar","isComposite":true,"isPartOfComposite":false},
+                {"name":"Left","id":"8559c972-2652-4a54-9a7e-000000000104","path":"<Keyboard>/a","interactions":"","processors":"","groups":"KeyboardMouse","action":"RotateAvatar","isComposite":false,"isPartOfComposite":true},
+                {"name":"Right","id":"8559c972-2652-4a54-9a7e-000000000105","path":"<Keyboard>/d","interactions":"","processors":"","groups":"KeyboardMouse","action":"RotateAvatar","isComposite":false,"isPartOfComposite":true}
             ]
         }
     ],

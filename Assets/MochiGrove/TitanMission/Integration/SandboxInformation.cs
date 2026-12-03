@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using MochiGrove.Agents.Runtime;
 using MochiGrove.Gameplay.Runtime.Timing;
@@ -24,6 +25,7 @@ namespace MochiGrove.TitanMission.Integration
         private readonly ReportChannel handoff;
         private readonly int retentionTicks;
         private readonly Dictionary<string, WitnessFact> pendingBodyReports = new(StringComparer.Ordinal);
+        private readonly HashSet<string> legacySightings = new(StringComparer.Ordinal);
         private readonly EncounterMemory memory;
         internal event Action<ReportReceipt> CheckInReceived;
         internal BodyEvidenceStore Bodies { get; }
@@ -31,28 +33,89 @@ namespace MochiGrove.TitanMission.Integration
         private long Tick => At(mission.Data.clock);
 
         internal SandboxInformation(MissionSession mission, MissionWitnessView[] witnesses, SearchPolicy policy,
-            ReportChannel handoff, EncounterMemory memory, AgentBodySave[] savedBodies)
+            ReportChannel handoff, EncounterMemory memory, AgentMissionCheckpoint checkpoint)
         {
             this.mission = mission;
             this.handoff = handoff;
             this.memory = memory;
+            if (!float.IsFinite(handoff.CheckInRangeMeters) || handoff.CheckInRangeMeters < 0)
+                throw new InvalidOperationException("Check-in range must be finite and nonnegative.");
             retentionTicks = handoff.LifetimeTicks;
             views = witnesses.ToDictionary(view => view.Identity, StringComparer.Ordinal);
             routes = mission.Tuning.witnesses.ToDictionary(route => route.id, StringComparer.Ordinal);
-            command = new AgentCommand(policy, new[] { new CommandNode(CommandSite, Commander, CommandSite, new[] { Unit }) },
-                (witness, tick) => routes.TryGetValue(witness.Value, out var route) && route.Military,
-                escape => mission.Fact(escape.Sighting.Observer.Value)?.escapedAt == mission.Data.clock,
-                checkIn => Area(checkIn.AssignedArea.Position));
-            delivery = new AgentReportDelivery(this, new[] { handoff });
-            delivery.Received += Receive;
-            command.SearchDeployed += Deploy;
+            var nodes = new[] { new CommandNode(CommandSite, Commander, CommandSite, new[] { Unit }) };
+            var channels = new[] { handoff };
+            var saved = checkpoint?.information;
+            bool legacy = checkpoint == null || checkpoint.version == 0;
+            if (!legacy && (saved == null || saved.commandVersion == 0))
+                throw new InvalidDataException("Missing sandbox information checkpoint.");
+            var commandSnapshot = legacy ? null : saved.ToCommand();
+            var deliverySnapshot = legacy ? null : saved.ToDelivery();
+            if (!legacy) ValidateBindings(commandSnapshot, deliverySnapshot);
+            command = legacy ? new AgentCommand(policy, nodes, Eligible, Secured, ResolveArea) :
+                AgentCommand.Restore(commandSnapshot, policy, nodes, Eligible, Secured, ResolveArea);
+            delivery = legacy ? new AgentReportDelivery(this, channels) :
+                AgentReportDelivery.Restore(deliverySnapshot, this, channels);
+            var savedBodies = checkpoint?.bodies;
             Bodies = savedBodies == null ? new BodyEvidenceStore() : BodyEvidenceStore.Restore(
                 new BodyEvidenceSnapshot { Bodies = Array.ConvertAll(savedBodies, body => body.ToRecord()) });
             mission.AgentInformationOwnsSearch = true;
+            if (legacy) ReconstructLegacyHistory();
+            else
+            {
+                foreach (string id in saved.unreportedBodies)
+                {
+                    var body = mission.Fact(id);
+                    if (body == null || body.bodyFoundAt < 0 || body.bodyReportedAt >= 0 ||
+                        mission.Fact(body.bodyFoundBy)?.diedAt != -1 || !pendingBodyReports.TryAdd(body.bodyFoundBy, body))
+                        throw new InvalidDataException("Invalid pending body report.");
+                }
+                foreach (string id in saved.legacySightings)
+                {
+                    var fact = mission.Fact(id);
+                    if (fact == null || fact.seenAt < 0 || fact.hasConfirmedPosition || !legacySightings.Add(id))
+                        throw new InvalidDataException("Invalid legacy witness history.");
+                }
+            }
+        }
+
+        private bool Eligible(AgentId witness, long tick) =>
+            routes.TryGetValue(witness.Value, out var route) && route.Military;
+
+        private bool Secured(SecureEscapeFact escape) =>
+            mission.Fact(escape.Sighting.Observer.Value)?.escapedAt == mission.Data.clock;
+
+        private static string ResolveArea(RoutineCheckIn checkIn) => Area(checkIn.AssignedArea.Position);
+
+        private void ValidateBindings(AgentCommandSnapshot decisions, ReportDeliverySnapshot reports)
+        {
+            if (decisions.Deaths.Any(value => !views.ContainsKey(value.Deceased.Value) ||
+                    value.Location.RegionId != mission.TraceRegion || value.UnitId != Unit) ||
+                decisions.CasualtyProof.Any(value => !views.ContainsKey(value.Evidence.Observer.Value) ||
+                    value.Evidence.Location.RegionId != mission.TraceRegion) ||
+                decisions.FirsthandSightings.Any(value => !Eligible(value.Observer, value.ObservedTick) ||
+                    value.Location.RegionId != mission.TraceRegion) ||
+                decisions.MissedCheckIns.Any(value => !Eligible(value.Actor, value.MissedTick) ||
+                    value.AssignedArea.RegionId != mission.TraceRegion) ||
+                decisions.Orders.Any(value => value.BelievedArea.RegionId != mission.TraceRegion) ||
+                reports.Reports.Any(value => !views.ContainsKey(value.OriginalObserver.Value)) ||
+                reports.Pending.Any(value => !BoundDelivery(value.Delivery) || mission.Fact(value.Delivery.Sender.Value).diedAt >= 0) ||
+                reports.Receipts.Any(value => !BoundDelivery(value.Delivery)) ||
+                decisions.Receipts.Any(value => !BoundDelivery(value.Receipt.Delivery)))
+                throw new InvalidDataException("Saved reports or search orders refer to unknown sandbox bindings.");
+        }
+
+        private bool BoundDelivery(ReportDelivery message) => message.Recipient.Equals(Commander) &&
+            views.ContainsKey(message.Sender.Value) && message.ChannelId == handoff.Id;
+
+        private void ReconstructLegacyHistory()
+        {
             foreach (var fact in mission.Data.witnesses.OrderBy(fact => fact.diedAt).ThenBy(fact => fact.id, StringComparer.Ordinal))
             {
                 if (fact.hasConfirmedPosition && routes[fact.id].Military)
                     command.RecordFirsthandSighting(TitanSighting(fact));
+                if (fact.seenAt >= 0 && !fact.hasConfirmedPosition && fact.reportedAt < 0 && fact.diedAt < 0)
+                    legacySightings.Add(fact.id);
                 if (fact.diedAt >= 0) RecordDeath(fact);
                 if (fact.bodyFoundAt >= 0 && fact.bodyReportedAt < 0 &&
                     mission.Fact(fact.bodyFoundBy)?.diedAt < 0 && fact.discoveryPosition != default)
@@ -60,6 +123,31 @@ namespace MochiGrove.TitanMission.Integration
                     RecordBodyObservation(fact, fact.bodyFoundBy);
                     pendingBodyReports.TryAdd(fact.bodyFoundBy, fact);
                 }
+            }
+        }
+
+        internal AgentInformationSave Capture()
+        {
+            var snapshot = new AgentInformationSave(command.CaptureSnapshot(), delivery.CaptureSnapshot(),
+                pendingBodyReports.Values.Select(fact => fact.id).OrderBy(id => id, StringComparer.Ordinal).ToArray());
+            snapshot.legacySightings = legacySightings.OrderBy(id => id, StringComparer.Ordinal).ToArray();
+            for (int i = 0; i < snapshot.inTransit.Length; i++)
+                snapshot.inTransit[i].position = views[snapshot.inTransit[i].delivery.sender].transform.position;
+            return snapshot;
+        }
+
+        internal void Listen()
+        {
+            delivery.Received += Receive;
+            command.SearchDeployed += Deploy;
+        }
+
+        internal void RestoreCourierPositions(AgentInformationSave saved)
+        {
+            if (saved?.inTransit == null) return;
+            foreach (var transit in saved.inTransit)
+            {
+                views[transit.delivery.sender].transform.position = transit.position;
             }
         }
 
@@ -84,7 +172,7 @@ namespace MochiGrove.TitanMission.Integration
             var fact = mission.Fact(witness);
             if (fact.hasConfirmedPosition)
                 command.RecordSecureEscape(new SecureEscapeFact("escape:" + witness, TitanSighting(fact), CommandSite, Tick));
-            else mission.StartSearch(MissionCause.GuardEscape, witness); // Validated pending sighting from a pre-Wave 1 checkpoint.
+            else if (legacySightings.Contains(witness)) mission.StartSearch(MissionCause.GuardEscape, witness);
         }
 
         internal bool HasBodyReport(string witness) => pendingBodyReports.ContainsKey(witness);
@@ -129,6 +217,7 @@ namespace MochiGrove.TitanMission.Integration
             }
             delivery.CancelCourier(id);
             pendingBodyReports.Remove(fact.id);
+            legacySightings.Remove(fact.id);
         }
 
         internal bool DiscoverBody(in BodyEvidence body, string finder, Vector3 perceivedPosition)
@@ -151,12 +240,10 @@ namespace MochiGrove.TitanMission.Integration
             {
                 var fact = mission.Fact(witness);
                 mission.Arrived(witness);
-                if (!fact.hasConfirmedPosition)
-                {
-                    if (mission.Report(witness) && routes[witness].Military) mission.StartSearch(MissionCause.GuardReport, witness);
-                    return true;
-                }
-                return Queue("sighting:" + witness, id, TitanSighting(fact));
+                if (fact.hasConfirmedPosition) return Queue("sighting:" + witness, id, TitanSighting(fact));
+                if (!legacySightings.Remove(witness)) return false;
+                if (mission.Report(witness) && routes[witness].Military) mission.StartSearch(MissionCause.GuardReport, witness);
+                return true;
             }
             return pendingBodyReports.TryGetValue(witness, out var body) &&
                 Queue("discovery:" + body.id, id, DiscoverReading(body, id));
@@ -176,9 +263,8 @@ namespace MochiGrove.TitanMission.Integration
                 CheckInReceived?.Invoke(receipt);
                 return;
             }
-            var reportId = receipt.Delivery.Report.ReportId;
             var sender = receipt.Delivery.Sender.Value;
-            if (reportId.StartsWith("sighting:", StringComparison.Ordinal)) mission.Report(sender);
+            if (receipt.Delivery.Report.Evidence is { Kind: AgentEvidenceKind.ConfirmedSighting }) mission.Report(sender);
             else if (pendingBodyReports.Remove(sender, out var fact)) fact.bodyReportedAt = mission.Data.clock;
             command.AcceptReceipt(CommandSite, receipt);
             memory?.AcceptReport(receipt);
@@ -187,34 +273,30 @@ namespace MochiGrove.TitanMission.Integration
         private void Deploy(SearchOrder order)
         {
             if (mission.SearchActive) return;
-            string trigger = order.TriggerId;
             MissionCause cause;
             string source;
-            if (trigger.StartsWith("escape:", StringComparison.Ordinal))
+            if (command.TryGetSecureEscape(order.TriggerId, out var escape))
             {
                 cause = MissionCause.GuardEscape;
-                source = trigger.Substring("escape:".Length);
+                source = escape.Sighting.Observer.Value;
             }
-            else if (trigger.StartsWith("sighting:", StringComparison.Ordinal))
+            else if (command.TryGetReceipt(order.TriggerId, out var receipt) &&
+                receipt.Delivery.Report.Evidence is AgentEvidence evidence &&
+                evidence.Kind == AgentEvidenceKind.ConfirmedSighting)
             {
                 cause = MissionCause.GuardReport;
-                source = trigger.Substring("sighting:".Length, trigger.Length - "sighting:".Length - ":handoff".Length);
+                source = evidence.Observer.Value;
             }
-            else
+            else if (command.TryGetCasualty(order.IncidentId, out var casualty))
             {
-                source = order.IncidentId.Substring("death:".Length);
-                if (!trigger.StartsWith("discovery:", StringComparison.Ordinal))
-                    cause = MissionCause.MassCasualties;
-                else
-                {
-                    cause = MissionCause.CasualtyReport;
-                    source = trigger.Substring("discovery:".Length, trigger.Length - "discovery:".Length - ":handoff".Length);
-                }
+                source = command.TryGetReceipt(order.TriggerId, out receipt) &&
+                    receipt.Delivery.Report.Evidence is AgentEvidence discovery &&
+                    discovery.ObservationId.StartsWith("body-sighting:", StringComparison.Ordinal)
+                    ? discovery.ObservationId.Substring("body-sighting:".Length) : casualty.Deceased.Value;
+                cause = receipt.Delivery.Report.Evidence.HasValue ? MissionCause.CasualtyReport : MissionCause.MassCasualties;
             }
-            mission.Data.searchTriggerTick = order.TriggerTick;
-            mission.Data.searchDecisionTick = order.DecisionTick;
-            mission.Data.searchDeploymentTick = order.DeployTick;
-            mission.StartSearch(cause, source);
+            else throw new InvalidOperationException("The search order has no recorded trigger.");
+            mission.DeploySearch(order, cause, source);
         }
 
         public bool CanSend(in ReportDelivery message, ReportChannel channel, long tick) => AtHandoff(message, channel);
@@ -228,7 +310,8 @@ namespace MochiGrove.TitanMission.Integration
                 return false;
             var route = routes[id];
             if (message.Report.CheckInId != null)
-                return view.Presence && (view.transform.position - route.post).sqrMagnitude < 4;
+                return view.Presence && (view.transform.position - route.post).sqrMagnitude <
+                    channel.CheckInRangeMeters * channel.CheckInRangeMeters;
             var delta = view.transform.position - route.home;
             delta.y = 0;
             return delta.sqrMagnitude <= channel.RangeMeters * channel.RangeMeters;

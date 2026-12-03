@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using MochiGrove.Inventory;
 using MochiGrove.PlayerFoundation.Runtime;
@@ -26,9 +27,11 @@ namespace MochiGrove.TitanMission.Integration
         {
             this.progress = progress;
             this.rules = rules;
-            if (!Ledger.TryGet(SaddlebagId, out _))
+            if (!Ledger.TryGet(SaddlebagId, out var saddlebag))
                 Ledger.Create(SaddlebagId, InventoryKinds.Saddlebag, Mathf.Max(1, saddlebagGrid.x), Mathf.Max(1, saddlebagGrid.y),
                     ContainerLocation.HeldBy(HorseHolder));
+            else if (saddlebag.Kind != InventoryKinds.Saddlebag || !Ledger.LocationOf(saddlebag).IsHeldBy(HorseHolder))
+                throw new InvalidDataException("The saved saddlebag does not belong to the expedition horse.");
             foreach (var spawn in profile.wildlife)
                 foreach (var row in spawn.species.loot)
                     if (!progress.Items.ContainsKey(row.id)) throw new InvalidOperationException("Loot table item not in the mission catalog " + row.id);
@@ -44,14 +47,22 @@ namespace MochiGrove.TitanMission.Integration
             Ledger.TryExchange(Array.Empty<(string, int)>(), rows.Select(row => (row.id, row.quantity)).ToArray(), Bag.Personal()));
 
         /// <summary>One-key use (hotbar, radial wheel): body pockets only.</summary>
-        internal bool UseQuick(FoundationItem item, FoundationVitals vitals) => Use(item, vitals, Bag.Quick());
+        internal bool UseQuick(FoundationItem item, FoundationVitals vitals) => UseFirst(item, vitals, Bag.Quick());
 
         /// <summary>Use from the inventory panel: anything carried.</summary>
-        internal bool UsePersonal(FoundationItem item, FoundationVitals vitals) => Use(item, vitals, Bag.Personal());
+        internal bool UsePersonal(FoundationItem item, FoundationVitals vitals) => UseFirst(item, vitals, Bag.Personal());
 
-        private bool Use(FoundationItem item, FoundationVitals vitals, IReadOnlyList<GridContainer> scope)
+        private bool UseFirst(FoundationItem item, FoundationVitals vitals, IReadOnlyList<GridContainer> scope)
         {
-            if (!Ledger.TryConsume(item.Id, 1, scope)) return false;
+            foreach (var container in scope)
+                foreach (var entry in container.Entries)
+                    if (entry.ItemId == item.Id) return UseExact(entry, item, vitals);
+            return false;
+        }
+
+        internal bool UseExact(ItemEntry entry, FoundationItem item, FoundationVitals vitals)
+        {
+            if (entry.ItemId != item.Id || !Ledger.TryTake(entry, 1)) return false;
             vitals.Consume(item, progress.Stats);
             return true;
         }

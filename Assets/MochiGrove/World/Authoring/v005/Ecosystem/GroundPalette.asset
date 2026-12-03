@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 97bdcb0fa846cf34fad95d7bb122a86b, type: 3}
+  m_Name: GroundPalette
+  m_EditorClassIdentifier: MochiGrove.World.Editor::MochiGrove.World.Editor.Ecosystem.EcosystemGroundPalette
+  snow: {fileID: 8574412962073106934, guid: f1fbe824e2685694eb90347e3c86ba02, type: 2}
+  rock: {fileID: 8574412962073106934, guid: e3c210b45857b4e4086b6cf7e39dc722, type: 2}
+  arid: {fileID: 8574412962073106934, guid: 44fa8db7622b70f45a877eaa1a09ea82, type: 2}
+  sand: {fileID: 8574412962073106934, guid: 7901aafb1f3baf545acda93ece704ec4, type: 2}
+  tundra: {fileID: 8574412962073106934, guid: 2660d78c0db5833448f546d20836c93f, type: 2}
+  dryGrass: {fileID: 8574412962073106934, guid: 6a5bdaf386dbc1a4498af4e5256e784a, type: 2}
+  freshGrass: {fileID: 8574412962073106934, guid: c1d4c10b063fae74d81b9605c44b34fa, type: 2}
+  dampGrass: {fileID: 8574412962073106934, guid: 0dd171be674255c49a273e4f057df22f, type: 2}
+  litter: {fileID: 8574412962073106934, guid: a08c56c3c0e03c74cb9fa03f63e8e691, type: 2}
+  moss: {fileID: 8574412962073106934, guid: 97eb0e8990128d14b85f31c03821d9a8, type: 2}
+  trail: {fileID: 8574412962073106934, guid: 086e7a6273a31c640b844f0e7a78ab5e, type: 2}
+  rockSlope: {x: 32, y: 40}
+  crestExposureDegrees: 7
+  rockEdgeBreakupDegrees: 5
+  mossCover: 0.85

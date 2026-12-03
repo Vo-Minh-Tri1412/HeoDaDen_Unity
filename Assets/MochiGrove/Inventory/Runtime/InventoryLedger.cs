@@ -216,7 +216,8 @@ namespace MochiGrove.Inventory
         /// <summary>Removes and returns one stateful entry (for example the egg leaving the inventory to be placed in the world).</summary>
         public bool TryTake(ItemEntry entry, int quantity)
         {
-            if (entry?.Container == null || !Owns(entry.Container) || quantity < 1 || quantity > entry.Quantity) return false;
+            if (entry?.Container == null || !Owns(entry.Container) || Find(entry.Id) != entry ||
+                quantity < 1 || quantity > entry.Quantity) return false;
             Transaction(() => { TakeFrom(entry, quantity, Spec(entry.ItemId)); return 0; }, _ => true);
             return true;
         }

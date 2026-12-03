@@ -15,7 +15,7 @@ namespace MochiGrove.World.Editor.Ecosystem
     /// </summary>
     public static class LandformGenerator
     {
-        public const string Root = "Assets/MochiGrove/World/Generated/Ecosystem/Landforms";
+        public const string Root = EcosystemDefaults.Folder + "/Landforms";
         private const string RockAlbedo = "Assets/ThirdParty/RealisticEnvironment/dark_rock_02/dark_rock_02_diff_2k.jpg";
         private const string RockNormal = "Assets/ThirdParty/RealisticEnvironment/dark_rock_02/dark_rock_02_nor_gl_2k.png";
 

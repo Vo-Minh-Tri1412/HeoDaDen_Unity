@@ -30,4 +30,4 @@ MonoBehaviour:
   - {x: 100, y: 15}
   - {x: 170, y: 45}
   trailWidthMetres: 2.4
-  groundFromSource: 1
+  validateEyeLevelCameras: 0

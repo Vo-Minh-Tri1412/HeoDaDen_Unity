@@ -25,7 +25,7 @@ namespace MochiGrove.World.Editor.Ecosystem
         [Tooltip("Trail centre line, relative to the slice centre (metres).")]
         public List<Vector2> trail = new List<Vector2>();
         public float trailWidthMetres = 2.2f;
-        [Tooltip("Paint the ground from the v005 source surface masks (as the real island cells are painted) instead of the forest-floor treatment.")]
-        public bool groundFromSource;
+        [Tooltip("Relocate eye-level viewpoints if the terrain or solid props block them.")]
+        public bool validateEyeLevelCameras;
     }
 }

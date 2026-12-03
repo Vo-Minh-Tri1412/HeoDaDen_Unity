@@ -9,7 +9,8 @@ namespace MochiGrove.TitanMission.Integration
     {
         private static readonly int BaseColor = Shader.PropertyToID("_BaseColor");
         private static readonly int ColorProperty = Shader.PropertyToID("_Color");
-        private static GameObject sharedFlamePrefab;
+        private EnvironmentWorldHost thermalWorld;
+        private GameObject flamePrefab;
 
         [SerializeField] private ReactiveMaterialProfile materialProfile;
         [SerializeField, Min(.05f)] private float impulseScale = 1f;
@@ -59,7 +60,20 @@ namespace MochiGrove.TitanMission.Integration
         private float FreezeBelow => materialProfile ? (float)materialProfile.FreezeBelowCelsius : defaultFreezeBelowCelsius;
         private float BurnDuration => materialProfile && materialProfile.CanBurn ? materialProfile.BurnSeconds : 6f;
 
-        internal static void RegisterFlamePrefab(GameObject prefab) => sharedFlamePrefab = prefab;
+        internal void BindEnvironment(EnvironmentWorldHost world, GameObject flame)
+        {
+            thermalWorld = world;
+            flamePrefab = flame;
+        }
+
+        private bool TryAmbient(out float celsius)
+        {
+            celsius = ambientCelsius;
+            if (!thermalWorld) return true; // Standalone elemental targets have their authored ambient value.
+            if (!thermalWorld.TryReadAir(transform.position, out var sample)) return false;
+            celsius = (float)sample.TemperatureCelsius;
+            return float.IsFinite(celsius);
+        }
 
         public void Configure(float massImpulseScale, float effectHeight = .5f, float effectScale = .65f, float dps = 6f)
         {
@@ -107,7 +121,7 @@ namespace MochiGrove.TitanMission.Integration
             EnsureTemperature();
             RecordStimulus(sourcePoint);
             burnSeconds = 0f;
-            temperature = Mathf.Min(temperature, ambientCelsius);
+            if (TryAmbient(out float ambient)) temperature = Mathf.Min(temperature, ambient);
             wetSeconds = Mathf.Max(wetSeconds, durationSeconds);
             startledSeconds = Mathf.Max(startledSeconds, 4f);
             RefreshVisuals();
@@ -168,7 +182,8 @@ namespace MochiGrove.TitanMission.Integration
                 }
             }
             else burnTickTimer = 0f;
-            temperature += (ambientCelsius - temperature) * (1f - Mathf.Exp(-equalisePerSecond * dt));
+            if (TryAmbient(out float ambient))
+                temperature += (ambient - temperature) * (1f - Mathf.Exp(-equalisePerSecond * dt));
             if (wetSeconds > 0f) wetSeconds = Mathf.Max(0f, wetSeconds - dt * (temperature > 30f ? 3f : 1f));
             if (startledSeconds > 0f) startledSeconds = Mathf.Max(0f, startledSeconds - dt);
             Resolve();
@@ -184,9 +199,9 @@ namespace MochiGrove.TitanMission.Integration
         private void RefreshVisuals()
         {
             bool burning = burnSeconds > 0f;
-            if (burning && !activeFlame && sharedFlamePrefab)
+            if (burning && !activeFlame && flamePrefab)
             {
-                activeFlame = Instantiate(sharedFlamePrefab, transform, false);
+                activeFlame = Instantiate(flamePrefab, transform, false);
                 activeFlame.transform.localPosition = Vector3.up * flameHeight;
                 activeFlame.transform.localScale = Vector3.one * flameScale;
                 activeFlame.SetActive(true);

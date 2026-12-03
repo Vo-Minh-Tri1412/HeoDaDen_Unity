@@ -5,6 +5,7 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Text;
+using MochiGrove.World.Runtime;
 using MochiGrove.World.Runtime.Ecosystem;
 using UnityEditor;
 using UnityEditor.SceneManagement;
@@ -13,21 +14,6 @@ using Debug = UnityEngine.Debug;
 
 namespace MochiGrove.World.Editor.Ecosystem
 {
-    /// <summary>Which ecosystem profiles are baked into which cells of the v005 island.</summary>
-    [CreateAssetMenu(menuName = "MochiGrove/World/Ecosystem World Plan", fileName = "EcosystemWorldPlan")]
-    public sealed class EcosystemWorldPlan : ScriptableObject
-    {
-        [Tooltip("Profiles evaluated in every listed cell; each one is gated by its own biome surfaces.")]
-        public List<EcosystemProfile> profiles = new List<EcosystemProfile>();
-        [Tooltip("Cell coordinates to populate. Empty = every cell.")]
-        public List<Vector2Int> cells = new List<Vector2Int>();
-        public int seed = 120126;
-        [Tooltip("Terrain detail (grass/herb) cell size in metres for the island.")]
-        public float detailCellMetres = 1f;
-        public float treeDistance = 500f;
-        public float detailDistance = 110f;
-    }
-
     /// <summary>
     /// Bakes ecosystem profiles straight into the real v005 cell terrains: placed objects become terrain tree
     /// instances (LODGroup prototypes, instanced and culled by the terrain), ground cover becomes terrain details.
@@ -76,7 +62,6 @@ namespace MochiGrove.World.Editor.Ecosystem
                 GeneratedAssetLedger.RequireUnchanged(settings.ReceiptPath);
                 var source = WorldSourcePreparation.Load(settings);
                 var definition = WorldIslandImporter.GetDefinition(settings, source);
-                var updated = new List<string>();
                 var report = new StringBuilder("{\n  \"cells\": {\n");
                 var coordinates = plan.cells.Count > 0
                     ? plan.cells
@@ -90,18 +75,25 @@ namespace MochiGrove.World.Editor.Ecosystem
                     var scene = EditorSceneManager.OpenScene(scenePath, OpenSceneMode.Single);
                     plan = AssetDatabase.LoadAssetAtPath<EcosystemWorldPlan>(planPath); // scene switches unload assets
                     var worldCell = WorldPilotValidation.GetCell(scene);
-                    var counts = BakeCell(plan, worldCell.Terrain, source);
+                    string layerFolder = settings.GeneratedDirectory + "/Layers/" + TerrainCellBaker.CellName(cell);
+                    var counts = BakeCell(plan, worldCell.Terrain, source, layerFolder);
+                    TerrainProxyBaker.Bake(settings, worldCell);
                     if (!EditorSceneManager.SaveScene(scene)) throw new IOException("Could not save " + scenePath);
                     AssetDatabase.SaveAssets();
-                    updated.Add(scenePath);
-                    updated.Add(AssetDatabase.GetAssetPath(worldCell.Terrain.terrainData));
+                    var updated = new[]
+                    {
+                        scenePath, AssetDatabase.GetAssetPath(worldCell.Terrain.terrainData),
+                        TerrainProxyBaker.AssetPath(settings, cell, "_Mesh.asset"),
+                        TerrainProxyBaker.AssetPath(settings, cell, "_Albedo.asset"),
+                        TerrainProxyBaker.AssetPath(settings, cell, ".mat")
+                    }.Concat(worldCell.Terrain.terrainData.terrainLayers.Select(AssetDatabase.GetAssetPath));
+                    GeneratedAssetLedger.RefreshFiles(settings.ReceiptPath, settings.GeneratedDirectory, updated);
                     report.Append(first ? "" : ",\n").Append($"    \"{TerrainCellBaker.CellName(cell)}\": {{")
                         .Append(string.Join(", ", counts.Select(c => $"\"{c.Key}\": {c.Value}"))).Append("}");
                     first = false;
                     Debug.Log($"[EcosystemWorld] {TerrainCellBaker.CellName(cell)} baked: {counts.Values.Sum()} instances/details " +
                               $"({clock.Elapsed.TotalMinutes:0.0} min)");
                 }
-                GeneratedAssetLedger.RefreshFiles(settings.ReceiptPath, settings.GeneratedDirectory, updated);
                 report.Append($"\n  }},\n  \"seed\": {plan.seed}, \"minutes\": {clock.Elapsed.TotalMinutes.ToString("0.0", CultureInfo.InvariantCulture)}\n}}\n");
                 Debug.Log("[EcosystemWorld] " + report);
                 if (!string.IsNullOrEmpty(reportFolder))
@@ -133,12 +125,17 @@ namespace MochiGrove.World.Editor.Ecosystem
             data.SetHeights(0, 0, heights);
         }
 
-        private static Dictionary<string, int> BakeCell(EcosystemWorldPlan plan, Terrain terrain, SourceRasterSet source)
+        private static Dictionary<string, int> BakeCell(EcosystemWorldPlan plan, Terrain terrain, SourceRasterSet source,
+            string layerFolder)
         {
             var data = terrain.terrainData;
             var origin = terrain.transform.position;
-            ApplyRelief(data, origin, new SourceField(source, "Forest", "Meadow"), EcosystemDefaults.EnsureRelief().relief);
+            var relief = EcosystemDefaults.EnsureRelief().relief;
+            ApplyRelief(data, origin, new SourceField(source, "Forest", "Meadow"), relief);
             var rect = new Rect(origin.x, origin.z, data.size.x, data.size.z);
+            const float neighbourhood = 32f;
+            var padded = new Rect(rect.xMin - neighbourhood, rect.yMin - neighbourhood,
+                rect.width + 2 * neighbourhood, rect.height + 2 * neighbourhood);
             var library = new EcosystemVariantLibrary();
             var counts = new Dictionary<string, int>(StringComparer.Ordinal);
             var prototypes = new List<TreePrototype>();
@@ -150,16 +147,18 @@ namespace MochiGrove.World.Editor.Ecosystem
             foreach (var profile in plan.profiles)
             {
                 var sourceField = new SourceField(source, profile.SurfaceForest, profile.SurfaceOpen);
-                field ??= new TerrainField(data, origin, sourceField, null);
+                field ??= new TerrainField(data, origin, sourceField, null, padding: neighbourhood, relief: relief);
                 var profileField = new TerrainField(data, origin, sourceField, null, field);
                 var scatter = new EcosystemScatter(profile, profileField, plan.seed);
-                var placements = scatter.Generate(rect, rect);
+                // Neighbouring placements can still shade or shelter points inside the baked cell.
+                var placements = scatter.Generate(padded, padded);
                 detailSources.Add((scatter, profile));
                 foreach (var placement in placements)
                 {
+                    if (!rect.Contains(new Vector2(placement.Position.x, placement.Position.z))) continue;
                     var layer = profile.Layers[placement.Layer];
                     var species = layer.species[placement.Species];
-                    var variants = library.Get(species, profile.SnowCover);
+                    var variants = library.Get(species, profile.SnowCover, layer.crownRadius > 0f);
                     var variant = variants[(int)(placement.VariantSeed % (uint)variants.Length)];
                     var treePrefab = library.TreePrefab(variant);
                     if (!prototypeIndex.TryGetValue(treePrefab, out int index))
@@ -182,6 +181,16 @@ namespace MochiGrove.World.Editor.Ecosystem
                     string key = profile.name + "/" + layer.Id;
                     counts[key] = counts.TryGetValue(key, out int n) ? n + 1 : 1;
                 }
+            }
+
+            if (field != null)
+            {
+                EcosystemGroundPainter.Paint(data, origin, field, detailSources.Select(pair => pair.Item1).ToArray(),
+                    EcosystemDefaults.EnsureGroundPalette(), layerForTerrain: template =>
+                    {
+                        string id = "Ecosystem-" + Path.GetFileNameWithoutExtension(AssetDatabase.GetAssetPath(template));
+                        return TerrainSurfaceAuthoring.CellLayer(new TerrainSurfaceDefinition(id, template), origin, layerFolder);
+                    });
             }
 
             data.treeInstances = Array.Empty<TreeInstance>();

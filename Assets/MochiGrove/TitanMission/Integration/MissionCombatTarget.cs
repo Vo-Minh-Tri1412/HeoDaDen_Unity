@@ -29,12 +29,12 @@ namespace MochiGrove.TitanMission.Integration
             {
                 case MissionCombatRole.Titan:
                     before = session.Data.titanHp;
-                    session.DamageTitan(request.Damage);
+                    session.DamageTitan(DamageRules.Resolve(request.Damage, before));
                     remaining = session.Data.titanHp;
                     break;
                 case MissionCombatRole.Guard:
                     before = session.Fact(witnessId).health;
-                    remaining = session.DamageWitness(witnessId, request.Damage, transform.position);
+                    remaining = session.DamageWitness(witnessId, DamageRules.Resolve(request.Damage, before), transform.position);
                     break;
                 default:
                     return default;

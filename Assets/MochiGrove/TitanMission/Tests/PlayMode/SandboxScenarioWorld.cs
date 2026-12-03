@@ -24,6 +24,8 @@ namespace MochiGrove.TitanMission.Tests.PlayMode
         internal TitanMissionHost Host { get; private set; }
         internal MissionSession Mission => Host.Session;
         internal SandboxState Egg => Mission.Data.sandbox;
+        internal string CheckpointPath => Path.Combine(slot, "mission.json");
+        internal Action<TitanMissionHost> ConfigureHost { get; set; }
 
         internal IEnumerator Load(bool manual = false)
         {
@@ -40,6 +42,11 @@ namespace MochiGrove.TitanMission.Tests.PlayMode
         internal IEnumerator Reload()
         {
             Assert.That(Host.SaveFromShell(), Is.True);
+            yield return ReloadCheckpoint();
+        }
+
+        internal IEnumerator ReloadCheckpoint()
+        {
             yield return Host.CloseForShell();
             yield return LoadScene();
         }
@@ -68,7 +75,11 @@ namespace MochiGrove.TitanMission.Tests.PlayMode
             if (loaded.name != "TheBlueSandbox") return;
             scene = loaded;
             Host = UnityEngine.Object.FindAnyObjectByType<TitanMissionHost>();
-            if (Host) Host.SaveDirectoryOverride = slot;
+            if (Host)
+            {
+                Host.SaveDirectoryOverride = slot;
+                ConfigureHost?.Invoke(Host);
+            }
         }
 
         internal IEnumerator Unload()

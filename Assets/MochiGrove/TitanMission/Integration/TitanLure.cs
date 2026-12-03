@@ -1,3 +1,4 @@
+using MochiGrove.Agents.Runtime;
 using MochiGrove.Gameplay.Runtime.Actions;
 using MochiGrove.Gameplay.Runtime.WorldObjects;
 using MochiGrove.TitanMission.Runtime;
@@ -12,6 +13,7 @@ namespace MochiGrove.TitanMission.Integration
         [SerializeField] private Animator sandboxAnimator;
         [SerializeField, Min(0)] private float contactImpulse = 150;
         internal static readonly ProfilerMarker StepMarker = new("MochiGrove.TitanMission.TheBlue.Step");
+        private static readonly AgentId TraceSource = new("the-blue");
         private static readonly int Idle = Animator.StringToHash("Idle");
         private static readonly int Walk = Animator.StringToHash("Walk");
         private static readonly int Punch = Animator.StringToHash("Punch");
@@ -36,14 +38,16 @@ namespace MochiGrove.TitanMission.Integration
             return true;
         }
 
+        internal void BindCreatureThermal(TitanSandbox sandbox)
+        {
+            if (!TryGetComponent(out elemental)) elemental = gameObject.AddComponent<ElementalActorState>();
+            elemental.Configure(.15f, 3.2f, 1.5f, 2f);
+            sandbox.BindCreatureThermal(elemental);
+        }
+
         internal void Step(MissionSession session, Vector3 player, float delta, MissionField field)
         {
             using var stepSample = StepMarker.Auto();
-            if (!elemental)
-            {
-                if (!TryGetComponent(out elemental)) elemental = gameObject.AddComponent<ElementalActorState>();
-                elemental.Configure(.15f, 3.2f, 1.5f, 2f);
-            }
             elemental.Step(delta);
             float pace = elemental.SpeedMultiplier;
             float effectiveDelta = delta * pace;
@@ -206,7 +210,7 @@ namespace MochiGrove.TitanMission.Integration
                 if (!hit.collider.TryGetComponent<ToppleableObject>(out var obstacle) ||
                     !obstacle.TryTopple(heading * contactImpulse, field.DryGroundForFall, blockers)) return false;
                 field.ObstacleChanged();
-                session.Signal(MissionClue.Sound, obstacle.transform.position, 32, 6);
+                session.Signal(MissionClue.Sound, obstacle.transform.position, 32, 6, TraceSource, continuous: false);
                 if (Physics.SphereCast(sweepOrigin, 1.5f, heading, out _, distance, blockers, QueryTriggerInteraction.Ignore))
                     return false;
                 if (field.HasThermalCrossing && !field.TryNavigationStep(state.titan, destination, true, 1.35f, blockers, out destination))
@@ -225,7 +229,7 @@ namespace MochiGrove.TitanMission.Integration
             double now = session.Data.clock;
             if (now >= nextTracks)
             {
-                session.Signal(MissionClue.Tracks, destination, 12);
+                session.Signal(MissionClue.Tracks, destination, 12, 0, TraceSource, continuous: false);
                 nextTracks = now + 2;
             }
         }

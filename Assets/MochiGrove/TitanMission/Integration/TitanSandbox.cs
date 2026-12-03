@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using MochiGrove.Agents.Runtime;
 using MochiGrove.Environment.Integration;
 using MochiGrove.Environment.Runtime;
 using MochiGrove.Gameplay.Runtime.Abilities;
@@ -19,6 +20,7 @@ namespace MochiGrove.TitanMission.Integration
 {
     public sealed class TitanSandbox : MonoBehaviour
     {
+        private static readonly AgentId CampfireSource = new("campfire");
         [SerializeField] private EnvironmentWorldHost environment;
         [SerializeField] private Transform placedMatter;
         [SerializeField] private ReactiveWorldObjects reactiveWorld;
@@ -112,6 +114,9 @@ namespace MochiGrove.TitanMission.Integration
             return environment.ProjectileObservers;
         }
 
+        internal void BindCreatureThermal(ElementalActorState state) =>
+            state.BindEnvironment(environment, fireView ? fireView.gameObject : null);
+
         internal bool HasReactiveWorld => reactiveWorld;
         internal WorldObjectChange[] CaptureWorldChanges() => reactiveWorld ? reactiveWorld.Capture() : null;
 
@@ -120,7 +125,6 @@ namespace MochiGrove.TitanMission.Integration
             if (!environment || !heat || !lureEgg || !fireView || !warmthPrefab || !orb ||
                 owner.Session.Data.sandbox == null || !inventory.Items.ContainsKey(lureEgg.Id))
                 throw new InvalidOperationException("Sandbox scene bindings are incomplete.");
-            ElementalActorState.RegisterFlamePrefab(fireView.gameObject);
             host = owner; bag = inventory;
             environment.SetFocusTarget(host.Actor.transform);
             if (meadowGrass)
@@ -255,8 +259,8 @@ namespace MochiGrove.TitanMission.Integration
         private void OnMatterIgnited(ReactiveMatter matter) => EmitIgniteClues(matter.transform.position);
         private void EmitIgniteClues(Vector3 point)
         {
-            Mission.Signal(MissionClue.Light, point, 20, 6);
-            Mission.Signal(MissionClue.Smoke, point + Vector3.up * 1.2f, 24, 8);
+            Mission.Signal(MissionClue.Light, point, 20, 6, CampfireSource);
+            Mission.Signal(MissionClue.Smoke, point + Vector3.up * 1.2f, 24, 8, CampfireSource);
         }
 
         private bool AimFire(out Vector3 point)
@@ -483,8 +487,8 @@ namespace MochiGrove.TitanMission.Integration
             if (fire != null && now >= nextSignal)
             {
                 nextSignal = now + 5;
-                Mission.Signal(MissionClue.Light, State.firePosition, 26, 6);
-                Mission.Signal(MissionClue.Smoke, State.firePosition + Vector3.up * 1.4f, 32, 8);
+                Mission.Signal(MissionClue.Light, State.firePosition, 26, 6, CampfireSource);
+                Mission.Signal(MissionClue.Smoke, State.firePosition + Vector3.up * 1.4f, 32, 8, CampfireSource);
             }
             // The egg's thermal body always exists where the egg physically is: on the ground, or with whoever
             // carries the container holding it (player, horse, a pile), so its temperature follows real exposure.

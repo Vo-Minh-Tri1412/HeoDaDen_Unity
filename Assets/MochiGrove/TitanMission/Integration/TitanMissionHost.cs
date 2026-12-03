@@ -183,7 +183,8 @@ namespace MochiGrove.TitanMission.Integration
                 string slot = sharedWorld ? "TheBlue-unified-v1" : "TitanMission-Sandbox-v2";
                 store = new MissionStore(SaveDirectoryOverride ?? Path.Combine(Application.persistentDataPath, "MochiGrove", slot), sharedWorld);
                 field.BindLayout(tuning.Layout);
-                Session = store.Load(tuning, titan.transform.position, FieldStart, ValidatePayload, shellRequireCheckpoint);
+                Session = store.Load(tuning, titan.transform.position, FieldStart,
+                    candidate => ValidatePayload(candidate, selectCandidate: true), shellRequireCheckpoint);
                 if (Session.Data.stage == MissionStage.Hub) Session.StartRouteSlice();
                 if (sandbox.UsesThermalCrossing)
                 {
@@ -234,15 +235,11 @@ namespace MochiGrove.TitanMission.Integration
                 }
                 actor.AimedCastRejected += OnAimedCastRejected;
                 Session.Changed += OnMissionChanged;
-                if (witnesses.Length != tuning.witnesses.Length ||
-                    witnesses.Any(witness => !witness) ||
-                    witnesses.Select(witness => witness.Identity).Distinct().Count() != witnesses.Length)
-                    throw new InvalidOperationException("Every authored witness route needs one unique scene witness view.");
                 foreach (var witness in witnesses)
                 {
                     var route = Array.Find(tuning.witnesses, candidate => candidate.id == witness.Identity);
                     if (route == null) throw new InvalidOperationException("Unknown scene witness: " + witness.Identity);
-                    witness.Bind(Session, route, field);
+                    witness.Bind(Session, route, field, appraisal, sandbox);
                     witness.Perceived += RelayFieldStimulus;
                 }
                 foreach (var target in GetComponentsInChildren<MissionCombatTarget>(true)) target.Bind(Session);
@@ -256,6 +253,7 @@ namespace MochiGrove.TitanMission.Integration
                 containerMarkers = new WorldContainerMarkerPresenter(inventory.Bag.Ledger, field,
                     groundPileMarkerPrefab, droppedBackpackMarkerPrefab);
                 sandbox.Bind(this, inventory, store.WorldObjects);
+                titan.BindCreatureThermal(sandbox);
                 BindSandboxCombat();
                 dryPlayer = actor.transform.position;
                 dryTitan = Session.Data.titan;
@@ -276,8 +274,12 @@ namespace MochiGrove.TitanMission.Integration
             }
         }
 
-        private void ValidatePayload(MissionSession restored)
+        private void ValidatePayload(MissionSession restored, bool selectCandidate)
         {
+            if (witnesses == null || witnesses.Length != tuning.witnesses.Length ||
+                witnesses.Any(witness => !witness || restored.Fact(witness.Identity) == null) ||
+                witnesses.Select(witness => witness.Identity).Distinct().Count() != witnesses.Length)
+                throw new InvalidOperationException("Every authored witness route needs one unique scene witness view.");
             if (!field.Contains(restored.Data.player) || !field.WithinMission(restored.Data.titan) ||
                 restored.Data.stage != MissionStage.Hub && restored.CurrentFlowStage == null && restored.Data.stage != MissionStage.Campaign)
                 throw new InvalidDataException("Save does not belong to this v004 route slice.");
@@ -310,6 +312,7 @@ namespace MochiGrove.TitanMission.Integration
                 if (sandboxSave.eggOwner == SandboxEggOwner.Player && check.CountEverywhere(TitanSandbox.EggItemId) == 0)
                     sandboxSave.eggOwner = SandboxEggOwner.Nest;
             }
+            PrepareAgentCheckpoint(restored, restoredBag.Bag.Ledger, selectCandidate);
         }
 
         private PlayerInventory RestoreBag(FoundationSnapshot saved, Vector3 spawn, bool log)
@@ -367,7 +370,11 @@ namespace MochiGrove.TitanMission.Integration
             {
                 ReleaseSandboxVerb();
                 ReleaseQuickWheelLease();
-                if (panel != PlayerPanel.None) SetPanel(PlayerPanel.None);
+                if (panel != PlayerPanel.None)
+                {
+                    if (foundationView is not MochiGrove.PlayerUI.PlayerUiView playerUi || !playerUi.ConsumeInventoryCancel())
+                        SetPanel(PlayerPanel.None);
+                }
                 else TogglePause();
                 return;
             }
@@ -588,7 +595,7 @@ namespace MochiGrove.TitanMission.Integration
                 stats.waypointUv = waypoint.GetValueOrDefault();
                 Session.Data.playerData = JsonUtility.ToJson(stats);
                 CaptureAgentCheckpoint();
-                store.Save(Session, sandbox.CaptureWorldChanges());
+                store.Save(Session, sandbox.CaptureWorldChanges(), candidate => ValidatePayload(candidate, selectCandidate: false));
                 try { shellCheckpointSaved?.Invoke(Session.Data.stage.ToString(), sandbox.WorldHour, Session.Data.deaths); }
                 catch (Exception problem) { Debug.LogWarning("[Titan save] Slot metadata: " + problem.Message, this); }
                 if (feedback) Say(GameStrings.Get("notice.save_succeeded"));

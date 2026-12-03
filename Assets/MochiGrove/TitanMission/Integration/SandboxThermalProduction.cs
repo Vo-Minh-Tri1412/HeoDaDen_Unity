@@ -1,4 +1,5 @@
 using System;
+using MochiGrove.Agents.Runtime;
 using System.Collections.Generic;
 using System.IO;
 using MochiGrove.Environment.Integration;
@@ -95,7 +96,8 @@ namespace MochiGrove.TitanMission.Integration
                 if (portion.heatSeconds < recipe.seconds) continue;
                 portion.cooked = true;
                 Paint(pair.Value, recipe.readyColor);
-                if (recipe.scentRange > 0) host.Session.Signal(MissionClue.Scent, portion.position, recipe.scentRange, 19);
+                if (recipe.scentRange > 0) host.Session.Signal(MissionClue.Scent, portion.position, recipe.scentRange, 19,
+                    new AgentId(portion.instanceId));
                 host.SandboxNotice(GameStrings.Format("notice.recipe_ready", recipe.readyName, host.BindingDisplay(MissionAction.Interact)));
                 finished = true;
             }

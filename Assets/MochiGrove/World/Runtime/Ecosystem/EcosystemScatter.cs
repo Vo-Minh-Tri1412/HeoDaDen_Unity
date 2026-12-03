@@ -15,6 +15,8 @@ namespace MochiGrove.World.Runtime.Ecosystem
         float TrailDistance(float x, float z);
         /// <summary>0 = dry ridge, 1 = moist hollow (topographic wetness proxy).</summary>
         float Moisture(float x, float z);
+        /// <summary>Signed north exposure, signed hollow position, and moisture in [0,1].</summary>
+        EcosystemTopography Topography(float x, float z) => new EcosystemTopography(0, 0, Moisture(x, z));
         /// <summary>0..1 weight of a named biome surface (Forest, Meadow, Snow, Tundra, Rock...).</summary>
         float Surface(string surfaceId, float x, float z);
     }
@@ -51,6 +53,8 @@ namespace MochiGrove.World.Runtime.Ecosystem
         private readonly IEcosystemField field;
         private readonly int seed;
         private readonly Vector2 noiseOffset;
+        private readonly string[] profileSurfaces;
+        private readonly bool usesTopography;
         private SpatialHash solids = new SpatialHash(4f);
         private SpatialHash crowns = new SpatialHash(6f);
         private readonly Dictionary<string, SpatialHash> byLayer = new Dictionary<string, SpatialHash>(StringComparer.Ordinal);
@@ -62,6 +66,9 @@ namespace MochiGrove.World.Runtime.Ecosystem
             this.field = field ?? throw new ArgumentNullException(nameof(field));
             this.seed = seed;
             profile.Validate();
+            profileSurfaces = SplitSurfaces(profile.RequiredSurfaces);
+            var stands = profile.Stands;
+            usesTopography = stands.shadedAspectInfluence > 0 || stands.hollowInfluence > 0 || stands.moistureInfluence > 0;
             foreach (var layer in profile.Layers)
                 gates[layer] = SplitSurfaces(string.IsNullOrWhiteSpace(layer.requiredSurfaces) ? profile.RequiredSurfaces : layer.requiredSurfaces);
             var random = new Rng(Hash(seed, 0x5EED, 0, 0));
@@ -74,10 +81,22 @@ namespace MochiGrove.World.Runtime.Ecosystem
             var stands = profile.Stands;
             float n = Fbm(x / stands.patchScaleMetres + noiseOffset.x, z / stands.patchScaleMetres + noiseOffset.y, stands.octaves);
             float s = n + (field.ForestBiome(x, z) - 0.5f) * stands.biomeInfluence + stands.forestBias;
+            if (usesTopography)
+            {
+                var topo = field.Topography(x, z);
+                s += topo.NorthExposure * stands.shadedAspectInfluence + topo.Hollow * stands.hollowInfluence
+                    + (topo.Moisture - 0.5f) * stands.moistureInfluence;
+            }
             float forest = SmoothStep(0.5f - stands.edgeSoftness, 0.5f + stands.edgeSoftness, s);
             float trail = field.TrailDistance(x, z);
             return forest * SmoothStep(stands.trailClearingMetres, stands.trailClearingMetres + stands.trailClearingFeatherMetres, trail);
         }
+
+        public float CanopyCoverage(float x, float z) => crowns.Coverage(x, z);
+
+        public float ExpectedCanopy(float x, float z) => BiomeWeight(profileSurfaces, x, z) * Forestness(x, z);
+
+        public bool HasSolidFootprint(float x, float z, float clearance) => solids.AnyWithin(x, z, clearance, 1f);
 
         public static void Habitat(float forestness, out float interior, out float edge, out float open)
         {
@@ -130,7 +149,6 @@ namespace MochiGrove.World.Runtime.Ecosystem
                         float speciesRoll = rng.Value() * totalWeight;
                         uint variant = rng.NextUInt();
                         if (!area.Contains(new Vector2(x, z))) continue;
-                        if (layer.includeMargin == false && !core.Contains(new Vector2(x, z))) continue;
 
                         float probability = acceptance * Suitability(layer, x, z, clusterOffset, crowns);
                         if (roll >= probability) continue;
@@ -165,7 +183,7 @@ namespace MochiGrove.World.Runtime.Ecosystem
                         own.Add(x, z, 0f);
                         placed.Add(x, z, 0f);
                         if (layer.footprintRadius > 0) solids.Add(x, z, layer.footprintRadius * scale);
-                        if (layer.crownRadius > 0) crowns.Add(x, z, layer.crownRadius * scale);
+                        if (layer.crownRadius > 0) crowns.Add(x, z, layer.crownRadius * scale * width);
                     }
                 }
             }
@@ -196,7 +214,11 @@ namespace MochiGrove.World.Runtime.Ecosystem
         /// </summary>
         public float Gate(EcosystemLayer layer, float x, float z)
         {
-            var surfaces = gates[layer];
+            return BiomeWeight(gates[layer], x, z);
+        }
+
+        private float BiomeWeight(string[] surfaces, float x, float z)
+        {
             if (surfaces.Length == 0) return 1f;
             float sum = 0;
             foreach (string id in surfaces) sum += field.Surface(id, x, z);
@@ -227,7 +249,9 @@ namespace MochiGrove.World.Runtime.Ecosystem
             if (slope < layer.slopeDegrees.x || slope > layer.slopeDegrees.y) return 0;
             float slopeFade = SmoothStep(layer.slopeDegrees.y, layer.slopeDegrees.y - 4f, slope);
 
-            Habitat(Forestness(x, z), out float interior, out float edge, out float open);
+            float forest = Forestness(x, z);
+            float habitatPosition = forest + layer.habitatOffset * 4f * forest * (1f - forest);
+            Habitat(Mathf.Clamp01(habitatPosition), out float interior, out float edge, out float open);
             float habitat = layer.forestInterior * interior + layer.forestEdge * edge + layer.openGround * open;
             if (habitat <= 0) return 0;
 
@@ -235,7 +259,7 @@ namespace MochiGrove.World.Runtime.Ecosystem
             if (layer.clusterScaleMetres > 0 && layer.clusterStrength > 0)
             {
                 float n = Mathf.PerlinNoise(x / layer.clusterScaleMetres + clusterOffset.x, z / layer.clusterScaleMetres + clusterOffset.y);
-                cluster = Mathf.Lerp(1f, SmoothStep(0.38f, 0.68f, n) * 2f, layer.clusterStrength);
+                cluster = Mathf.Lerp(1f, SmoothStep(layer.clusterThreshold, Mathf.Min(0.85f, layer.clusterThreshold + 0.3f), n) * 2f, layer.clusterStrength);
             }
 
             float shadeFactor = 1;
@@ -255,6 +279,9 @@ namespace MochiGrove.World.Runtime.Ecosystem
                     : Mathf.Lerp(1f, (1f - moisture) * 1.7f, -layer.moistureAffinity);
             }
 
+            float ridge = layer.ridgeAffinity > 0
+                ? Mathf.Lerp(1f, 0.6f - field.Topography(x, z).Hollow * 0.6f, layer.ridgeAffinity)
+                : 1f;
             float association = 1;
             if (layer.nearStrength > 0 && !string.IsNullOrEmpty(layer.nearLayer) && byLayer.TryGetValue(layer.nearLayer, out var near))
             {
@@ -269,7 +296,7 @@ namespace MochiGrove.World.Runtime.Ecosystem
                 float band = 1f - SmoothStep(layer.trailClearanceMetres + 1f, layer.trailClearanceMetres + 6f, trail);
                 trailEdge = 1f + layer.trailEdgeAffinity * 3f * band;
             }
-            return Mathf.Clamp01(gate * habitat * slopeFade * cluster * shadeFactor * moistureFactor * association * trailEdge);
+            return Mathf.Clamp01(gate * habitat * slopeFade * cluster * shadeFactor * moistureFactor * ridge * association * trailEdge);
         }
 
         private static float Fbm(float x, float z, int octaves)
@@ -393,7 +420,7 @@ namespace MochiGrove.World.Runtime.Ecosystem
             public float Coverage(float x, float z)
             {
                 if (cells.Count == 0) return 0;
-                float reach = maxRadius, best = 0;
+                float reach = maxRadius, uncovered = 1f;
                 int x0 = Mathf.FloorToInt((x - reach) / cellSize), x1 = Mathf.FloorToInt((x + reach) / cellSize);
                 int z0 = Mathf.FloorToInt((z - reach) / cellSize), z1 = Mathf.FloorToInt((z + reach) / cellSize);
                 for (int cz = z0; cz <= z1; cz++)
@@ -404,10 +431,11 @@ namespace MochiGrove.World.Runtime.Ecosystem
                     {
                         float dx = p.x - x, dz = p.z - z;
                         float d = Mathf.Sqrt(dx * dx + dz * dz);
-                        if (d < p.y) best = Mathf.Max(best, 1f - d / p.y);
+                        if (d < p.y) uncovered *= SmoothStep(0.45f, 1f, d / p.y);
+                        if (uncovered <= 0.01f) return 1f;
                     }
                 }
-                return Mathf.Min(1f, best * 1.4f);
+                return 1f - uncovered;
             }
 
             private static long Key(int x, int z) => ((long)x << 32) ^ (uint)z;

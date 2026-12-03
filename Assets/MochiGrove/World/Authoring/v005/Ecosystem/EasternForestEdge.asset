@@ -17,10 +17,13 @@ MonoBehaviour:
   requiredSurfaces: Forest
   snowCover: 0
   stands:
-    patchScaleMetres: 150
-    octaves: 3
-    biomeInfluence: 1.1
-    forestBias: -0.06
+    patchScaleMetres: 155
+    octaves: 2
+    biomeInfluence: 0.85
+    forestBias: -0.015
+    shadedAspectInfluence: 0.12
+    hollowInfluence: 0.17
+    moistureInfluence: 0.17
     edgeSoftness: 0.08
     trailClearingMetres: 6
     trailClearingFeatherMetres: 9
@@ -33,30 +36,35 @@ MonoBehaviour:
       splitVariants: 0
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 2
       targetHeightMetres: 7
     - model: {fileID: -6689036041284674117, guid: 624acfd1b5b431b4091525595d8f23da, type: 3}
       splitVariants: 0
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 2
       targetHeightMetres: 3.5
     - model: {fileID: -6689036041284674117, guid: a27be24ccea6bf742aa3cb5c2d9746e2, type: 3}
       splitVariants: 0
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 1
       targetHeightMetres: 22
     - model: {fileID: -6689036041284674117, guid: c35fdb9185f408d428f7e40e3b4d2a17, type: 3}
       splitVariants: 0
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 1
       targetHeightMetres: 12
     - model: {fileID: -6689036041284674117, guid: a49f3626cd185bc4c9487303bd771942, type: 3}
       splitVariants: 0
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 1
       targetHeightMetres: 9
     densityPer100m2: 0.012
@@ -67,10 +75,12 @@ MonoBehaviour:
     forestInterior: 0.8
     forestEdge: 0.8
     openGround: 0.4
+    habitatOffset: 0
     shadeAffinity: 0
     slopeDegrees: {x: 0, y: 50}
     trailClearanceMetres: 8
     moistureAffinity: -0.4
+    ridgeAffinity: 0
     nearLayer: 
     nearDistance: {x: 0, y: 3}
     nearStrength: 0
@@ -79,6 +89,7 @@ MonoBehaviour:
     trailEdgeAffinity: 0
     clusterScaleMetres: 140
     clusterStrength: 0.8
+    clusterThreshold: 0.38
     scaleRange: {x: 0.7, y: 1.4}
     leanDegrees: 0
     crownSpread: 0
@@ -92,24 +103,28 @@ MonoBehaviour:
       splitVariants: 0
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 3
       targetHeightMetres: 8
     - model: {fileID: -6689036041284674117, guid: c35fdb9185f408d428f7e40e3b4d2a17, type: 3}
       splitVariants: 0
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 1.5
       targetHeightMetres: 10
     - model: {fileID: -6689036041284674117, guid: a49f3626cd185bc4c9487303bd771942, type: 3}
       splitVariants: 0
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 1
       targetHeightMetres: 8
     - model: {fileID: -6689036041284674117, guid: 624acfd1b5b431b4091525595d8f23da, type: 3}
       splitVariants: 0
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 1.5
       targetHeightMetres: 4
     densityPer100m2: 0.09
@@ -120,10 +135,12 @@ MonoBehaviour:
     forestInterior: 1
     forestEdge: 1
     openGround: 1
+    habitatOffset: 0
     shadeAffinity: 0
     slopeDegrees: {x: 34, y: 85}
     trailClearanceMetres: 4
     moistureAffinity: 0
+    ridgeAffinity: 0
     nearLayer: 
     nearDistance: {x: 0, y: 3}
     nearStrength: 0
@@ -132,6 +149,7 @@ MonoBehaviour:
     trailEdgeAffinity: 0
     clusterScaleMetres: 0
     clusterStrength: 0
+    clusterThreshold: 0.38
     scaleRange: {x: 0.7, y: 1.5}
     leanDegrees: 0
     crownSpread: 0
@@ -145,24 +163,28 @@ MonoBehaviour:
       splitVariants: 0
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 2
       targetHeightMetres: 1
     - model: {fileID: -6689036041284674117, guid: 2d46f739d36191641aed15913d2b8f79, type: 3}
       splitVariants: 0
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 2
       targetHeightMetres: 0.8
     - model: {fileID: 8771091787928289351, guid: e0b55075c03e36141b0fa64607741b6f, type: 3}
       splitVariants: 1
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 2
       targetHeightMetres: 0
     - model: {fileID: -6689036041284674117, guid: 43950564747f2f343abe62309217251f, type: 3}
       splitVariants: 1
       variantFilter: Mid
       variantGroup: 
+      foliageMaterials:
       weight: 2
       targetHeightMetres: 0.6
     densityPer100m2: 2.5
@@ -173,10 +195,12 @@ MonoBehaviour:
     forestInterior: 1
     forestEdge: 1
     openGround: 1
+    habitatOffset: 0
     shadeAffinity: 0
     slopeDegrees: {x: 0, y: 45}
     trailClearanceMetres: 1.5
     moistureAffinity: 0
+    ridgeAffinity: 0
     nearLayer: cliff-faces
     nearDistance: {x: 1, y: 10}
     nearStrength: 0.9
@@ -185,6 +209,7 @@ MonoBehaviour:
     trailEdgeAffinity: 0
     clusterScaleMetres: 0
     clusterStrength: 0
+    clusterThreshold: 0.38
     scaleRange: {x: 0.5, y: 1.8}
     leanDegrees: 0
     crownSpread: 0
@@ -198,36 +223,42 @@ MonoBehaviour:
       splitVariants: 0
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 1
       targetHeightMetres: 0.6
     - model: {fileID: -6689036041284674117, guid: f509b503d4ce705488ff73cfc4153404, type: 3}
       splitVariants: 0
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 1
       targetHeightMetres: 0.9
     - model: {fileID: -6689036041284674117, guid: 5425a337c6b59044a8d37a6b9a68a1ab, type: 3}
       splitVariants: 0
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 1
       targetHeightMetres: 0.6
     - model: {fileID: -6689036041284674117, guid: 599109026788b2f49b05bd5232dbd3a3, type: 3}
       splitVariants: 0
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 1
       targetHeightMetres: 1
     - model: {fileID: -3008589041478073556, guid: 501c6cac68329e940a4f9e69f13d1e54, type: 3}
       splitVariants: 0
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 1
       targetHeightMetres: 3
     - model: {fileID: -3008589041478073556, guid: 3c2b63d3294b5cb4fb4aaee5c526d9ed, type: 3}
       splitVariants: 0
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 1
       targetHeightMetres: 3.5
     densityPer100m2: 0.05
@@ -238,10 +269,12 @@ MonoBehaviour:
     forestInterior: 1
     forestEdge: 0.7
     openGround: 0.3
+    habitatOffset: 0
     shadeAffinity: 0
     slopeDegrees: {x: 0, y: 40}
     trailClearanceMetres: 4
     moistureAffinity: -0.2
+    ridgeAffinity: 0
     nearLayer: 
     nearDistance: {x: 0, y: 3}
     nearStrength: 0
@@ -250,6 +283,7 @@ MonoBehaviour:
     trailEdgeAffinity: 0
     clusterScaleMetres: 60
     clusterStrength: 0.7
+    clusterThreshold: 0.38
     scaleRange: {x: 0.7, y: 1.4}
     leanDegrees: 0
     crownSpread: 0
@@ -263,44 +297,51 @@ MonoBehaviour:
       splitVariants: 0
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 3
       targetHeightMetres: 19
     - model: {fileID: -6689036041284674117, guid: 95cca190b5a444d439033752f0fb0663, type: 3}
       splitVariants: 0
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 3
       targetHeightMetres: 22
     - model: {fileID: -6689036041284674117, guid: a19216044551111409af1c88ebfd2861, type: 3}
       splitVariants: 0
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 2
       targetHeightMetres: 20
     - model: {fileID: -6689036041284674117, guid: f5d73ad1ca8006d4b870d72f890f6040, type: 3}
       splitVariants: 0
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 1.5
       targetHeightMetres: 21
     - model: {fileID: -6689036041284674117, guid: 2202744b13d82e64ca0306b274b669ef, type: 3}
       splitVariants: 0
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 1.5
       targetHeightMetres: 17
-    densityPer100m2: 2.4
-    minSpacing: 5
-    footprintRadius: 0.9
-    crownRadius: 6
+    densityPer100m2: 3.9
+    minSpacing: 4.1
+    footprintRadius: 0.8
+    crownRadius: 7.2
     includeMargin: 1
     forestInterior: 1
-    forestEdge: 0.45
-    openGround: 0.015
+    forestEdge: 0.33
+    openGround: 0
+    habitatOffset: 0
     shadeAffinity: 0
     slopeDegrees: {x: 0, y: 34}
     trailClearanceMetres: 3.5
-    moistureAffinity: 0.15
+    moistureAffinity: 0.1
+    ridgeAffinity: 0
     nearLayer: 
     nearDistance: {x: 0, y: 3}
     nearStrength: 0
@@ -308,8 +349,9 @@ MonoBehaviour:
     ignoreFootprints: 0
     trailEdgeAffinity: 0
     clusterScaleMetres: 30
-    clusterStrength: 0.35
-    scaleRange: {x: 0.8, y: 1.2}
+    clusterStrength: 0.12
+    clusterThreshold: 0.38
+    scaleRange: {x: 0.88, y: 1.25}
     leanDegrees: 4
     crownSpread: 0.2
     alignToSlope: 0
@@ -322,38 +364,44 @@ MonoBehaviour:
       splitVariants: 0
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 2
       targetHeightMetres: 0
     - model: {fileID: -6689036041284674117, guid: 27d439b5dce3a2c44a1a384b30595de1, type: 3}
       splitVariants: 0
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 1
       targetHeightMetres: 4.5
     - model: {fileID: -6689036041284674117, guid: 85db3fdf58856834693f47359823473d, type: 3}
       splitVariants: 0
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 1
       targetHeightMetres: 0
     - model: {fileID: -6689036041284674117, guid: be1077cd73199774f8a9022c07f35a3b, type: 3}
       splitVariants: 0
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 0.5
       targetHeightMetres: 0
-    densityPer100m2: 1.2
-    minSpacing: 3.2
+    densityPer100m2: 2
+    minSpacing: 2.8
     footprintRadius: 0.5
     crownRadius: 2.2
     includeMargin: 1
-    forestInterior: 0.1
+    forestInterior: 0.08
     forestEdge: 1
-    openGround: 0.06
+    openGround: 0
+    habitatOffset: 0.02
     shadeAffinity: 0
     slopeDegrees: {x: 0, y: 34}
     trailClearanceMetres: 2.5
     moistureAffinity: 0
+    ridgeAffinity: 0
     nearLayer: 
     nearDistance: {x: 0, y: 3}
     nearStrength: 0
@@ -362,6 +410,7 @@ MonoBehaviour:
     trailEdgeAffinity: 0
     clusterScaleMetres: 18
     clusterStrength: 0.5
+    clusterThreshold: 0.38
     scaleRange: {x: 0.8, y: 1.25}
     leanDegrees: 6
     crownSpread: 0.25
@@ -375,24 +424,28 @@ MonoBehaviour:
       splitVariants: 1
       variantFilter: Acer_medium,Acer_small
       variantGroup: 
+      foliageMaterials: Cluster_Mat
       weight: 2
       targetHeightMetres: 8
     - model: {fileID: -6689036041284674117, guid: 05b8a3bce8cf5fa42b4da3749a401b5d, type: 3}
       splitVariants: 1
       variantFilter: Acer_medium
       variantGroup: 
+      foliageMaterials: Cluster_Mat
       weight: 1
       targetHeightMetres: 9
     - model: {fileID: -6689036041284674117, guid: 224341f1be61e8c42a8a8bc3eb2c8c67, type: 3}
       splitVariants: 0
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 0.5
       targetHeightMetres: 3.5
     - model: {fileID: -6689036041284674117, guid: 224341f1be61e8c42a8a8bc3eb2c8c67, type: 3}
       splitVariants: 0
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 1.5
       targetHeightMetres: 4.5
     densityPer100m2: 1.6
@@ -403,10 +456,12 @@ MonoBehaviour:
     forestInterior: 0.8
     forestEdge: 1
     openGround: 0.05
+    habitatOffset: 0
     shadeAffinity: -0.15
     slopeDegrees: {x: 0, y: 34}
     trailClearanceMetres: 2.2
     moistureAffinity: 0.15
+    ridgeAffinity: 0
     nearLayer: 
     nearDistance: {x: 0, y: 3}
     nearStrength: 0
@@ -415,6 +470,7 @@ MonoBehaviour:
     trailEdgeAffinity: 0
     clusterScaleMetres: 14
     clusterStrength: 0.5
+    clusterThreshold: 0.38
     scaleRange: {x: 0.75, y: 1.2}
     leanDegrees: 6
     crownSpread: 0.25
@@ -428,18 +484,21 @@ MonoBehaviour:
       splitVariants: 0
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 2
       targetHeightMetres: 5.5
     - model: {fileID: -8802970080499687655, guid: 57f40f7fe460dc8408f8f9b32dee7ee7, type: 3}
       splitVariants: 0
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 1
       targetHeightMetres: 0
     - model: {fileID: 8771091787928289351, guid: 70509ae6fc835f344ad4d93c8534c6ea, type: 3}
       splitVariants: 1
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 0.6
       targetHeightMetres: 0
     densityPer100m2: 2.5
@@ -450,10 +509,12 @@ MonoBehaviour:
     forestInterior: 1
     forestEdge: 0.5
     openGround: 0
+    habitatOffset: 0
     shadeAffinity: -0.85
     slopeDegrees: {x: 0, y: 34}
     trailClearanceMetres: 2
     moistureAffinity: 0
+    ridgeAffinity: 0
     nearLayer: 
     nearDistance: {x: 0, y: 3}
     nearStrength: 0
@@ -462,6 +523,7 @@ MonoBehaviour:
     trailEdgeAffinity: 0
     clusterScaleMetres: 10
     clusterStrength: 0.6
+    clusterThreshold: 0.38
     scaleRange: {x: 0.55, y: 1.1}
     leanDegrees: 0
     crownSpread: 0
@@ -475,12 +537,14 @@ MonoBehaviour:
       splitVariants: 1
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 2
       targetHeightMetres: 0
     - model: {fileID: 8771091787928289351, guid: 3b9612839f867cc4b875e8793f132b2b, type: 3}
       splitVariants: 1
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 1
       targetHeightMetres: 0
     densityPer100m2: 1.4
@@ -491,10 +555,12 @@ MonoBehaviour:
     forestInterior: 1
     forestEdge: 0.3
     openGround: 0
+    habitatOffset: 0
     shadeAffinity: 0.4
     slopeDegrees: {x: 0, y: 34}
     trailClearanceMetres: 1.8
     moistureAffinity: 0.2
+    ridgeAffinity: 0
     nearLayer: 
     nearDistance: {x: 0, y: 3}
     nearStrength: 0
@@ -503,6 +569,7 @@ MonoBehaviour:
     trailEdgeAffinity: 0
     clusterScaleMetres: 14
     clusterStrength: 0.5
+    clusterThreshold: 0.38
     scaleRange: {x: 0.7, y: 1.4}
     leanDegrees: 0
     crownSpread: 0
@@ -516,24 +583,28 @@ MonoBehaviour:
       splitVariants: 1
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 1
       targetHeightMetres: 0
     - model: {fileID: 8771091787928289351, guid: 14760632ae461cb4198df09f72f908eb, type: 3}
       splitVariants: 1
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 1
       targetHeightMetres: 0
     - model: {fileID: 8771091787928289351, guid: 4efdffc4abba7384fa853eed0e43ad7e, type: 3}
       splitVariants: 1
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 1
       targetHeightMetres: 0
     - model: {fileID: 7126528092058808820, guid: 2061d0c21d2fdf04fa077a11364dc849, type: 3}
       splitVariants: 0
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 1
       targetHeightMetres: 0
     densityPer100m2: 3
@@ -541,13 +612,15 @@ MonoBehaviour:
     footprintRadius: 0.4
     crownRadius: 0
     includeMargin: 0
-    forestInterior: 0.35
+    forestInterior: 0.1
     forestEdge: 1
-    openGround: 0.08
-    shadeAffinity: -0.3
+    openGround: 0.03
+    habitatOffset: 0.11
+    shadeAffinity: -0.35
     slopeDegrees: {x: 0, y: 34}
     trailClearanceMetres: 1.8
     moistureAffinity: 0
+    ridgeAffinity: 0
     nearLayer: 
     nearDistance: {x: 0, y: 3}
     nearStrength: 0
@@ -556,6 +629,7 @@ MonoBehaviour:
     trailEdgeAffinity: 0
     clusterScaleMetres: 12
     clusterStrength: 0.6
+    clusterThreshold: 0.38
     scaleRange: {x: 0.8, y: 1.35}
     leanDegrees: 6
     crownSpread: 0.3
@@ -569,18 +643,21 @@ MonoBehaviour:
       splitVariants: 1
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 2
       targetHeightMetres: 0
     - model: {fileID: 8771091787928289351, guid: 3705ac6dc83916f46b273b09820b2c30, type: 3}
       splitVariants: 1
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 1.5
       targetHeightMetres: 0
     - model: {fileID: 8771091787928289351, guid: d6d501a6e04957346a59356d8b1b17d6, type: 3}
       splitVariants: 1
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 0.5
       targetHeightMetres: 0
     densityPer100m2: 6
@@ -591,10 +668,12 @@ MonoBehaviour:
     forestInterior: 1
     forestEdge: 0.8
     openGround: 0.05
+    habitatOffset: 0
     shadeAffinity: 0.2
     slopeDegrees: {x: 0, y: 36}
     trailClearanceMetres: 1.2
     moistureAffinity: -0.1
+    ridgeAffinity: 0
     nearLayer: 
     nearDistance: {x: 0, y: 3}
     nearStrength: 0
@@ -603,6 +682,7 @@ MonoBehaviour:
     trailEdgeAffinity: 0
     clusterScaleMetres: 14
     clusterStrength: 0.85
+    clusterThreshold: 0.38
     scaleRange: {x: 0.8, y: 1.3}
     leanDegrees: 0
     crownSpread: 0
@@ -616,12 +696,14 @@ MonoBehaviour:
       splitVariants: 0
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 2
       targetHeightMetres: 0
     - model: {fileID: -6689036041284674117, guid: dc7937456ff145443bd9f3e7736723de, type: 3}
       splitVariants: 0
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 1
       targetHeightMetres: 0
     densityPer100m2: 0.9
@@ -632,10 +714,12 @@ MonoBehaviour:
     forestInterior: 1
     forestEdge: 0.5
     openGround: 0
+    habitatOffset: 0
     shadeAffinity: 0.3
     slopeDegrees: {x: 0, y: 34}
     trailClearanceMetres: 2
     moistureAffinity: 0.1
+    ridgeAffinity: 0
     nearLayer: 
     nearDistance: {x: 0, y: 3}
     nearStrength: 0
@@ -644,6 +728,7 @@ MonoBehaviour:
     trailEdgeAffinity: 0
     clusterScaleMetres: 16
     clusterStrength: 0.6
+    clusterThreshold: 0.38
     scaleRange: {x: 0.8, y: 1.3}
     leanDegrees: 0
     crownSpread: 0
@@ -657,6 +742,7 @@ MonoBehaviour:
       splitVariants: 0
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 1
       targetHeightMetres: 0
     densityPer100m2: 3
@@ -667,10 +753,12 @@ MonoBehaviour:
     forestInterior: 0.6
     forestEdge: 1
     openGround: 0.15
+    habitatOffset: 0
     shadeAffinity: -0.6
     slopeDegrees: {x: 0, y: 34}
     trailClearanceMetres: 1.6
     moistureAffinity: 0
+    ridgeAffinity: 0
     nearLayer: 
     nearDistance: {x: 0, y: 3}
     nearStrength: 0
@@ -679,6 +767,7 @@ MonoBehaviour:
     trailEdgeAffinity: 0
     clusterScaleMetres: 15
     clusterStrength: 0.85
+    clusterThreshold: 0.38
     scaleRange: {x: 0.8, y: 1.4}
     leanDegrees: 0
     crownSpread: 0
@@ -692,18 +781,21 @@ MonoBehaviour:
       splitVariants: 0
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 1
       targetHeightMetres: 0
     - model: {fileID: -6689036041284674117, guid: 421fda467b6d66341a0759bf0a83aa2e, type: 3}
       splitVariants: 0
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 1
       targetHeightMetres: 0
     - model: {fileID: -6689036041284674117, guid: 595b1556be190cc4ab9981862b839e44, type: 3}
       splitVariants: 0
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 1
       targetHeightMetres: 0
     densityPer100m2: 1.5
@@ -714,10 +806,12 @@ MonoBehaviour:
     forestInterior: 0.4
     forestEdge: 0.8
     openGround: 0.4
+    habitatOffset: 0
     shadeAffinity: 0
     slopeDegrees: {x: 0, y: 20}
     trailClearanceMetres: 1.6
     moistureAffinity: 1
+    ridgeAffinity: 0
     nearLayer: 
     nearDistance: {x: 0, y: 3}
     nearStrength: 0
@@ -726,6 +820,7 @@ MonoBehaviour:
     trailEdgeAffinity: 0
     clusterScaleMetres: 12
     clusterStrength: 0.6
+    clusterThreshold: 0.38
     scaleRange: {x: 0.8, y: 1.3}
     leanDegrees: 0
     crownSpread: 0
@@ -739,18 +834,21 @@ MonoBehaviour:
       splitVariants: 1
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 2
       targetHeightMetres: 0
     - model: {fileID: 3318966310712307447, guid: efca460ca2272ca418ef58f093d7bdae, type: 3}
       splitVariants: 0
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 1
       targetHeightMetres: 0
     - model: {fileID: -2406783873215366149, guid: 0e75a1084948baa4eac0002c5a29de4b, type: 3}
       splitVariants: 0
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 0.5
       targetHeightMetres: 0
     densityPer100m2: 10
@@ -761,10 +859,12 @@ MonoBehaviour:
     forestInterior: 1
     forestEdge: 1
     openGround: 1
+    habitatOffset: 0
     shadeAffinity: 0
     slopeDegrees: {x: 0, y: 40}
     trailClearanceMetres: 1.2
     moistureAffinity: 0
+    ridgeAffinity: 0
     nearLayer: canopy
     nearDistance: {x: 0.6, y: 2.4}
     nearStrength: 1
@@ -773,6 +873,7 @@ MonoBehaviour:
     trailEdgeAffinity: 0
     clusterScaleMetres: 0
     clusterStrength: 0
+    clusterThreshold: 0.38
     scaleRange: {x: 0.9, y: 1.4}
     leanDegrees: 0
     crownSpread: 0
@@ -786,90 +887,105 @@ MonoBehaviour:
       splitVariants: 0
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 1
       targetHeightMetres: 0
     - model: {fileID: 1079839889373478930, guid: 6e23cc97bc2bdd04c9299b615864b0b9, type: 3}
       splitVariants: 0
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 1
       targetHeightMetres: 0
     - model: {fileID: 1918600075702336194, guid: dd59888d636fe54429e3e4a05f4ce871, type: 3}
       splitVariants: 0
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 1
       targetHeightMetres: 0
     - model: {fileID: 1589626869621635631, guid: b81843757a134484aa04c65f23fb2e7e, type: 3}
       splitVariants: 0
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 1
       targetHeightMetres: 0
     - model: {fileID: -6689036041284674117, guid: 6f3ab9922ec99754b9c41d5fb1ff105a, type: 3}
       splitVariants: 0
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 1.2
       targetHeightMetres: 0.7
     - model: {fileID: -6689036041284674117, guid: 1e9d0a03844db7b46a2c57cd44e1a78a, type: 3}
       splitVariants: 0
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 1.2
       targetHeightMetres: 0.6
     - model: {fileID: -6689036041284674117, guid: 2d1cabb5eb41300499714b7958f8b641, type: 3}
       splitVariants: 1
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 1.5
       targetHeightMetres: 0
     - model: {fileID: -6689036041284674117, guid: cc1aca6227b53134596cafcb9c5e70d7, type: 3}
       splitVariants: 1
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 1.5
       targetHeightMetres: 0
     - model: {fileID: -6689036041284674117, guid: 4d2b3b46dd87a5d4e873db53127ed003, type: 3}
       splitVariants: 1
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 1
       targetHeightMetres: 0
     - model: {fileID: -6689036041284674117, guid: 2dd776fdab67b5740bb7716ebd552129, type: 3}
       splitVariants: 1
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 1
       targetHeightMetres: 0
     - model: {fileID: -6689036041284674117, guid: 6b6eb6d807bdc4d4ebdb0b63ddf30582, type: 3}
       splitVariants: 1
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 0.7
       targetHeightMetres: 0
     - model: {fileID: -6689036041284674117, guid: 8fef8906fd260c743b13ea8c4b4b2e9d, type: 3}
       splitVariants: 1
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 0.7
       targetHeightMetres: 0
     - model: {fileID: -6689036041284674117, guid: 6028b5af9e95aa84bb1b38be9ab4c168, type: 3}
       splitVariants: 1
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 1.5
       targetHeightMetres: 0
     - model: {fileID: -6689036041284674117, guid: 905239d9a2080b042bbc8324b2f7b7e8, type: 3}
       splitVariants: 1
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 1
       targetHeightMetres: 0
     - model: {fileID: -6689036041284674117, guid: 1eced9893feed9f499a4ef8f7e1a4ac1, type: 3}
       splitVariants: 1
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 1
       targetHeightMetres: 0
     densityPer100m2: 0.45
@@ -880,10 +996,12 @@ MonoBehaviour:
     forestInterior: 1
     forestEdge: 0.35
     openGround: 0.02
+    habitatOffset: 0
     shadeAffinity: 0
     slopeDegrees: {x: 0, y: 34}
     trailClearanceMetres: 2
     moistureAffinity: 0.3
+    ridgeAffinity: 0
     nearLayer: canopy
     nearDistance: {x: 1.5, y: 10}
     nearStrength: 0.4
@@ -892,6 +1010,7 @@ MonoBehaviour:
     trailEdgeAffinity: 0
     clusterScaleMetres: 0
     clusterStrength: 0
+    clusterThreshold: 0.38
     scaleRange: {x: 0.85, y: 1.2}
     leanDegrees: 0
     crownSpread: 0
@@ -905,24 +1024,28 @@ MonoBehaviour:
       splitVariants: 1
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 2
       targetHeightMetres: 0
     - model: {fileID: 8771091787928289351, guid: e4d8e6c1a00e1ec4c842400a06eb2616, type: 3}
       splitVariants: 1
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 2
       targetHeightMetres: 0
     - model: {fileID: -6689036041284674117, guid: deec53627b6271d4c8fd67d9b41f71cb, type: 3}
       splitVariants: 1
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 1.5
       targetHeightMetres: 0
     - model: {fileID: -6689036041284674117, guid: 72a94495d789eb14198f5aaec71674fe, type: 3}
       splitVariants: 1
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 1.5
       targetHeightMetres: 0
     densityPer100m2: 6
@@ -933,10 +1056,12 @@ MonoBehaviour:
     forestInterior: 1
     forestEdge: 0.5
     openGround: 0
+    habitatOffset: 0
     shadeAffinity: 0
     slopeDegrees: {x: 0, y: 40}
     trailClearanceMetres: 1.2
     moistureAffinity: 0
+    ridgeAffinity: 0
     nearLayer: deadwood
     nearDistance: {x: 0.3, y: 4}
     nearStrength: 0.75
@@ -945,6 +1070,7 @@ MonoBehaviour:
     trailEdgeAffinity: 0
     clusterScaleMetres: 0
     clusterStrength: 0
+    clusterThreshold: 0.38
     scaleRange: {x: 0.8, y: 1.3}
     leanDegrees: 0
     crownSpread: 0
@@ -958,42 +1084,49 @@ MonoBehaviour:
       splitVariants: 0
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 2
       targetHeightMetres: 0.14
     - model: {fileID: -6689036041284674117, guid: 2fea69251255f5b4c9e559c77db5e8e8, type: 3}
       splitVariants: 0
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 1
       targetHeightMetres: 0.2
     - model: {fileID: -6689036041284674117, guid: 00929be89ff300b4b8c66e8f4edf92a6, type: 3}
       splitVariants: 1
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 2
       targetHeightMetres: 0
     - model: {fileID: -6689036041284674117, guid: 6661c8faade417b42af7f48b2359063c, type: 3}
       splitVariants: 1
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 1.5
       targetHeightMetres: 0
     - model: {fileID: -3008589041478073556, guid: 7a1641f144b79b0428784802dd9defdd, type: 3}
       splitVariants: 1
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 1
       targetHeightMetres: 0
     - model: {fileID: -3008589041478073556, guid: ac321697fab36e045b5e9003b9d67070, type: 3}
       splitVariants: 1
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 1
       targetHeightMetres: 0
     - model: {fileID: -3008589041478073556, guid: fbdc9afa09cde5145890b3eb564df3e0, type: 3}
       splitVariants: 1
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 1
       targetHeightMetres: 0
     densityPer100m2: 5
@@ -1004,10 +1137,12 @@ MonoBehaviour:
     forestInterior: 1
     forestEdge: 0.4
     openGround: 0
+    habitatOffset: 0
     shadeAffinity: 0.3
     slopeDegrees: {x: 0, y: 40}
     trailClearanceMetres: 1
     moistureAffinity: 0.5
+    ridgeAffinity: 0
     nearLayer: deadwood
     nearDistance: {x: 0, y: 2.5}
     nearStrength: 0.85
@@ -1016,6 +1151,7 @@ MonoBehaviour:
     trailEdgeAffinity: 0
     clusterScaleMetres: 3
     clusterStrength: 0.9
+    clusterThreshold: 0.38
     scaleRange: {x: 0.7, y: 1.4}
     leanDegrees: 0
     crownSpread: 0
@@ -1029,12 +1165,14 @@ MonoBehaviour:
       splitVariants: 0
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 1
       targetHeightMetres: 0
     - model: {fileID: 5713045934923044939, guid: cea8fbe9cf0d5e6458b151c0cfc21b77, type: 3}
       splitVariants: 0
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 1
       targetHeightMetres: 0
     densityPer100m2: 0.4
@@ -1045,10 +1183,12 @@ MonoBehaviour:
     forestInterior: 0.8
     forestEdge: 0.8
     openGround: 0.6
+    habitatOffset: 0
     shadeAffinity: 0
     slopeDegrees: {x: 12, y: 55}
     trailClearanceMetres: 3
     moistureAffinity: -0.5
+    ridgeAffinity: 0
     nearLayer: 
     nearDistance: {x: 0, y: 3}
     nearStrength: 0
@@ -1057,6 +1197,7 @@ MonoBehaviour:
     trailEdgeAffinity: 0
     clusterScaleMetres: 50
     clusterStrength: 0.8
+    clusterThreshold: 0.38
     scaleRange: {x: 0.7, y: 1.4}
     leanDegrees: 0
     crownSpread: 0
@@ -1070,42 +1211,49 @@ MonoBehaviour:
       splitVariants: 0
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 2
       targetHeightMetres: 1.8
     - model: {fileID: -6689036041284674117, guid: 5b415114e58dfa449a87ae37659d873f, type: 3}
       splitVariants: 0
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 2
       targetHeightMetres: 1.4
     - model: {fileID: -6689036041284674117, guid: 2d46f739d36191641aed15913d2b8f79, type: 3}
       splitVariants: 0
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 1.5
       targetHeightMetres: 1
     - model: {fileID: -6689036041284674117, guid: 4c7537259ef66064d93371cb58924361, type: 3}
       splitVariants: 0
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 1.5
       targetHeightMetres: 1.3
     - model: {fileID: -2984254379172062463, guid: 94bb13c38b344804c85dc640dddedd78, type: 3}
       splitVariants: 0
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 1
       targetHeightMetres: 0
     - model: {fileID: 8771091787928289351, guid: 235f403d9f4d8c8409d021783fdcac53, type: 3}
       splitVariants: 1
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 2
       targetHeightMetres: 0
     - model: {fileID: -1727051424808137127, guid: 68eeaada438e9ac4b963de8c6cf8b1b4, type: 3}
       splitVariants: 0
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 1
       targetHeightMetres: 0
     densityPer100m2: 0.35
@@ -1116,10 +1264,12 @@ MonoBehaviour:
     forestInterior: 0.8
     forestEdge: 0.8
     openGround: 0.35
+    habitatOffset: 0
     shadeAffinity: 0
     slopeDegrees: {x: 0, y: 45}
     trailClearanceMetres: 2.5
     moistureAffinity: -0.2
+    ridgeAffinity: 0
     nearLayer: 
     nearDistance: {x: 0, y: 3}
     nearStrength: 0
@@ -1128,6 +1278,7 @@ MonoBehaviour:
     trailEdgeAffinity: 0
     clusterScaleMetres: 35
     clusterStrength: 0.85
+    clusterThreshold: 0.38
     scaleRange: {x: 0.6, y: 1.5}
     leanDegrees: 0
     crownSpread: 0
@@ -1141,30 +1292,35 @@ MonoBehaviour:
       splitVariants: 1
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 2
       targetHeightMetres: 0
     - model: {fileID: -1112484111229019477, guid: 6796859211d956648a31138ef9516e81, type: 3}
       splitVariants: 0
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 1
       targetHeightMetres: 0
     - model: {fileID: 8771091787928289351, guid: e0b55075c03e36141b0fa64607741b6f, type: 3}
       splitVariants: 1
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 1.5
       targetHeightMetres: 0
     - model: {fileID: 8771091787928289351, guid: e9f06189dc7b3bc47b65f73d3c24d767, type: 3}
       splitVariants: 1
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 1
       targetHeightMetres: 0
     - model: {fileID: 8201927797742179803, guid: 34f3a47bf54f3b5478608f312228f4d3, type: 3}
       splitVariants: 0
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 1
       targetHeightMetres: 0
     densityPer100m2: 3
@@ -1175,10 +1331,12 @@ MonoBehaviour:
     forestInterior: 0.6
     forestEdge: 0.6
     openGround: 0.4
+    habitatOffset: 0
     shadeAffinity: 0
     slopeDegrees: {x: 0, y: 45}
     trailClearanceMetres: 1.2
     moistureAffinity: 0
+    ridgeAffinity: 0
     nearLayer: boulders
     nearDistance: {x: 0.8, y: 6}
     nearStrength: 0.7
@@ -1187,6 +1345,7 @@ MonoBehaviour:
     trailEdgeAffinity: 0
     clusterScaleMetres: 25
     clusterStrength: 0.5
+    clusterThreshold: 0.38
     scaleRange: {x: 0.8, y: 1.4}
     leanDegrees: 0
     crownSpread: 0
@@ -1200,72 +1359,84 @@ MonoBehaviour:
       splitVariants: 1
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 1
       targetHeightMetres: 0
     - model: {fileID: -6689036041284674117, guid: a409660ea1e3a2b4884db5405fac2bc1, type: 3}
       splitVariants: 0
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 1
       targetHeightMetres: 0.45
     - model: {fileID: -6689036041284674117, guid: 5dc45e25ae583f843875940e3fc8114b, type: 3}
       splitVariants: 0
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 0.3
       targetHeightMetres: 0
     - model: {fileID: -6689036041284674117, guid: 6000204d50520c141b148e2310ea68f7, type: 3}
       splitVariants: 0
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 0.3
       targetHeightMetres: 0
     - model: {fileID: 8771091787928289351, guid: d5ec686653bfb474fb337266153e622f, type: 3}
       splitVariants: 1
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 2
       targetHeightMetres: 0
     - model: {fileID: 8771091787928289351, guid: 262905161e051d944ba78c34ed15157f, type: 3}
       splitVariants: 1
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 2
       targetHeightMetres: 0
     - model: {fileID: 8771091787928289351, guid: e8fd7d275f916454d8e48a5ef9bdfe35, type: 3}
       splitVariants: 1
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 1
       targetHeightMetres: 0
     - model: {fileID: 8771091787928289351, guid: 2ae8aa29a0fa6174e89d33899341ff20, type: 3}
       splitVariants: 1
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 1
       targetHeightMetres: 0
     - model: {fileID: 8771091787928289351, guid: f755b5c1c143fde4cb8358e76b51231e, type: 3}
       splitVariants: 1
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 1
       targetHeightMetres: 0
     - model: {fileID: 8771091787928289351, guid: cfec6e77b1400384e876a66d7247e7b8, type: 3}
       splitVariants: 1
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 1
       targetHeightMetres: 0
     - model: {fileID: 8771091787928289351, guid: 63656499724df444798d8a7a2771d4e6, type: 3}
       splitVariants: 1
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 1
       targetHeightMetres: 0
     - model: {fileID: 8771091787928289351, guid: ac9066c67177a1d469aed1262e8e69c3, type: 3}
       splitVariants: 1
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 1
       targetHeightMetres: 0
     densityPer100m2: 30
@@ -1276,10 +1447,12 @@ MonoBehaviour:
     forestInterior: 1
     forestEdge: 0.6
     openGround: 0
+    habitatOffset: 0
     shadeAffinity: 0.35
     slopeDegrees: {x: 0, y: 36}
     trailClearanceMetres: 1.4
     moistureAffinity: 0.75
+    ridgeAffinity: 0
     nearLayer: 
     nearDistance: {x: 0, y: 3}
     nearStrength: 0
@@ -1288,6 +1461,7 @@ MonoBehaviour:
     trailEdgeAffinity: 0
     clusterScaleMetres: 9
     clusterStrength: 0.55
+    clusterThreshold: 0.38
     scaleRange: {x: 0.8, y: 1.35}
     leanDegrees: 0
     crownSpread: 0
@@ -1301,36 +1475,42 @@ MonoBehaviour:
       splitVariants: 0
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 1
       targetHeightMetres: 0
     - model: {fileID: -6689036041284674117, guid: e55dc1a10ad6e274b9bd68f76aafafe1, type: 3}
       splitVariants: 0
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 1
       targetHeightMetres: 0
     - model: {fileID: -6689036041284674117, guid: 7798c097517aae447955b04364e0eccf, type: 3}
       splitVariants: 0
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 1
       targetHeightMetres: 0
     - model: {fileID: -6689036041284674117, guid: 22f5c2f0f60c6f34181a1096dd8c8324, type: 3}
       splitVariants: 0
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 1
       targetHeightMetres: 0
     - model: {fileID: -6689036041284674117, guid: 531df323909c2b04780fb5c06a62962a, type: 3}
       splitVariants: 0
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 1
       targetHeightMetres: 0
     - model: {fileID: -6689036041284674117, guid: 943ed15cd4048e945b592533d79247b3, type: 3}
       splitVariants: 0
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 1
       targetHeightMetres: 0
     densityPer100m2: 12
@@ -1341,10 +1521,12 @@ MonoBehaviour:
     forestInterior: 1
     forestEdge: 0.6
     openGround: 0.1
+    habitatOffset: 0
     shadeAffinity: 0.3
     slopeDegrees: {x: 0, y: 50}
     trailClearanceMetres: 1
     moistureAffinity: 0.4
+    ridgeAffinity: 0
     nearLayer: boulders
     nearDistance: {x: 0, y: 2.5}
     nearStrength: 0.8
@@ -1353,6 +1535,7 @@ MonoBehaviour:
     trailEdgeAffinity: 0
     clusterScaleMetres: 5
     clusterStrength: 0.6
+    clusterThreshold: 0.38
     scaleRange: {x: 0.8, y: 1.3}
     leanDegrees: 0
     crownSpread: 0
@@ -1366,18 +1549,21 @@ MonoBehaviour:
       splitVariants: 0
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 1
       targetHeightMetres: 0
     - model: {fileID: -6689036041284674117, guid: 519a9d75b0bcf94429fc85ef4f562686, type: 3}
       splitVariants: 0
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 1
       targetHeightMetres: 0
     - model: {fileID: -6689036041284674117, guid: c50d4dd7b7858b741a59bf6d3706ceb9, type: 3}
       splitVariants: 0
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 0.6
       targetHeightMetres: 0
     densityPer100m2: 5
@@ -1388,10 +1574,12 @@ MonoBehaviour:
     forestInterior: 1
     forestEdge: 0.5
     openGround: 0
+    habitatOffset: 0
     shadeAffinity: 0.5
     slopeDegrees: {x: 0, y: 40}
     trailClearanceMetres: 1.2
     moistureAffinity: 0
+    ridgeAffinity: 0
     nearLayer: canopy
     nearDistance: {x: 0.8, y: 5}
     nearStrength: 0.6
@@ -1400,6 +1588,7 @@ MonoBehaviour:
     trailEdgeAffinity: 0
     clusterScaleMetres: 8
     clusterStrength: 0.7
+    clusterThreshold: 0.38
     scaleRange: {x: 0.8, y: 1.4}
     leanDegrees: 0
     crownSpread: 0
@@ -1413,6 +1602,7 @@ MonoBehaviour:
       splitVariants: 0
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 1
       targetHeightMetres: 1.3
     densityPer100m2: 1.5
@@ -1423,10 +1613,12 @@ MonoBehaviour:
     forestInterior: 0.6
     forestEdge: 1
     openGround: 0.2
+    habitatOffset: 0
     shadeAffinity: -0.7
     slopeDegrees: {x: 0, y: 34}
     trailClearanceMetres: 1.2
     moistureAffinity: 0
+    ridgeAffinity: 0
     nearLayer: 
     nearDistance: {x: 0, y: 3}
     nearStrength: 0
@@ -1435,6 +1627,7 @@ MonoBehaviour:
     trailEdgeAffinity: 0
     clusterScaleMetres: 12
     clusterStrength: 0.85
+    clusterThreshold: 0.38
     scaleRange: {x: 0.75, y: 1.25}
     leanDegrees: 0
     crownSpread: 0
@@ -1448,18 +1641,21 @@ MonoBehaviour:
       splitVariants: 0
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 2
       targetHeightMetres: 0
     - model: {fileID: -6689036041284674117, guid: 16920a241d03b3f47b4bbb4994f72182, type: 3}
       splitVariants: 0
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 1
       targetHeightMetres: 0
     - model: {fileID: -6689036041284674117, guid: c6e1740c33554b343988606b8123af3c, type: 3}
       splitVariants: 0
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 1
       targetHeightMetres: 0
     densityPer100m2: 1.2
@@ -1470,10 +1666,12 @@ MonoBehaviour:
     forestInterior: 0.05
     forestEdge: 1
     openGround: 0.5
+    habitatOffset: 0
     shadeAffinity: -0.5
     slopeDegrees: {x: 0, y: 34}
     trailClearanceMetres: 1.2
     moistureAffinity: 0
+    ridgeAffinity: 0
     nearLayer: 
     nearDistance: {x: 0, y: 3}
     nearStrength: 0
@@ -1482,6 +1680,7 @@ MonoBehaviour:
     trailEdgeAffinity: 0
     clusterScaleMetres: 15
     clusterStrength: 0.85
+    clusterThreshold: 0.38
     scaleRange: {x: 0.8, y: 1.2}
     leanDegrees: 0
     crownSpread: 0
@@ -1495,36 +1694,42 @@ MonoBehaviour:
       splitVariants: 1
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 3
       targetHeightMetres: 0
     - model: {fileID: 8771091787928289351, guid: da894e832d0a1564ba84e768f462bbd1, type: 3}
       splitVariants: 1
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 1
       targetHeightMetres: 0
     - model: {fileID: 8771091787928289351, guid: 64b7cb7f529913d49b9a11bdbb4759e2, type: 3}
       splitVariants: 1
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 0.6
       targetHeightMetres: 0
     - model: {fileID: 8771091787928289351, guid: 18d6c8275aaa5f1469f8e773d24e87f1, type: 3}
       splitVariants: 1
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 2
       targetHeightMetres: 0
     - model: {fileID: 8771091787928289351, guid: c2716d4542b3eba4991ae4e7e7b2cf7c, type: 3}
       splitVariants: 1
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 1
       targetHeightMetres: 0
     - model: {fileID: 8771091787928289351, guid: f3fb9990c7ea59648825828790f2cc2c, type: 3}
       splitVariants: 1
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 1
       targetHeightMetres: 0
     densityPer100m2: 300
@@ -1535,10 +1740,12 @@ MonoBehaviour:
     forestInterior: 1
     forestEdge: 0.5
     openGround: 0
+    habitatOffset: 0
     shadeAffinity: 0.6
     slopeDegrees: {x: 0, y: 36}
     trailClearanceMetres: 1.1
     moistureAffinity: 0.45
+    ridgeAffinity: 0
     nearLayer: 
     nearDistance: {x: 0, y: 3}
     nearStrength: 0
@@ -1547,6 +1754,7 @@ MonoBehaviour:
     trailEdgeAffinity: 0
     clusterScaleMetres: 6
     clusterStrength: 0.65
+    clusterThreshold: 0.38
     scaleRange: {x: 1.4, y: 2.4}
     leanDegrees: 0
     crownSpread: 0
@@ -1560,6 +1768,7 @@ MonoBehaviour:
       splitVariants: 1
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 1
       targetHeightMetres: 0
     densityPer100m2: 500
@@ -1570,10 +1779,12 @@ MonoBehaviour:
     forestInterior: 1
     forestEdge: 0.5
     openGround: 0.05
+    habitatOffset: 0
     shadeAffinity: 0
     slopeDegrees: {x: 0, y: 45}
     trailClearanceMetres: 0.9
     moistureAffinity: 0.6
+    ridgeAffinity: 0
     nearLayer: boulders
     nearDistance: {x: 0, y: 3.5}
     nearStrength: 0.5
@@ -1582,6 +1793,7 @@ MonoBehaviour:
     trailEdgeAffinity: 0
     clusterScaleMetres: 5
     clusterStrength: 0.6
+    clusterThreshold: 0.38
     scaleRange: {x: 1, y: 2.2}
     leanDegrees: 0
     crownSpread: 0
@@ -1595,12 +1807,14 @@ MonoBehaviour:
       splitVariants: 1
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 2
       targetHeightMetres: 0
     - model: {fileID: 8771091787928289351, guid: be6956bb5ee480d4f94ad84ff44865db, type: 3}
       splitVariants: 1
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 1
       targetHeightMetres: 0
     densityPer100m2: 90
@@ -1611,10 +1825,12 @@ MonoBehaviour:
     forestInterior: 0.15
     forestEdge: 0.9
     openGround: 0.25
+    habitatOffset: 0
     shadeAffinity: 0
     slopeDegrees: {x: 0, y: 34}
     trailClearanceMetres: 1.3
     moistureAffinity: 0.2
+    ridgeAffinity: 0
     nearLayer: 
     nearDistance: {x: 0, y: 3}
     nearStrength: 0
@@ -1623,6 +1839,7 @@ MonoBehaviour:
     trailEdgeAffinity: 1
     clusterScaleMetres: 6
     clusterStrength: 0.7
+    clusterThreshold: 0.38
     scaleRange: {x: 0.9, y: 1.4}
     leanDegrees: 0
     crownSpread: 0
@@ -1636,6 +1853,7 @@ MonoBehaviour:
       splitVariants: 1
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 1
       targetHeightMetres: 0
     densityPer100m2: 160
@@ -1646,10 +1864,12 @@ MonoBehaviour:
     forestInterior: 0.45
     forestEdge: 0.6
     openGround: 0
+    habitatOffset: 0
     shadeAffinity: -0.3
     slopeDegrees: {x: 0, y: 35}
     trailClearanceMetres: 1.2
     moistureAffinity: 0
+    ridgeAffinity: 0
     nearLayer: 
     nearDistance: {x: 0, y: 3}
     nearStrength: 0
@@ -1658,6 +1878,7 @@ MonoBehaviour:
     trailEdgeAffinity: 0
     clusterScaleMetres: 7
     clusterStrength: 0.6
+    clusterThreshold: 0.38
     scaleRange: {x: 0.7, y: 1.1}
     leanDegrees: 0
     crownSpread: 0
@@ -1671,18 +1892,21 @@ MonoBehaviour:
       splitVariants: 1
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 3
       targetHeightMetres: 0
     - model: {fileID: 8771091787928289351, guid: bb94f1ffd69a85743a6f57b3bdff4311, type: 3}
       splitVariants: 1
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 2
       targetHeightMetres: 0
     - model: {fileID: 8771091787928289351, guid: 89f8e76429bf2c24f88fc5b978a74d23, type: 3}
       splitVariants: 1
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 1
       targetHeightMetres: 0
     densityPer100m2: 1800
@@ -1693,10 +1917,12 @@ MonoBehaviour:
     forestInterior: 0.15
     forestEdge: 0.85
     openGround: 1
+    habitatOffset: 0
     shadeAffinity: -0.45
     slopeDegrees: {x: 0, y: 34}
     trailClearanceMetres: 1
     moistureAffinity: 0
+    ridgeAffinity: 0
     nearLayer: 
     nearDistance: {x: 0, y: 3}
     nearStrength: 0
@@ -1705,6 +1931,7 @@ MonoBehaviour:
     trailEdgeAffinity: 0
     clusterScaleMetres: 8
     clusterStrength: 0.3
+    clusterThreshold: 0.38
     scaleRange: {x: 1, y: 1.6}
     leanDegrees: 0
     crownSpread: 0
@@ -1718,12 +1945,14 @@ MonoBehaviour:
       splitVariants: 1
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 1
       targetHeightMetres: 0
     - model: {fileID: -6689036041284674117, guid: ec8f1cb7731229843bfa79b5dee58ea2, type: 3}
       splitVariants: 0
       variantFilter: 
       variantGroup: 
+      foliageMaterials:
       weight: 1
       targetHeightMetres: 0.35
     densityPer100m2: 3
@@ -1734,10 +1963,12 @@ MonoBehaviour:
     forestInterior: 0
     forestEdge: 0.4
     openGround: 1
+    habitatOffset: 0
     shadeAffinity: 0
     slopeDegrees: {x: 0, y: 34}
     trailClearanceMetres: 1.2
     moistureAffinity: 0
+    ridgeAffinity: 0
     nearLayer: 
     nearDistance: {x: 0, y: 3}
     nearStrength: 0
@@ -1746,7 +1977,61 @@ MonoBehaviour:
     trailEdgeAffinity: 0
     clusterScaleMetres: 14
     clusterStrength: 0.8
+    clusterThreshold: 0.38
     scaleRange: {x: 0.85, y: 1.2}
+    leanDegrees: 0
+    crownSpread: 0
+    alignToSlope: 0
+    sinkFraction: {x: 0, y: 0}
+  - id: forest-fringe
+    renderMode: 1
+    requiredSurfaces:
+    species:
+    - model: {fileID: 8771091787928289351, guid: 8819ae8a4f3d2c2448ff7dae8b7cea23, type: 3}
+      splitVariants: 1
+      variantFilter:
+      variantGroup:
+      foliageMaterials:
+      weight: 2
+      targetHeightMetres: 0
+    - model: {fileID: 8771091787928289351, guid: 4bfb095300e31db4cb055e75cd1308b5, type: 3}
+      splitVariants: 1
+      variantFilter:
+      variantGroup:
+      foliageMaterials:
+      weight: 1
+      targetHeightMetres: 0
+    - model: {fileID: 8771091787928289351, guid: fa03b5c8b6aedce439e95b02796e282c, type: 3}
+      splitVariants: 1
+      variantFilter:
+      variantGroup:
+      foliageMaterials:
+      weight: 1
+      targetHeightMetres: 0
+    densityPer100m2: 290
+    minSpacing: 0.4
+    footprintRadius: 0
+    crownRadius: 0
+    includeMargin: 0
+    forestInterior: 0
+    forestEdge: 1
+    openGround: 0
+    habitatOffset: 0.29
+    shadeAffinity: -0.4
+    slopeDegrees: {x: 0, y: 35}
+    trailClearanceMetres: 1.5
+    moistureAffinity: 0
+    ridgeAffinity: 0
+    nearLayer:
+    nearDistance: {x: 0, y: 3}
+    nearStrength: 0
+    faceAwayFromNear: 0
+    ignoreFootprints: 0
+    trailEdgeAffinity: 0
+    clusterScaleMetres: 12
+    clusterStrength: 0.38
+    clusterThreshold: 0.38
+    scaleRange: {x: 0.95, y: 1.45}
     leanDegrees: 0
     crownSpread: 0
     alignToSlope: 0

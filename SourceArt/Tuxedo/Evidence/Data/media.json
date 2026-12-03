@@ -1,0 +1,668 @@
+[
+  {
+    "file": "01-turntable",
+    "video": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "width": 1280,
+          "height": 720,
+          "r_frame_rate": "24/1",
+          "nb_frames": "143"
+        }
+      ],
+      "format": {
+        "duration": "5.958292",
+        "size": "2570879"
+      }
+    },
+    "gif": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "width": 1280,
+          "height": 720,
+          "r_frame_rate": "8/1",
+          "nb_frames": "48"
+        }
+      ],
+      "format": {
+        "duration": "6.010000",
+        "size": "7935262"
+      }
+    },
+    "gif_fps": 8,
+    "palette": 64
+  },
+  {
+    "file": "02-idle",
+    "video": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "width": 1280,
+          "height": 720,
+          "r_frame_rate": "24/1",
+          "nb_frames": "71"
+        }
+      ],
+      "format": {
+        "duration": "2.958292",
+        "size": "707988"
+      }
+    },
+    "gif": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "width": 1280,
+          "height": 720,
+          "r_frame_rate": "12/1",
+          "nb_frames": "36"
+        }
+      ],
+      "format": {
+        "duration": "3.000000",
+        "size": "1859630"
+      }
+    },
+    "gif_fps": 12,
+    "palette": 96
+  },
+  {
+    "file": "03-walk",
+    "video": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "width": 1280,
+          "height": 720,
+          "r_frame_rate": "24/1",
+          "nb_frames": "71"
+        }
+      ],
+      "format": {
+        "duration": "2.958292",
+        "size": "851054"
+      }
+    },
+    "gif": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "width": 1280,
+          "height": 720,
+          "r_frame_rate": "12/1",
+          "nb_frames": "36"
+        }
+      ],
+      "format": {
+        "duration": "3.000000",
+        "size": "2190138"
+      }
+    },
+    "gif_fps": 12,
+    "palette": 96
+  },
+  {
+    "file": "04-run",
+    "video": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "width": 1280,
+          "height": 720,
+          "r_frame_rate": "24/1",
+          "nb_frames": "71"
+        }
+      ],
+      "format": {
+        "duration": "2.958292",
+        "size": "947023"
+      }
+    },
+    "gif": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "width": 1280,
+          "height": 720,
+          "r_frame_rate": "12/1",
+          "nb_frames": "36"
+        }
+      ],
+      "format": {
+        "duration": "3.000000",
+        "size": "2307749"
+      }
+    },
+    "gif_fps": 12,
+    "palette": 96
+  },
+  {
+    "file": "05-sprint",
+    "video": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "width": 1280,
+          "height": 720,
+          "r_frame_rate": "24/1",
+          "nb_frames": "71"
+        }
+      ],
+      "format": {
+        "duration": "2.958292",
+        "size": "949402"
+      }
+    },
+    "gif": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "width": 1280,
+          "height": 720,
+          "r_frame_rate": "12/1",
+          "nb_frames": "36"
+        }
+      ],
+      "format": {
+        "duration": "3.000000",
+        "size": "2490202"
+      }
+    },
+    "gif_fps": 12,
+    "palette": 96
+  },
+  {
+    "file": "06-jump-land",
+    "video": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "width": 1280,
+          "height": 720,
+          "r_frame_rate": "24/1",
+          "nb_frames": "71"
+        }
+      ],
+      "format": {
+        "duration": "2.958292",
+        "size": "771652"
+      }
+    },
+    "gif": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "width": 1280,
+          "height": 720,
+          "r_frame_rate": "12/1",
+          "nb_frames": "36"
+        }
+      ],
+      "format": {
+        "duration": "3.000000",
+        "size": "1875375"
+      }
+    },
+    "gif_fps": 12,
+    "palette": 96
+  },
+  {
+    "file": "07-punch",
+    "video": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "width": 1280,
+          "height": 720,
+          "r_frame_rate": "24/1",
+          "nb_frames": "59"
+        }
+      ],
+      "format": {
+        "duration": "2.458292",
+        "size": "685848"
+      }
+    },
+    "gif": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "width": 1280,
+          "height": 720,
+          "r_frame_rate": "12/1",
+          "nb_frames": "30"
+        }
+      ],
+      "format": {
+        "duration": "2.500000",
+        "size": "1953740"
+      }
+    },
+    "gif_fps": 12,
+    "palette": 96
+  },
+  {
+    "file": "08-cast",
+    "video": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "width": 1280,
+          "height": 720,
+          "r_frame_rate": "24/1",
+          "nb_frames": "71"
+        }
+      ],
+      "format": {
+        "duration": "2.958292",
+        "size": "774344"
+      }
+    },
+    "gif": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "width": 1280,
+          "height": 720,
+          "r_frame_rate": "12/1",
+          "nb_frames": "36"
+        }
+      ],
+      "format": {
+        "duration": "3.000000",
+        "size": "2197309"
+      }
+    },
+    "gif_fps": 12,
+    "palette": 96
+  },
+  {
+    "file": "09-dodge",
+    "video": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "width": 1280,
+          "height": 720,
+          "r_frame_rate": "24/1",
+          "nb_frames": "59"
+        }
+      ],
+      "format": {
+        "duration": "2.458292",
+        "size": "1247720"
+      }
+    },
+    "gif": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "width": 1280,
+          "height": 720,
+          "r_frame_rate": "12/1",
+          "nb_frames": "30"
+        }
+      ],
+      "format": {
+        "duration": "2.500000",
+        "size": "3601050"
+      }
+    },
+    "gif_fps": 12,
+    "palette": 96
+  },
+  {
+    "file": "10-face-blink-jaw",
+    "video": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "width": 1280,
+          "height": 720,
+          "r_frame_rate": "24/1",
+          "nb_frames": "119"
+        }
+      ],
+      "format": {
+        "duration": "4.958292",
+        "size": "1905380"
+      }
+    },
+    "gif": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "width": 1280,
+          "height": 720,
+          "r_frame_rate": "12/1",
+          "nb_frames": "60"
+        }
+      ],
+      "format": {
+        "duration": "5.000000",
+        "size": "6491876"
+      }
+    },
+    "gif_fps": 12,
+    "palette": 96
+  },
+  {
+    "file": "11-backpack",
+    "video": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "width": 1280,
+          "height": 720,
+          "r_frame_rate": "24/1",
+          "nb_frames": "95"
+        }
+      ],
+      "format": {
+        "duration": "3.958292",
+        "size": "1498063"
+      }
+    },
+    "gif": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "width": 1280,
+          "height": 720,
+          "r_frame_rate": "12/1",
+          "nb_frames": "48"
+        }
+      ],
+      "format": {
+        "duration": "4.000000",
+        "size": "7152771"
+      }
+    },
+    "gif_fps": 12,
+    "palette": 96
+  },
+  {
+    "file": "12-gameplay-snow",
+    "video": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "width": 1280,
+          "height": 720,
+          "r_frame_rate": "24/1",
+          "nb_frames": "119"
+        }
+      ],
+      "format": {
+        "duration": "4.958292",
+        "size": "2076598"
+      }
+    },
+    "gif": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "width": 1280,
+          "height": 720,
+          "r_frame_rate": "8/1",
+          "nb_frames": "40"
+        }
+      ],
+      "format": {
+        "duration": "5.010000",
+        "size": "6813257"
+      }
+    },
+    "gif_fps": 8,
+    "palette": 64
+  },
+  {
+    "file": "13-gameplay-grass",
+    "video": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "width": 1280,
+          "height": 720,
+          "r_frame_rate": "24/1",
+          "nb_frames": "119"
+        }
+      ],
+      "format": {
+        "duration": "4.958292",
+        "size": "2416709"
+      }
+    },
+    "gif": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "width": 1280,
+          "height": 720,
+          "r_frame_rate": "7/1",
+          "nb_frames": "35"
+        }
+      ],
+      "format": {
+        "duration": "5.000000",
+        "size": "5813424"
+      }
+    },
+    "gif_fps": 7,
+    "palette": 48
+  },
+  {
+    "file": "14-knight-vs-tuxedo",
+    "video": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "width": 1280,
+          "height": 720,
+          "r_frame_rate": "24/1",
+          "nb_frames": "119"
+        }
+      ],
+      "format": {
+        "duration": "4.958292",
+        "size": "2433549"
+      }
+    },
+    "gif": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "width": 1280,
+          "height": 720,
+          "r_frame_rate": "7/1",
+          "nb_frames": "35"
+        }
+      ],
+      "format": {
+        "duration": "5.000000",
+        "size": "5493955"
+      }
+    },
+    "gif_fps": 7,
+    "palette": 48
+  },
+  {
+    "file": "15-gameplay-jump-land",
+    "video": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "width": 1280,
+          "height": 720,
+          "r_frame_rate": "24/1",
+          "nb_frames": "85"
+        }
+      ],
+      "format": {
+        "duration": "3.541625",
+        "size": "1161252"
+      }
+    },
+    "gif": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "width": 1280,
+          "height": 720,
+          "r_frame_rate": "12/1",
+          "nb_frames": "43"
+        }
+      ],
+      "format": {
+        "duration": "3.580000",
+        "size": "3412976"
+      }
+    },
+    "gif_fps": 12,
+    "palette": 96
+  },
+  {
+    "file": "16-gameplay-punch",
+    "video": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "width": 1280,
+          "height": 720,
+          "r_frame_rate": "24/1",
+          "nb_frames": "85"
+        }
+      ],
+      "format": {
+        "duration": "3.541625",
+        "size": "1090636"
+      }
+    },
+    "gif": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "width": 1280,
+          "height": 720,
+          "r_frame_rate": "12/1",
+          "nb_frames": "43"
+        }
+      ],
+      "format": {
+        "duration": "3.580000",
+        "size": "3568636"
+      }
+    },
+    "gif_fps": 12,
+    "palette": 96
+  },
+  {
+    "file": "17-gameplay-cast",
+    "video": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "width": 1280,
+          "height": 720,
+          "r_frame_rate": "24/1",
+          "nb_frames": "85"
+        }
+      ],
+      "format": {
+        "duration": "3.541625",
+        "size": "990528"
+      }
+    },
+    "gif": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "width": 1280,
+          "height": 720,
+          "r_frame_rate": "12/1",
+          "nb_frames": "43"
+        }
+      ],
+      "format": {
+        "duration": "3.580000",
+        "size": "3225587"
+      }
+    },
+    "gif_fps": 12,
+    "palette": 96
+  },
+  {
+    "file": "18-gameplay-dodge",
+    "video": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "width": 1280,
+          "height": 720,
+          "r_frame_rate": "24/1",
+          "nb_frames": "85"
+        }
+      ],
+      "format": {
+        "duration": "3.541625",
+        "size": "1174640"
+      }
+    },
+    "gif": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "width": 1280,
+          "height": 720,
+          "r_frame_rate": "12/1",
+          "nb_frames": "43"
+        }
+      ],
+      "format": {
+        "duration": "3.580000",
+        "size": "2879354"
+      }
+    },
+    "gif_fps": 12,
+    "palette": 96
+  }
+]

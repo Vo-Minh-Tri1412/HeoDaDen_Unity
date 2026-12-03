@@ -11,9 +11,8 @@ namespace MochiGrove.TitanMission.Integration
         public Vector3 point;
         public long due, missed, day, opened, received;
 
-        internal RoutineCheckInSave(in RoutineCheckInRecord value)
+        internal RoutineCheckInSave(in RoutineCheckIn checkIn)
         {
-            var checkIn = value.CheckIn;
             id = checkIn.CheckInId;
             actor = checkIn.Actor.Value;
             unit = checkIn.UnitId;
@@ -24,6 +23,10 @@ namespace MochiGrove.TitanMission.Integration
             point = checkIn.AssignedArea.Position;
             due = checkIn.DueTick;
             missed = checkIn.MissedTick;
+        }
+
+        internal RoutineCheckInSave(in RoutineCheckInRecord value) : this(value.CheckIn)
+        {
             receiver = value.Receiver.Value;
             day = value.StartsOnWorldDay;
             opened = value.OpenedTick;
@@ -31,8 +34,10 @@ namespace MochiGrove.TitanMission.Integration
             received = value.ReceivedTick ?? -1;
         }
 
-        internal RoutineCheckInRecord ToRecord() => new(
-            new RoutineCheckIn(id, new AgentId(actor), unit, node, routine, block, new AgentWorldPoint(region, point), due, missed),
+        internal RoutineCheckIn ToCheckIn() =>
+            new(id, new AgentId(actor), unit, node, routine, block, new AgentWorldPoint(region, point), due, missed);
+
+        internal RoutineCheckInRecord ToRecord() => new(ToCheckIn(),
             new AgentId(receiver), day, opened, string.IsNullOrEmpty(delivery) ? null : delivery, received < 0 ? null : received);
     }
 }

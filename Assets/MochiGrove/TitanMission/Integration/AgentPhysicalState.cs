@@ -16,6 +16,21 @@ namespace MochiGrove.TitanMission.Integration
         public bool bound, gagged, disarmed;
         public string carrier;
         public int fireTicks;
+        public bool hasPose;
+        public Vector3 position;
+        public Quaternion rotation;
+
+        internal AgentPhysicalState Capture(Transform view)
+        {
+            var saved = (AgentPhysicalState)MemberwiseClone();
+            saved.hasPose = wakeAt >= 0 || bound || hasPose;
+            if (saved.hasPose)
+            {
+                saved.position = view.position;
+                saved.rotation = view.rotation;
+            }
+            return saved;
+        }
 
         internal PhysicalActorCondition Condition(long tick, bool dead)
         {

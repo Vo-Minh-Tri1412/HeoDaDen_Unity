@@ -10,6 +10,7 @@ namespace MochiGrove.TitanMission.Runtime
         private readonly ExpeditionTuning tuning;
         private readonly Dictionary<string, WildlifeSpawn> species = new Dictionary<string, WildlifeSpawn>(StringComparer.Ordinal);
         private readonly Dictionary<string, WildlifeRecord> animals = new Dictionary<string, WildlifeRecord>(StringComparer.Ordinal);
+        private readonly HashSet<string> transferringLoot = new(StringComparer.Ordinal);
         internal ExpeditionState State { get; }
         internal bool WearingBackpack => State.backpack == BackpackLocation.Worn;
         internal float Scent => Mathf.Lerp(tuning.chilledScent, 1, TemperatureFactor) * State.eggFreshness;
@@ -83,10 +84,15 @@ namespace MochiGrove.TitanMission.Runtime
 
         internal bool TransferLoot(WildlifeRecord record, Func<SupplyStack[], bool> insert)
         {
-            if (record == null || record.health > 0 || record.remaining.Length == 0 ||
-                !insert((SupplyStack[])record.remaining.Clone())) return false;
-            record.remaining = Array.Empty<SupplyStack>();
-            return true;
+            if (record == null || Animal(record.id) != record || record.health > 0 || record.remaining.Length == 0 ||
+                !transferringLoot.Add(record.id)) return false;
+            try
+            {
+                if (!insert((SupplyStack[])record.remaining.Clone())) return false;
+                record.remaining = Array.Empty<SupplyStack>();
+                return true;
+            }
+            finally { transferringLoot.Remove(record.id); }
         }
 
         internal int CargoUnits => (int)Units(State.cargo);

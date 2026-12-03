@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using MochiGrove.Agents.Runtime;
 using UnityEngine;
 
 namespace MochiGrove.TitanMission.Runtime
@@ -78,7 +79,8 @@ namespace MochiGrove.TitanMission.Runtime
                 Data.sandbox.UpgradeFood();
                 Data.schemaVersion = MissionSnapshot.SandboxVersion;
             }
-            if (tuning.sandbox && Data.schemaVersion is MissionSnapshot.ThermalSandboxVersion or MissionSnapshot.FlowSandboxVersion)
+            if (tuning.sandbox && Data.schemaVersion is MissionSnapshot.ThermalSandboxVersion or
+                MissionSnapshot.FlowSandboxVersion or MissionSnapshot.AgentSandboxVersion)
                 Data.schemaVersion = MissionSnapshot.SandboxVersion;
             ValidateSnapshot();
             ValidateFlowProgress(objectiveIds);
@@ -122,7 +124,12 @@ namespace MochiGrove.TitanMission.Runtime
             : null;
 
         internal WitnessFact Fact(string id) => id != null && facts.TryGetValue(id, out var result) ? result : null;
-        public MissionSnapshot Capture() => Copy(Data);
+        public MissionSnapshot Capture()
+        {
+            var copy = Copy(Data);
+            CaptureMissionTraces(copy);
+            return copy;
+        }
         private static MissionSnapshot Copy(MissionSnapshot source)
         {
             var copy = JsonUtility.FromJson<MissionSnapshot>(JsonUtility.ToJson(source));
@@ -137,7 +144,6 @@ namespace MochiGrove.TitanMission.Runtime
         {
             if (!double.IsFinite(seconds) || seconds < 0) throw new ArgumentOutOfRangeException(nameof(seconds));
             Data.clock += seconds;
-            ExpireMissionTraces();
         }
 
         internal void StartRouteSlice()
@@ -330,6 +336,15 @@ namespace MochiGrove.TitanMission.Runtime
             Notify("Kingdom-wide search initiated.");
         }
 
+        internal void DeploySearch(in SearchOrder order, MissionCause cause, string source)
+        {
+            if (SearchActive) return;
+            Data.searchTriggerTick = order.TriggerTick;
+            Data.searchDecisionTick = order.DecisionTick;
+            Data.searchDeploymentTick = order.DeployTick;
+            StartSearch(cause, source);
+        }
+
         private bool ValidPublicGroup(string id) => schedule[id].people >= Tuning.minimumGroupSize &&
             schedule[id].people <= Tuning.maximumGroupSize;
         private static bool CanReport(WitnessFact fact) => fact != null && fact.seenAt >= 0 && fact.diedAt < 0;
@@ -347,7 +362,8 @@ namespace MochiGrove.TitanMission.Runtime
                 !Enum.IsDefined(typeof(MissionCause), Data.searchCause) || !Enum.IsDefined(typeof(MissionCause), Data.publicCause) ||
                 !double.IsFinite(Data.clock) || Data.clock < 0 ||
                 !Finite(Data.player) || !Finite(Data.titan) ||
-                Data.witnesses == null || Data.witnesses.Count != schedule.Count || Data.clues == null || Data.clues.Count > 64 ||
+                Data.witnesses == null || Data.witnesses.Count != schedule.Count || Data.clues == null ||
+                string.IsNullOrEmpty(Data.traceData) && Data.clues.Count > 64 ||
                 !Nonnegative(Data.titanHp) || Data.titanHp > Tuning.titanHp ||
                 !TimeInHistory(Data.campaignStarted) ||
                 !TimeInHistory(Data.publicAt) || !TimeInHistory(Data.searchAt) ||
@@ -401,10 +417,13 @@ namespace MochiGrove.TitanMission.Runtime
             if (cause == MissionCause.CasualtyReport) return fact.bodyFoundAt >= 0 && fact.bodyFoundAt <= at;
             if (cause == MissionCause.MassCasualties) return fact.diedAt >= 0 && fact.diedAt <= at;
             if (!Military(fact)) return false;
+            bool deployed = Data.searchTriggerTick >= 0 && Data.searchDecisionTick >= Data.searchTriggerTick &&
+                Data.searchDeploymentTick >= Data.searchDecisionTick &&
+                Data.searchDeploymentTick <= Math.Round(at * MochiGrove.Gameplay.Runtime.Timing.SimulationClock.TicksPerSecond);
             return cause switch
             {
-                MissionCause.GuardEscape => fact.escapedAt == at,
-                MissionCause.GuardReport => fact.reportedAt == at,
+                MissionCause.GuardEscape => fact.escapedAt == at || deployed && fact.escapedAt >= 0 && fact.escapedAt <= at,
+                MissionCause.GuardReport => fact.reportedAt == at || deployed && fact.reportedAt >= 0 && fact.reportedAt <= at,
                 MissionCause.GuardLosses => fact.diedAt == at &&
                     Data.witnesses.Count(other => other.diedAt >= 0 && other.diedAt <= at && Military(other)) > Tuning.toleratedGuardDeaths,
                 MissionCause.SeniorLoss => fact.role == WitnessRole.SeniorGuard && fact.diedAt == at,
