@@ -42,11 +42,11 @@ Mọi hệ thống đều đi qua 6 bước theo [chuẩn thiết kế hệ th�
 
 | Hệ | Trạng thái | Ghi chú |
 |---|---|---|
-| Lén lút (đối chiếu FS Stealth, bổ sung phần thiếu) | 📝 | Bảng so sánh xong, 5 khoảng trống ưu tiên: lịch đổi ca, ánh sáng và vật che, thẩm định theo bối cảnh, tiếng bước chân, chia người đi tìm. Chờ Lead duyệt |
-| Cận chiến nặng, chân thực (đấm, đá, chém, vật) | 📝 | Bản thiết kế đầu xong, chờ Lead duyệt theo chuẩn |
-| Phép phóng tỏa (Shift+Q+E): pháo sáng, tàng hình, vòng tường đất… | ⬜ | W12, W13 |
-| The Blue và trứng chuyển sang khung tác nhân | ⬜ | Bước 3 của khung tác nhân |
-| Ngựa trên khung tác nhân (cưỡi, sợ, chở đồ, tự chạy) | ⬜ | Bước 4 |
+| Lén lút (đối chiếu FS Stealth, bổ sung phần thiếu) | 📝 | Bảng so sánh xong, 5 khoảng trống ưu tiên: lịch đổi ca, ánh sáng và vật che, thẩm định theo bối cảnh, tiếng bước chân, chia người đi tìm. Astra đang viết thiết kế hoàn chỉnh (SD1) |
+| Cận chiến nặng, chân thực (đấm, đá, chém, vật) | 📝 | Astra đang rà và hoàn thiện theo chuẩn (SD2) |
+| Phép phóng tỏa (Shift+Q+E): pháo sáng, tàng hình, vòng tường đất… | 📝 | Astra thiết kế (SD3) |
+| The Blue và trứng chuyển sang khung tác nhân | 📝 | Astra thiết kế (SD4) |
+| Ngựa trên khung tác nhân (cưỡi, sợ, chở đồ, tự chạy) | 📝 | Astra thiết kế (SD4) |
 | Trang bị trên mọi cơ thể (lính mặc giáp, ngựa đeo yên) | ⬜ | Bước 6 |
 | Âm thanh theo hệ thống (bước chân theo bề mặt, tiếng động thành dấu vết) | ⬜ | |
 | VFX hiện tượng trong game | 🔄 | Bạn: "đúng hướng nhưng chưa rực rỡ" → Codex V5 làm rực rỡ hơn trong VFXLab, xuất GIF trước/sau |
@@ -55,7 +55,7 @@ Mọi hệ thống đều đi qua 6 bước theo [chuẩn thiết kế hệ th�
 
 | Hệ | Trạng thái | Ghi chú |
 |---|---|---|
-| Mèo mướp: lệnh, độ thiện cảm, báo tin qua bản đồ, trận đấu | ⬜ | |
+| Mèo mướp: lệnh, độ thiện cảm, báo tin qua bản đồ, trận đấu | 📝 | Astra thiết kế (SD5) |
 | Kiến thức của người chơi (lịch đã học, tin cũ dần, sổ ghi) | ⬜ | |
 | Ngày đêm và thời tiết ảnh hưởng tầm nhìn | ⬜ | Cần kiểm hiện trạng |
 | Mô phỏng ngoài vùng đã tải | ⬜ | Bước 5 |
