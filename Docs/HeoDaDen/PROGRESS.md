@@ -1,7 +1,7 @@
 # Tiến độ HeoDaDen — "The Blue"
 
 File này do Lead (Claude) cập nhật sau mỗi lần kiểm chứng kết quả. Bạn mở file này để biết đang tới đâu, không cần hỏi.
-Cập nhật lần cuối: **03/12/2026 13:05**.
+Cập nhật lần cuối: **03/12/2026 23:05**.
 
 **Ký hiệu:** ✅ xong và đã kiểm chứng · 🔄 đang làm · 📝 đang thiết kế · ⏳ chờ (ghi lý do) · ⬜ chưa bắt đầu · 🙋 cần bạn quyết
 
@@ -88,6 +88,10 @@ Mọi hệ thống đều đi qua 6 bước theo [chuẩn thiết kế hệ th�
 
 | Ngày | Việc | Bằng chứng |
 |---|---|---|
+| 03/12 23:00 | Tài liệu thiết kế dựng lại thành bộ GDD nhiều file, đủ bảng M, S, Sc, I | commit 8fbdecbe · [mục lục](GDD/00-Muc-luc.md) |
+| 03/12 23:00 | Đợt 2 phần 1 (lính thấy, mua bán, đòn lính, quả cầu, lén siết) + hệ animation mới cho Tuxedo và lính | commit dad9a553 · EditMode 711/711 · PlayMode 148/149 (1 bỏ qua: cần bản bake v005) · chưa chơi tay |
+| 03/12 23:00 | Săn và nấu (xẻ, nấu, ăn, chia cho Mèo mướp) — code xong, chưa nối vào sandbox | commit e7c9e3c5 |
+| 03/12 23:00 | Thư của Mèo mướp, quả cầu bay, xử lý kết quả ở xa — code xong, chưa nối vào sandbox | commit 981ec776 |
 | 03/12 | Tuxedo mới: remesh và rig bằng Meshy, hoàn thiện trong Blender, prefab Humanoid | commit 15533e2 |
 | 03/12 | Đợt 1 tác nhân nối vào game (phản ứng theo trạng thái người chơi, tin tức, lịch, hành động, con vật, chỉ báo hướng, mua bán) | commit e947708 · EditMode 316/316 · PlayMode 50/50 |
 | 03/12 | Gộp nhánh môi trường v005 | commit 77e9a822 |
