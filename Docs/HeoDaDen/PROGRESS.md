@@ -49,7 +49,7 @@ Mọi hệ thống đều đi qua 6 bước theo [chuẩn thiết kế hệ th�
 | Ngựa trên khung tác nhân (cưỡi, sợ, chở đồ, tự chạy) | 📝 | Astra thiết kế (SD4) |
 | Trang bị trên mọi cơ thể (lính mặc giáp, ngựa đeo yên) | ⬜ | Bước 6 |
 | Âm thanh theo hệ thống (bước chân theo bề mặt, tiếng động thành dấu vết) | ⬜ | |
-| VFX hiện tượng trong game | 🔄 | Bạn: "đúng hướng nhưng chưa rực rỡ" → Codex V5 làm rực rỡ hơn trong VFXLab, xuất GIF trước/sau |
+| VFX hiện tượng trong game | 🔄 | V5 xong: màu ổn ở mức mẫu, còn quá ít lớp hiệu ứng → V6 làm nhiều lớp hơn và thêm nước (điện tạm gác). Trước đó: | Bạn: "đúng hướng nhưng chưa rực rỡ" → Codex V5 làm rực rỡ hơn trong VFXLab, xuất GIF trước/sau |
 
 ## Giai đoạn 2 — Bạn đồng hành và thế giới
 
@@ -81,7 +81,7 @@ Mọi hệ thống đều đi qua 6 bước theo [chuẩn thiết kế hệ th�
 | Việc | Trạng thái | Ghi chú |
 |---|---|---|
 | Đảo v005, hệ sinh thái, Megascans | 🔄 | **Từ 03/12 do Codex làm, Lead nhận.** Đợt sửa A–F (mặt đất chung, rừng theo địa hình, bìa rừng, lá, sương thung lũng, tuyết): Codex ENV1 đang làm |
-| Asset phản ứng với mô phỏng (shader chung, nhãn vật chất) | ⬜ | Đã chốt quy ước (handoff §7), sẽ giao sau ENV1 |
+| Asset phản ứng với mô phỏng (shader chung, nhãn vật chất) | 🔄 | Codex ENV2 |
 | Gộp worktree, giải phóng ổ đĩa | ✅ | Ổ D còn 33 GB |
 
 ## Đã xong gần đây
