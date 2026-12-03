@@ -3,9 +3,10 @@
 File này là **nguồn gốc** cho bài toán thông tin: bản đồ của người chơi và phản ứng của NPC. Game và các agent đọc theo file này. Quy ước:
 - **Đã chốt** = tác giả đã đồng ý (kể cả mục tác giả không ghi gì khi được hỏi theo ID).
 - **Đề xuất** = Lead đề xuất, chờ tác giả.
+- **Mở** = câu hỏi thiết kế chưa chốt.
 - Sửa ở đây trước, rồi mới sửa trong game.
 
-Cập nhật: 03/12/2026. Nguồn: các trao đổi W21–W24 trong `.agents/plans/game-completion/tactical-design-notes.md`.
+Cập nhật ngày 03/12/2026 theo các lượt tác giả viết và ghi chép W21–W26 trong `.agents/plans/game-completion/tactical-design-notes.md`.
 
 ---
 
@@ -19,9 +20,11 @@ Cập nhật: 03/12/2026. Nguồn: các trao đổi W21–W24 trong `.agents/pla
 | **B4 Biểu tượng** | Đó là loại gì? | Người · Thú · Dấu vết (chân, khói, máu, xác) · Tín hiệu (pháo sáng) · Vùng (lục soát, tầm nhìn) · Gói tin |
 | **B5 Gói tin** | Tin đã tới chưa? | Đang bay (quả cầu di chuyển, có thời gian còn lại) · Đã tới (nội dung hiện lên bản đồ, kèm thời điểm tới) · Mất hoặc bị chặn |
 
-**Báo tin bằng quả cầu trinh sát (Đã chốt):** tin nằm trên quả cầu và chỉ tới nơi khi cầu bay tới. Áp dụng cho cả Mèo mướp → Tuxedo và Tuxedo → Mèo mướp.
+**Báo tin bằng quả cầu trinh sát (Đã chốt).** Tin nằm trên quả cầu và chỉ tới nơi khi cầu bay tới. Áp dụng cho cả Mèo mướp → Tuxedo và Tuxedo → Mèo mướp. Bản đồ hiện vị trí gói tin và cho biết nó đã tới người nhận chưa.
 
-**Công cụ bản đồ (Đã chốt):** bật/tắt lớp theo màu, nguồn tin, dấu vết · tra cứu NPC theo tên/nhóm · hover điểm trên tuyến hiện khoảng thời gian NPC ở đó · thanh kéo thời gian để xem lính sẽ ở đâu (chỉ cho tuyến đã biết lịch) · sổ ghi mọi thứ đã biết kèm nguồn và thời gian · vùng lục soát (mảng đỏ) · tầm nhìn lính đã quan sát (quạt mờ) · người đưa tin đã thấy (mũi tên đỏ + thời gian tới) · pháo sáng (biểu tượng tỏa sáng).
+**Công cụ bản đồ (Đã chốt).** Bật/tắt lớp theo màu, nguồn tin, dấu vết · tra cứu NPC theo tên/nhóm · di chuột vào điểm trên tuyến hiện khoảng thời gian NPC ở đó · thanh kéo thời gian để xem lính sẽ ở đâu (chỉ cho tuyến đã biết lịch) · sổ ghi mọi thứ đã biết kèm nguồn và thời gian · vùng lục soát (mảng đỏ) · tầm nhìn lính đã quan sát (quạt mờ) · người đưa tin đã thấy (mũi tên đỏ + thời gian tới) · pháo sáng (biểu tượng tỏa sáng).
+
+**X3 · Thông báo ở góc màn hình (Đã chốt — W25).** Hiện một thông báo ngắn sau mỗi sự cố nhỏ. Ví dụ, khi NPC báo tin cho lính canh xong, hiện «NPC đã báo cáo bạn với lính canh».
 
 ---
 
@@ -30,7 +33,7 @@ Cập nhật: 03/12/2026. Nguồn: các trao đổi W21–W24 trong `.agents/pla
 | Trục | Nghĩa | Giá trị |
 |---|---|---|
 | **N1 Vai trò** | Họ là ai, biết gì | Lính tuần, lính chốt, trinh sát, người đưa tin, chỉ huy, các nhóm dân, Mèo mướp, thú |
-| **N2 Điều đang gặp** | Thấy/nghe gì, gồm **biểu hiện của Tuxedo** (P1–P11) và các sự việc trong thế giới | Xem bảng P và các bảng theo vai trò |
+| **N2 Điều đang gặp** | Thấy/nghe gì, gồm **biểu hiện của Tuxedo** (P1–P12) và các sự việc trong thế giới | Xem bảng P và các bảng theo vai trò |
 | **N3a Cảnh giác chung** | Đang lo chuyện gì (do tin tức đã nhận) | C0 Bình thường · C1 Bất an · C2 Cảnh giác · C3 Truy quét |
 | **N3b Thái độ với Tuxedo** | Nghĩ gì về người này (nhớ theo mô tả, không nhận mặt) | Bình thường · Chú ý · Nghi ngờ · Hoảng · Thù địch |
 | **N3c Tình trạng bản thân** | Lúc này họ ra sao | Khỏe/bị thương · Một mình/có đồng đội · Ngày/đêm · Đang gác/tuần/nghỉ |
@@ -55,18 +58,25 @@ Cập nhật: 03/12/2026. Nguồn: các trao đổi W21–W24 trong `.agents/pla
 | P9 | Ở vùng cấm (chốt gác, doanh trại) |
 | P10 | Đi đêm, không mang đèn |
 | P11 | Đi cùng Mèo mướp hoặc cưỡi ngựa |
+| P12 | Tuxedo diễn phản ứng (ví dụ hoảng sợ) |
+
+Khi chỉ báo hướng chuyển vàng vì có người thấy Tuxedo cùng The Blue, người chơi có thể mở bảng phản ứng và chọn diễn hoảng sợ. NPC phải quan sát được biểu hiện này để nó ảnh hưởng đến cách họ đánh giá L3. Phím mở bảng chưa chốt (W26).
 
 ---
 
-## 4. Yếu tố đẩy thái độ lên/xuống (Đề xuất — ví dụ ban đầu)
+## 4. Yếu tố đẩy thái độ lên/xuống
+
+Y1–Y3 và Y5 là ví dụ đề xuất. Y4 đã chốt cho lính tuần tra. Y6–Y7 minh họa quy tắc đã chốt rằng năng lực phép của Tuxedo có thể ảnh hưởng quyết định của Mèo mướp (W25). Mức tác động và điều kiện cụ thể còn mở.
 
 | ID | Yếu tố | Tác động |
 |---|---|---|
 | Y1 | Đã biết có người chết (C2) | Người lạ: lên 1 nấc |
 | Y2 | Một mình và trời tối | Lên 1 nấc |
 | Y3 | Lần trước Tuxedo mua bán, cư xử đàng hoàng với họ | Xuống 1 nấc |
-| Y4 | Thấy Tuxedo niệm phép (P4) | Nhảy thẳng lên Thù địch (**đã chốt**, canon) |
+| Y4 | Lính tuần tra thấy Tuxedo niệm phép (P4) | Nhảy thẳng lên Thù địch (**đã chốt**), rồi chọn phản ứng theo mục 5 |
 | Y5 | Có lệnh truy quét (C3) | Người lạ: lên 2 nấc |
+| Y6 | Mèo mướp biết Tuxedo có đủ phép để tự lo | Cô có thể tin cậu hơn và chấp nhận đi xa hơn |
+| Y7 | Mèo mướp biết Tuxedo có phép đất tạo chỗ trú | Cô có thể muốn ở gần cậu để có chỗ ngủ |
 
 ---
 
@@ -96,7 +106,7 @@ Cập nhật: 03/12/2026. Nguồn: các trao đổi W21–W24 trong `.agents/pla
 | D4 | Tuxedo niệm phép | "Pháp sư lạ" | Sợ, ngừng bán, tránh xa | Kể với lính nếu gặp |
 | D5 | Một xác người | "Có án mạng" | Bỏ chạy | Báo lính gần nhất |
 | D6 | Pháo sáng | "Có chuyện gì đó" | Tò mò nhìn, không lại gần | Kể như chuyện lạ |
-| D7 | Lính hỏi "có thấy gì lạ không" | — | **Mặc định không kể về Tuxedo** (chỉ là người lạ), trừ khi có tương tác đặc biệt như Tuxedo tấn công NPC | Lính |
+| D7 | Lính hỏi "có thấy gì lạ không" | Mặc định Tuxedo là khách lạ. Khi tin liên hệ Tuxedo với việc dẫn dụ lan vào thành, người đã nghe tin có thể thấy lần gặp đáng nói | Thường không kể về Tuxedo. Có thể kể nếu gặp tương tác đặc biệt như Tuxedo tấn công NPC, hoặc nếu tin đã nhận khiến lần gặp trở nên đáng ngờ | Lính |
 
 ---
 
@@ -119,9 +129,59 @@ Cô mạnh, chiến đấu được; việc cô làm **tùy nhiệm vụ đượ
 
 ---
 
-## 8. Chưa làm (cần nhập vai tiếp)
+## 8. Bằng chứng Tuxedo dẫn The Blue
 
-- Lính chốt, trinh sát, người đưa tin, chỉ huy.
-- Các nhóm dân khác: tiều phu, thợ săn, học giả, người có uy tín.
-- The Blue.
-- Các mẫu hành vi con vật.
+Tuxedo thường dùng trứng để dẫn The Blue và giữ khoảng cách. Dấu chân lớn, một quả trứng lạ và việc thấy Titan đều có thể dẫn đến báo tin theo bảng lính và dân. Tin về sự xuất hiện của Titan có hệ quả riêng theo [A3–A4](WORLD_AND_MISSION.md#a3--dẫn-dụ-bằng-trứng-và-thông-tin-mà-npc-có). Muốn quy việc dẫn dụ cho Tuxedo, nhân chứng cần thêm căn cứ về hành vi của cậu.
+
+| ID | Ai đó thấy | Độ mạnh | Trạng thái |
+|---|---|---|---|
+| L1 | Tuxedo mang trứng chạy, The Blue đuổi theo sau | Rất mạnh, gần như xác nhận | Đã chốt |
+| L2 | Tuxedo đặt trứng hay mồi xuống, sau đó The Blue tới đúng chỗ đó | Mạnh | Đã chốt |
+| L3 | Tuxedo bị bắt gặp ở cùng The Blue mà **không có biểu hiện hoảng sợ**. Tuxedo không điều khiển The Blue | Vừa | Đã chốt. Diễn "hoảng sợ" (P12) giúp né L3 |
+| L4 | Nhiều người, ở nhiều nơi, cùng kể "một con mèo đen trắng lạ" quanh chỗ Titan xuất hiện | Vừa, tăng dần khi càng nhiều tin trùng nhau | Đã chốt |
+| L5 | Trinh sát thấy dấu chân mèo cùng tuyến với dấu chân Titan (chỉ trinh sát đọc được) | Yếu | Đã chốt |
+
+Thứ bị truy là **một mô tả** (ví dụ "con mèo đen trắng, đeo balo"), không phải danh tính, vì lính không nhận ra mặt.
+
+**Mức nhận biết của phe lính về "kẻ dẫn dụ"** (nằm ở chỉ huy, tăng khi bằng chứng được báo về) — Đã chốt:
+
+| ID | Mức | Khi nào | Hậu quả |
+|---|---|---|---|
+| K0 | Không biết | Chưa có bằng chứng nào được báo về | Tuxedo chỉ là người lạ |
+| K1 | Nghi có người liên quan | Một tin L3, L4 hoặc L5 | Lính được dặn để ý người lạ gần vùng có Titan |
+| K2 | Nghi "con mèo đen trắng" | Nhiều tin trùng nhau, hoặc một tin L2 | Mô tả được truyền đi; lính gặp người khớp mô tả thì thái độ **lên 2 nấc** |
+| K3 | Xác nhận kẻ dẫn dụ | Tin L1, hoặc tin L2 có người khác chứng thực | Gặp là tấn công hoặc bắt; lệnh truy quét nhắm vào Tuxedo. **Nhiệm vụ KHÔNG thất bại, chỉ khó hơn rất nhiều** (W27) |
+
+Người chơi có thể chặn đường tin (hạ người đưa tin) hoặc tránh bị thấy cùng lúc với The Blue.
+
+- Lính có thể truy quét vì tin Titan đã về tới nơi, dù họ chưa biết Tuxedo có liên quan. Một người thấy L3 có thể nghi Tuxedo và truyền mô tả «mèo đen trắng» qua báo cáo. Lính và dân không nhận ra cậu bằng mặt.
+- Khi tin liên hệ Tuxedo với việc dẫn dụ lan vào thành, D7 thay đổi với những người đã nghe tin. Họ có thể kể lại lần gặp hoặc mô tả cho lính.
+
+---
+
+## 9. Trải nghiệm người chơi và phép của Tuxedo (Đã chốt — W25, W27)
+
+| ID | Mục | Quyết định |
+|---|---|---|
+| X1 | Đọc được ý định NPC | Động tác, câu nói ngắn, cung màu chỉ báo hướng |
+| X2 | Công cụ lập kế hoạch | Bản đồ có thanh kéo thời gian, lịch lính |
+| X3 | Hậu quả thấy được | Sau mỗi sự cố hiện **cảnh báo nhỏ ở góc màn hình**, ví dụ "Một người dân đã báo về bạn với lính canh" |
+| X4 | Nhịp căng và thả | Xen lúc căng (băng qua chốt) với lúc nghỉ (trại, nấu ăn) |
+| X5 | Nhiều cách giải | Lén, đánh, phép, đánh lạc hướng, chờ thời |
+| X6 | Áp lực thời gian và tài nguyên | Trứng cũ dần, mana, thức ăn, độ lạnh, thiện cảm Mèo mướp |
+| X7 | Khám phá luật chơi | Học tập tính The Blue, con vật, lính; ghi vào kiến thức |
+| X8 | Câu chuyện tự nảy sinh | Từ luật hệ thống |
+| X9 | Hướng dẫn tự nhiên | Học ở kinh đô trước chiến dịch |
+| — | Nhiệm vụ phụ | Có. Mỗi nhiệm vụ phụ **đổi thời gian lấy năng lực hoặc thông tin** (lịch tuần, công thức, cách thi triển, kiến thức về thú); nội dung do tác giả viết |
+| Q1 | Dấu vết phép trên người | Lông đóng sương sau băng, mùi khói sau lửa, ướt sau nước; NPC tinh ý có thể nghi |
+| Q2 | Kiệt mana thấy được | Thở dốc, loạng choạng; lính dám áp sát hơn |
+| Q3 | Phép đang duy trì | Cầm lửa, tàng hình (tàng hình thật thì không ai thấy) |
+| Q4 | Pháp sư phương Bắc nhận ra kiểu phép | Để sau |
+| Q5 | Năng lực phép ảnh hưởng đồng đội | Ví dụ: đủ phép thì Mèo mướp tin hơn, chịu đi xa hơn; có phép đất dựng chỗ trú thì cô muốn ở gần để có chỗ ngủ |
+| P12-phím | Bảng phản ứng (diễn) | **Phím riêng, không chung với Tab**, đổi được trong cài đặt phím |
+
+## 10. Câu hỏi còn mở
+
+- Các phản ứng diễn khác của Tuxedo ngoài "hoảng sợ" là gì? Phím mặc định cụ thể?
+- Năng lực phép ảnh hưởng quyết định của Mèo mướp ở ngưỡng nào? Quả cầu có tầm, tốc độ và giới hạn truyền tin thế nào?
+- Lính chốt, trinh sát, người đưa tin, chỉ huy và các nhóm dân như tiều phu, thợ săn, học giả hay người có uy tín phản ứng ra sao? Cần nhập vai tiếp The Blue và các loài thú nào?
