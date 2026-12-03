@@ -29,3 +29,5 @@
 - [Bản ZIP mô tả thế giới do tác giả gửi](sources/HeoDaDen.zip) và [bản mô tả gameplay/ma lực](sources/Core-Gameplay-Directive.txt) là bản nguồn dùng khi đối chiếu. [Thư mục PNG kiến trúc](../../../PNG/) chứa sáu ảnh đầu tiên của tác giả. Chín ảnh môi trường được giữ theo thứ tự gốc trong [references](references/).
 - **Đã chốt** là nội dung tác giả xác nhận. **Dự thảo của tác giả** là ví dụ hoặc khả năng tác giả muốn phát triển. **Đề xuất của đội** là cách bố trí, thể hiện hoặc kiểm chứng do Lead hoặc agent đưa ra. **Hiện trạng đã kiểm** phải gắn với bản chạy hoặc nguồn địa hình cụ thể.
 - Khi tác giả thay đổi quyết định, Lead ghi ngày, điều gì thay đổi, nguồn nào được ưu tiên và tài liệu/bản đồ nào cần điều chỉnh. Sau đó đưa đúng nội dung vào brief của các việc liên quan.
+
+- [Thông tin và phản ứng](INFORMATION_AND_REACTIONS.md): bảng gốc cho bản đồ người chơi và phản ứng NPC (lính, dân, Mèo mướp).
