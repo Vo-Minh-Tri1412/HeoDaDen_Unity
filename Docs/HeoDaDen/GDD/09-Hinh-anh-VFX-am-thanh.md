@@ -25,7 +25,8 @@
 | W8 · Đã chốt | VFX bám hiện tượng như cháy, lạnh, ướt, sương, khói, vết máu hoặc lực. Một nét có thể tạo nhiều kết quả. Tác giả chọn nguyên liệu đẹp bằng mắt, Lead kiểm chất lượng, giấy phép và tương thích, agent chỉ dựng mẫu theo phạm vi. V1 tạm gác vì hình chưa đạt. |
 | V2 · Đề xuất | Lớp trạng thái vật liệu, bộ phát theo điểm/nét/bề mặt/thể tích và vệt nét theo nguyên tố. Dùng shader/texture/flipbook/graph/hạt có thể điều khiển. |
 | W16 / V4 · Đã chốt tạm mẫu | Đúng hướng, cần tươi, sáng, rực hơn và vẫn đọc được. |
-| W18 / V5 · Đề xuất dùng làm mốc so | Lead ghi màu và chất liệu chân thực ổn ở mức mẫu; mọi phép còn quá ít lớp. Cần xem thêm ở tuyết, nước sáng, HUD và đo chi phí đèn. Phản hồi trực tiếp V5 chưa tìm thấy trong tập lượt tác giả. |
+| W18 / V5 · Đã chốt mức mẫu | Tác giả: màu mới ổn, chất liệu đủ thật ở mức mẫu, nhưng mọi phép còn quá ít hiệu ứng (điện chỉ như một đường vẽ nhỏ). Chưa đạt production. |
+| VFX production · Đề xuất 04/12/2026 | Danh sách đầy đủ và chuẩn nghệ thuật: [Danh sách VFX production](09b-Danh-sach-VFX-production.md). Bắt đầu khi tác giả ưng GIF V6. |
 | W19 · Đã chốt | Cần VFX và kỹ năng nước. Điện tạm gác. GIF điện V5 là tư liệu mẫu cũ. |
 
 [GIF V4](../../../.agents/plans/game-completion/vfx-lab/README.md) · [GIF V5](../../../.agents/plans/game-completion/vfx-lab/V5/README.md) · [Quy trình tài nguyên](../../../.agents/ASSET_MCP.md) · [Trạng thái vật liệu](06-He-thong/The-gioi-song.md)
