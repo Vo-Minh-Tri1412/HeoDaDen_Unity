@@ -49,7 +49,7 @@ Mọi hệ thống đều đi qua 6 bước theo [chuẩn thiết kế hệ th�
 | Ngựa trên khung tác nhân (cưỡi, sợ, chở đồ, tự chạy) | ⬜ | Bước 4 |
 | Trang bị trên mọi cơ thể (lính mặc giáp, ngựa đeo yên) | ⬜ | Bước 6 |
 | Âm thanh theo hệ thống (bước chân theo bề mặt, tiếng động thành dấu vết) | ⬜ | |
-| VFX hiện tượng trong game | 🙋 | Chờ bạn chọn sau khi xem 8 GIF |
+| VFX hiện tượng trong game | 🔄 | Bạn: "đúng hướng nhưng chưa rực rỡ" → Codex V5 làm rực rỡ hơn trong VFXLab, xuất GIF trước/sau |
 
 ## Giai đoạn 2 — Bạn đồng hành và thế giới
 
@@ -95,7 +95,7 @@ Mọi hệ thống đều đi qua 6 bước theo [chuẩn thiết kế hệ th�
 
 ## Đang chờ bạn 🙋
 
-- Xem 8 GIF VFX, chọn gói hoặc hiệu ứng đưa vào game.
-- Duyệt Tuxedo mới: nếp gối, mí mắt, ria.
+- Xem GIF VFX bản rực rỡ hơn (V5) khi xong.
+- Duyệt Tuxedo khi có bộ bằng chứng trong game (T3: GIF, ảnh, checklist đo được).
 - Bàn thiết kế chế tạo.
 - Lời thoại, tiền tệ và giá, tên loài, điểm chuyển tin an toàn, thời hạn báo cáo của lính.
