@@ -14,6 +14,7 @@ Lấy thịt, chọn nơi đặt phần ăn gần nhiệt, chờ chín và ăn h
 | --- | --- | --- |
 | W31 | Phạm vi ưu tiên là thu thập thịt và nấu ăn. Các hệ sandbox rộng hơn để sau. | Đã chốt · 03/12/2026 |
 | Thức ăn | Động vật có thể rơi thức ăn và vật phẩm để tự tiếp tế. | Đã chốt · 26/11/2026 |
+| Sưởi | **Lửa nào cũng sưởi được**, không có nút hay hành động "sưởi". Đứng gần bất kỳ lửa thật nào (lửa trại, đuốc, củi bắn lửa vào, cây hay rừng đang cháy) là ấm lên theo khoảng cách và độ lớn của lửa. Muốn ấm thì tự tạo lửa: bắn lửa vào đống củi, thậm chí đốt rừng. | Đã chốt · 04/12/2026 (tác giả nhắc nhiều lần) |
 | A5 | Lửa sưởi cho ánh sáng và khói. Nấu để lại khói và mùi. Điều kiện địa điểm quyết định ai phát hiện. | Đã chốt · 25/11/2026 |
 | Phần thịt | Thử một loài, một phần thịt, một nguồn nhiệt thật và hành động ăn. Xẻ khi đủ tiếp xúc và dụng cụ. Mỗi phần có nhiệt, độ tươi, độ chín/cháy theo môi trường và giữ trạng thái khi đổi chỗ. | Đề xuất · 03/12/2026 |
 | Ăn và chia | Thử cho ăn chín, xét độ nóng/đói và chỉ nhận phần còn dùng được. Sau pilot có thể thử lời mời chia cho Mèo mướp, cô có thể từ chối. | Đề xuất · 03/12/2026 |

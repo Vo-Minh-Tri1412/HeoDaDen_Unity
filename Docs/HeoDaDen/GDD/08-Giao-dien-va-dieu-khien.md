@@ -20,7 +20,7 @@ Tác giả: UI hiện tại cứng, cái gì cũng đóng khung nên giống b�
 | UI10 | Đang được sưởi | Khi đứng trong vùng sưởi của lửa: biểu tượng "ấm" cạnh chỉ số lạnh + viền cam (UI5), để người chơi biết chắc mình đang được sưởi. | Đề xuất của Lead · 04/12/2026 |
 | UI11 | Clean UI, bỏ thanh phép thường trực | Không hiện thanh phép/nguyên tố cố định trên HUD (người chơi tự biết mình đang chọn gì); khi đổi hay dùng phép thì phản hồi ngắn theo tình huống (viền màu UI5). | Đã chốt · 04/12/2026 |
 | UI12 | Trạng thái sinh tồn | Dùng lại kiểu hiển thị trạng thái cũ (tác giả thấy đẹp), chỉ làm dễ nhìn hơn. | Đã chốt · 04/12/2026 |
-| UI13 | Nhắc tương tác | Kiểu chữ "E  Warm up" nổi cạnh vật (concept vòng 1–2) là ổn. Màn hình mở đầu và menu đúng hướng; font chỉnh sau. | Đã chốt · 04/12/2026 |
+| UI13 | Nhắc tương tác | **Kiểu hiển thị** nhắc phím nổi cạnh vật (như chữ "E  …" trong concept vòng 1–2) là ổn. **Không có hành động "Warm up"**: chữ đó trong concept là sai ví dụ (xem luật sưởi ở Sinh tồn). Màn hình mở đầu và menu đúng hướng; font chỉnh sau. | Đã chốt · 04/12/2026 |
 | UI14 | Túi đồ, cây kỹ năng, trang bị | Tính năng hiện tại đúng ý; chỉ làm lại cách trình bày cho bớt cứng. Ảnh concept túi đồ chỉ để tham khảo, không làm y hệt. | Đã chốt · 04/12/2026 |
 | UI15 | Bản đồ 2D | Ưu tiên thiết kế: tinh gọn thay vì bản đồ địa lý chi tiết, vì rất nhiều trạng thái được quản lý trên đó (M1–M24, vùng đồn, gói tin…). Cần nhiều ảnh concept. | Đã chốt hướng · 04/12/2026 |
 
