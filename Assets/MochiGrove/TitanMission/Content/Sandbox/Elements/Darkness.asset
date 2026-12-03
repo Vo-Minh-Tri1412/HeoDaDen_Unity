@@ -23,4 +23,9 @@ MonoBehaviour:
   traces:
   - Darkness
   traceRange: 18
-  overrides: []
+  overrides:
+  - method: {fileID: 11400000, guid: d6a5c7ff40774e59a7c109850a0b7387, type: 2}
+    spell: {fileID: 0}
+    burst: {fileID: 11400000, guid: 1c975f7fd50b4253a3b22b8be66a9ad3, type: 2}
+    requireBurstOverride: 1
+    requiredFlag:

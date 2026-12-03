@@ -14,6 +14,7 @@ namespace MochiGrove.TitanMission.Integration
     public sealed partial class TitanMissionHost
     {
         private AgentMissionCheckpoint agentCheckpoint;
+        private string attemptId;
 
         internal void CollectAgentEncounters(AgentId observer, List<AgentEncounter> destination) =>
             encounterMemory.Collect(observer, AgentTick, destination);
@@ -24,6 +25,31 @@ namespace MochiGrove.TitanMission.Integration
             var checkpoint = AgentMissionCheckpoint.Read(candidate.Data.agentData, tick);
             try
             {
+                if (checkpoint != null)
+                {
+                    if (!string.IsNullOrEmpty(checkpoint.attemptId) && !Guid.TryParseExact(checkpoint.attemptId, "N", out _))
+                        throw new InvalidDataException("Invalid sandbox attempt ID.");
+                    bool lost = candidate.Data.sandbox.eggOwner == SandboxEggOwner.Lost;
+                    var egg = checkpoint.egg;
+                    if (lost != (egg != null && egg.loss != EggLoss.None) ||
+                        egg != null && (egg.tick < 0 || egg.tick > tick ||
+                            !Enum.IsDefined(typeof(EggLoss), egg.loss) ||
+                            !(egg.freshness >= 0 && egg.freshness <= 1) || !(egg.integrity > 0 && egg.integrity <= 1) ||
+                            (egg.loss == EggLoss.Spoiled) != (egg.freshness == 0)))
+                        throw new InvalidDataException("Egg condition disagrees with the saved holder.");
+                    if (checkpoint.sessionExecution < 0 || checkpoint.sessionExecution == long.MaxValue ||
+                        checkpoint.cloakUntil < 0 || checkpoint.cloakUntil > tick + 15 * SimulationClock.TicksPerSecond ||
+                        checkpoint.hasBurstWater && (!(checkpoint.riverWater >= 0 && checkpoint.riverWater <= 4) ||
+                            !(checkpoint.bankWater >= 0 && checkpoint.bankWater <= 4)))
+                        throw new InvalidDataException("Invalid sandbox action or Burst state.");
+                    if (checkpoint.flares != null && Array.Exists(checkpoint.flares, flare =>
+                        flare == null || string.IsNullOrWhiteSpace(flare.traceId) || string.IsNullOrWhiteSpace(flare.profile) ||
+                        string.IsNullOrWhiteSpace(flare.element) || flare.execution <= 0 ||
+                        flare.execution > checkpoint.sessionExecution || flare.launched < 0 || flare.launched > tick ||
+                        flare.expires <= flare.launched || flare.expires - flare.launched > 20 * SimulationClock.TicksPerSecond ||
+                        !float.IsFinite(flare.origin.x) || !float.IsFinite(flare.origin.y) || !float.IsFinite(flare.origin.z)))
+                        throw new InvalidDataException("Invalid saved flare.");
+                }
                 var memory = new EncounterMemory();
                 checkpoint?.RestoreMemory(memory, tick);
                 var attention = PrepareAgentAppraisal(memory, out var source);
@@ -42,6 +68,7 @@ namespace MochiGrove.TitanMission.Integration
                 }
                 if (!selectCandidate) return;
                 agentCheckpoint = checkpoint;
+                attemptId = string.IsNullOrEmpty(checkpoint?.attemptId) ? Guid.NewGuid().ToString("N") : checkpoint.attemptId;
                 encounterMemory = memory;
                 signals = source;
                 appraisal = attention;
@@ -71,6 +98,7 @@ namespace MochiGrove.TitanMission.Integration
             Session.Data.agentData = JsonUtility.ToJson(new AgentMissionCheckpoint
             {
                 version = AgentMissionCheckpoint.CurrentVersion,
+                attemptId = attemptId,
                 memory = recorded.Select(record => new AgentEncounterMemorySave(record)).ToArray(),
                 information = information?.Capture(),
                 trades = Array.ConvertAll(trade?.CaptureCompletedTrades() ?? Array.Empty<VendorTradeReceipt>(),
@@ -78,6 +106,15 @@ namespace MochiGrove.TitanMission.Integration
                 bodies = information == null ? Array.Empty<AgentBodySave>() :
                     Array.ConvertAll(information.Bodies.CaptureSnapshot().Bodies, pair => new AgentBodySave(pair.Death, pair.Body)),
                 physicalActions = physical?.CaptureSnapshot(),
+                melee = CaptureSandboxMelee(),
+                sessionExecution = sessionExecution,
+                cloakUntil = CloakUntil(),
+                flares = CaptureBurstFlares(),
+                hasBurstWater = riverBurstWater || agentCheckpoint?.hasBurstWater == true,
+                riverWater = riverBurstWater ? riverBurstWater.Amount : agentCheckpoint?.riverWater ?? 0,
+                bankWater = bankBurstWater ? bankBurstWater.Amount : agentCheckpoint?.bankWater ?? 0,
+                tabby = CaptureTabby(),
+                egg = CaptureEggCondition(),
                 physicalActors = physical == null ? null :
                     Array.ConvertAll(witnesses, witness => witness.Physical.Capture(witness.transform)),
                 physicalExecution = physicalExecution,

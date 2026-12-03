@@ -175,6 +175,7 @@ namespace MochiGrove.TitanMission.Integration
                     observation.detail, observation.heading, observation.hasHeading, observation.observedAt));
             }
             PlayerStats stats = inventory.Stats;
+            AppendTabbyMap(observationViews);
             Vector3 point = actor.transform.position;
             actor.TryGetComponent<ElementalActorState>(out var status);
             var objectives = BuildObjectiveViews();
@@ -287,12 +288,18 @@ namespace MochiGrove.TitanMission.Integration
                 ? null : $"[{binding}] {label}";
             string aimKey = HudBinding(keys?.FindAction("Aim"));
             string attackKey = HudBinding(keys?.FindAction("Attack"));
+            string channelHint = channelled ? Hint(HudBinding(channelled.Trigger), channelled.DisplayName) : null;
+            if (element && burstMethod && burstProfiles.Count != 0 &&
+                SpellComposer.ResolveBurst(element, burstMethod, HasProgressFlag, out _) == AbilityFailure.None)
+                channelHint = JoinSidePrompts(channelHint,
+                    Hint(HudBinding(keys?.FindAction("Sprint")) + "+" + HudBinding(keys?.FindAction("Draw")) +
+                        "+" + BindingDisplay(MissionAction.Interact), GameStrings.Get("hud.burst")));
             var projectile = drawing && aimed ? SpellComposer.Projectile(element, aimed) : default;
             return new ActiveCastHudView(element ? element.Id : null, element ? element.DisplayName : null,
                 Hint(HudBinding(keys?.FindAction("Draw")), GameStrings.Get("hud.draw")),
                 Hint(string.IsNullOrEmpty(aimKey) ? null : aimKey + "+" + attackKey, GameStrings.Get("hud.aim")),
                 placed ? Hint(HudBinding(placed.Trigger), placeAction) : null,
-                channelled ? Hint(HudBinding(channelled.Trigger), channelled.DisplayName) : null,
+                channelHint,
                 draw?.IsCapturing == true, draw?.RemainingFraction ?? 0, draw != null &&
                     (draw.PreviewHasContact || draw.LastTrajectoryError != TrajectoryError.None), view.IsAiming,
                 drawing && projectile is { } shot && inventory.Unlocked(drawing.Id) &&
@@ -410,6 +417,7 @@ namespace MochiGrove.TitanMission.Integration
         public PlayerCommandResult SetWaypoint(Vector2 uv)
         {
             if (!ValidWaypoint(uv)) return PlayerCommandResult.Invalid;
+            CancelAutoRide(notify: false);
             waypoint = uv;
             PublishFoundationView();
             return PlayerCommandResult.Ok;

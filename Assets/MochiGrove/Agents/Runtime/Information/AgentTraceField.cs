@@ -47,16 +47,18 @@ namespace MochiGrove.Agents.Runtime
             if (definitions == null)
                 return;
 
-            foreach (var definition in definitions)
-            {
-                if (definition == null || !InformationReadings.HasId(definition.Id) ||
-                    !InformationReadings.HasChannels(definition.Channels) ||
-                    !InformationReadings.NonNegative(definition.DefaultIntensity) ||
-                    !InformationReadings.NonNegative(definition.RangeMeters) || definition.LifetimeTicks <= 0 ||
-                    definition.QueryLane is not (TraceQueryLane.Local or TraceQueryLane.LongRange) ||
-                    !this.definitions.TryAdd(definition.Id, definition))
-                    throw new ArgumentException("Invalid or duplicate trace definition.", nameof(definitions));
-            }
+            foreach (var definition in definitions) RegisterDefinition(definition);
+        }
+
+        public void RegisterDefinition(AgentTraceDefinition definition)
+        {
+            if (definition == null || !InformationReadings.HasId(definition.Id) ||
+                !InformationReadings.HasChannels(definition.Channels) ||
+                !InformationReadings.NonNegative(definition.DefaultIntensity) ||
+                !InformationReadings.NonNegative(definition.RangeMeters) || definition.LifetimeTicks <= 0 ||
+                definition.QueryLane is not (TraceQueryLane.Local or TraceQueryLane.LongRange) ||
+                !definitions.TryAdd(definition.Id, definition))
+                throw new ArgumentException("Invalid or duplicate trace definition.", nameof(definition));
         }
 
         public bool TryPublishDefined(string traceId, string kindId, in AgentWorldPoint location,

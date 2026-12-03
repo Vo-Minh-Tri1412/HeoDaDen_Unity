@@ -1,6 +1,7 @@
 using System;
 using System.IO;
 using MochiGrove.Agents.Runtime;
+using MochiGrove.Gameplay.Runtime.Melee;
 using UnityEngine;
 
 namespace MochiGrove.TitanMission.Integration
@@ -10,12 +11,20 @@ namespace MochiGrove.TitanMission.Integration
     {
         internal const int CurrentVersion = 1;
         public int version;
+        public string attemptId;
         public AgentEncounterSave[] encounters;
         public AgentEncounterMemorySave[] memory;
         public AgentInformationSave information;
         public AgentTradeSave[] trades;
         public AgentBodySave[] bodies;
         public PhysicalActionsSnapshot physicalActions;
+        public MeleeSaveSection melee;
+        public long sessionExecution, cloakUntil;
+        public SandboxFlareSave[] flares;
+        public bool hasBurstWater;
+        public float riverWater, bankWater;
+        public SandboxTabbySave tabby;
+        public SandboxEggSave egg;
         public AgentPhysicalState[] physicalActors;
         public long physicalExecution, heldPhysicalExecution;
         public bool sneaking;

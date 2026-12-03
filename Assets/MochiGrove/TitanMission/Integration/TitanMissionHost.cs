@@ -257,6 +257,12 @@ namespace MochiGrove.TitanMission.Integration
                 titan.BindCreatureThermal(sandbox);
                 BindSandboxCombat();
                 BindSandboxAnimation();
+                BindSandboxMelee();
+                BindSandboxBurst();
+                BindMountTravel();
+                BindEggCondition();
+                BindTitanScent();
+                BindTabby();
                 dryPlayer = actor.transform.position;
                 dryTitan = Session.Data.titan;
                 BindFoundationView(saved);
@@ -312,8 +318,12 @@ namespace MochiGrove.TitanMission.Integration
             if (restored.Expedition != null)
             {
                 var check = new ExpeditionSupplies(restoredBag, restored.Expedition, tuning.expedition, saddlebagGrid);
-                // The egg is unique: if the save lost it from every container, put it back at the nest instead of failing.
-                if (sandboxSave.eggOwner == SandboxEggOwner.Player && check.CountEverywhere(TitanSandbox.EggItemId) == 0)
+                int eggs = check.CountEverywhere(TitanSandbox.EggItemId);
+                var eggCheckpoint = string.IsNullOrEmpty(restored.Data.agentData) ? null :
+                    JsonUtility.FromJson<AgentMissionCheckpoint>(restored.Data.agentData)?.egg;
+                if (eggCheckpoint != null && eggs != (sandboxSave.eggOwner == SandboxEggOwner.Player ? 1 : 0))
+                    throw new InvalidDataException("The saved egg holder disagrees with inventory.");
+                if (eggCheckpoint == null && sandboxSave.eggOwner == SandboxEggOwner.Player && eggs == 0)
                     sandboxSave.eggOwner = SandboxEggOwner.Nest;
             }
             sandbox.ValidateWorldChanges(changes);
@@ -335,6 +345,8 @@ namespace MochiGrove.TitanMission.Integration
         {
             if (!ready) return;
             var frame = controls.Read();
+            if (recovering || TradeOpen || sandbox.Orb.Active || pause != null || panel != PlayerPanel.None || frame.Pause)
+                ReadBurstInput(ref frame, false);
             TickFoundationView();
             if (ShellPaused && shellBack != null)
             {
@@ -384,6 +396,12 @@ namespace MochiGrove.TitanMission.Integration
                 return;
             }
             if (commands.Pressed(MissionAction.Save)) Save();
+            if (EggAttemptEnded)
+            {
+                ReleaseQuickWheelLease();
+                actor.SuppressInput();
+                return;
+            }
             if (pause != null)
             {
                 ReleaseQuickWheelLease();
@@ -397,6 +415,8 @@ namespace MochiGrove.TitanMission.Integration
             ReadExpeditionInput();
             int slot = commands.PressedHotbar();
             if (slot != 0) ActivateHotbar(slot);
+            bool interact = ReadBurstInput(ref frame, !wantQuickWheel && panel == PlayerPanel.None && !recovering &&
+                Session.Data.restUntil <= Session.Data.clock);
             if (CastModifierHeld) frame = frame.WithoutCastStart();
             ReadCastMethods();
             if (sandbox.Orb.Active)
@@ -416,7 +436,7 @@ namespace MochiGrove.TitanMission.Integration
                 if (commands.Pressed(MissionAction.DropSupplies)) sandbox.RiverJob?.Drop();
                 if (commands.Pressed(MissionAction.PlaceEgg) && !PlaceCarriedAgent()) sandbox.PlaceEgg();
             }
-            if (!wantQuickWheel && commands.Pressed(MissionAction.Interact)) Interact();
+            if (!wantQuickWheel && interact) Interact();
             if (!wantQuickWheel && commands.Pressed(MissionAction.Rest)) RequestRest();
 
             var state = Session.Data;
@@ -460,9 +480,10 @@ namespace MochiGrove.TitanMission.Integration
 
         internal void AdvanceSimulation(double seconds)
         {
+            if (EggAttemptEnded) return;
             clock.Accumulate(seconds);
             AccumulateRecoveryTime();
-            while (clock.TryStep()) Step();
+            while (!EggAttemptEnded && clock.TryStep()) Step();
         }
 
         private void Step()
@@ -479,20 +500,25 @@ namespace MochiGrove.TitanMission.Integration
             }
             float cold = field.Exposure(actor.transform.position);
             sandbox.Tick(clock, dt);
+            StepEggCondition();
             if (field.HasThermalCrossing) RecoverFromThaw(state);
             if (!recovering) vitals.Tick(dt, sandbox.IsWarm, cold, resting, inventory.Stats);
             StepRecovery(dt);
             ReadAnimationStance();
+            punchCombat.BeginTick(AgentTick);
             actor.Step();
+            StepSandboxBurst();
             StepCasting(dt);
             StepAgents(dt);
+            StepSandboxMelee();
+            StepTabby();
             StepScoutAnimation();
             AdvanceAnimation();
             ApplySandboxThreat();
             sandbox.Orb.Tick(dt);
             if (actor.transform.position.y < -4) Place(FieldStart);
-            CheckDeath();
-            if (Session.TickFlow(actor.transform.position))
+            if (!EggAttemptEnded) CheckDeath();
+            if (!EggAttemptEnded && Session.TickFlow(actor.transform.position))
             {
                 titan.Strike.Cancel();
                 Say(GameStrings.Get("notice.mission_recorded"));
@@ -500,6 +526,7 @@ namespace MochiGrove.TitanMission.Integration
             }
             ApplyWorld();
             ObserveSandbox();
+            if (terminalEggSavePending && Save(false)) terminalEggSavePending = false;
         }
 
         private void RecoverFromThaw(MissionSnapshot state)
@@ -598,14 +625,15 @@ namespace MochiGrove.TitanMission.Integration
                 vitals.CaptureInto(stats);
                 inventory.CaptureInto(stats);
                 sandbox.CapturePlacedFood();
-                stats.cooldowns = inventory.Spells.Keys.Select(id => new FoundationCooldown(id, actor.RemainingCooldownTicks(id)))
-                    .Where(value => value.ticks > 0).ToArray();
+                var cooldowns = new System.Collections.Generic.List<(string SkillId, long ReadyTick)>();
+                actor.Budget.CollectCooldowns(clock.Tick, cooldowns);
+                stats.cooldowns = cooldowns.Select(value => new FoundationCooldown(value.SkillId, value.ReadyTick - clock.Tick)).ToArray();
                 stats.hasWaypoint = waypoint.HasValue;
                 stats.waypointUv = waypoint.GetValueOrDefault();
                 Session.Data.playerData = JsonUtility.ToJson(stats);
                 CaptureAgentCheckpoint();
                 store.Save(Session, sandbox.CaptureWorldChanges(),
-                    (candidate, changes) => ValidatePayload(candidate, changes, selectCandidate: false));
+                    (candidate, changes) => ValidatePayload(candidate, changes, selectCandidate: false), attemptEggs?.Terminal);
                 try { shellCheckpointSaved?.Invoke(Session.Data.stage.ToString(), sandbox.WorldHour, Session.Data.deaths); }
                 catch (Exception problem) { Debug.LogWarning("[Titan save] Slot metadata: " + problem.Message, this); }
                 if (feedback) Say(GameStrings.Get("notice.save_succeeded"));
@@ -647,6 +675,8 @@ namespace MochiGrove.TitanMission.Integration
             UnbindSandboxAnimation();
             UnbindAgentRoutines();
             if (birdMaterial) Destroy(birdMaterial);
+            if (titanPrototype) Destroy(titanPrototype);
+            if (flareSurface) Destroy(flareSurface);
             information?.Close();
             CloseAgentTrade();
             awarenessHud?.Clear();

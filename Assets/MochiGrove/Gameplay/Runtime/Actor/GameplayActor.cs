@@ -49,9 +49,28 @@ namespace MochiGrove.Gameplay.Runtime.Actor
         private bool elementInput;
         private bool active, disposed, jumpQueued;
         private ICharacterActionView actionView;
+        private Func<bool> startExternalMelee;
+        private long externalMeleeNumber, externalMeleeStart;
         public CharacterPresentation Presentation => presentation;
         public string MeleeId => meleeId;
         public ActionTiming MeleeTiming => melee.Snapshot().Timing;
+        public MeleeSettings MeleeTuning => melee.Snapshot();
+        public float MeleeDamageBonus => combat.DamageBonus;
+        public Vector3 MeleeContactOrigin => meleeOrigin.position;
+        public LayerMask CollisionMask => collisionMask;
+        public ActionCoordinator ActionGate => actions;
+        public AbilityBudget Budget => budget;
+
+        public void BindMeleeOwner(Func<bool> start) =>
+            startExternalMelee = start ?? throw new ArgumentNullException(nameof(start));
+
+        public void BeginExternalMeleePresentation(long execution)
+        {
+            externalMeleeNumber = execution;
+            externalMeleeStart = services.Clock.Tick;
+        }
+
+        public void ReportMeleeHit(in HitRequest hit, in DamageResult damage) => OnMelee(hit, damage);
 
         public void BindActionView(ICharacterActionView view)
         {
@@ -82,6 +101,13 @@ namespace MochiGrove.Gameplay.Runtime.Actor
             get
             {
                 if (combat?.Execution.IsRunning == true) return combat.Execution.Phase;
+                if (CurrentAction == ActionKind.Melee && externalMeleeNumber > 0)
+                {
+                    long elapsed = services.Clock.Tick - externalMeleeStart;
+                    var timing = MeleeTiming;
+                    return elapsed < timing.ActiveStart ? ActionPhase.Windup :
+                        elapsed < timing.ActiveEnd ? ActionPhase.Active : ActionPhase.Recovery;
+                }
                 if (evade?.Timeline.IsRunning == true) return evade.Timeline.Phase;
                 return abilities?.Phase switch
                 {
@@ -247,7 +273,7 @@ namespace MochiGrove.Gameplay.Runtime.Actor
             Vector3 actionDisplacement = evade?.Step() ?? Vector3.zero;
             Vector3 direction = CameraDirection(input.Move);
             motor.Step(new MotorCommand(direction, input.Aim ? services.View.Forward : direction, input.Sprint, jumpQueued,
-                combat.Execution.IsRunning || abilities.Phase == AbilityPhase.Releasing || evade?.Timeline.IsRunning == true,
+                CurrentAction == ActionKind.Melee || abilities.Phase == AbilityPhase.Releasing || evade?.Timeline.IsRunning == true,
                 interaction.IsCapturing, actionDisplacement));
             jumpQueued = false;
             combat.Step();
@@ -284,7 +310,7 @@ namespace MochiGrove.Gameplay.Runtime.Actor
                     jumpQueued = false;
                 }
             }
-            else if (combat.TryBegin()) actionInput.Clear();
+            else if (startExternalMelee == null ? combat.TryBegin() : startExternalMelee()) actionInput.Clear();
         }
 
         public void Present()
@@ -297,6 +323,14 @@ namespace MochiGrove.Gameplay.Runtime.Actor
                 kind = ActionKind.Melee;
                 progress = execution.MotionProgress;
                 blend = execution.ExitBlend;
+            }
+            else if (CurrentAction == ActionKind.Melee && externalMeleeNumber > 0)
+            {
+                kind = ActionKind.Melee;
+                var timing = MeleeTiming;
+                long elapsed = services.Clock.Tick - externalMeleeStart;
+                progress = (float)elapsed / timing.MotionEnd;
+                blend = timing.ExitBlend > 0 ? Mathf.Clamp01((float)(elapsed - timing.MotionEnd) / timing.ExitBlend) : 0;
             }
             else if (evade?.Timeline.IsRunning == true)
             {
@@ -356,6 +390,8 @@ namespace MochiGrove.Gameplay.Runtime.Actor
             var execution = combat.Execution;
             if (execution.IsRunning)
                 actionView.ReadMelee(meleeId, execution.ExecutionId, execution.Settings.Timing, execution.ElapsedTicks, tick);
+            else if (CurrentAction == ActionKind.Melee && externalMeleeNumber > 0)
+                actionView.ReadMelee(meleeId, externalMeleeNumber, MeleeTiming, (int)(tick - externalMeleeStart), tick);
             else if (abilities.Phase == AbilityPhase.CollectingInput)
                 actionView.ReadCast(abilities.ExecutionNumber, tick);
             else if (abilities.Phase == AbilityPhase.None)

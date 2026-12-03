@@ -9,6 +9,8 @@ namespace MochiGrove.Gameplay.Runtime.WorldObjects
         [SerializeField, Min(.05f)] private float radius = 1.1f;
         [SerializeField, Min(.1f)] private float impulse = 54;
         [SerializeField] private LayerMask targetLayers = ~0;
+        public float Impulse => impulse;
+        public LayerMask TargetLayers => targetLayers;
 
         public override IWorldInfluence Open(in WorldInfluenceContext context)
         {

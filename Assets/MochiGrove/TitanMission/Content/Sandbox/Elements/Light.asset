@@ -27,3 +27,8 @@ MonoBehaviour:
   - method: {fileID: 11400000, guid: 67f7df62d81daea439c2d62560b331e9, type: 2}
     spell: {fileID: 11400000, guid: 281286bb950c0094d9679a44e67befa2, type: 2}
     requiredFlag: 
+  - method: {fileID: 11400000, guid: d6a5c7ff40774e59a7c109850a0b7387, type: 2}
+    spell: {fileID: 0}
+    burst: {fileID: 11400000, guid: f7d700403438408281b4dde97a7b56b7, type: 2}
+    requireBurstOverride: 1
+    requiredFlag:

@@ -12,6 +12,8 @@ namespace MochiGrove.Gameplay.Runtime.Input
         private bool releaseAttack, releaseDraw, releaseJump, releaseDodge;
         private bool disposed;
         public InputActionAsset Actions { get; }
+        public bool DrawHeld => PhysicalHeld(draw);
+        public bool DrawReleased => draw.WasReleasedThisFrame();
 
         public GameplayInputSource(GameplayInputBindings bindings, InputModeRouter inputRouter)
         {

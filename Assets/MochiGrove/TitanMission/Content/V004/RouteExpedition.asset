@@ -32,7 +32,8 @@ MonoBehaviour:
   ambientEggC: 18
   coldEggC: -4
   eggTemperatureRate: 0.3
-  warmSpoilSeconds: 150
+  # TODO(author): leave a recovery window after the sandbox's ten-minute respawn.
+  warmSpoilSeconds: 900
   chilledScent: 0.36
   chilledSpoil: 0.25
   titanRestSeconds: 4

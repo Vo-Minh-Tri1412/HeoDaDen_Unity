@@ -15685,6 +15685,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 0f0ddfefcf66be249a037fc4900c3684, type: 2}
   - {fileID: 11400000, guid: 67f7df62d81daea439c2d62560b331e9, type: 2}
   - {fileID: 11400000, guid: 7d86096bf4357754c88396a075a818fc, type: 2}
+  - {fileID: 11400000, guid: d6a5c7ff40774e59a7c109850a0b7387, type: 2}
+  burstTraceDefinition: {fileID: 11400000, guid: d6dc3f653b1e4d3392e50ff0c5463146, type: 2}
   rawMeat: {fileID: 11400000, guid: abe145004f798904cae7237af6851f16, type: 2}
   cookedMeat: {fileID: 11400000, guid: 4ad36f2e343455042b75e1be7249091a, type: 2}
   hide: {fileID: 11400000, guid: 3a48872e15cfa324eb2407c863d4e268, type: 2}

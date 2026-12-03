@@ -68,6 +68,15 @@ namespace MochiGrove.Gameplay.Runtime.Melee
             state.Buffered = null;
         }
 
+        public bool Revive(in SubjectRef actor)
+        {
+            if (IsFaulted || stepping || !actors.TryGetValue(actor, out var state) ||
+                state.Reaction != ReactionKind.Death || !TryRead(actor, out var read) || read.Hp <= 0) return false;
+            state.Reaction = ReactionKind.None;
+            state.ReactionUntil = 0;
+            return true;
+        }
+
         // Retire only after the registry and other owners have settled the old incarnation.
         public bool RetireActor(in SubjectRef actor)
         {

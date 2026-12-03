@@ -1,9 +1,11 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using MochiGrove.Agents.Runtime;
 using MochiGrove.Environment.Integration;
 using MochiGrove.Gameplay.Runtime.Timing;
 using MochiGrove.TitanMission.Runtime;
+using MochiGrove.TitanMission.Runtime.Attempts;
 using UnityEngine;
 
 namespace MochiGrove.TitanMission.Integration
@@ -124,19 +126,19 @@ namespace MochiGrove.TitanMission.Integration
             version >= MissionSnapshot.LegacyEggVersion && version < MissionSnapshot.FlowSandboxVersion;
 
         internal void Save(MissionSession session, WorldObjectChange[] changes = null,
-            Action<MissionSession, WorldObjectChange[]> validatePayload = null)
+            Action<MissionSession, WorldObjectChange[]> validatePayload = null, AttemptTerminal? terminal = null)
         {
             string temporary = primary + ".tmp";
             var mission = session.Capture();
             mission.clues.Clear(); // Current checkpoints carry the trace owner's data.
-            string text = includesWorldObjects
-                ? JsonUtility.ToJson(new MissionCheckpoint
+            var checkpoint = includesWorldObjects
+                ? new MissionCheckpoint
                 {
                     version = MissionCheckpoint.CurrentVersion,
                     mission = mission,
                     worldObjects = changes ?? throw new ArgumentNullException(nameof(changes))
-                }, true)
-                : JsonUtility.ToJson(mission, true);
+                } : null;
+            string text = checkpoint != null ? JsonUtility.ToJson(checkpoint, true) : JsonUtility.ToJson(mission, true);
             using (var file = new FileStream(temporary, FileMode.Create, FileAccess.Write, FileShare.None))
             using (var writer = new StreamWriter(file))
             {
@@ -172,6 +174,33 @@ namespace MochiGrove.TitanMission.Integration
             else
                 File.Move(temporary, primary);
             recovered = false;
+            if (terminal.HasValue)
+                CommitTerminal(terminal.Value.AttemptId, terminal.Value.Generation, checkpoint);
+        }
+
+        internal void CommitTerminal(string attemptId, long generation, MissionCheckpoint checkpoint)
+        {
+            if (!includesWorldObjects || checkpoint?.mission?.sandbox?.eggOwner != SandboxEggOwner.Lost ||
+                !Guid.TryParseExact(attemptId, "N", out _) || generation < 0 || !lease.CanRead)
+                throw new InvalidOperationException("Invalid terminal checkpoint.");
+            long tick = (long)Math.Round(checkpoint.mission.clock * SimulationClock.TicksPerSecond);
+            var payload = AgentMissionCheckpoint.Read(checkpoint.mission.agentData, tick);
+            if (payload?.attemptId != attemptId || payload.egg == null || payload.egg.loss == EggLoss.None)
+                throw new InvalidDataException("Terminal checkpoint identity or egg loss does not match.");
+            string archive = primary + ".terminal-" + attemptId + "-" +
+                generation.ToString(System.Globalization.CultureInfo.InvariantCulture);
+            if (File.Exists(archive)) return;
+            byte[] bytes = File.ReadAllBytes(primary);
+            using (var reader = new StreamReader(new MemoryStream(bytes)))
+                if (reader.ReadToEnd() != JsonUtility.ToJson(checkpoint, true))
+                    throw new IOException("The terminal checkpoint is not the committed primary.");
+            string pending = archive + ".partial";
+            using (var file = new FileStream(pending, FileMode.Create, FileAccess.Write, FileShare.None))
+            {
+                file.Write(bytes, 0, bytes.Length);
+                file.Flush(true);
+            }
+            File.Move(pending, archive);
         }
 
         public void Dispose() => lease.Dispose();

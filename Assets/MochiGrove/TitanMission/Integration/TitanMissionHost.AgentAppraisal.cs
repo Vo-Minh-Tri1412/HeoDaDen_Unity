@@ -2,8 +2,7 @@ using System;
 using System.Collections.Generic;
 using MochiGrove.Agents.Runtime;
 using MochiGrove.Agents.Runtime.Awareness;
-using MochiGrove.Gameplay.Runtime.Damage;
-using MochiGrove.Gameplay.Runtime.Feedback;
+using MochiGrove.Gameplay.Runtime.Actions;
 using MochiGrove.Gameplay.Runtime.Localization;
 using MochiGrove.Gameplay.Runtime.Timing;
 using MochiGrove.PlayerFoundation.Contracts;
@@ -38,7 +37,6 @@ namespace MochiGrove.TitanMission.Integration
         private string[] channelQualifiers;
         private AgentId[] observerIds;
         private AgentRecord[] witnessRecords;
-        private long attackSequence;
 
         internal long AgentTick => (long)Math.Round(Session.Data.clock * SimulationClock.TicksPerSecond);
         internal IAgentAttention Attention => appraisal;
@@ -198,9 +196,11 @@ namespace MochiGrove.TitanMission.Integration
                 away.y = 0;
                 witness.ReactToPlayer(witness.transform.position + away.normalized * 8, now, 4.4f);
             }
-            if ((approach || attack) && distance > ConversationDistance) witness.ReactToPlayer(player, now, attack ? 4.4f : 2.4f);
-            if (attack && distance <= ConversationDistance && tick >= witness.NextPlayerAttack)
-                ApplyWitnessAttack(witness, index, player, tick);
+            float approachDistance = attack ? actor.MeleeTuning.Reach : ConversationDistance;
+            if ((approach || attack) && distance > approachDistance && witness.ActionGate.Kind == ActionKind.None)
+                witness.ReactToPlayer(player, now, attack ? 4.4f : 2.4f);
+            if (attack && distance <= approachDistance && tick >= witness.NextPlayerAttack)
+                ApplyWitnessAttack(witness, player, tick);
             if (distance > ConversationDistance || witness.SpokenToPlayer || witness.Physical?.gagged == true ||
                 string.IsNullOrEmpty(decision.DialogueHookId) ||
                 decision.Attitude >= AgentAttitude.Alarmed) return;
@@ -209,20 +209,15 @@ namespace MochiGrove.TitanMission.Integration
             RememberPlayer(observerIds[index], AgentPoint(player), tick, 1, TravellerDescription);
         }
 
-        private void ApplyWitnessAttack(MissionWitnessView witness, int index, Vector3 player, long tick)
+        private void ApplyWitnessAttack(MissionWitnessView witness, Vector3 player, long tick)
         {
             if (!WitnessSees(witness, TravellerSubject, tick)) return;
-            witness.NextPlayerAttack = tick + Mathf.CeilToInt(tuning.attackInterval * SimulationClock.TicksPerSecond);
-            Vector3 source = witness.transform.position;
-            float damage = witness.Physical?.disarmed == true ? tuning.meleeThreat * .4f : tuning.meleeThreat;
-            var hit = new HitRequest(index + 3, ++attackSequence, "guard.melee", damage,
-                player + Vector3.up, (player - source).normalized);
-            var result = sandboxPlayerHealth.ReceiveHit(hit);
-            ReadScoutStrike(witness, hit, result);
-            if (!result.Applied) return;
-            ShowAgentHit(source);
-            Feedback.Publish(new CombatFeedbackEvent(FeedbackKind.DamageTaken, hit.Point, hit.Direction,
-                result.AppliedDamage, isKill: result.RemainingHealth <= 0));
+            if (witness.ActionGate.Kind != ActionKind.None) return;
+            Vector3 direction = player - witness.transform.position;
+            float yaw = Mathf.Atan2(direction.x, direction.z) * Mathf.Rad2Deg;
+            witness.transform.rotation = Quaternion.Euler(0, yaw, 0);
+            if (TrySubmitPunch(WitnessSubject(witness), ++sessionExecution, yaw))
+                witness.NextPlayerAttack = tick + Mathf.CeilToInt(tuning.attackInterval * SimulationClock.TicksPerSecond);
         }
 
         private void EndPlayerTrack(MissionWitnessView witness, AgentId observer, long tick)

@@ -45,7 +45,8 @@ namespace MochiGrove.TitanMission.Integration
             sandbox.BindCreatureThermal(elemental);
         }
 
-        internal void Step(MissionSession session, Vector3 player, float delta, MissionField field)
+        internal void Step(MissionSession session, Vector3 player, float delta, MissionField field,
+            Vector3? destination, bool freshScent)
         {
             using var stepSample = StepMarker.Auto();
             elemental.Step(delta);
@@ -60,7 +61,7 @@ namespace MochiGrove.TitanMission.Integration
                 if (elemental.IsAlerted && !state.sandbox.titanPursuing &&
                     Vector3.Distance(player, state.titan) <= session.Tuning.sandboxPursuitRange * .75f)
                     state.sandbox.titanPursuing = true;
-                if (!Pursue(session, player, effectiveDelta, field)) Forage(session, effectiveDelta, field);
+                if (!Pursue(session, player, effectiveDelta, field)) Forage(session, effectiveDelta, field, destination, freshScent);
             }
             transform.position = state.titan;
             if (sandboxAnimator)
@@ -106,14 +107,14 @@ namespace MochiGrove.TitanMission.Integration
             return true;
         }
 
-        private void Forage(MissionSession session, float dt, MissionField field)
+        private void Forage(MissionSession session, float dt, MissionField field, Vector3? destination, bool freshScent)
         {
             var state = session.Data;
             var memory = state.sandbox;
             Vector3 from = state.titan;
             if (memory.eggOwner is SandboxEggOwner.TheBlue or SandboxEggOwner.Nest)
             {
-                Vector3 home = session.Tuning.sandboxNest;
+                Vector3 home = destination ?? session.Tuning.sandboxNest;
                 bool carrying = memory.eggOwner == SandboxEggOwner.TheBlue;
                 Activity = carrying ? "Carrying egg to nest" :
                     session.TitanRestingAtNest ? "Resting at nest" : "Guarding egg";
@@ -128,8 +129,7 @@ namespace MochiGrove.TitanMission.Integration
                 return;
             }
 
-            float range = session.Tuning.lureRange * session.Expedition.Scent;
-            if (session.TryEggPosition(out Vector3 egg) && range > 0 && Flat(egg - from).sqrMagnitude <= range * range)
+            if (freshScent && session.TryEggPosition(out Vector3 egg))
             {
                 memory.titanHasScent = true;
                 memory.titanLastScent = egg;
@@ -142,14 +142,13 @@ namespace MochiGrove.TitanMission.Integration
                     return;
                 }
                 Activity = "Tracking egg scent";
-                Blocked = !AdvanceSeeking(session, egg, dt, field);
+                Blocked = !destination.HasValue || !AdvanceSeeking(session, destination.Value, dt, field);
                 if (!Blocked) return;
             }
-            else if (memory.titanHasScent && state.clock < memory.titanSearchUntil &&
-                Flat(memory.titanLastScent - from).sqrMagnitude > 2.25f)
+            else if (destination.HasValue && Flat(destination.Value - from).sqrMagnitude > 2.25f)
             {
                 Activity = "Checking last scent";
-                Blocked = !AdvanceSeeking(session, memory.titanLastScent, dt, field);
+                Blocked = !AdvanceSeeking(session, destination.Value, dt, field);
                 if (!Blocked) return;
             }
             else memory.titanHasScent = false;

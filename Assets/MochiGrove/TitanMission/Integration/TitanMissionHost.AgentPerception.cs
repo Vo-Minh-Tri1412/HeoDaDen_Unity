@@ -43,8 +43,11 @@ namespace MochiGrove.TitanMission.Integration
             }
             missionPerception = new AgentPerception(this, subject => new AgentId(subject.InstanceId),
                 subject => subject.Equals(TravellerSubject) ? scoutPerceptionProfile :
+                    subject.Equals(TabbySubject) ? tabbySight :
+                    subject.Equals(titanSubject) ? titanScentProfile :
                     perceptionProfiles[PerceptionWitness(subject).ReactionProfile],
-                (observer, subject) => observer.Equals(TravellerSubject) ? AgentDetail.Near :
+                (observer, subject) => observer.Equals(TravellerSubject) || observer.Equals(TabbySubject) ||
+                    observer.Equals(titanSubject) ? AgentDetail.Near :
                     WitnessDetail(PerceptionWitness(observer), subject),
                 (observer, subject) => !observer.Equals(TravellerSubject) && subject.Equals(titanSubject)
                     ? new SightEvidenceProfile("the-blue", new AgentId(subject.InstanceId), 0) : default);
@@ -163,6 +166,11 @@ namespace MochiGrove.TitanMission.Integration
                 return;
             }
             if (fact.Kind != AgentEvidenceKind.IndirectClue) return;
+            if (burstTraceDefinition && fact.EvidenceTypeId == burstTraceDefinition.Id)
+            {
+                if (witness.CanInvestigate(Session)) witness.Investigate(fact.Location.Position, Session.Data.clock);
+                return;
+            }
             if (fact.EvidenceTypeId == BirdTrace)
             {
                 if (witness.Route.Military && information?.CanFindMoreEvidence(witness.Identity) == true)
@@ -186,7 +194,7 @@ namespace MochiGrove.TitanMission.Integration
         {
             observedPoint = default;
             motionGain = 1;
-            sightSuppressed = false;
+            sightSuppressed = subject.Equals(TravellerSubject) && BurstConcealsTraveller;
             if (observer.Equals(TravellerSubject))
             {
                 var target = subject.Equals(titanSubject) ? titanTarget : subject.Equals(EggSubject) ? sandboxEggTarget :
@@ -268,11 +276,15 @@ namespace MochiGrove.TitanMission.Integration
         bool IPerceptionWorld.TryReadTracePath(in SubjectRef observer, in AgentTraceCandidate candidate, long tick,
             out float channelGain01, out AgentWorldPoint estimate, out float uncertaintyMeters)
         {
-            var witness = PerceptionWitness(observer);
             var trace = candidate.Trace;
             estimate = trace.Location;
             uncertaintyMeters = 0;
             channelGain01 = 1;
+            if (observer.Equals(titanSubject)) return trace.Channels == StimulusChannel.Scent;
+            if (observer.Equals(TabbySubject))
+                return trace.Channels == StimulusChannel.Sight && ((MissionField)field).IsUnoccluded(
+                    tabbyAvatar.position + Vector3.up * .65f, trace.Location.Position, blockers);
+            var witness = PerceptionWitness(observer);
             if (trace.Channels == StimulusChannel.Scent) return true;
             Vector3 point = trace.KindId == BirdTrace ? trace.Location.Position : trace.Location.Position + Vector3.up * .35f;
             if (trace.KindId == BirdTrace && Vector3.Angle(witness.Eyes.forward, point - witness.Eyes.position) >

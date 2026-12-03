@@ -115,14 +115,13 @@ namespace MochiGrove.TitanMission.Integration
                 contact.Side == FootSide.Left ? "left-foot" : "right-foot", surface, contact.Position);
         }
 
-        private void ReadScoutStrike(MissionWitnessView witness, HitRequest hit, DamageResult result)
+        private void StartScoutPunch(MissionWitnessView witness, long execution)
         {
             if (scoutActions == null || witness != animationScout) return;
             scoutHitTick = clock.Tick;
-            scoutHitNumber = hit.ExecutionId;
-            scoutFacing = Vector3.ProjectOnPlane(hit.Direction, Vector3.up);
-            scoutActions.ReadMelee(actor.MeleeId, scoutHitNumber, actor.MeleeTiming, actor.MeleeTiming.ActiveStart, clock.Tick);
-            if (result.Applied) scoutActions.CommitMeleeContact(clock.Tick);
+            scoutHitNumber = execution;
+            scoutFacing = Vector3.ProjectOnPlane(witness.transform.forward, Vector3.up);
+            scoutActions.ReadMelee(actor.MeleeId, scoutHitNumber, actor.MeleeTiming, 0, clock.Tick);
         }
 
         private void StepScoutAnimation()
@@ -133,7 +132,7 @@ namespace MochiGrove.TitanMission.Integration
             scoutPosition = origin;
             scoutSpeed = delta.magnitude < .5f ? delta.magnitude / (float)SimulationClock.StepSeconds : 0;
             var timing = actor.MeleeTiming;
-            int elapsed = scoutHitTick < 0 ? timing.Duration : (int)(clock.Tick - scoutHitTick) + timing.ActiveStart;
+            int elapsed = scoutHitTick < 0 ? timing.Duration : (int)(clock.Tick - scoutHitTick);
             bool attacking = elapsed < timing.Duration;
             if (attacking)
                 scoutActions.ReadMelee(actor.MeleeId, scoutHitNumber, timing, elapsed, clock.Tick);

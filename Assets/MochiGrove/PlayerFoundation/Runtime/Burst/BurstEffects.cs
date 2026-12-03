@@ -128,6 +128,7 @@ namespace MochiGrove.PlayerFoundation.Runtime.Burst
                 var plan = light.Plan;
                 if (!BurstId.Valid(plan.Execution) || !BurstCasting.Finite(plan.Origin) || plan.Tick < 0 ||
                     plan.Tick > tick || plan.EndTick <= plan.Tick || light.TraceId != TraceId(plan.Execution) ||
+                    light.ElapsedBeforeRestore < 0 || light.ElapsedBeforeRestore > 1200 ||
                     !ids.Add(light.TraceId) || string.IsNullOrWhiteSpace(plan.RegionId) ||
                     !BurstId.Valid(plan.ElementId) || !BurstId.Valid(plan.MethodId) || !BurstId.Valid(plan.ProfileId) ||
                     plan.RadiusMeters != 0 || !(plan.CostMana is >= 8 and <= 40) ||

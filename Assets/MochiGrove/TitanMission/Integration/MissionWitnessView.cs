@@ -1,5 +1,6 @@
 using System;
 using MochiGrove.Agents.Runtime;
+using MochiGrove.Gameplay.Runtime.Actions;
 using MochiGrove.Gameplay.Runtime.Localization;
 using MochiGrove.Gameplay.Runtime.Timing;
 using MochiGrove.NpcReaction.Runtime;
@@ -45,6 +46,7 @@ namespace MochiGrove.TitanMission.Integration
         internal bool AtPost => HorizontalDistanceSquared(transform.position, route.post) <= .35f * .35f;
         internal int ScanIntervalTicks => Mathf.CeilToInt(reaction.ScanInterval * SimulationClock.TicksPerSecond);
         internal long NextPlayerAttack { get; set; }
+        internal ActionCoordinator ActionGate { get; } = new();
         internal bool SpokenToPlayer { get; set; }
         internal AppraisalDecision PlayerDecision { get; set; }
         internal string PlayerSightTrack { get; set; }

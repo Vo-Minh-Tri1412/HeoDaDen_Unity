@@ -20,7 +20,7 @@ namespace MochiGrove.Dialogue.Runtime.Definitions
         {
             var errors = FindErrors(hooks, variants, voices, commands, aliases);
             if (errors.Count != 0)
-                throw new ArgumentException(string.Join(Environment.NewLine, errors));
+                throw new ArgumentException(string.Join(System.Environment.NewLine, errors));
 
             foreach (var hook in hooks)
             {

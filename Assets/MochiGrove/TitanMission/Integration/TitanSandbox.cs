@@ -418,6 +418,7 @@ namespace MochiGrove.TitanMission.Integration
             actions.AddRange(props.Interactions);
             host.AddWildlifeInteractions(actions);
             host.AddVendorInteraction(actions);
+            host.AddTabbyInteraction(actions);
             host.AddAgentCarryInteractions(actions);
             host.AddContainerInteractions(actions);
             pickups = new NearbyInteractions(host.ContainerReach, PickupObstructed, actions.ToArray());

@@ -23,4 +23,9 @@ MonoBehaviour:
   traces:
   - Sound
   traceRange: 18
-  overrides: []
+  overrides:
+  - method: {fileID: 11400000, guid: d6a5c7ff40774e59a7c109850a0b7387, type: 2}
+    spell: {fileID: 0}
+    burst: {fileID: 11400000, guid: 8942467d796a48b88f65514845434a17, type: 2}
+    requireBurstOverride: 1
+    requiredFlag:

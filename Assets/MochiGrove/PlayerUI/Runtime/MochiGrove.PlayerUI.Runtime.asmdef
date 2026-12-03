@@ -1,5 +1,5 @@
 {
     "name": "MochiGrove.PlayerUI.Runtime",
     "rootNamespace": "MochiGrove.PlayerUI",
-    "references": ["Unity.ugui", "Unity.TextMeshPro", "MochiGrove.Gameplay.Runtime", "Unity.InputSystem", "MochiGrove.PlayerFoundation.Contracts", "MochiGrove.Agents.Runtime.Awareness"]
+    "references": ["Unity.ugui", "Unity.TextMeshPro", "MochiGrove.Gameplay.Runtime", "Unity.InputSystem", "MochiGrove.PlayerFoundation.Contracts", "MochiGrove.Agents.Runtime.Awareness", "MochiGrove.PlayerMap.Runtime"]
 }

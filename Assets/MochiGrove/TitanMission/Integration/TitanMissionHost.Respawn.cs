@@ -44,7 +44,7 @@ namespace MochiGrove.TitanMission.Integration
             EndChannel();
             sandbox.ReleaseMatter();
             if (sandbox.Orb.Active) sandbox.Orb.End();
-            if (Mounted) { Session.Expedition.State.mounted = false; ApplyRiding(); }
+            ReleaseMountForDeath(fellAt);
             if (panel != PlayerPanel.None) SetPanel(PlayerPanel.None);
             if (Session.Data.sandbox.eggOwner == SandboxEggOwner.Player &&
                 inventory.Bag.Ledger.TryConsume(TitanSandbox.EggItemId, 1, inventory.Bag.Personal()))
@@ -63,6 +63,7 @@ namespace MochiGrove.TitanMission.Integration
             if (recoveryLeft > 0) return;
             recovering = false;
             vitals.Revive(respawnHealth, respawnRest, respawnSkipSeconds, inventory.Stats.MaxHealth);
+            punchCombat?.Revive(TravellerSubject);
             actor.RestoreResources(inventory.Stats.MaxMana * respawnMana);
             Say(GameStrings.Get("notice.player_woke"));
         }

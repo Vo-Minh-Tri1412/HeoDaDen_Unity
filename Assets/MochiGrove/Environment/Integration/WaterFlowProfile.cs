@@ -15,6 +15,9 @@ namespace MochiGrove.Environment.Integration
         [SerializeField, Min(.01f)] private float volumePerCast = 4f;
         [SerializeField] private Vector3 puddleSize = new Vector3(1.65f, .16f, 1.65f);
         [SerializeField] private LayerMask groundLayers = ~(1 << 2);
+        public EnvironmentalMaterialDefinition WaterMaterial => waterMaterial;
+        public Material WaterVisualMaterial => waterVisualMaterial;
+        public float VolumePerCast => volumePerCast;
 
         public override IWorldInfluence Open(in WorldInfluenceContext context)
         {

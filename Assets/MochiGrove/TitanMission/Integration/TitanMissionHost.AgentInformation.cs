@@ -38,7 +38,8 @@ namespace MochiGrove.TitanMission.Integration
             using var agentSample = AgentStepMarker.Auto();
             StepPhysicalActions();
             StepExpedition(dt);
-            titan.Step(Session, actor.transform.position, dt, field);
+            var titanDestination = StepTitanScent();
+            titan.Step(Session, actor.transform.position, dt, field, titanDestination, titanFreshScent.HasValue);
             information?.ScanDeaths();
             StepScavengerBirds();
             MarkRoutineTime();

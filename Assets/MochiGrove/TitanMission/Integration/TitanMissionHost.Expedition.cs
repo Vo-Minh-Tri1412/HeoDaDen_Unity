@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using MochiGrove.Agents.Runtime;
+using MochiGrove.Gameplay.Runtime.Contracts.Actions;
 using MochiGrove.Gameplay.Runtime.Input;
 using MochiGrove.Gameplay.Runtime.Interaction;
 using MochiGrove.Gameplay.Runtime.Localization;
@@ -16,7 +18,6 @@ namespace MochiGrove.TitanMission.Integration
         internal static readonly ProfilerMarker HorseStepMarker = new("MochiGrove.TitanMission.Horse.Step");
         private const float AutoRideArrivalRadius = 2.2f;
         private const float AutoRideHorseRadius = 0.45f;
-        private const float AutoRideBlockedTimeout = 0.75f;
         private const float AutoRideMaxSegment = 45f;
 
         [SerializeField] private FoundationItem rawMeat, cookedMeat, hide;
@@ -29,12 +30,9 @@ namespace MochiGrove.TitanMission.Integration
         [SerializeField] private CarryLoad horseLoad;
         private ExpeditionSupplies supplies;
         private MissionNavigation horseNavigator;
-        private bool cargoOpen, ridingPose, autoRiding;
-        private Vector3 autoRideWorldDir;
-        private float autoRideBlockedSeconds;
+        private bool cargoOpen, ridingPose;
         private float modelFootY;
-        private float mountSpeedMultiplier = 1f;
-        internal bool AutoRiding => autoRiding && Mounted;
+        internal bool AutoRiding => mountTravel != null && mountTravel.TryRead(HorseSubject, out var seat) && seat.autoTravel;
         internal bool CargoOpen => cargoOpen && NearHorse && Session.IsField;
         internal GridContainer Saddlebag => supplies?.Saddlebag;
         /// <summary>Walking-speed factor from carried mass (1 = unburdened).</summary>
@@ -160,92 +158,35 @@ namespace MochiGrove.TitanMission.Integration
 
         private void ToggleMount()
         {
-            var state = Session.Expedition.State;
-            if (state.mounted)
-            {
-                state.mounted = false;
-                CancelAutoRide(notify: false);
-            }
-            else if (NearHorse && state.mountAlarmUntil <= Session.Data.clock && Session.Data.stage == MissionStage.Campaign)
-            {
-                state.mounted = true;
-                Place(horse.position + Vector3.up * .08f);
-            }
-            else { Say(GameStrings.Get("notice.mount_need_calm_horse")); return; }
-            actor.Interaction.Cancel();
-            cargoOpen = false;
-            ApplyRiding();
-            Say(GameStrings.Get(state.mounted ? "notice.mounted" : "notice.dismounted"));
+            if (!RequestMountOrder()) Say(GameStrings.Get("notice.mount_need_calm_horse"));
         }
 
         private void ToggleAutoRide()
         {
-            if (!Mounted || !Session.IsField || recovering) return;
-            if (autoRiding)
-            {
-                CancelAutoRide(notify: true);
-                return;
-            }
-            if (!TryGetWaypointWorld(out _))
+            if (!Mounted || !Session.IsField || recovering || mountTravel == null) return;
+            if (AutoRiding) { CancelAutoRide(notify: true); return; }
+            if (!TryGetWaypointWorld(out var target))
             {
                 Say(GameStrings.Get("notice.autoride_no_waypoint"));
                 return;
             }
-            autoRiding = true;
-            autoRideBlockedSeconds = 0f;
-            autoRideWorldDir = Vector3.zero;
-            horseNavigator ??= ((MissionField)field).CreateNavigation(blockers, heavy: false, radius: AutoRideHorseRadius);
-            Say(GameStrings.Get("notice.autoride_started"));
+            if (mountTravel.TryOrder(new ActionExecutionId(TravellerSubject, ++sessionExecution), HorseSubject, AgentTick,
+                RideOrder.StartWaypoint, AgentPoint(target))) Say(GameStrings.Get("notice.autoride_started"));
         }
 
         internal void CancelAutoRide(bool notify = false)
         {
-            bool wasActive = autoRiding;
-            autoRiding = false;
-            autoRideWorldDir = Vector3.zero;
-            autoRideBlockedSeconds = 0f;
+            bool wasActive = AutoRiding;
+            mountTravel?.InvalidateWaypoint(HorseSubject);
             if (notify && wasActive) Say(GameStrings.Get("notice.autoride_cancelled"));
         }
 
         private GameplayInputFrame TravelInput(GameplayInputFrame input)
         {
-            if (Exhausted && input.Sprint) // too tired to run
+            if (Exhausted && input.Sprint)
                 input = new GameplayInputFrame(input.Move, input.Pointer, input.Attack, input.Aim, input.DrawPressed,
                     input.DrawReleased, input.Jump, false, input.Pause, input.Dodge);
-            if (!Mounted) return input;
-
-            Vector2 move = input.Move;
-            if (autoRiding)
-            {
-                if (input.Move.sqrMagnitude > .01f)
-                {
-                    CancelAutoRide(notify: true);
-                }
-                else
-                {
-                    move = Vector2.zero;
-                    if (autoRideWorldDir.sqrMagnitude > 1e-4f)
-                    {
-                        Vector3 camForward = view.Forward;
-                        Vector3 camRight = view.Right;
-                        camForward.y = 0f;
-                        camRight.y = 0f;
-                        if (camForward.sqrMagnitude > 1e-6f) camForward.Normalize();
-                        if (camRight.sqrMagnitude > 1e-6f) camRight.Normalize();
-                        move = new Vector2(Vector3.Dot(autoRideWorldDir, camRight), Vector3.Dot(autoRideWorldDir, camForward));
-                        if (move.sqrMagnitude > 1f) move.Normalize();
-                    }
-                }
-            }
-
-            var state = Session.Expedition.State;
-            var profile = tuning.expedition;
-            bool sprint = input.Sprint && state.mountStamina > 1 && state.mountAlarmUntil <= Session.Data.clock;
-            mountSpeedMultiplier = profile.mountSpeed * HorsePace;
-            actor.Motor.SetSpeedMultiplier(mountSpeedMultiplier);
-            // Riding: aim and cast while moving; no melee, no jump.
-            return new GameplayInputFrame(move, input.Pointer, input.Attack && input.Aim, input.Aim,
-                input.DrawPressed, input.DrawReleased, false, sprint, input.Pause);
+            return MountMotorInput(input);
         }
 
         private void ApplyRiding()
@@ -273,138 +214,8 @@ namespace MochiGrove.TitanMission.Integration
                 animal.StepSandbox(sandbox, missionField, actor.transform.position, dt, blockers, stepWildlife);
             }
             using var horseSample = HorseStepMarker.Auto();
-            if (!active && Mounted)
-            {
-                state.mounted = false;
-                CancelAutoRide(notify: false);
-                ApplyRiding();
-            }
             if (horse.gameObject.activeSelf != active) horse.gameObject.SetActive(active);
-            if (!active) return;
-
-            var away = state.mount - Session.Data.titan;
-            away.y = 0;
-            bool alarm = away.sqrMagnitude < profile.mountAlarmRange * profile.mountAlarmRange;
-            if (alarm && state.mountAlarmUntil <= Session.Data.clock)
-                Say(GameStrings.Get("notice.horse_spooked"));
-            if (alarm)
-            {
-                state.mountAlarmUntil = Session.Data.clock + profile.mountAlarmSeconds;
-                CancelAutoRide(notify: false);
-            }
-            if (Mounted)
-            {
-                StepAutoRide(dt, missionField);
-                var foot = actor.transform.position;
-                if (missionField.TrySurface(foot, out var ground)) foot.y = ground.point.y;
-                state.mount = foot;
-                horse.rotation = actor.transform.rotation;
-                float speed = actor.Motor.HorizontalSpeed;
-                state.mountStamina = Mathf.Clamp(state.mountStamina + dt *
-                    (speed > actor.BaseWalkSpeed * mountSpeedMultiplier + .5f ? -profile.staminaDrain : profile.staminaRecovery), 0, 100);
-            }
-            else
-            {
-                CancelAutoRide(notify: false);
-                state.mountStamina = Mathf.Min(100, state.mountStamina + dt * profile.staminaRecovery);
-                if (alarm && away.sqrMagnitude > .01f)
-                {
-                    Vector3 next = state.mount + away.normalized * (2 * dt);
-                    if (missionField.SupportAt(next, heavy: false) == FieldReadiness.Ready &&
-                        missionField.TrySurface(next, out var ground))
-                        state.mount = ground.point;
-                }
-            }
-            horse.position = state.mount;
-            if (!NearHorse || Mounted) cargoOpen = false;
-        }
-
-        private void StepAutoRide(float dt, MissionField missionField)
-        {
-            if (!autoRiding) return;
-            if (!Mounted || Session.Data.stage != MissionStage.Campaign || recovering || !TryGetWaypointWorld(out var destination))
-            {
-                CancelAutoRide(notify: false);
-                return;
-            }
-
-            Vector3 origin = actor.transform.position;
-            Vector3 toDest = destination - origin;
-            toDest.y = 0f;
-            float remaining = toDest.magnitude;
-            if (remaining <= AutoRideArrivalRadius)
-            {
-                CancelAutoRide(notify: false);
-                Say(GameStrings.Get("notice.autoride_arrived"));
-                return;
-            }
-
-            Vector3 dirToDest = toDest / remaining;
-            Vector3 subGoal = destination;
-            bool hasLoadedSubGoal = remaining <= AutoRideMaxSegment && missionField.StreamAt(destination, includePresentation: true) == FieldReadiness.Ready;
-            if (!hasLoadedSubGoal)
-            {
-                for (float dist = Mathf.Min(remaining, AutoRideMaxSegment); dist >= 8f; dist -= 8f)
-                {
-                    Vector3 candidate = origin + dirToDest * dist;
-                    if (missionField.StreamAt(candidate, includePresentation: true) == FieldReadiness.Ready)
-                    {
-                        subGoal = candidate;
-                        hasLoadedSubGoal = true;
-                        break;
-                    }
-                }
-            }
-
-            bool stepped = false;
-            Vector3 grounded = origin;
-            float probeStep = Mathf.Clamp(actor.BaseWalkSpeed * mountSpeedMultiplier * 0.35f, 1.0f, Mathf.Min(remaining, 3.0f));
-            if (hasLoadedSubGoal)
-            {
-                horseNavigator ??= missionField.CreateNavigation(blockers, heavy: false, radius: AutoRideHorseRadius);
-                stepped = horseNavigator.Advance(origin, subGoal, Session.Data.clock, probeStep, out grounded);
-                if (!stepped)
-                {
-                    Vector3 localDir = subGoal - origin;
-                    localDir.y = 0f;
-                    if (localDir.sqrMagnitude > 1e-4f)
-                    {
-                        localDir.Normalize();
-                        float[] steerAngles = { 0f, 22f, -22f, 45f, -45f };
-                        for (int i = 0; i < steerAngles.Length; i++)
-                        {
-                            Vector3 candidateDir = steerAngles[i] == 0f
-                                ? localDir
-                                : Quaternion.Euler(0f, steerAngles[i], 0f) * localDir;
-                            if (missionField.TryNavigationStep(origin, origin + candidateDir * probeStep, false, AutoRideHorseRadius, blockers, out grounded))
-                            {
-                                stepped = true;
-                                break;
-                            }
-                        }
-                    }
-                }
-            }
-
-            if (stepped)
-            {
-                Vector3 delta = grounded - origin;
-                delta.y = 0f;
-                if (delta.sqrMagnitude > 1e-6f)
-                {
-                    autoRideWorldDir = delta.normalized;
-                    autoRideBlockedSeconds = 0f;
-                    return;
-                }
-            }
-
-            autoRideWorldDir = Vector3.zero;
-            autoRideBlockedSeconds += dt;
-            if (autoRideBlockedSeconds >= AutoRideBlockedTimeout)
-            {
-                CancelAutoRide(notify: false);
-                Say(GameStrings.Get("notice.autoride_blocked"));
-            }
+            StepMountTravel();
         }
     }
 }
