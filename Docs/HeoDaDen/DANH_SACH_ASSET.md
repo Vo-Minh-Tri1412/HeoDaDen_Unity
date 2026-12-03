@@ -19,6 +19,10 @@ Mục tiêu: một khu chơi thống nhất "như game thật" (xem [UX audit](U
 - **Q1:** cư dân là **con vật nhân hóa** (như trong vault). Lính và dân cũng là thú nhân hóa; loài cụ thể chờ tác giả.
 - **Q2:** Mèo mướp và ông mèo trắng già là mèo nhân hóa, phải đúng chuẩn **Humanoid**. Mèo mướp quan trọng nhất là **giữ được nét mặt** theo ảnh tham chiếu tác giả gửi. Nhân vật đặc trưng hoặc khó tìm: làm bằng **Meshy**, dùng **smart topology** (rút kinh nghiệm Tuxedo).
 - **Q3:** The Blue dự kiến dựng bằng Meshy; cách làm và animation đang bàn với tác giả.
+- **Lính (04/12):** dùng model **hiệp sĩ giáp kín, che mặt** (không lộ loài) — tìm gói có sẵn, nhiều biến thể giáp.
+- **Dân (04/12):** tìm asset **thú nhân hóa** có sẵn, hợp chuẩn phong cách hướng C.
+- **Thú hoang (04/12):** **thú thật**, ưu tiên nguồn tác giả đã chọn: Rip Vertices Studio và Animated3D (W9).
+- **Nhân vật đặc trưng** (Mèo mướp, ông mèo trắng già, The Blue, Rich man): Meshy theo chuẩn [phong cách nhân vật](GDD/09c-Chuan-phong-cach-nhan-vat.md).
 
 ## 1. Nhân vật
 
