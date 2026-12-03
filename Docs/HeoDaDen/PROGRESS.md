@@ -1,7 +1,7 @@
 # Tiến độ HeoDaDen — "The Blue"
 
 File này do Lead (Claude) cập nhật sau mỗi lần kiểm chứng kết quả. Bạn mở file này để biết đang tới đâu, không cần hỏi.
-Cập nhật lần cuối: **04/12/2026 00:20**.
+Cập nhật lần cuối: **04/12/2026 01:15**.
 
 **Ký hiệu:** ✅ xong và đã kiểm chứng · 🔄 đang làm · 📝 đang thiết kế · ⏳ chờ (ghi lý do) · ⬜ chưa bắt đầu · 🙋 cần bạn quyết
 
@@ -88,6 +88,7 @@ Mọi hệ thống đều đi qua 6 bước theo [chuẩn thiết kế hệ th�
 
 | Ngày | Việc | Bằng chứng |
 |---|---|---|
+| 04/12 01:10 | Đợt 3: bản đồ kiến thức và sổ ghi (thanh kéo giờ), gói tin quả cầu, thông báo góc màn hình, hội thoại và mua bán, diễn hoảng sợ (F2), tiếng bước chân theo bề mặt mà lính nghe được | commit c60979e3 · EditMode 797/797 · PlayMode 80/81 · chưa chơi tay |
 | 04/12 00:15 | Đợt 2 phần 2: cận chiến, phóng tỏa (có Nước, tàng hình, pháo sáng), lên/xuống ngựa, The Blue tìm trứng theo mùi, lệnh trinh sát của Mèo mướp | commit 6eb9e0bc · EditMode 711/711 · PlayMode 158/159 · chưa chơi tay |
 | 03/12 23:00 | Tài liệu thiết kế dựng lại thành bộ GDD nhiều file, đủ bảng M, S, Sc, I | commit 8fbdecbe · [mục lục](GDD/00-Muc-luc.md) |
 | 03/12 23:00 | Đợt 2 phần 1 (lính thấy, mua bán, đòn lính, quả cầu, lén siết) + hệ animation mới cho Tuxedo và lính | commit dad9a553 · EditMode 711/711 · PlayMode 148/149 (1 bỏ qua: cần bản bake v005) · chưa chơi tay |
