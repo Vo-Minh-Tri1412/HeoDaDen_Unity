@@ -2,7 +2,7 @@
 
 ## Mục đích trong gameplay
 
-Đồng đội độc lập, có thể chiến đấu. Quan hệ với cô giúp người chơi nhìn ra tác động của lựa chọn lên người khác. Cô từ Làng Phép Thuật, tự thám thính kinh đô và chọn Tuxedo. Hai người đã thân nhau từ Chương 1. Thầy của cô là mèo trắng già, người giao nhiệm vụ (04/12/2026). Nhân vật Mèo trắng (mèo nhỏ) trong vault là người khác, có tuyến riêng.
+Đồng đội độc lập, có thể chiến đấu. Quan hệ với cô giúp người chơi nhìn ra tác động của lựa chọn lên người khác. Cô từ Làng Phép Thuật, tự thám thính kinh đô và chọn Tuxedo. Hai người đã thân nhau từ Chương 1; lúc đó Tuxedo không biết gì về việc cô thám thính (cốt truyện Chương 1, tác giả viết sau). Thầy của cô là mèo trắng già, người giao nhiệm vụ (04/12/2026). Nhân vật Mèo trắng (mèo nhỏ) trong vault là người khác, có tuyến riêng.
 
 ## Người chơi làm gì
 

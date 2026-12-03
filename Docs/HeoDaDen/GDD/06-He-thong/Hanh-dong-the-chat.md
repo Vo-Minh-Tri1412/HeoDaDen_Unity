@@ -13,7 +13,7 @@ Dựa hướng nhìn chọn đối tượng hợp lệ. Lẻn, vật, ôm siết
 | ID | Luật | Trạng thái |
 | --- | --- | --- |
 | Tương tác | Một hệ động từ và điều kiện. Nhắm đối tượng theo hướng nhìn, nhắc phím có thể bản địa hóa, phím đổi được. | Đã chốt · 02/12/2026 |
-| W1–W7 | Lựa chọn không giết bằng hành động. Cơ thể, bảo hộ, sức và tính khí ảnh hưởng kết quả. | Đã chốt · 03/12/2026 |
+| Không giết | Hạ ngất, trói, dọa chạy là hành động trong thế giới (lén, ôm siết…), không phải lựa chọn trong menu. Cơ thể, bảo hộ, sức và tính khí ảnh hưởng kết quả. | Đã chốt · 03/12/2026 |
 | Tác động | Sinh vật chịu sát thương, đồ vật bị ảnh hưởng theo tính chất. Thi thể và dấu còn lại có thể bị tác động. Xóa dấu vẫn giữ tin người khác đã nhận. | Đã chốt · 02/12/2026 |
 | Các pha | Thử tiếp cận, canh tư thế, kiểm tiếp xúc/giáp, giữ và thả. Hậu quả tính khi pha hoàn thành. Có thể bị ngắt bởi di chuyển, thương tích hoặc người thứ ba. | Đề xuất · 03/12/2026 |
 | Đồ gắn | Giáp cổ, mũ, đồ cầm và điểm gắn phải gắn với bộ phận ở các loại cơ thể. | Đã chốt · 02/12/2026 |

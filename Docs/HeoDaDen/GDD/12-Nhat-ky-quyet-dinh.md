@@ -43,7 +43,7 @@ Mỗi dòng ghi thay đổi hoặc nhóm quyết định cùng ngày. File chủ
 | Đã chốt | Người chơi học dần trong Chương 2; cách dạy thiết kế cùng tác giả. | [Vòng chơi](04-Vong-choi.md) |
 | Đã chốt | Vẽ phép thì thời gian luôn chậm lại như bản hiện tại. | [Phép thuật](06-He-thong/Phep-thuat.md) |
 | Đã chốt | Mèo trắng già (thầy Mèo mướp) là người giao nhiệm vụ, ứng cử viên trưởng làng. Khác nhân vật Mèo trắng (mèo nhỏ) trong vault. | [Nhiệm vụ](03-Nhiem-vu-The-Blue.md) |
-| Đã chốt | Tuxedo và Mèo mướp thân nhau từ Chương 1. | [Mèo mướp](05-Nhan-vat/Meo-muop.md) |
+| Đã chốt | Tuxedo và Mèo mướp thân nhau từ Chương 1; Tuxedo không biết gì về việc cô thám thính. Chi tiết là cốt truyện Chương 1, tác giả viết sau. | [Mèo mướp](05-Nhan-vat/Meo-muop.md) |
 | Đã chốt hướng | Nguyên tố mở dần theo cốt truyện, Chương 2 có thể chưa mở hết; hiện để đủ bảy để thử hệ thống. | [Phép thuật](06-He-thong/Phep-thuat.md) · [Tiến triển](06-He-thong/Tien-trien-cua-Tuxedo.md) |
 | Đã chốt | Cảnh mở đầu: đá ma lực chỉ là chi tiết truyện; bắn trượt thì làm lại từ lúc thời gian chậm. Thân nhiệt ở cảnh này tính sau. | [Nhiệm vụ](03-Nhiem-vu-The-Blue.md) |
 

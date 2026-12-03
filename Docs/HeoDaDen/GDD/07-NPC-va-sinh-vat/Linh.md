@@ -68,6 +68,21 @@ Trong bản thử lén lút, chốt có quyền theo ranh, trinh sát kiểm d�
 | H7 | Một đội không báo cáo định kỳ | Có chuyện | Cử người đi tìm | Đã chốt · 03/12/2026 |
 | H8 | Thấy pháo sáng từ đồn | Tín hiệu lạ | Cử một toán nhỏ điều tra | Đã chốt · 03/12/2026 |
 
+### H theo mức cảnh giác của đồn
+
+Bản theo trục do Lead đề xuất ngày 03/12/2026 sau khi tác giả hỏi vì sao bảng H chưa theo trục. Tác giả không phản đối nên tính là đồng ý. Bảng này thay cột "Quyết định" ở trên khi đồn đang ở mức C tương ứng.
+
+| ID | Tin nhận được | C0 Bình thường | C1 Bất an | C2 Cảnh giác | C3 Truy quét | Trạng thái |
+|---|---|---|---|---|---|---|
+| H1 | Dấu chân rất to | Cử trinh sát, khu đó lên C1 | Cử ngay, tăng tuần | Cả đội; dấu mới thì lên C3 | Dồn quân | Đã chốt · 03/12/2026 |
+| H2 | Trứng lạ | Ghi lại | Cử người xem | Cử người canh | Coi là manh mối, cử đội | Đã chốt · 03/12/2026 |
+| H3 | Lính tận mắt thấy Titan | Truy quét | Truy quét | Truy quét | Dồn quân, báo thành | Đã chốt · 03/12/2026 |
+| H4 | Lính chết hoặc mất tích | Cử đội tìm, lên C2 | Lên C2, tuần đôi | Đủ ngưỡng thì truy quét | Truy quét thêm vùng | Đã chốt · 03/12/2026 |
+| H5 | Mô tả "mèo đen trắng" | K tăng chậm | K tăng, dặn để ý | K tăng nhanh, truyền mô tả | Gặp là bắt | Đã chốt · 03/12/2026 |
+| H6 | Tin từ dân | Cần hai tin trùng | Cần hai tin trùng | Một tin đủ cử người | Một tin đủ dồn quân | Đã chốt · 03/12/2026 |
+| H7 | Một đội lỡ hẹn báo cáo | Cử 1 người tìm | Cử 2 người | Cả toán, lên C2 | Coi như có địch | Đã chốt · 03/12/2026 |
+| H8 | Thấy pháo sáng | Toán nhỏ | Toán nhỏ có vũ khí | Cả đội | Dồn quân | Đã chốt · 03/12/2026 |
+
 ## Phản ứng của thế giới
 
 Chỉ huy phân biệt cảnh giác chung và mô tả kẻ dẫn dụ. Lính chết/mất tích có thể đưa C2 và mở tìm kiếm. Một sự cố khoảng 10 lính có thể gây truy quét. Tổn thất nhỏ trong cửa sổ cần nhân chứng còn chuyển tin, hoặc xác/dấu được phát hiện rồi báo. Tin Titan thực sự đến đồn mở truy quét riêng.

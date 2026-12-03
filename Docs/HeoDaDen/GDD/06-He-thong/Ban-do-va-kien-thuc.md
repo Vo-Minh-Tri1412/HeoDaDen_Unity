@@ -67,7 +67,7 @@ Khi cũ dần thì mờ và hiện tuổi. Tin muộn giữ thời điểm quan 
 
 ## Câu hỏi mở
 
-Cần chốt nguồn dạy lịch đầu A2, chỗ lộ giờ hay cả tuyến, thời gian dấu chi tiết còn hiện và phạm vi/tốc độ quả cầu. Dùng lịch qua cổng, tin vùng cầu và số thử 500 m/5 s, cũ sau 30 s, bỏ dấu chi tiết sau 120 s khi chưa chốt.
+Lịch học ở kinh đô thuộc Chương 1; bản nộp Chương 2 cho người chơi có sẵn phần kiến thức đó (04/12/2026). Cần chốt lịch có sẵn gồm giờ hay cả tuyến, thời gian dấu chi tiết còn hiện và phạm vi/tốc độ quả cầu. Dùng lịch qua cổng, tin vùng cầu và số thử 500 m/5 s, cũ sau 30 s, bỏ dấu chi tiết sau 120 s khi chưa chốt.
 
 ## Tham chiếu kỹ thuật
 
