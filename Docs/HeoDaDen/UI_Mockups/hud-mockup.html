@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HeoDaDen · HUD mockup (Lead, 04/12/2026)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --hp:#e5485d; --mp:#4fb3ff; --hunger:#ff6fae; --thirst:#4fd8e8; --rest:#a98bff; --warmth:#98e2f9; --ink:#f4f1ea; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:#101418; font-family:Inter, system-ui, sans-serif; color:var(--ink); }
+  .bar { display:flex; gap:8px; flex-wrap:wrap; padding:12px 16px; background:#161b21; border-bottom:1px solid #263039; }
+  .bar button { background:#222a33; color:#dfe7ee; border:1px solid #33404c; border-radius:8px; padding:7px 12px; font:500 13px Inter; cursor:pointer; }
+  .bar button.on { background:#33404c; border-color:#7d8fa0; color:#fff; }
+  .bar span { color:#8796a3; font-size:12px; align-self:center; margin-left:6px; }
+  .stage { position:relative; width:100%; aspect-ratio:16/9; overflow:hidden; }
+  .world { position:absolute; inset:0; background:
+      linear-gradient(180deg,#7fb6e6 0%,#b7d9f2 38%,#e8f1f7 52%,#f6f8fa 53%,#e3ebf1 100%); }
+  .ridge { position:absolute; left:0; right:0; top:34%; height:22%; background:
+      linear-gradient(170deg,transparent 40%,#c9d8e4 41%,#dfe8ef 60%,transparent 61%),
+      linear-gradient(200deg,transparent 45%,#b9cad8 46%,#d6e2eb 70%,transparent 71%); opacity:.9; }
+  .pine { position:absolute; width:0; height:0; border-left:22px solid transparent; border-right:22px solid transparent; border-bottom:70px solid #2f4a3f; }
+  .fire { position:absolute; left:58%; top:66%; width:46px; height:46px; border-radius:50% 50% 45% 45%;
+      background:radial-gradient(circle at 50% 70%,#fff3b0 0 18%,#ffb347 30%,#ff6a2b 55%,transparent 70%); filter:blur(.3px); }
+  .npc { position:absolute; width:16px; height:44px; border-radius:8px 8px 4px 4px; }
+  .vignette { position:absolute; inset:0; pointer-events:none; transition:box-shadow .6s ease, opacity .6s ease; }
+  .hud { position:absolute; inset:0; pointer-events:none; text-shadow:0 0 8px rgba(0,0,0,.85), 0 1px 2px rgba(0,0,0,.9); }
+  .fadeable { transition:opacity .5s ease; }
+  .vitals { position:absolute; left:3%; bottom:6%; width:24%; }
+  .meter { height:12px; border-radius:7px; background:rgba(10,14,18,.45); overflow:hidden; margin:6px 0 10px; }
+  .meter > i { display:block; height:100%; border-radius:7px; }
+  .lbl { display:flex; justify-content:space-between; font:600 13px Inter; letter-spacing:.02em; }
+  .needs { display:flex; gap:14px; margin-top:8px; }
+  .need { position:relative; width:52px; height:52px; border-radius:50%; display:grid; place-items:center; font:600 12px Inter; }
+  .need svg { position:absolute; inset:0; }
+  .need b { position:relative; font:600 11px Inter; }
+  .need.alert { animation:pulse 1s ease-in-out infinite; }
+  .warmbadge { position:absolute; right:-6px; top:-6px; width:20px; height:20px; border-radius:50%; background:#ff9a3c; color:#3a1600; font:700 12px Inter; display:none; place-items:center; text-shadow:none; }
+  .minimap { position:absolute; right:3%; top:5%; width:15%; aspect-ratio:1; border-radius:50%;
+      background:radial-gradient(circle,#dfe9f0 0 55%,#c5d5e1 56% 100%); border:2px solid rgba(255,255,255,.65); }
+  .dot { position:absolute; width:10px; height:10px; border-radius:50%; transform:translate(-50%,-50%); }
+  .clock { position:absolute; right:3%; top:calc(5% + 15vw*0.62 + 6px); width:15%; text-align:center; font:500 12px Inter; color:#2b3a46; text-shadow:none; }
+  .quest { position:absolute; left:3%; top:6%; font:500 15px Inter; }
+  .quest small { display:block; font:400 12px Inter; opacity:.85; margin-top:2px; }
+  .notice { position:absolute; left:50%; top:7%; transform:translateX(-50%); font:500 14px Inter; opacity:0; }
+  .prompt { position:absolute; left:63%; top:58%; display:flex; align-items:center; gap:8px; font:600 14px Inter; }
+  .key { min-width:24px; height:24px; padding:0 6px; border-radius:6px; background:rgba(244,241,234,.92); color:#1b222a; display:grid; place-items:center; font:700 12px Inter; text-shadow:none; }
+  .hotbar { position:absolute; left:56%; bottom:5%; transform:translateX(-50%); display:flex; gap:8px; }
+  .slot { width:40px; height:40px; border-radius:10px; background:rgba(16,20,26,.38); border:1px solid rgba(255,255,255,.28); display:grid; place-items:center; font:600 11px Inter; position:relative; }
+  .slot em { position:absolute; left:4px; top:2px; font:600 9px Inter; font-style:normal; opacity:.7; }
+  .slot.sel { border-color:#ff9a3c; box-shadow:0 0 0 2px rgba(255,154,60,.35), 0 0 18px rgba(255,120,40,.45); }
+  .arc { position:absolute; left:50%; top:50%; width:34%; aspect-ratio:1; transform:translate(-50%,-50%); border-radius:50%;
+      border:4px solid transparent; border-left-color:rgba(255,196,60,.9); opacity:0; transition:opacity .4s; }
+  .title { position:absolute; inset:0; display:none; place-items:center; background:
+      linear-gradient(180deg,rgba(6,10,16,.25),rgba(6,10,16,.75)),
+      linear-gradient(180deg,#5d7fa3 0%,#a9c3d8 45%,#e7eef4 60%,#cbd8e2 100%); }
+  .title .name { font:500 italic 22px "Cormorant Garamond", serif; letter-spacing:.06em; opacity:.85; text-align:center; margin-bottom:28px; }
+  .title .start { font:600 34px "Cormorant Garamond", serif; letter-spacing:.18em; cursor:pointer; animation:breathe 2.4s ease-in-out infinite; transition:opacity .3s; text-shadow:0 2px 14px rgba(0,0,0,.45); }
+  .title .start:hover { animation:none; opacity:.45; }
+  @keyframes pulse { 0%,100% { transform:scale(1); } 50% { transform:scale(1.08); } }
+  @keyframes breathe { 0%,100% { opacity:1; } 50% { opacity:.35; } }
+  .note { padding:10px 16px; color:#8796a3; font-size:12px; }
+</style>
+</head>
+<body>
+<div class="bar" id="bar">
+  <button data-s="normal" class="on">Normal</button>
+  <button data-s="warming">Being warmed</button>
+  <button data-s="cold">Cold</button>
+  <button data-s="danger">Danger / hit</button>
+  <button data-s="casting">Casting fire</button>
+  <button data-s="hidden">In darkness</button>
+  <button data-s="off">HUD off (H)</button>
+  <button data-s="title">Title screen</button>
+  <span>Mockup only. Colours, fonts and layout are proposals.</span>
+</div>
+<div class="stage">
+  <div class="world">
+    <div class="ridge"></div>
+    <div class="pine" style="left:12%;top:52%"></div>
+    <div class="pine" style="left:16%;top:55%;transform:scale(.8)"></div>
+    <div class="pine" style="left:82%;top:50%;transform:scale(1.1)"></div>
+    <div class="fire"></div>
+    <div class="npc" style="left:70%;top:62%;background:#7a2f2f;box-shadow:inset 0 -14px 0 #4a4f57"></div>
+    <div class="npc" style="left:40%;top:63%;background:#8a7a5c"></div>
+  </div>
+  <div class="vignette" id="vig"></div>
+  <div class="hud">
+    <div class="quest fadeable" id="quest">Lead The Blue toward the ridge<small>Keep the egg warm · 2 soldiers seen nearby</small></div>
+    <div class="notice" id="notice">A villager reported you to the guards</div>
+    <div class="arc" id="arc"></div>
+    <div class="prompt fadeable" id="prompt"><span class="key">E</span>Warm up by the fire</div>
+    <div class="minimap" id="mini">
+      <div class="dot" style="left:50%;top:50%;width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:14px solid #1b2a36;border-radius:0"></div>
+      <div class="dot" style="left:64%;top:40%;background:#9b5cf6"></div>
+      <div class="dot" style="left:36%;top:62%;background:#3d8bfd"></div>
+      <div class="dot" style="left:70%;top:66%;background:#e5484d"></div>
+    </div>
+    <div class="clock" id="clock">Day 2 · 14:20 · Light snow</div>
+    <div class="vitals">
+      <div class="lbl"><span>♥ Health</span><span id="hpv">72</span></div>
+      <div class="meter"><i id="hp" style="width:72%;background:var(--hp)"></i></div>
+      <div class="lbl"><span>◆ Mana</span><span>58</span></div>
+      <div class="meter" style="height:9px"><i style="width:58%;background:var(--mp)"></i></div>
+      <div class="needs" id="needs"></div>
+    </div>
+    <div class="hotbar fadeable" id="hotbar"></div>
+  </div>
+  <div class="title" id="title">
+    <div>
+      <div class="name">Chapter 2 · Mượn chân của tôi từ người khổng lồ</div>
+      <div class="start">Click to start</div>
+    </div>
+  </div>
+</div>
+<div class="note">Rule of thumb in this mockup: survival information (health, mana, needs, minimap) is always visible and stays when the HUD is off; situational text appears and fades; frames only where a slot really is a slot (hotbar); the screen-edge glow carries background information (warmth, cold, danger, casting, darkness).</div>
+<script>
+const needs=[["Hunger","--hunger",64,"Ⅱ"],["Thirst","--thirst",48,"♢"],["Rest","--rest",70,"☾"],["Warmth","--warmth",55,"❄"]];
+const needsEl=document.getElementById("needs");
+function ring(v,color){const r=22,c=2*Math.PI*r;return `<svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="${r}" fill="rgba(10,14,18,.45)" stroke="rgba(255,255,255,.18)" stroke-width="4"/><circle cx="26" cy="26" r="${r}" fill="none" stroke="var(${color})" stroke-width="4" stroke-linecap="round" stroke-dasharray="${c*v/100} ${c}" transform="rotate(-90 26 26)"/></svg>`;}
+function drawNeeds(vals,alert,warm){needsEl.innerHTML=needs.map((n,i)=>`<div class="need ${alert[i]?"alert":""}" title="${n[0]}">${ring(vals[i],n[1])}<b style="color:var(${n[1]})">${n[3]}</b>${i==3?`<span class="warmbadge" style="display:${warm?"grid":"none"}">▲</span>`:""}</div>`).join("");}
+const els=["Fire","Ice","Water","Earth","Wind","Light","Dark","Item"];
+const hot=document.getElementById("hotbar");
+hot.innerHTML=els.map((e,i)=>`<div class="slot ${i==0?"sel":""}"><em>${i+1}</em>${e}</div>`).join("");
+const vig=document.getElementById("vig"),q=document.getElementById("quest"),p=document.getElementById("prompt"),
+      n=document.getElementById("notice"),arc=document.getElementById("arc"),title=document.getElementById("title"),hp=document.getElementById("hp"),hpv=document.getElementById("hpv");
+const edge=(c,a)=>`inset 0 0 140px 40px rgba(${c},${a})`;
+function set(s){
+  document.querySelectorAll("#bar button").forEach(b=>b.classList.toggle("on",b.dataset.s==s));
+  title.style.display=s=="title"?"grid":"none";
+  const off=s=="off";
+  [q,p,hot].forEach(e=>e.style.opacity=off?0:1);
+  q.style.opacity=off?0:(s=="normal"||s=="warming"?1:.35);
+  p.style.opacity=off?0:(s=="warming"||s=="normal"?1:0);
+  n.style.opacity=s=="danger"?1:0; arc.style.opacity=s=="danger"?1:0;
+  hp.style.width=s=="danger"?"24%":"72%"; hpv.textContent=s=="danger"?"24":"72";
+  vig.style.boxShadow= s=="warming"?edge("255,150,60",.45): s=="cold"?edge("170,225,255",.6): s=="danger"?edge("229,72,77",.55):
+     s=="casting"?edge("255,110,40",.5): s=="hidden"?edge("10,12,30",.75):"none";
+  vig.style.animation=s=="danger"?"pulse 1s ease-in-out infinite":"none";
+  const vals={normal:[64,48,70,55],warming:[64,48,70,78],cold:[64,48,70,12],danger:[64,48,70,40],casting:[64,48,70,55],hidden:[64,48,70,55],off:[64,48,70,55],title:[64,48,70,55]}[s];
+  drawNeeds(vals,[false,false,false,s=="cold"],s=="warming");
+}
+document.querySelectorAll("#bar button").forEach(b=>b.onclick=()=>set(b.dataset.s));
+set("normal");
+</script>
+</body>
+</html>
