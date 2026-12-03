@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using MochiGrove.Agents.Runtime;
 using MochiGrove.Gameplay.Runtime.Localization;
 using MochiGrove.Gameplay.Runtime.Timing;
@@ -18,7 +17,6 @@ namespace MochiGrove.TitanMission.Integration
         [SerializeField] private string witnessId;
         internal static readonly ProfilerMarker StepMarker = new("MochiGrove.TitanMission.Witness.Step");
         internal static readonly ProfilerMarker ScanMarker = new("MochiGrove.TitanMission.Witness.Scan");
-        private readonly ReactionSensor sensor = new ReactionSensor();
         private MissionCombatTarget combat;
         private WitnessSchedule route;
         private MissionField field;
@@ -30,14 +28,8 @@ namespace MochiGrove.TitanMission.Integration
         private string region;
         private Quaternion postRotation;
         private MissionNavigation navigator;
-        private Predicate<AgentTrace> acceptsStimulus;
-        private Predicate<string> expiredTrace;
         internal GuardObjective Objective { get; private set; }
         internal bool HasLiveInvestigation(double now) => appraisal.TryGetInvestigation(observer, ToTick(now), out _);
-        internal bool HasKnownTargetInSight => appraisal.HasKnownTargetInSight(observer);
-        internal event Action<MissionWitnessView, AgentTrace> Perceived;
-        private readonly HashSet<string> receivedClues = new(StringComparer.Ordinal);
-        private readonly List<AgentTrace> sampledClues = new();
         private Renderer[] visuals;
         private Collider[] colliders;
         private ElementalActorState elemental;
@@ -47,18 +39,20 @@ namespace MochiGrove.TitanMission.Integration
         public bool Presence => visible;
         internal WitnessRole Role => route.role;
         internal WitnessSchedule Route => route;
+        internal Transform Eyes => eyes;
+        internal ReactionProfile ReactionProfile => reaction;
+        internal LayerMask OcclusionMask => occlusionMask;
+        internal bool AtPost => HorizontalDistanceSquared(transform.position, route.post) <= .35f * .35f;
+        internal int ScanIntervalTicks => Mathf.CeilToInt(reaction.ScanInterval * SimulationClock.TicksPerSecond);
         internal long NextPlayerAttack { get; set; }
         internal bool SpokenToPlayer { get; set; }
         internal AppraisalDecision PlayerDecision { get; set; }
+        internal string PlayerSightTrack { get; set; }
         internal AgentPhysicalState Physical { get; set; }
         private bool Incapacitated => Physical != null &&
             (Physical.wakeAt >= 0 || Physical.bound || !string.IsNullOrEmpty(Physical.carrier));
         internal bool CanInvestigate(MissionSession session) => visible && field != null && route != null &&
             route.Military && session.Fact(witnessId).seenAt < 0 && session.Fact(witnessId).diedAt < 0;
-        internal bool SeesObject(ReactionTarget target) =>
-            sensor.Sample(eyes, target, reaction.SightRange * .6f * (field != null && target ? field.VisibilityAt(target.transform.position) : 1),
-                reaction.FieldOfView, occlusionMask).Visible;
-
         internal bool CanReactToPlayer(MissionSession session) => !Incapacitated && CanReactPhysically(session);
 
         internal bool CanReactPhysically(MissionSession session) => visible && route.role != WitnessRole.WallPublic &&
@@ -73,24 +67,14 @@ namespace MochiGrove.TitanMission.Integration
         };
         internal Vector3 PostFacing => postRotation * Vector3.forward;
 
-        internal bool TrySeePlayer(MissionSession session, Vector3 point, out float detection, bool quiet = false)
-        {
-            detection = 0;
-            float range = reaction.SightRange * field.VisibilityAt(point) * session.LocalVisibility(point) * (quiet ? .68f : 1);
-            var offset = point - eyes.position;
-            float distance = offset.magnitude;
-            if (distance <= .001f || distance > range ||
-                (distance > (quiet ? .6f : 2.5f) && Vector3.Dot(eyes.forward, offset / distance) < Mathf.Cos(reaction.FieldOfView * .5f * Mathf.Deg2Rad)) ||
-                !field.IsUnoccluded(eyes.position, point, occlusionMask)) return false;
-            detection = Mathf.Clamp01(1 - distance / range);
-            return true;
-        }
+        internal bool CanObserve(MissionSession session) =>
+            visible && !Incapacitated && session.IsField && session.Fact(witnessId).diedAt < 0;
 
-        internal bool CanSeeBirds(Vector3 point)
+        internal bool TryBeginScan(MissionSession session)
         {
-            var offset = point - eyes.position;
-            return Vector3.Dot(eyes.forward, offset.normalized) >= Mathf.Cos(reaction.FieldOfView * .5f * Mathf.Deg2Rad) &&
-                field.IsUnoccluded(eyes.position, point, occlusionMask);
+            if (!CanObserve(session) || session.Data.clock < nextScan) return false;
+            nextScan = session.Data.clock + reaction.ScanInterval;
+            return true;
         }
 
         internal void ReactToPlayer(Vector3 destination, double now, float speed)
@@ -117,11 +101,8 @@ namespace MochiGrove.TitanMission.Integration
             appraisal = agentAppraisal;
             observer = new AgentId(witnessId);
             region = session.TraceRegion;
-            receivedClues.Clear();
             nextScan = 0;
             field = missionField;
-            acceptsStimulus = signal => !receivedClues.Contains(signal.TraceId);
-            expiredTrace = id => !session.TraceField.IsActive(id, session.TraceTick);
             navigator = field?.CreateNavigation(occlusionMask, false, .28f);
             postRotation = transform.rotation;
             combat = GetComponent<MissionCombatTarget>();
@@ -136,26 +117,24 @@ namespace MochiGrove.TitanMission.Integration
         internal void BindInformation(SandboxInformation value) => information = value;
         internal void BindRoutine(Func<MissionWitnessView, bool, bool> value) => stepRoutine = value;
 
-        internal string Step(MissionSession session, ReactionTarget target)
+        internal void Step(MissionSession session)
         {
             using var stepSample = StepMarker.Auto();
             var state = session.Data;
             var fact = session.Fact(witnessId);
             if (fact.diedAt >= 0)
             {
-                appraisal.EndKnownTargetSight(observer);
                 stepRoutine?.Invoke(this, true);
                 PresentBody(fact);
-                return null;
+                return;
             }
             bool present = session.ShowingField && fact.reportedAt < 0;
             if (Incapacitated)
             {
-                appraisal.EndKnownTargetSight(observer);
                 stepRoutine?.Invoke(this, true);
                 SetPresence(present && field.StreamAt(transform.position) == FieldReadiness.Ready);
                 transform.rotation = postRotation * Quaternion.Euler(0, 0, 82);
-                return null;
+                return;
             }
             if (present && elemental != null)
             {
@@ -185,45 +164,6 @@ namespace MochiGrove.TitanMission.Integration
             }
             if (present && state.sandbox != null && field != null) present = field.StreamAt(transform.position) == FieldReadiness.Ready;
             SetPresence(present);
-            if (!session.IsField) return null;
-            if (!present || state.clock < nextScan)
-            {
-                if (!present) appraisal.EndKnownTargetSight(observer);
-                return null;
-            }
-            using var scanSample = ScanMarker.Auto();
-            nextScan = state.clock + reaction.ScanInterval;
-            float rangeForSight = reaction.SightRange * (route.Military && session.SearchActive ? session.Tuning.searchSightMultiplier : 1);
-            rangeForSight *= session.LocalVisibility(state.titan) * (field != null ? field.VisibilityAt(state.titan) : 1);
-            bool atPost = field == null || HorizontalDistanceSquared(transform.position, route.post) <= .35f * .35f;
-            var sight = atPost || investigating ? sensor.Sample(eyes, target, rangeForSight, reaction.FieldOfView, occlusionMask) : default;
-            bool confirmed = false;
-            if (sight.Visible)
-                confirmed = appraisal.ObserveKnownTarget(observer, new AgentId(target.Identity),
-                    new AgentWorldPoint(region, sight.Point), ToTick(state.clock),
-                    Mathf.CeilToInt(reaction.RecognitionSeconds * SimulationClock.TicksPerSecond),
-                    Mathf.Max(1, Mathf.CeilToInt(reaction.SightMemorySeconds * SimulationClock.TicksPerSecond)));
-            else appraisal.EndKnownTargetSight(observer);
-            string found = LookForBodies(session, rangeForSight);
-            if (found != null) return found;
-            if (confirmed && fact.seenAt < 0)
-            {
-                if (information == null) session.Witness(witnessId);
-                else information.ObserveTitan(witnessId);
-            }
-
-            receivedClues.RemoveWhere(expiredTrace);
-            if (!FieldStimulus.TryStrongest(session, field, eyes.position, occlusionMask, acceptsStimulus, sampledClues,
-                    out var signal)) return null;
-            receivedClues.Add(signal.TraceId);
-            var kind = Enum.Parse<MissionClue>(signal.KindId);
-            if (state.sandbox != null && atPost && route.Military && fact.seenAt < 0 &&
-                (kind is MissionClue.Light or MissionClue.Smoke or MissionClue.Sound or MissionClue.Darkness))
-            {
-                Investigate(signal.Location.Position, state.clock);
-                if (Physical?.gagged != true) Perceived?.Invoke(this, signal);
-            }
-            return GameStrings.Format("notice.witness_clue", route.label, ClueLabel(kind));
         }
 
         private bool followingPlayerIntent;
@@ -352,29 +292,6 @@ namespace MochiGrove.TitanMission.Integration
             Vector3 point = fact.bodyPosition;
             if (field != null && field.TrySurface(point, out var ground)) point = ground.point + Vector3.up * .25f;
             transform.SetPositionAndRotation(point, Quaternion.Euler(0, transform.eulerAngles.y, 0) * Quaternion.Euler(0, 0, 90));
-        }
-
-        private string LookForBodies(MissionSession session, float range)
-        {
-            float minimumDot = Mathf.Cos(reaction.FieldOfView * .5f * Mathf.Deg2Rad);
-            foreach (var other in session.Data.witnesses)
-            {
-                if (other.diedAt < 0 || other.bodyFoundAt >= 0 || other.id == witnessId) continue;
-                BodyEvidence evidence = default;
-                if (information != null && (!information.Bodies.TryGetBody(SandboxInformation.BodyId(other.id), out evidence) ||
-                    evidence.Disposition != BodyDisposition.AtRest || evidence.MaterialStateId == "concealed")) continue;
-                Vector3 point = information == null ? other.bodyPosition : evidence.Location.Position;
-                Vector3 body = point + Vector3.up * .3f, offset = body - eyes.position;
-                if (offset.sqrMagnitude > range * range || Vector3.Dot(eyes.forward, offset.normalized) < minimumDot) continue;
-                if (field != null ? !field.IsUnoccluded(eyes.position, body, occlusionMask) :
-                    Physics.Linecast(eyes.position, body, occlusionMask, QueryTriggerInteraction.Ignore)) continue;
-                bool found = information == null ? session.DiscoverBody(other.id, witnessId) :
-                    information.DiscoverBody(evidence, witnessId, point);
-                if (!found) continue;
-                Investigate(point, session.Data.clock);
-                return GameStrings.Format("notice.witness_body", route.label);
-            }
-            return null;
         }
 
         private void SetPresence(bool active)

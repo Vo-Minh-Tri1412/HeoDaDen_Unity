@@ -1,0 +1,7 @@
+{
+    "name": "MochiGrove.Animation.Tests.EditMode",
+    "references": ["MochiGrove.Animation.Runtime", "MochiGrove.Animation.Integration", "MochiGrove.Gameplay.Runtime"],
+    "includePlatforms": ["Editor"],
+    "optionalUnityReferences": ["TestAssemblies"],
+    "autoReferenced": false
+}

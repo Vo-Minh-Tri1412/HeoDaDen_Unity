@@ -48,6 +48,16 @@ namespace MochiGrove.Gameplay.Runtime.Actor
         private readonly Dictionary<GameObject, Queue<PatchTimedVfx>> impactPool = new();
         private bool elementInput;
         private bool active, disposed, jumpQueued;
+        private ICharacterActionView actionView;
+        public CharacterPresentation Presentation => presentation;
+        public string MeleeId => meleeId;
+        public ActionTiming MeleeTiming => melee.Snapshot().Timing;
+
+        public void BindActionView(ICharacterActionView view)
+        {
+            actionView = view;
+            presentation.BindActionView(view);
+        }
         public event Action<ActionKind, HitRequest, DamageResult> HitAccepted;
         public event Action<Vector3, bool> ProjectileCommitted;
         public event Action<AbilityFailure> AimedCastRejected;
@@ -185,7 +195,7 @@ namespace MochiGrove.Gameplay.Runtime.Actor
                     Vector3 origin = presentation.CastOrigin.position;
                     interaction.Release();
                     if (active && abilities.Phase == AbilityPhase.Releasing && interaction.LastFailure == AbilityFailure.None)
-                        ProjectileCommitted?.Invoke(origin, true);
+                        PublishCastCommit(origin, true);
                 }
                 else if (!elementInput && !frame.Aim) interaction.Cancel();
             }
@@ -198,6 +208,7 @@ namespace MochiGrove.Gameplay.Runtime.Actor
                     if (drawing.HasValue)
                     {
                         interaction.Begin(drawing.Value, realtime);
+                        UpdateActionView();
                         if (interaction.IsCapturing) actionInput.Clear();
                         else if (elementInput && interaction.LastFailure != AbilityFailure.None)
                             AimedCastRejected?.Invoke(interaction.LastFailure);
@@ -216,7 +227,7 @@ namespace MochiGrove.Gameplay.Runtime.Actor
                         if (result == AbilityFailure.None)
                         {
                             actionInput.Clear();
-                            ProjectileCommitted?.Invoke(origin, false);
+                            PublishCastCommit(origin, false);
                         }
                         else AimedCastRejected?.Invoke(result);
                     }
@@ -224,6 +235,7 @@ namespace MochiGrove.Gameplay.Runtime.Actor
                 }
             }
             if (!wantsDodge && services.Input.Mode == InputMode.Camera && frame.Jump) jumpQueued = true;
+            UpdateActionView();
         }
 
         public void Step()
@@ -231,6 +243,7 @@ namespace MochiGrove.Gameplay.Runtime.Actor
             if (!active) return;
             budget.Step(services.Clock.Tick);
             StartBufferedAction();
+            UpdateActionView();
             Vector3 actionDisplacement = evade?.Step() ?? Vector3.zero;
             Vector3 direction = CameraDirection(input.Move);
             motor.Step(new MotorCommand(direction, input.Aim ? services.View.Forward : direction, input.Sprint, jumpQueued,
@@ -240,6 +253,9 @@ namespace MochiGrove.Gameplay.Runtime.Actor
             combat.Step();
             if (!active) return;
             abilities.Step(); flights.Step();
+            UpdateActionView();
+            presentation.StepLocomotion(motor.transform.position, motor.LocalVelocity, motor.Grounded,
+                CurrentAction == ActionKind.None, services.Clock.Tick, motor.RunBlend);
         }
 
         private Vector3 CameraDirection(Vector2 move)
@@ -297,6 +313,10 @@ namespace MochiGrove.Gameplay.Runtime.Actor
                 progress = (float)elapsed / (duration - exit);
                 blend = exit > 0 ? (float)(elapsed - duration + exit) / exit : 0;
             }
+            else if (actionView != null && abilities.Phase == AbilityPhase.CollectingInput)
+            {
+                kind = ActionKind.Ability;
+            }
             presentation.Evaluate(new CharacterPose(motor.RunBlend, motor.Grounded, kind, progress, blend, motor.HorizontalSpeed, motor.Rising),
                 services.Clock.Seconds);
         }
@@ -327,8 +347,38 @@ namespace MochiGrove.Gameplay.Runtime.Actor
             evade?.Timeline.Cancel();
             abilities.CancelAll();
             actions.CancelAll();
+            actionView?.End(services.Clock.Tick);
         }
-        private void OnMelee(HitRequest request, DamageResult result) => HitAccepted?.Invoke(ActionKind.Melee, request, result);
+        private void UpdateActionView()
+        {
+            if (actionView == null) return;
+            long tick = services.Clock.Tick;
+            var execution = combat.Execution;
+            if (execution.IsRunning)
+                actionView.ReadMelee(meleeId, execution.ExecutionId, execution.Settings.Timing, execution.ElapsedTicks, tick);
+            else if (abilities.Phase == AbilityPhase.CollectingInput)
+                actionView.ReadCast(abilities.ExecutionNumber, tick);
+            else if (abilities.Phase == AbilityPhase.None)
+                actionView.End(tick);
+        }
+
+        private void PublishCastCommit(Vector3 origin, bool drawn)
+        {
+            var settings = abilities.CurrentSettings;
+            actionView?.CommitCast(abilities.ExecutionNumber, services.Clock.Tick,
+                settings.RecoveryTicks - settings.ExitBlendTicks, settings.RecoveryTicks);
+            ProjectileCommitted?.Invoke(origin, drawn);
+        }
+
+        private void OnMelee(HitRequest request, DamageResult result)
+        {
+            if (result.Applied && actionView != null)
+            {
+                UpdateActionView();
+                actionView.CommitMeleeContact(services.Clock.Tick);
+            }
+            HitAccepted?.Invoke(ActionKind.Melee, request, result);
+        }
         private void OnProjectile(HitRequest request, DamageResult result) => HitAccepted?.Invoke(ActionKind.Ability, request, result);
         private void OnImpact(ProjectileImpact impact)
         {

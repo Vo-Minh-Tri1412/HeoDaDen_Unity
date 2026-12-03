@@ -15720,6 +15720,10 @@ MonoBehaviour:
   droppedBackpackMarkerPrefab: {fileID: 0}
   playerPrefab: {fileID: 369110642942505811, guid: 6ab0b027b39b0d7469542eb7823758e4, type: 3}
   tuxedoPlayerPrefab: {fileID: 4936264568335181975, guid: 3f670ce0b5eafb3438f4478b7506c7bd, type: 3}
+  animationProfile: {fileID: 11400000, guid: ae1d4f238fba474c95ad5b80fa6e5fd1, type: 2}
+  animationScout: {fileID: 1430531923}
+  animationScoutModel: {fileID: 100050, guid: e57e9b8cd5e115f4f8d7736473e5c7fd, type: 3}
+  animationNearDistance: 32
   useLegacyPlayerAvatar: 0
   view: {fileID: 596351595}
   fieldSpawn: {fileID: 1651532651}

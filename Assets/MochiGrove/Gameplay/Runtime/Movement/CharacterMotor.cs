@@ -17,6 +17,7 @@ namespace MochiGrove.Gameplay.Runtime.Movement
         public bool Grounded => controller != null && controller.isGrounded;
         internal bool Rising => vertical > 0;
         public float HorizontalSpeed { get; private set; }
+        public Vector3 LocalVelocity { get; private set; }
         public float RunBlend => settings.Run > 0 ? Mathf.Clamp01(HorizontalSpeed / (settings.Run * EffectiveMultiplier)) : 0;
         public CharacterController Controller => controller;
 
@@ -26,7 +27,13 @@ namespace MochiGrove.Gameplay.Runtime.Movement
             settings = profile; gate = movementGate; ResetVelocity();
         }
 
-        public void ResetVelocity() { horizontal = Vector3.zero; vertical = 0; HorizontalSpeed = 0; }
+        public void ResetVelocity()
+        {
+            horizontal = Vector3.zero;
+            vertical = 0;
+            HorizontalSpeed = 0;
+            LocalVelocity = Vector3.zero;
+        }
 
         public void SetSpeedMultiplier(float multiplier)
         {
@@ -43,8 +50,12 @@ namespace MochiGrove.Gameplay.Runtime.Movement
 
         public void Step(MotorCommand command)
         {
-            if (gate == null || !controller.enabled) return;
-            if (command.Freeze) { HorizontalSpeed = 0; return; }
+            if (gate == null || !controller.enabled || command.Freeze)
+            {
+                HorizontalSpeed = 0;
+                LocalVelocity = Vector3.zero;
+                return;
+            }
             float dt = (float)SimulationClock.StepSeconds;
             Vector3 wish = command.Direction; wish.y = 0; wish = Vector3.ClampMagnitude(wish, 1);
             horizontal = command.LockHorizontal ? Vector3.zero : Vector3.MoveTowards(horizontal,
@@ -62,6 +73,7 @@ namespace MochiGrove.Gameplay.Runtime.Movement
             if ((collisions & CollisionFlags.Above) != 0 && vertical > 0) vertical = 0;
             Vector3 displacement = transform.position - before; displacement.y = 0;
             HorizontalSpeed = displacement.magnitude / dt;
+            LocalVelocity = transform.InverseTransformDirection(displacement / dt);
         }
     }
 }

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using MochiGrove.Agents.Runtime;
+using MochiGrove.Gameplay.Runtime.Contracts.Actions;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
@@ -334,6 +335,49 @@ namespace MochiGrove.Agents.Tests.EditMode
             Assert.That(world.Applied[1].StageIndex, Is.EqualTo(1));
             Assert.That(restored.TryRelease(Player, 1, 5), Is.True);
             Assert.That(restored.TryStart(Living(Player, "hold", tick: 5)), Is.False);
+        }
+
+        [Test]
+        public void PendingReleaseRetainsItsCauseAndIncarnationsAcrossCheckpoint()
+        {
+            var verb = RegisterHold();
+            var driver = new SubjectRef(SubjectKind.Agent, Player.Value, 4);
+            var target = new SubjectRef(SubjectKind.Agent, Target.Value, 11);
+            var execution = new ActionExecutionId(driver, 1);
+            var downed = new List<Incapacitated>();
+            service.IncapacitationCommitted += downed.Add;
+            Assert.That(service.TryStart(new PhysicalActionRequest(execution, new PhysicalActionTarget(target), "hold", 0)),
+                Is.True);
+            service.Step(Player, 2);
+            service.Step(Player, 2);
+            Assert.That(downed.Count, Is.EqualTo(1));
+            Assert.That(downed[0].Cause.Execution, Is.EqualTo(execution));
+            Assert.That(downed[0].Target, Is.EqualTo(target));
+            Assert.That(downed[0].WakeTick, Is.EqualTo(7));
+
+            var older = new ActionExecutionId(new SubjectRef(driver.Kind, driver.InstanceId, driver.Generation - 1), 1);
+            Assert.That(service.TryEnd(older, PhysicalReleaseCause.Voluntary, 3), Is.EqualTo(PhysicalReleaseResult.Rejected));
+            world.Reject = effect => effect.StageIndex == PhysicalActions.ReleaseStageIndex;
+            Assert.That(service.TryEnd(execution, PhysicalReleaseCause.Voluntary, 3),
+                Is.EqualTo(PhysicalReleaseResult.PendingPlacement));
+
+            var saved = JsonUtility.FromJson<PhysicalActionsSnapshot>(JsonUtility.ToJson(actions.CaptureSnapshot()));
+            var restored = NewService();
+            restored.Register(verb, "fixture.release");
+            Assert.That(restored.TryRestore(saved), Is.True);
+            var outcomes = new List<PhysicalActionOutcome>();
+            restored.Committed += outcomes.Add;
+            restored.IncapacitationCommitted += downed.Add;
+            world.Reject = null;
+            restored.Step(Player, 4);
+            restored.Step(Player, 4);
+            Assert.That(restored.TryEnd(execution, PhysicalReleaseCause.Restore, 4),
+                Is.EqualTo(PhysicalReleaseResult.AlreadyReleased));
+            Assert.That(downed.Count, Is.EqualTo(1));
+            Assert.That(outcomes.Count, Is.EqualTo(1));
+            Assert.That(outcomes[0].Effect.Request.ExecutionId, Is.EqualTo(execution));
+            Assert.That(outcomes[0].Effect.Request.Target.Subject, Is.EqualTo(target));
+            Assert.That(outcomes[0].ReleaseCause, Is.EqualTo(PhysicalReleaseCause.Voluntary));
         }
 
         private PhysicalActions NewService() => new(world, world, world);

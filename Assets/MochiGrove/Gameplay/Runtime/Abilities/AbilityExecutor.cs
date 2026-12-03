@@ -20,6 +20,7 @@ namespace MochiGrove.Gameplay.Runtime.Abilities
         private long releaseAt;
         private bool disposed;
         public AbilityPhase Phase { get; private set; }
+        internal long ExecutionNumber => token.Value;
         public ProjectileSettings CurrentSettings => settings;
         public bool IsCollectingInput => Phase == AbilityPhase.CollectingInput && actions.Owns(token);
         public int ReleaseElapsedTicks => Phase == AbilityPhase.Releasing ? (int)(clock.Tick - releaseAt + settings.RecoveryTicks) : 0;

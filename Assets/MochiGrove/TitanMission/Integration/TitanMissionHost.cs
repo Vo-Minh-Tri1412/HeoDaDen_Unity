@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.IO;
 using System.Linq;
+using MochiGrove.Agents.Runtime;
 using MochiGrove.Environment.Integration;
 using MochiGrove.Gameplay.Runtime.Abilities;
 using MochiGrove.Gameplay.Runtime.Actor;
@@ -54,7 +55,6 @@ namespace MochiGrove.TitanMission.Integration
         private InputModeRouter modes;
         private GameplayInputSource controls;
         private MissionInput commands;
-        private readonly ReactionSensor scout = new ReactionSensor();
         private TimeOverrideLease pause;
         private InputModeLease ui, quickWheelUi;
         private WorldContainerMarkerPresenter containerMarkers;
@@ -241,9 +241,9 @@ namespace MochiGrove.TitanMission.Integration
                     var route = Array.Find(tuning.witnesses, candidate => candidate.id == witness.Identity);
                     if (route == null) throw new InvalidOperationException("Unknown scene witness: " + witness.Identity);
                     witness.Bind(Session, route, field, appraisal, sandbox);
-                    witness.Perceived += RelayFieldStimulus;
                 }
                 foreach (var target in GetComponentsInChildren<MissionCombatTarget>(true)) target.Bind(Session);
+                BindWitnessPerception();
                 BindAgentAppraisal();
                 BindAgentInformation();
                 BindAgentRoutines();
@@ -256,6 +256,7 @@ namespace MochiGrove.TitanMission.Integration
                 sandbox.Bind(this, inventory, store.WorldObjects);
                 titan.BindCreatureThermal(sandbox);
                 BindSandboxCombat();
+                BindSandboxAnimation();
                 dryPlayer = actor.transform.position;
                 dryTitan = Session.Data.titan;
                 BindFoundationView(saved);
@@ -359,7 +360,7 @@ namespace MochiGrove.TitanMission.Integration
             }
             if (TradeOpen)
             {
-                ReleaseSandboxVerb();
+                ReleaseSandboxVerb(PhysicalReleaseCause.Interrupted);
                 if (frame.Pause || commands.Pressed(MissionAction.Inventory) || commands.Pressed(MissionAction.Interact))
                     CloseAgentTrade();
                 actor.SuppressInput();
@@ -372,7 +373,7 @@ namespace MochiGrove.TitanMission.Integration
                 SetPanel(panel == PlayerPanel.WorldMap ? PlayerPanel.None : PlayerPanel.WorldMap);
             if (frame.Pause)
             {
-                ReleaseSandboxVerb();
+                ReleaseSandboxVerb(PhysicalReleaseCause.Interrupted);
                 ReleaseQuickWheelLease();
                 if (panel != PlayerPanel.None)
                 {
@@ -481,9 +482,12 @@ namespace MochiGrove.TitanMission.Integration
             if (field.HasThermalCrossing) RecoverFromThaw(state);
             if (!recovering) vitals.Tick(dt, sandbox.IsWarm, cold, resting, inventory.Stats);
             StepRecovery(dt);
+            ReadAnimationStance();
             actor.Step();
             StepCasting(dt);
             StepAgents(dt);
+            StepScoutAnimation();
+            AdvanceAnimation();
             ApplySandboxThreat();
             sandbox.Orb.Tick(dt);
             if (actor.transform.position.y < -4) Place(FieldStart);
@@ -633,11 +637,14 @@ namespace MochiGrove.TitanMission.Integration
         private void LateUpdate()
         {
             if (!ready || !actor) return;
+            PresentPlayerAnimationTargets();
             actor.Present();
+            PresentScoutAnimation();
             PresentAgentHud();
         }
         private void OnDisable()
         {
+            UnbindSandboxAnimation();
             UnbindAgentRoutines();
             if (birdMaterial) Destroy(birdMaterial);
             information?.Close();
@@ -649,8 +656,7 @@ namespace MochiGrove.TitanMission.Integration
             UnbindFoundationView();
             if (sandbox) sandbox.Close();
             if (Session != null) Session.Changed -= OnMissionChanged;
-            if (witnesses != null)
-                foreach (var witness in witnesses) if (witness) witness.Perceived -= RelayFieldStimulus;
+            UnbindWitnessPerception();
             if (actor)
             {
                 actor.AimedCastRejected -= OnAimedCastRejected;

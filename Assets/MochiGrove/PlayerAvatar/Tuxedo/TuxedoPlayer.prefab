@@ -316,6 +316,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 11400000, guid: 3f0769695830c304b98a2c677a424e3e, type: 2}
     - target: {fileID: 3220257788690269713, guid: 6ab0b027b39b0d7469542eb7823758e4, type: 3}
+      propertyPath: crouchLowering
+      value: 0.13
+      objectReference: {fileID: 0}
+    - target: {fileID: 3220257788690269713, guid: 6ab0b027b39b0d7469542eb7823758e4, type: 3}
       propertyPath: castingSocket
       value: 
       objectReference: {fileID: 3329387805228641023}

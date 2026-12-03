@@ -37,7 +37,10 @@ namespace MochiGrove.Agents.Runtime
             var restoredActive = new Dictionary<AgentId, (long, AgentAction)>();
             foreach (var progress in snapshot.executions)
             {
-                if (!ValidRequest(progress.Request) || progress.stageStartTick > snapshot.tick ||
+                bool hasBody = !string.IsNullOrEmpty(progress.bodyId);
+                if (!InformationReadings.HasId(progress.actor.Value) || hasBody == progress.targetActor.IsValid ||
+                    (!hasBody && !InformationReadings.HasId(progress.targetActor.Value)) ||
+                    !ValidRequest(progress.Request) || progress.stageStartTick > snapshot.tick ||
                     !verbs.TryGetValue(progress.verbId, out var verb) || !ValidProgress(progress, verb) ||
                     !restoredExecutions.TryAdd((progress.actor, progress.execution), progress))
                     return false;
@@ -85,6 +88,8 @@ namespace MochiGrove.Agents.Runtime
         {
             int count = verb.Definition.Stages.Count;
             if (progress.nextStage < 0 || progress.nextStage > count || progress.stageStartTick < progress.startTick ||
+                progress.releaseCause is < PhysicalReleaseCause.None or > PhysicalReleaseCause.Death ||
+                (progress.releaseCause != PhysicalReleaseCause.None && progress.phase != AgentActionPhase.Interrupt) ||
                 (progress.releaseCommitted && (progress.phase != AgentActionPhase.Interrupt ||
                     progress.nextStage == 0 || verb.ReleaseEffectId == null)))
                 return false;

@@ -17,7 +17,6 @@ namespace MochiGrove.TitanMission.Integration
 {
     public sealed partial class TitanMissionHost
     {
-        private const string PlayerTrack = "visible-stranger";
         private const float ConversationDistance = 2.4f;
         private const float ApproachDistance = 8f;
         private static readonly string[] TravellerDescription = { "traveller" };
@@ -102,6 +101,9 @@ namespace MochiGrove.TitanMission.Integration
             _ => "channelled"
         };
 
+        private string[] ReadCastQualifiers(long tick) => channel != null ? channelQualifiers :
+            tick < castExpiresTick ? castQualifiers : null;
+
         private void StepAgentAppraisal()
         {
             if (observerIds == null) return;
@@ -110,8 +112,7 @@ namespace MochiGrove.TitanMission.Integration
             Vector3 position = actor.transform.position;
             var player = AgentPoint(position);
             bool canBeObserved = !recovering && Session.IsField;
-            var qualifiers = !canBeObserved ? null : channel != null ? channelQualifiers :
-                tick < castExpiresTick ? castQualifiers : null;
+            var qualifiers = canBeObserved ? ReadCastQualifiers(tick) : null;
             bool casting = qualifiers != null;
             if (casting)
             {
@@ -132,35 +133,35 @@ namespace MochiGrove.TitanMission.Integration
                     EndPlayerTrack(witness, observerIds[i], tick);
                     continue;
                 }
-                var detail = (witness.transform.position - position).sqrMagnitude < 125 * 125 ? AgentDetail.Near : AgentDetail.Far;
+                var detail = WitnessDetail(witness, TravellerSubject);
                 if ((AgentScheduler.Poll(tick, record, profile.Archetype.Schedule, detail) & AgentUpdate.Scan) != 0)
-                {
-                    DiscoverCirclingBirds(witness);
-                    SamplePlayer(witness, profile, observerIds[i], player, tick, record.nextScanTick + 1, casting);
-                }
+                    SamplePlayer(witness, profile, observerIds[i], player, tick, record.nextScanTick + 1);
                 ExecutePlayerResponse(witness, i, position, tick);
             }
             appraisal.DiscardBefore(tick);
         }
 
         private void SamplePlayer(MissionWitnessView witness, AppraisalProfile profile, AgentId observer, AgentWorldPoint player,
-            long tick, long expires, bool casting)
+            long tick, long expires)
         {
-            if (!witness.TrySeePlayer(Session, player.Position + Vector3.up * .9f, out float detection, sneaking && !casting))
+            var observerSubject = WitnessSubject(witness);
+            missionPerception.Scan(observerSubject, TravellerSubject, tick, expires);
+            if (!missionPerception.TryReadActorSample(observerSubject, TravellerSubject, tick,
+                    out var perception, out var tags))
             {
                 EndPlayerTrack(witness, observer, tick);
                 return;
             }
-            var tags = casting ? CasterDescription : TravellerDescription;
-            var perception = new AgentPerceptionSample(observer, default, player, PlayerTrack, tick, expires,
-                detection, StimulusChannel.Sight, casting ? perceivedCast : null);
+            if (witness.PlayerSightTrack != perception.TrackId) EndPlayerTrack(witness, observer, tick);
+            witness.PlayerSightTrack = perception.TrackId;
             var context = new AppraisalContext("stranger", null, null, null, sandbox.WorldHour);
             var previous = witness.PlayerDecision;
             var decision = appraisal.EvaluateAt(tick, PlayerAgentId, AgentPoint(witness.transform.position),
                 perception, context, profile, previous.IntentId, tags);
             witness.PlayerDecision = decision;
-            if (casting && decision.Attitude >= AgentAttitude.Suspicious && previous.Attitude < AgentAttitude.Suspicious)
-                RememberPlayer(observer, player, tick, detection, tags);
+            if (perception.Signals.Count != 0 && decision.Attitude >= AgentAttitude.Suspicious &&
+                previous.Attitude < AgentAttitude.Suspicious)
+                RememberPlayer(observer, player, tick, perception.Detection01, tags);
             if (decision.Attitude >= AgentAttitude.Alarmed && previous.Attitude < AgentAttitude.Alarmed)
             {
                 if (profile != civilianAppraisal && witness.Physical?.gagged != true)
@@ -183,7 +184,7 @@ namespace MochiGrove.TitanMission.Integration
             Vector3 offset = player - witness.transform.position;
             offset.y = 0;
             float distance = offset.magnitude;
-            bool approach = witness.Objective == GuardObjective.Patrol && !witness.HasKnownTargetInSight &&
+            bool approach = witness.Objective == GuardObjective.Patrol && !WitnessSees(witness, titanSubject, tick) &&
                 decision.IntentId == "question" && distance <= ApproachDistance;
             bool flee = witness.Objective != GuardObjective.Report && decision.IntentId is ("panic" or "flee");
             bool attack = witness.Objective != GuardObjective.Report && decision.IntentId == "attack";
@@ -210,13 +211,14 @@ namespace MochiGrove.TitanMission.Integration
 
         private void ApplyWitnessAttack(MissionWitnessView witness, int index, Vector3 player, long tick)
         {
-            if (!witness.TrySeePlayer(Session, player + Vector3.up * .9f, out _)) return;
+            if (!WitnessSees(witness, TravellerSubject, tick)) return;
             witness.NextPlayerAttack = tick + Mathf.CeilToInt(tuning.attackInterval * SimulationClock.TicksPerSecond);
             Vector3 source = witness.transform.position;
             float damage = witness.Physical?.disarmed == true ? tuning.meleeThreat * .4f : tuning.meleeThreat;
             var hit = new HitRequest(index + 3, ++attackSequence, "guard.melee", damage,
                 player + Vector3.up, (player - source).normalized);
             var result = sandboxPlayerHealth.ReceiveHit(hit);
+            ReadScoutStrike(witness, hit, result);
             if (!result.Applied) return;
             ShowAgentHit(source);
             Feedback.Publish(new CombatFeedbackEvent(FeedbackKind.DamageTaken, hit.Point, hit.Direction,
@@ -225,7 +227,8 @@ namespace MochiGrove.TitanMission.Integration
 
         private void EndPlayerTrack(MissionWitnessView witness, AgentId observer, long tick)
         {
-            if (witness.PlayerDecision.IntentId != null) appraisal.EndPerception(observer, PlayerTrack, tick);
+            if (witness.PlayerSightTrack != null) appraisal.EndPerception(observer, witness.PlayerSightTrack, tick);
+            witness.PlayerSightTrack = null;
             witness.PlayerDecision = default;
             witness.SpokenToPlayer = false;
             witness.SetPlayerIntentMovement(false);
@@ -233,7 +236,7 @@ namespace MochiGrove.TitanMission.Integration
 
         private AgentWorldPoint AgentPoint(Vector3 point) => new(tuning.Layout ? tuning.Layout.ContentId : "sandbox", point);
 
-        private void RememberPlayer(AgentId observer, AgentWorldPoint location, long tick, float confidence, string[] tags) =>
+        private void RememberPlayer(AgentId observer, AgentWorldPoint location, long tick, float confidence, IReadOnlyList<string> tags) =>
             encounterMemory.RecordFirsthand(new AgentEncounter($"encounter:{observer}:{tick}", observer, default, location,
                 tick, tick + 300L * SimulationClock.TicksPerSecond, confidence, tags));
     }

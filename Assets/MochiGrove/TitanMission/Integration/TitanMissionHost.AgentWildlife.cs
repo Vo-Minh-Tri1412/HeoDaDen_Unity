@@ -18,7 +18,6 @@ namespace MochiGrove.TitanMission.Integration
         [SerializeField] private WildlifeProfile scavengerBirdProfile;
         private readonly List<WildlifeOpportunity> wildlifeObservations = new();
         private readonly Dictionary<AgentId, AgentRecord> wildlifeRecords = new();
-        private readonly List<AgentTrace> birdReadings = new();
         private WildlifeBehaviour wildlifeBehaviour;
         private Func<WildlifeActor, bool> stepWildlife;
         private WildlifeActor currentWildlife;
@@ -107,22 +106,6 @@ namespace MochiGrove.TitanMission.Integration
                 AddWildlifeObservation(body.BodyId, BodyOpportunity, body.Location.Position, StimulusChannel.Sight);
             wildlifeBehaviour.Step(new WildlifeReadings(birdRecord, default, null, wildlifeObservations), scavengerBirdProfile, AgentTick);
             PresentBirds(lastBirdCircleTick >= 0 && AgentTick - lastBirdCircleTick < 6);
-        }
-
-        private string DiscoverCirclingBirds(MissionWitnessView witness)
-        {
-            if (information == null || !information.CanFindMoreEvidence(witness.Identity)) return null;
-            birdReadings.Clear();
-            Session.TraceField.Collect(new AgentTraceQuery(AgentPoint(witness.transform.position), 85,
-                StimulusChannel.Sight, AgentTick, 64), birdReadings);
-            foreach (var trace in birdReadings)
-            {
-                if (trace.KindId != BirdTrace || !witness.CanSeeBirds(trace.Location.Position)) continue;
-                if (!FindWildlifeBody(trace.Location.Position - Vector3.up * 8, 2, out var body)) continue;
-                if (information.DiscoverBody(body, witness.Identity, body.Location.Position))
-                    return body.BodyId;
-            }
-            return null;
         }
 
         private bool ReadTitanThreat(AgentRecord record, float range)

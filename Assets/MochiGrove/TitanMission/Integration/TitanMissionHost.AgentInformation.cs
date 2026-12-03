@@ -43,11 +43,10 @@ namespace MochiGrove.TitanMission.Integration
             StepScavengerBirds();
             MarkRoutineTime();
             information?.DeliverReports();
-            foreach (var witness in witnesses)
-            {
-                var heard = witness.Step(Session, titanTarget);
-                if (heard != null) Say(heard);
-            }
+            foreach (var witness in witnesses) witness.Step(Session);
+            missionPerception.Advance(AgentTick);
+            foreach (var witness in witnesses) ScanWitnessWorld(witness);
+            missionPerception.PublishObservations();
             information?.Step();
             StepAgentAppraisal();
             StepAgentTrade();

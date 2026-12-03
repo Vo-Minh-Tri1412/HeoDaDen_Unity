@@ -36,15 +36,15 @@ namespace MochiGrove.Gameplay.Runtime.Presentation
             weight = 0f;
         }
 
-        internal float SetTarget(ActorPhysicsQuery query, FootContactProfile profile, bool moving,
+        internal float SetTarget(ActorPhysicsQuery query, float probeTop, float probeLength, bool moving,
             bool plant, double phase, float poseWeight)
         {
             weight = 0f;
             if (!moving || plant)
             {
                 support = null;
-                var ray = new Ray(sole.position + Vector3.up * profile.ProbeTop, Vector3.down);
-                if (query.Raycast(ray, profile.ProbeLength, out var hit) && hit.normal.y >= .55f)
+                var ray = new Ray(sole.position + Vector3.up * probeTop, Vector3.down);
+                if (query.Raycast(ray, probeLength, out var hit) && hit.normal.y >= .55f)
                 {
                     support = hit.collider;
                     supportPoint = support.transform.InverseTransformPoint(hit.point);
@@ -79,22 +79,29 @@ namespace MochiGrove.Gameplay.Runtime.Presentation
         internal void Solve()
         {
             if (weight <= 0f) return;
-            Vector3 hip = thigh.position;
-            Vector3 direction = target - hip;
+            SolveChain(thigh, knee, ankle, target, rotation, root.forward, upperLength, lowerLength);
+        }
+
+        internal static void SolveChain(Transform upper, Transform lower, Transform end, Vector3 position,
+            Quaternion rotation, Vector3 fallbackBend, float upperLength, float lowerLength)
+        {
+            Vector3 origin = upper.position;
+            Vector3 direction = position - origin;
             float distance = direction.magnitude;
-            if (distance < .001f) return;
+            if (distance < .001f || upperLength < .002f || lowerLength < .002f) return;
             direction /= distance;
             distance = Mathf.Clamp(distance, Mathf.Abs(upperLength - lowerLength) + .002f, upperLength + lowerLength - .002f);
 
-            Vector3 bend = Vector3.ProjectOnPlane(knee.position - hip, direction);
-            if (bend.sqrMagnitude < .00001f) bend = Vector3.ProjectOnPlane(root.forward, direction);
+            Vector3 bend = Vector3.ProjectOnPlane(lower.position - origin, direction);
+            if (bend.sqrMagnitude < .00001f) bend = Vector3.ProjectOnPlane(fallbackBend, direction);
+            if (bend.sqrMagnitude < .00001f) return;
             float along = (upperLength * upperLength + distance * distance - lowerLength * lowerLength) / (2f * distance);
             float outward = Mathf.Sqrt(Mathf.Max(0f, upperLength * upperLength - along * along));
-            Vector3 wantedKnee = hip + direction * along + bend.normalized * outward;
-            thigh.rotation = Quaternion.FromToRotation(knee.position - hip, wantedKnee - hip) * thigh.rotation;
-            knee.rotation = Quaternion.FromToRotation(ankle.position - knee.position,
-                hip + direction * distance - knee.position) * knee.rotation;
-            ankle.rotation = rotation;
+            Vector3 wantedBend = direction * along + bend.normalized * outward;
+            upper.rotation = Quaternion.FromToRotation(lower.position - origin, wantedBend) * upper.rotation;
+            lower.rotation = Quaternion.FromToRotation(end.position - lower.position,
+                origin + direction * distance - lower.position) * lower.rotation;
+            end.rotation = rotation;
         }
     }
 }

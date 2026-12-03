@@ -1,3 +1,4 @@
+using MochiGrove.Agents.Runtime;
 using MochiGrove.Gameplay.Runtime.Timing;
 using MochiGrove.PlayerFoundation.Contracts;
 using MochiGrove.TitanMission.Runtime;
@@ -37,7 +38,7 @@ namespace MochiGrove.TitanMission.Integration
             if (recovering || vitals.Health > 0) return;
             Vector3 fellAt = actor.transform.position;
             actor.InterruptActions();
-            ReleaseSandboxVerb();
+            ReleaseSandboxVerb(PhysicalReleaseCause.Death);
             PlaceCarriedAgent();
             CloseAgentTrade();
             EndChannel();

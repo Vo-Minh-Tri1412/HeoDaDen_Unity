@@ -9,6 +9,7 @@
         "MochiGrove.Inventory.Runtime",
         "Unity.ugui",
         "MochiGrove.Gameplay.Runtime",
+        "MochiGrove.Animation.Runtime",
         "MochiGrove.PlayerFoundation.Contracts",
         "MochiGrove.PlayerFoundation.Runtime",
         "UnityEngine.TestRunner",

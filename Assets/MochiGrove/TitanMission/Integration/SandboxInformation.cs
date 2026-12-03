@@ -157,12 +157,12 @@ namespace MochiGrove.TitanMission.Integration
             command.SearchDeployed -= Deploy;
         }
 
-        internal void ObserveTitan(string witness)
+        internal void ObserveTitan(string witness, Vector3? observedPosition = null)
         {
             if (!mission.Witness(witness)) return;
             var fact = mission.Fact(witness);
             fact.hasConfirmedPosition = true;
-            fact.confirmedPosition = mission.Data.titan;
+            fact.confirmedPosition = observedPosition ?? mission.Data.titan;
             if (routes[witness].Military) command.RecordFirsthandSighting(TitanSighting(fact));
         }
 

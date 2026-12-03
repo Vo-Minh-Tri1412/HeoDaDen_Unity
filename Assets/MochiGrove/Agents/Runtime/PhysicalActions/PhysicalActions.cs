@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using MochiGrove.Gameplay.Runtime.Contracts.Actions;
 
 namespace MochiGrove.Agents.Runtime
 {
@@ -17,6 +18,7 @@ namespace MochiGrove.Agents.Runtime
         private bool updating;
 
         public event Action<PhysicalActionOutcome> Committed;
+        public event Action<Incapacitated> IncapacitationCommitted;
 
         public PhysicalActions(IPhysicalActionWorld world, IAgentAttention attention, IBodyEvidenceStore bodies)
         {
@@ -63,23 +65,40 @@ namespace MochiGrove.Agents.Runtime
             finally { updating = false; }
         }
 
-        public bool TryCancel(AgentId actor, long execution, long tick) => TryRelease(actor, execution, tick);
+        public bool TryCancel(AgentId actor, long execution, long tick) =>
+            TryEndLegacy(actor, execution, PhysicalReleaseCause.Interrupted, tick);
 
-        public bool TryRelease(AgentId actor, long execution, long tick)
+        public bool TryRelease(AgentId actor, long execution, long tick) =>
+            TryEndLegacy(actor, execution, PhysicalReleaseCause.Voluntary, tick);
+
+        private bool TryEndLegacy(AgentId actor, long execution, PhysicalReleaseCause cause, long tick)
         {
-            if (updating || tick < currentTick ||
-                !active.TryGetValue(actor, out var entry) || entry.Execution != execution)
+            if (!executions.TryGetValue((actor, execution), out var progress) || progress.phase == AgentActionPhase.Interrupt)
                 return false;
-            var progress = executions[(actor, execution)];
+            var id = new ActionExecutionId(new SubjectRef(SubjectKind.Agent, actor.Value, 0), execution);
+            return TryEnd(id, cause, tick) is PhysicalReleaseResult.Released or PhysicalReleaseResult.PendingPlacement;
+        }
+
+        public PhysicalReleaseResult TryEnd(in ActionExecutionId execution, PhysicalReleaseCause cause, long tick)
+        {
+            if (updating || tick < currentTick || execution.Driver.Kind != SubjectKind.Agent ||
+                !InformationReadings.HasId(execution.Driver.InstanceId) ||
+                cause is < PhysicalReleaseCause.Voluntary or > PhysicalReleaseCause.Death)
+                return PhysicalReleaseResult.Rejected;
+            var actor = new AgentId(execution.Driver.InstanceId);
+            if (!executions.TryGetValue((actor, execution.Number), out var progress) || !progress.ExecutionId.Equals(execution))
+                return PhysicalReleaseResult.Rejected;
+            bool isActive = active.TryGetValue(actor, out var entry) && entry.Execution == execution.Number;
             if (progress.phase == AgentActionPhase.Interrupt)
-                return false;
+                return isActive ? PhysicalReleaseResult.PendingPlacement : PhysicalReleaseResult.AlreadyReleased;
+            if (!isActive) return PhysicalReleaseResult.Rejected;
 
             updating = true;
             try
             {
                 currentTick = tick;
-                Interrupt(ref progress, entry.Action, verbs[progress.verbId], tick);
-                return true;
+                Interrupt(ref progress, entry.Action, verbs[progress.verbId], tick, cause);
+                return active.ContainsKey(actor) ? PhysicalReleaseResult.PendingPlacement : PhysicalReleaseResult.Released;
             }
             finally { updating = false; }
         }
@@ -144,14 +163,23 @@ namespace MochiGrove.Agents.Runtime
                 executions[(progress.actor, progress.execution)] = progress;
                 UpdateWake(effect, outcome.TargetCondition, priorCondition, verb);
                 Publish(effect, outcome);
+                if (effect.Request.Target.Actor.IsValid && priorCondition.HasValue && !priorCondition.Value.WakeTick.HasValue &&
+                    outcome.TargetCondition is { IsDead: false, WakeTick: long wakeTick } && wakeTick > tick)
+                {
+                    var subject = effect.Request.Target.Subject;
+                    var key = new ActionEffectKey(effect.Request.ExecutionId, effect.EffectId, effect.StageIndex, subject);
+                    IncapacitationCommitted?.Invoke(new Incapacitated(key, subject, tick, wakeTick));
+                }
             }
             while (progress.phase == AgentActionPhase.Execute && stages[progress.nextStage].HoldTicks == 0);
         }
 
-        private void Interrupt(ref PhysicalActionProgress progress, AgentAction action, PhysicalVerbBinding verb, long tick)
+        private void Interrupt(ref PhysicalActionProgress progress, AgentAction action, PhysicalVerbBinding verb, long tick,
+            PhysicalReleaseCause cause = PhysicalReleaseCause.Interrupted)
         {
             action?.TryInterrupt();
             progress.phase = AgentActionPhase.Interrupt;
+            progress.releaseCause = cause;
             executions[(progress.actor, progress.execution)] = progress;
             if (progress.nextStage > 0 && verb.ReleaseEffectId != null)
                 CommitRelease(ref progress, verb, tick);
@@ -168,7 +196,8 @@ namespace MochiGrove.Agents.Runtime
             progress.releaseCommitted = true;
             executions[(progress.actor, progress.execution)] = progress;
             active.Remove(progress.actor);
-            Publish(effect, outcome);
+            var releaseCause = outcome.ReleaseCause == PhysicalReleaseCause.None ? progress.releaseCause : outcome.ReleaseCause;
+            Publish(effect, new PhysicalActionOutcome(effect, outcome.TargetCondition, outcome.Body, releaseCause));
         }
 
         private void UpdateWake(in PhysicalActionEffect effect, PhysicalActorCondition? condition,
@@ -253,6 +282,7 @@ namespace MochiGrove.Agents.Runtime
         {
             bool hasBody = !string.IsNullOrEmpty(request.Target.BodyId);
             return request.Actor.IsValid && request.Execution > 0 && request.StartTick >= 0 &&
+                   request.ExecutionId.Driver.Generation >= 0 && request.Target.Subject.Generation >= 0 &&
                    !string.IsNullOrWhiteSpace(request.VerbId) && request.Target.Actor.IsValid != hasBody &&
                    (!hasBody || !string.IsNullOrWhiteSpace(request.Target.BodyId));
         }

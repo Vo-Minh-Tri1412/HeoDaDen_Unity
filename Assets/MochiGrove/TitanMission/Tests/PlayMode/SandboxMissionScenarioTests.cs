@@ -148,7 +148,7 @@ namespace MochiGrove.TitanMission.Tests.PlayMode
         }
 
         [Test]
-        public void CirclingBirdsRevealConcealedBodyAndFinderReportsIt()
+        public void CirclingBirdsLeadToAnInvestigationAndExposedBodyIsReported()
         {
             var host = world.Host;
             var witness = world.ApproachWitness("guard-route");
@@ -163,7 +163,16 @@ namespace MochiGrove.TitanMission.Tests.PlayMode
             Assert.That(host.MoveBody(body, false, point, "concealed"), Is.True);
             Assert.That(mission.SearchActive, Is.False);
 
-            world.Advance(4);
+            world.Advance(1);
+            Assert.That(witness.HasLiveInvestigation(mission.Data.clock), Is.True);
+            Assert.That(mission.Fact(casualty).bodyFoundAt, Is.LessThan(0));
+            Assert.That(host.AgentInformation.Bodies.TryGetBody(SandboxInformation.BodyId(casualty), out body), Is.True);
+            Vector3 heading = Vector3.ProjectOnPlane(witness.Eyes.forward, Vector3.up).normalized;
+            Vector3 exposed = world.Ground(witness.transform.position + heading * 2.5f);
+            Assert.That(((MissionField)host.Field).IsUnoccluded(witness.Eyes.position, exposed + Vector3.up * .3f,
+                witness.OcclusionMask), Is.True, "The exposed body must be in the witness's line of sight.");
+            Assert.That(host.MoveBody(body, false, exposed, "intact"), Is.True);
+            world.Advance(.35);
             Assert.That(mission.Fact(casualty).bodyFoundAt, Is.GreaterThanOrEqualTo(0));
             Assert.That(mission.SearchActive, Is.False);
             world.Advance(witness.Route.transit + 6);

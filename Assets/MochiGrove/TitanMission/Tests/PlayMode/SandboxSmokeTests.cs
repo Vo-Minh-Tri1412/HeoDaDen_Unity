@@ -50,19 +50,22 @@ namespace MochiGrove.TitanMission.Tests.PlayMode
 
             var root = actor.ModelRoot.localPosition;
             var foot = animator.GetBoneTransform(HumanBodyBones.LeftFoot);
+            for (int i = 0; i < 60 && !actor.Motor.Grounded; i++)
+                world.Advance(SimulationClock.StepSeconds);
+            Assert.That(actor.Motor.Grounded, Is.True, "The actor should settle onto the loaded terrain.");
+            actor.Present();
             var start = actor.ModelRoot.InverseTransformPoint(foot.position);
+            actor.ProcessInput(new GameplayInputFrame(Vector2.up, Vector2.zero, false, false, false, false, false, false, false), 0);
             float stride = 0;
-            for (int frame = 1; frame <= 20; frame++)
+            for (int tick = 0; tick < 48; tick++)
             {
-                presentation.Evaluate(new CharacterPose(.5f, true, ActionKind.None, 0, 0, 3), frame * .05);
+                world.Advance(SimulationClock.StepSeconds);
+                actor.Present();
                 stride = Mathf.Max(stride, Vector3.Distance(start, actor.ModelRoot.InverseTransformPoint(foot.position)));
             }
             Assert.That(stride, Is.GreaterThan(.08f), "The walk clip must drive the Humanoid foot.");
             Assert.That(Vector3.Distance(root, actor.ModelRoot.localPosition), Is.LessThan(.001f));
 
-            for (int i = 0; i < 60 && !actor.Motor.Grounded; i++)
-                world.Advance(SimulationClock.StepSeconds);
-            Assert.That(actor.Motor.Grounded, Is.True, "The actor should settle onto the loaded terrain.");
             actor.Present();
             actor.ProcessInput(new GameplayInputFrame(Vector2.zero, Vector2.zero, false, false, false, false, true, false, false), 0);
             world.Advance(SimulationClock.StepSeconds);

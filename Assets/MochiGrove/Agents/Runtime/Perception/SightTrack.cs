@@ -179,8 +179,12 @@ namespace MochiGrove.Agents.Runtime
             Measurement.PrimaryQuality > 0 && Measurement.PrimaryQuality >= profile.RecognitionQuality &&
             Evidence.RecognizableSubject.IsValid;
 
-        private static long RequiredDwell(PerceptionProfile profile) =>
-            DelayToThreshold(profile.Senses.identificationSeconds * SimulationClock.TicksPerSecond, 1);
+        private static long RequiredDwell(PerceptionProfile profile)
+        {
+            // Convert through float precision so authored values such as 0.2 s resolve to 12 ticks.
+            float ticks = (float)((double)profile.Senses.identificationSeconds * SimulationClock.TicksPerSecond);
+            return DelayToThreshold(ticks, 1);
+        }
 
         private static long DelayToThreshold(double remaining, double perTick)
         {

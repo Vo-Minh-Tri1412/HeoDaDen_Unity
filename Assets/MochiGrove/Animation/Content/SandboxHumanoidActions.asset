@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4b771e1c6a2490caf1c29718a8f31e0, type: 3}
+  m_Name: SandboxHumanoidActions
+  m_EditorClassIdentifier: MochiGrove.Animation.Integration::MochiGrove.Animation.Integration.Rigs.CharacterActionProfile
+  clipSet: {fileID: 11400000, guid: a9f1a78b95ba43a42b3b930194afe449, type: 2}
+  castActionId: spell-cast
+  castMask: {fileID: 31900000, guid: 98d135f190bd44d58dcbf70b71f2b072, type: 2}
+  punchOpen: 0.25
+  punchClose: 0.5
+  castRelease: 0
+  contactSpacing: 0.71

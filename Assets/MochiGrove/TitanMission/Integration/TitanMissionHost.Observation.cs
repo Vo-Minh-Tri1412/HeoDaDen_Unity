@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using MochiGrove.Agents.Runtime;
 using MochiGrove.Gameplay.Runtime.Abilities;
 using MochiGrove.Gameplay.Runtime.Actions;
+using MochiGrove.Gameplay.Runtime.Contracts.Actions;
 using MochiGrove.Gameplay.Runtime.Damage;
 using MochiGrove.Gameplay.Runtime.Feedback;
 using MochiGrove.Gameplay.Runtime.Presentation;
@@ -117,6 +118,7 @@ namespace MochiGrove.TitanMission.Integration
         {
             if (Mounted) return;
             string surface = FootstepSurface(contact);
+            CommitAnimationContact(contact, surface);
             Feedback.Publish(new CombatFeedbackEvent(FeedbackKind.Footstep, contact.Position, contact.Normal,
                 cueId: "move.footstep." + surface, intensity: Mathf.Lerp(.65f, 1, contact.MovementBlend)));
         }
@@ -339,24 +341,6 @@ namespace MochiGrove.TitanMission.Integration
             }
         }
 
-        private void CheckOddEgg(SandboxState state, double now)
-        {
-            if (state.guardCheckedEgg && (state.guardCheckedPosition - state.eggPosition).sqrMagnitude < .36f) return;
-            foreach (var guard in witnesses)
-            {
-                if (!guard.CanInvestigate(Session) || !guard.SeesObject(sandboxEggTarget)) continue;
-                state.guardCheckedEgg = true;
-                state.guardCheckedPosition = state.eggPosition;
-                guard.Investigate(state.eggPosition, now);
-                bool companion = RelayInvestigation(guard, state.eggPosition, now);
-                Say(GameStrings.Get(companion ? "notice.guard_called_backup" : "notice.guard_inspecting"));
-                return;
-            }
-        }
-
-        private void RelayFieldStimulus(MissionWitnessView origin, AgentTrace signal) =>
-            RelayInvestigation(origin, signal.Location.Position, Session.Data.clock);
-
         private bool RelayInvestigation(MissionWitnessView origin, Vector3 point, double now)
         {
             MissionWitnessView recipient = null;
@@ -381,15 +365,15 @@ namespace MochiGrove.TitanMission.Integration
             double now = Session.Data.clock;
             if (now < nextObservation) return;
             nextObservation = now + .2;
-            Transform eyes = view.Camera.transform;
             float range = (sandbox.Orb.Active ? sandbox.Orb.SightRange : tuning.scoutRange) * field.Visibility;
+            PrepareScoutSight(range, Mathf.Clamp(view.Camera.fieldOfView, 1, 170));
             var state = Session.Data.sandbox;
 
-            Record(titanTarget, "the-blue", SandboxObservationKind.TheBlue, true, titan.Activity);
+            Record(titanTarget, titanSubject, "the-blue", SandboxObservationKind.TheBlue, true, titan.Activity);
             foreach (var guard in sandbox.Orb.WatchTargets)
             {
                 if (!guard || !guard.TryGetComponent<MissionWitnessView>(out var witness) || !witness.Presence) continue;
-                Record(guard, witness.Identity, SandboxObservationKind.Guard, true, "Spotted");
+                Record(guard, WitnessSubject(witness), witness.Identity, SandboxObservationKind.Guard, true, "Spotted");
             }
             string eggDetail = state.eggOwner switch
             {
@@ -397,14 +381,12 @@ namespace MochiGrove.TitanMission.Integration
                 SandboxEggOwner.Nest => "In nest",
                 _ => "On the ground"
             };
-            Record(sandboxEggTarget, "the-blue-egg", SandboxObservationKind.Egg, false, eggDetail);
-            if (state.EggOnGround) CheckOddEgg(state, now);
+            Record(sandboxEggTarget, EggSubject, "the-blue-egg", SandboxObservationKind.Egg, false, eggDetail);
 
-            void Record(ReactionTarget target, string id, SandboxObservationKind kind, bool heading, string detail)
+            void Record(ReactionTarget target, in SubjectRef subject,
+                string id, SandboxObservationKind kind, bool heading, string detail)
             {
-                if (!target || !target.isActiveAndEnabled) return;
-                var sight = scout.Sample(eyes, target, range, Mathf.Clamp(view.Camera.fieldOfView, 1, 170), blockers);
-                if (!sight.Visible) return;
+                if (!target || !target.isActiveAndEnabled || !ScoutSees(subject, AgentTick)) return;
                 var point = target.transform.position;
                 state.Remember(id, kind, point, heading ? target.transform.eulerAngles.y : 0, heading, detail, now);
             }

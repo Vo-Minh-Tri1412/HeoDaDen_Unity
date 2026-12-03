@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using MochiGrove.Agents.Runtime;
+using MochiGrove.Gameplay.Runtime.Contracts.Actions;
 using MochiGrove.Gameplay.Runtime.Input;
 using MochiGrove.Gameplay.Runtime.Interaction;
 using MochiGrove.Gameplay.Runtime.Localization;
@@ -136,7 +137,8 @@ namespace MochiGrove.TitanMission.Integration
             if (agentCheckpoint.heldPhysicalExecution > 0)
             {
                 // A checkpoint keeps committed stages and recovery, but never restores a button press.
-                physical.TryRelease(PlayerAgentId, agentCheckpoint.heldPhysicalExecution, AgentTick);
+                physical.TryEnd(new ActionExecutionId(TravellerSubject, agentCheckpoint.heldPhysicalExecution),
+                    PhysicalReleaseCause.Restore, AgentTick);
                 restoredHoldAwaitingRelease = true;
             }
         }
@@ -155,10 +157,10 @@ namespace MochiGrove.TitanMission.Integration
             return true;
         }
 
-        internal void ReleaseSandboxVerb()
+        internal void ReleaseSandboxVerb(PhysicalReleaseCause cause = PhysicalReleaseCause.Voluntary)
         {
             if (heldPhysicalExecution == 0) return;
-            physical.TryRelease(PlayerAgentId, heldPhysicalExecution, AgentTick);
+            physical.TryEnd(new ActionExecutionId(TravellerSubject, heldPhysicalExecution), cause, AgentTick);
             heldPhysicalExecution = 0;
         }
 
@@ -174,7 +176,8 @@ namespace MochiGrove.TitanMission.Integration
             if (!contactHeld) restoredHoldAwaitingRelease = false;
             bool hold = focus && contactHeld && !restoredHoldAwaitingRelease;
             bool sneak = focus && commands.Held(MissionAction.Sneak);
-            if (heldPhysicalExecution != 0 && !hold) ReleaseSandboxVerb();
+            if (heldPhysicalExecution != 0 && !hold)
+                ReleaseSandboxVerb(focus ? PhysicalReleaseCause.Voluntary : PhysicalReleaseCause.Interrupted);
             if (sneak != sneaking && heldPhysicalExecution == 0)
             {
                 if (TryStartSandboxVerb(sneak ? "sneak" : "stand", null)) physical.Step(PlayerAgentId, AgentTick);

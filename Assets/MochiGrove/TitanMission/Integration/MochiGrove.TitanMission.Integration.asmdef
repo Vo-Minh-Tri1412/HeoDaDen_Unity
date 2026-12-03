@@ -9,6 +9,8 @@
         "MochiGrove.PlayerUI.Runtime",
         "MochiGrove.Inventory.Runtime",
         "MochiGrove.Gameplay.Runtime",
+        "MochiGrove.Animation.Runtime",
+        "MochiGrove.Animation.Integration",
         "MochiGrove.NpcReaction.Runtime",
         "MochiGrove.PlayerFoundation.Runtime",
         "MochiGrove.PlayerFoundation.Contracts",

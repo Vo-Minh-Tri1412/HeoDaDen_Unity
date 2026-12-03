@@ -130,7 +130,7 @@ namespace MochiGrove.TitanMission.Integration
             customer.Equals(PlayerAgentId) && vendor.Equals(vendorId) && tick == AgentTick && !recovering && !Mounted &&
             panel == PlayerPanel.None && !sandbox.Orb.Active && vendorWitness.CanReactToPlayer(Session) &&
             (actor.transform.position - vendorWitness.transform.position).sqrMagnitude <= ContainerReach * ContainerReach &&
-            vendorWitness.TrySeePlayer(Session, actor.transform.position + Vector3.up * .9f, out _);
+            WitnessSees(vendorWitness, TravellerSubject, tick);
 
         bool IVendorTradeWorld.TryGetCustomerContainer(AgentId customer, out GridContainer container)
         {
