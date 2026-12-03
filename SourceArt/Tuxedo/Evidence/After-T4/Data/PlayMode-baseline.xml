@@ -1,0 +1,402 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="2" result="Failed(Child)" total="2" passed="0" failed="2" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-03 09:15:38Z" end-time="2026-12-03 09:18:48Z" duration="190.4661168">
+  <test-suite type="TestSuite" id="1103" name="My project (1)" fullname="My project (1)" runstate="Runnable" testcasecount="58" result="Failed" site="Child" start-time="2026-12-03 09:15:38Z" end-time="2026-12-03 09:18:48Z" duration="190.466117" total="2" passed="0" failed="2" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1188" name="MochiGrove.TitanMission.Tests.PlayMode.dll" fullname="D:/Tuxedo-T4-r1307-UnityCandidate/Library/ScriptAssemblies/MochiGrove.TitanMission.Tests.PlayMode.dll" runstate="Runnable" testcasecount="24" result="Failed" site="Child" start-time="2026-12-03 09:15:38Z" end-time="2026-12-03 09:18:48Z" duration="190.445319" total="2" passed="0" failed="2" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="38632" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1189" name="MochiGrove" fullname="MochiGrove" runstate="Runnable" testcasecount="24" result="Failed" site="Child" start-time="2026-12-03 09:15:38Z" end-time="2026-12-03 09:18:48Z" duration="190.442841" total="2" passed="0" failed="2" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1190" name="TitanMission" fullname="MochiGrove.TitanMission" runstate="Runnable" testcasecount="24" result="Failed" site="Child" start-time="2026-12-03 09:15:38Z" end-time="2026-12-03 09:18:48Z" duration="190.440972" total="2" passed="0" failed="2" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestSuite" id="1191" name="Tests" fullname="MochiGrove.TitanMission.Tests" runstate="Runnable" testcasecount="24" result="Failed" site="Child" start-time="2026-12-03 09:15:38Z" end-time="2026-12-03 09:18:48Z" duration="190.439250" total="2" passed="0" failed="2" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-suite type="TestSuite" id="1192" name="PlayMode" fullname="MochiGrove.TitanMission.Tests.PlayMode" runstate="Runnable" testcasecount="24" result="Failed" site="Child" start-time="2026-12-03 09:15:38Z" end-time="2026-12-03 09:18:48Z" duration="190.435443" total="2" passed="0" failed="2" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-suite type="TestFixture" id="1159" name="SandboxCasualtyRouteTests" fullname="MochiGrove.TitanMission.Tests.PlayMode.SandboxCasualtyRouteTests" classname="MochiGrove.TitanMission.Tests.PlayMode.SandboxCasualtyRouteTests" runstate="Runnable" testcasecount="1" result="Failed" site="Child" start-time="2026-12-03 09:15:38Z" end-time="2026-12-03 09:18:38Z" duration="180.167319" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <failure>
+                  <message><![CDATA[One or more child tests had errors]]></message>
+                </failure>
+                <test-case id="1160" name="TenWorldCasualtiesAndAMissedCheckInKeepTheSearchOrderAfterReload" fullname="MochiGrove.TitanMission.Tests.PlayMode.SandboxCasualtyRouteTests.TenWorldCasualtiesAndAMissedCheckInKeepTheSearchOrderAfterReload" methodname="TenWorldCasualtiesAndAMissedCheckInKeepTheSearchOrderAfterReload" classname="MochiGrove.TitanMission.Tests.PlayMode.SandboxCasualtyRouteTests" runstate="Runnable" seed="1340498362" result="Failed" start-time="2026-12-03 09:15:38Z" end-time="2026-12-03 09:18:38Z" duration="180.125522" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[Unhandled log message: '[Error] [Titan Mission] System.InvalidOperationException: Every authored witness route needs one unique scene witness view.
+  at MochiGrove.TitanMission.Integration.TitanMissionHost.ValidatePayload (MochiGrove.TitanMission.Runtime.MissionSession restored, System.Boolean selectCandidate) [0x00308] in D:\Tuxedo-T4-r1307-UnityCandidate\Assets\MochiGrove\TitanMission\Integration\TitanMissionHost.cs:316 
+  at MochiGrove.TitanMission.Integration.TitanMissionHost.<LoadSession>b__539_0 (MochiGrove.TitanMission.Runtime.MissionSession candidate) [0x00000] in D:\Tuxedo-T4-r1307-UnityCandidate\Assets\MochiGrove\TitanMission\Integration\TitanMissionHost.cs:187 
+  at MochiGrove.TitanMission.Integration.MissionStore.Load (MochiGrove.TitanMission.Runtime.MissionTuning tuning, UnityEngine.Vector3 titan, UnityEngine.Vector3 player, System.Action`1[T] validatePayload, System.Boolean requireCheckpoint) [0x000f1] in D:\Tuxedo-T4-r1307-UnityCandidate\Assets\MochiGrove\TitanMission\Integration\MissionStore.cs:52 
+  at MochiGrove.TitanMission.Integration.TitanMissionHost.LoadSession () [0x00058] in D:\Tuxedo-T4-r1307-UnityCandidate\Assets\MochiGrove\TitanMission\Integration\TitanMissionHost.cs:186 '. Use UnityEngine.TestTools.LogAssert.Expect]]></message>
+                    <stack-trace><![CDATA[MochiGrove.TitanMission.Integration.TitanMissionHost:LoadSession () (at Assets/MochiGrove/TitanMission/Integration/TitanMissionHost.cs:199)
+MochiGrove.TitanMission.Integration.TitanMissionHost/<Start>d__538:MoveNext () (at Assets/MochiGrove/TitanMission/Integration/TitanMissionHost.cs:158)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+]]></stack-trace>
+                  </failure>
+                  <output><![CDATA[[Titan Mission] System.InvalidOperationException: Every authored witness route needs one unique scene witness view.
+  at MochiGrove.TitanMission.Integration.TitanMissionHost.ValidatePayload (MochiGrove.TitanMission.Runtime.MissionSession restored, System.Boolean selectCandidate) [0x00308] in D:\Tuxedo-T4-r1307-UnityCandidate\Assets\MochiGrove\TitanMission\Integration\TitanMissionHost.cs:316 
+  at MochiGrove.TitanMission.Integration.TitanMissionHost.<LoadSession>b__539_0 (MochiGrove.TitanMission.Runtime.MissionSession candidate) [0x00000] in D:\Tuxedo-T4-r1307-UnityCandidate\Assets\MochiGrove\TitanMission\Integration\TitanMissionHost.cs:187 
+  at MochiGrove.TitanMission.Integration.MissionStore.Load (MochiGrove.TitanMission.Runtime.MissionTuning tuning, UnityEngine.Vector3 titan, UnityEngine.Vector3 player, System.Action`1[T] validatePayload, System.Boolean requireCheckpoint) [0x000f1] in D:\Tuxedo-T4-r1307-UnityCandidate\Assets\MochiGrove\TitanMission\Integration\MissionStore.cs:52 
+  at MochiGrove.TitanMission.Integration.TitanMissionHost.LoadSession () [0x00058] in D:\Tuxedo-T4-r1307-UnityCandidate\Assets\MochiGrove\TitanMission\Integration\TitanMissionHost.cs:186 
+Unable to load font face for [LegacyRuntime]. Make sure "Include Font Data" is enabled in the Font Import Settings.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Title.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Title.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Title.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to TooltipText.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to TooltipText.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to TooltipText.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to DesignTitle.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to DesignTitle.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to DesignTitle.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Label.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Label.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Label.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Label.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Label.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Label.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Label.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Label.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Label.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to MenuNotice.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to MenuNotice.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to MenuNotice.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Label.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Label.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Label.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Notice.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Notice.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Notice.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Notice.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Notice.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Notice.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Notice.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Notice.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Notice.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Name.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Name.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Name.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Qty.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Qty.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Qty.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Hint.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Hint.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Hint.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Name.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Name.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Name.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Qty.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Qty.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Qty.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Name.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Name.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Name.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Qty.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Qty.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Qty.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Name.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Name.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Name.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Qty.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Qty.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Qty.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Name.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Name.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Name.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Qty.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Qty.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Qty.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to CenterTitle.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to CenterTitle.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to CenterTitle.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to CenterCategory.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to CenterCategory.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to CenterCategory.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to CenterDesc.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to CenterDesc.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to CenterDesc.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to CenterAction.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to CenterAction.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to CenterAction.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Title.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Title.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Title.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Clock.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Clock.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Clock.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Name.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Name.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Name.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Value.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Value.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Value.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Elapsed.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Elapsed.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Elapsed.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Consequences.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Consequences.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Consequences.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Status.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Status.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Status.
+]]></output>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1161" name="SandboxInformationReloadTests" fullname="MochiGrove.TitanMission.Tests.PlayMode.SandboxInformationReloadTests" classname="MochiGrove.TitanMission.Tests.PlayMode.SandboxInformationReloadTests" runstate="Runnable" testcasecount="3" result="Failed" site="Child" start-time="2026-12-03 09:18:38Z" end-time="2026-12-03 09:18:48Z" duration="10.260654" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <failure>
+                  <message><![CDATA[One or more child tests had errors]]></message>
+                </failure>
+                <test-case id="1164" name="IncompatibleRoutineRecoversBackupAndArchivesPrimaryOnNextSave" fullname="MochiGrove.TitanMission.Tests.PlayMode.SandboxInformationReloadTests.IncompatibleRoutineRecoversBackupAndArchivesPrimaryOnNextSave" methodname="IncompatibleRoutineRecoversBackupAndArchivesPrimaryOnNextSave" classname="MochiGrove.TitanMission.Tests.PlayMode.SandboxInformationReloadTests" runstate="Runnable" seed="2132609744" result="Failed" start-time="2026-12-03 09:18:38Z" end-time="2026-12-03 09:18:48Z" duration="10.243595" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Expected string length 16015 but was 23928. Strings differ at index 1.
+  Expected: "{"version":1,"mission":{"schemaVersion":8,"stage":3,"lessons"..."
+  But was:  "{\n    "version": 1,\n    "mission": {\n        "schemaVersion":..."
+  ------------^
+]]></message>
+                    <stack-trace><![CDATA[at MochiGrove.TitanMission.Tests.PlayMode.SandboxInformationReloadTests+<IncompatibleRoutineRecoversBackupAndArchivesPrimaryOnNextSave>d__10.MoveNext () [0x00137] in D:\Tuxedo-T4-r1307-UnityCandidate\Assets\MochiGrove\TitanMission\Tests\PlayMode\SandboxInformationReloadTests.cs:109
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__8.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@01a8b42f9cf6\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:52
+]]></stack-trace>
+                  </failure>
+                  <output><![CDATA[Unable to load font face for [LegacyRuntime]. Make sure "Include Font Data" is enabled in the Font Import Settings.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Title.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Title.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Title.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to TooltipText.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to TooltipText.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to TooltipText.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to DesignTitle.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to DesignTitle.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to DesignTitle.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Label.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Label.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Label.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Label.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Label.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Label.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Label.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Label.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Label.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to MenuNotice.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to MenuNotice.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to MenuNotice.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Label.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Label.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Label.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Notice.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Notice.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Notice.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Notice.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Notice.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Notice.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Notice.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Notice.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Notice.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Name.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Name.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Name.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Qty.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Qty.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Qty.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Hint.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Hint.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Hint.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Name.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Name.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Name.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Qty.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Qty.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Qty.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Name.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Name.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Name.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Qty.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Qty.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Qty.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Name.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Name.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Name.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Qty.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Qty.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Qty.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Name.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Name.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Name.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Qty.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Qty.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Qty.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to CenterTitle.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to CenterTitle.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to CenterTitle.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to CenterCategory.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to CenterCategory.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to CenterCategory.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to CenterDesc.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to CenterDesc.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to CenterDesc.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to CenterAction.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to CenterAction.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to CenterAction.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Title.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Title.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Title.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Clock.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Clock.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Clock.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Name.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Name.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Name.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Value.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Value.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Value.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Elapsed.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Elapsed.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Elapsed.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Consequences.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Consequences.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Consequences.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Status.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Status.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Status.
+Unable to load font face for [LegacyRuntime]. Make sure "Include Font Data" is enabled in the Font Import Settings.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Title.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Title.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Title.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to TooltipText.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to TooltipText.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to TooltipText.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to DesignTitle.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to DesignTitle.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to DesignTitle.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Label.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Label.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Label.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Label.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Label.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Label.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Label.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Label.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Label.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to MenuNotice.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to MenuNotice.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to MenuNotice.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Label.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Label.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Label.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Notice.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Notice.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Notice.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Notice.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Notice.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Notice.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Notice.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Notice.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Notice.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Name.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Name.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Name.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Qty.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Qty.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Qty.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Hint.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Hint.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Hint.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Name.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Name.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Name.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Qty.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Qty.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Qty.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Name.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Name.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Name.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Qty.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Qty.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Qty.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Name.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Name.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Name.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Qty.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Qty.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Qty.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Name.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Name.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Name.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Qty.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Qty.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Qty.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to CenterTitle.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to CenterTitle.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to CenterTitle.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to CenterCategory.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to CenterCategory.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to CenterCategory.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to CenterDesc.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to CenterDesc.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to CenterDesc.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to CenterAction.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to CenterAction.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to CenterAction.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Title.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Title.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Title.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Clock.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Clock.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Clock.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Name.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Name.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Name.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Value.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Value.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Value.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Elapsed.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Elapsed.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Elapsed.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Consequences.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Consequences.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Consequences.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Status.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Status.
+The LiberationSans SDF Font Asset was not found. There is no Font Asset assigned to Status.
+Saving results to: C:/Users/Tri/AppData/LocalLow/DefaultCompany/My project (1)\TestResults.xml
+]]></output>
+                </test-case>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

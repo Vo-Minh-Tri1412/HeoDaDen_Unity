@@ -1,0 +1,14 @@
+{
+  "file-explorer": true,
+  "global-search": true,
+  "switcher": true,
+  "graph": true,
+  "backlink": true,
+  "outgoing-link": true,
+  "command-palette": true,
+  "templates": true,
+  "canvas": true,
+  "bases": true,
+  "bookmarks": true,
+  "properties": true
+}

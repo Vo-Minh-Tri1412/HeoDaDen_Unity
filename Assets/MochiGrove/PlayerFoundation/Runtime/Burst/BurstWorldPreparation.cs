@@ -10,12 +10,12 @@ namespace MochiGrove.PlayerFoundation.Runtime.Burst
     {
         private readonly Func<string, BurstOutcomeProfile> profileById;
         private readonly Func<string, MagicElement> elementById;
-        private readonly Func<BurstPlan, BurstRadialProfile, WorldInfluenceProfile, (AbilityFailure, BurstEffectLease)> radial;
-        private readonly Func<BurstPlan, BurstRingProfile, (AbilityFailure, BurstEffectLease)> ring;
+        private readonly Func<BurstPlan, BurstRadialProfile, WorldInfluenceProfile, (AbilityFailure, IBurstReservation)> radial;
+        private readonly Func<BurstPlan, BurstRingProfile, (AbilityFailure, IBurstReservation)> ring;
 
         public BurstWorldPreparation(Func<string, BurstOutcomeProfile> profileById, Func<string, MagicElement> elementById,
-            Func<BurstPlan, BurstRadialProfile, WorldInfluenceProfile, (AbilityFailure, BurstEffectLease)> radial,
-            Func<BurstPlan, BurstRingProfile, (AbilityFailure, BurstEffectLease)> ring)
+            Func<BurstPlan, BurstRadialProfile, WorldInfluenceProfile, (AbilityFailure, IBurstReservation)> radial,
+            Func<BurstPlan, BurstRingProfile, (AbilityFailure, IBurstReservation)> ring)
         {
             this.profileById = profileById ?? throw new ArgumentNullException(nameof(profileById));
             this.elementById = elementById ?? throw new ArgumentNullException(nameof(elementById));
@@ -48,7 +48,7 @@ namespace MochiGrove.PlayerFoundation.Runtime.Burst
             IReadOnlyList<WorldInfluenceProfile> influences, out IBurstReservation reservation)
         {
             reservation = null;
-            var parts = new List<BurstEffectLease>(influences.Count);
+            var parts = new List<IBurstReservation>(influences.Count);
             try
             {
                 foreach (var influence in influences)
@@ -65,7 +65,7 @@ namespace MochiGrove.PlayerFoundation.Runtime.Burst
                 {
                     foreach (var part in parts)
                     {
-                        var result = part.Revalidate();
+                        var result = BurstEffectLease.CheckReadiness(part);
                         if (result != AbilityFailure.None) return result;
                     }
                     return AbilityFailure.None;
@@ -78,7 +78,7 @@ namespace MochiGrove.PlayerFoundation.Runtime.Burst
             }
         }
 
-        private static void DisposeParts(List<BurstEffectLease> parts)
+        private static void DisposeParts(List<IBurstReservation> parts)
         {
             for (int i = parts.Count - 1; i >= 0; --i) parts[i].Dispose();
         }

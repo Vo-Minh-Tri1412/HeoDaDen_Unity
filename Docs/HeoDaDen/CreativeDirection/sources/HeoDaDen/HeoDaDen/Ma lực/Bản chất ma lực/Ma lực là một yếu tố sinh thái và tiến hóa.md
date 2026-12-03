@@ -1,7 +1,0 @@
-[Sinh vật](HeoDaDen/Sinh%20vật/Sinh%20vật.md) **hấp thụ ma lực từ tự nhiên.** Ma lực xuất phát từ những đặc tính của môi trường và có thể được các sinh vật hấp thụ như một nguồn năng lượng tự nhiên. **Cơ chế hấp thụ ma lực tồn tại trước; ảnh hưởng tiến hóa của nó xuất hiện về sau.** Ma lực là yếu tố bổ sung vào quá trình tiến hóa của sinh vật, thay vì thay thế nguyên lý tiến hóa hoặc tự tạo ra những loài hoàn chỉnh.
-
-**Cạnh tranh theo mật độ** [Sinh vật](HeoDaDen/Sinh%20vật/Sinh%20vật.md)**.** Ở nơi có nhiều sinh vật cùng sống, lượng ma lực mà mỗi cá thể có thể hấp thụ có xu hướng thấp hơn do cạnh tranh nguồn năng lượng. Các sinh vật tại những nơi ấy có xu hướng **nhỏ, linh hoạt và tập trung với mật độ cao**.
-
-[Sinh vật](HeoDaDen/Sinh%20vật/Sinh%20vật.md) **tại môi trường khắc nghiệt.** Ở những nơi như núi tuyết và núi lửa, sinh vật thưa thớt hơn nên mức độ cạnh tranh ma lực thấp hơn. Cá thể có thể hấp thụ được **nhiều ma lực hơn**; trong quá trình tiến hóa lâu dài, sinh vật ở các khu vực này **có xu hướng phát triển kích thước lớn hơn**. Đây là xu hướng do tác giả đưa ra, không phải khẳng định mọi loài ở môi trường khắc nghiệt đều to lớn.
-
-**Các đặc điểm còn gắn với lịch sử và môi trường.** Hệ sinh vật còn chịu ảnh hưởng của thể trạng, khả năng sinh tồn, điều kiện tự nhiên, sự di cư và các biến cố lịch sử. Ví dụ, một số sinh vật to lớn ở vùng tuyết có thể là những cá thể vượt biển đến từ lục địa khác, chứ không nhất thiết là loài tiến hóa tại chỗ.

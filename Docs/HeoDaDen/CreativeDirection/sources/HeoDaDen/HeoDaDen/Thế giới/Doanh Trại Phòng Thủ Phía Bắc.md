@@ -1,1 +1,0 @@
-[Bản đồ lục địa](HeoDaDen/Thế%20giới/Thế%20giới.md)

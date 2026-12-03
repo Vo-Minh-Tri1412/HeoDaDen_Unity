@@ -17,17 +17,14 @@ namespace MochiGrove.Agents.Runtime
 
         public bool TryResolvePart(string partId, out BodyPart part)
         {
+            return TryResolveExactPart(partId, out part) || TryResolveExactPart(wholeBodyPartId, out part);
+        }
+
+        public bool TryResolveExactPart(string partId, out BodyPart part)
+        {
             foreach (var candidate in parts)
             {
                 if (string.Equals(candidate.Id, partId, StringComparison.Ordinal))
-                {
-                    part = candidate;
-                    return true;
-                }
-            }
-            foreach (var candidate in parts)
-            {
-                if (string.Equals(candidate.Id, wholeBodyPartId, StringComparison.Ordinal))
                 {
                     part = candidate;
                     return true;

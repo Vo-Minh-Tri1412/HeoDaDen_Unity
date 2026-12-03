@@ -51,8 +51,14 @@ namespace MochiGrove.Agents.Tests.EditMode.TitanBehaviour
             Assert.That(titan.CheckedLocation(clue.ObservationId, Point(7)), Is.True);
             Evaluate(titan, 2);
             Assert.That(titan.Decision.Target.Value.Position.x, Is.EqualTo(9));
-            world.SensorReady = false;
+            var moved = new TraceEstimate(clue.ObservationId, Point(12), 2, StimulusChannel.Scent, 1, 3, 6);
+            Assert.That(titan.RefreshEggScent(Stranger, moved, 3), Is.False);
+            Assert.That(titan.RefreshEggScent(Mother, moved, 3), Is.True);
+            Assert.That(titan.RefreshEggScent(Mother, moved, 3), Is.False);
             Evaluate(titan, 3);
+            Assert.That(titan.Decision.Target.Value.Position.x, Is.EqualTo(12));
+            world.SensorReady = false;
+            Evaluate(titan, 4);
             Assert.That(titan.Decision.Task, Is.Not.EqualTo(TitanTask.Investigate));
             world.SensorReady = true;
             Evaluate(titan, 6);

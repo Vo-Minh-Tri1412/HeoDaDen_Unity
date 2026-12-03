@@ -25,6 +25,25 @@ namespace MochiGrove.Environment.Integration
         public event Action<CombustibleBody> Ignited;
         public event Action<ReactiveMatter> MatterIgnited;
 
+        public void ValidateCheckpoint(IReadOnlyList<WorldObjectChange> changes)
+        {
+            if (changes.Count == 0) return;
+            var byId = new Dictionary<Guid, WorldObjectChange>(changes.Count);
+            foreach (var change in changes) byId.Add(Guid.ParseExact(change.id, "N"), change);
+            foreach (var cell in cells)
+            {
+                if (!cell.Contents) throw new InvalidOperationException("Missing reactive world cell contents.");
+                foreach (var anchored in cell.Contents.GetComponentsInChildren<WorldObjectIdentity>(true))
+                {
+                    Guid id = anchored.Id;
+                    if (!byId.TryGetValue(id, out var change)) continue;
+                    ValidateCapabilities(id, change, anchored.GetComponent<CombustibleBody>(),
+                        anchored.GetComponent<ToppleableObject>(), anchored.GetComponent<ReactiveMatter>());
+                }
+            }
+            // IDs in landscape cells that have yet to stream are resolved when those cells attach.
+        }
+
         public void Bind(WorldStreamer streamer, EnvironmentWorldHost thermal, IReadOnlyList<WorldObjectChange> saved,
             IReadOnlyList<CorridorPresentation> surfaces = null, Func<Vector3, Vector3?> ground = null)
         {
@@ -72,11 +91,8 @@ namespace MochiGrove.Environment.Integration
                 throw new InvalidOperationException("Duplicate reactive world object " + id);
             if (fuel) fuel.Ignited += RelayIgnition;
             if (!restore.TryGetValue(id, out var state)) return;
-            if (state.toppled)
-            {
-                if (!structure) throw new InvalidDataException("Missing toppling capability for " + id);
-                structure.RestoreFall(state.fallRotation);
-            }
+            ValidateCapabilities(id, state, fuel, structure, matter);
+            if (state.toppled) structure.RestoreFall(state.fallRotation);
             if (state.spent || state.burnSecondsRemaining > 0)
             {
                 if (fuel)
@@ -84,15 +100,20 @@ namespace MochiGrove.Environment.Integration
                     fuel.Restore(state.spent, state.burnSecondsRemaining);
                     restore.Remove(id);
                 }
-                else if (!matter)
-                {
-                    throw new InvalidDataException("Missing fuel capability for " + id);
-                }
             }
             else
             {
                 restore.Remove(id);
             }
+        }
+
+        private static void ValidateCapabilities(Guid id, WorldObjectChange change,
+            CombustibleBody fuel, ToppleableObject structure, ReactiveMatter matter)
+        {
+            if (change.toppled && !structure)
+                throw new InvalidDataException("Missing toppling capability for " + id);
+            if ((change.spent || change.burnSecondsRemaining > 0) && !fuel && !matter)
+                throw new InvalidDataException("Missing fuel capability for " + id);
         }
 
         public WorldObjectChange[] Capture()

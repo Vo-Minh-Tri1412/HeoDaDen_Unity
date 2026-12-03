@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using UnityEngine;
 
 namespace MochiGrove.Agents.Runtime
 {
@@ -10,6 +11,7 @@ namespace MochiGrove.Agents.Runtime
         private readonly Dictionary<string, long> changedAt = new(StringComparer.Ordinal);
         private readonly HashSet<string> removed = new(StringComparer.Ordinal);
         private readonly List<string> expired = new();
+        private readonly ITraceRegionMap regionMap;
 
         /// <summary>Maintenance on the publishing side. Readers can still query any unexpired trace.</summary>
         public void RetireExpired(long tick)
@@ -39,8 +41,9 @@ namespace MochiGrove.Agents.Runtime
             removed.Add(traceId);
         }
 
-        public AgentTraceField(IEnumerable<AgentTraceDefinition> definitions = null)
+        public AgentTraceField(IEnumerable<AgentTraceDefinition> definitions = null, ITraceRegionMap regionMap = null)
         {
+            this.regionMap = regionMap;
             if (definitions == null)
                 return;
 
@@ -50,6 +53,7 @@ namespace MochiGrove.Agents.Runtime
                     !InformationReadings.HasChannels(definition.Channels) ||
                     !InformationReadings.NonNegative(definition.DefaultIntensity) ||
                     !InformationReadings.NonNegative(definition.RangeMeters) || definition.LifetimeTicks <= 0 ||
+                    definition.QueryLane is not (TraceQueryLane.Local or TraceQueryLane.LongRange) ||
                     !this.definitions.TryAdd(definition.Id, definition))
                     throw new ArgumentException("Invalid or duplicate trace definition.", nameof(definitions));
             }
@@ -78,13 +82,13 @@ namespace MochiGrove.Agents.Runtime
         }
 
         public static AgentTraceField Restore(AgentTraceSnapshot snapshot,
-            IEnumerable<AgentTraceDefinition> definitions = null)
+            IEnumerable<AgentTraceDefinition> definitions = null, ITraceRegionMap regionMap = null)
         {
             if (snapshot == null || snapshot.Version != AgentTraceSnapshot.CurrentVersion ||
                 snapshot.Traces == null || snapshot.RemovedTraceIds == null)
                 throw new ArgumentException("Invalid trace snapshot.", nameof(snapshot));
 
-            var field = new AgentTraceField(definitions);
+            var field = new AgentTraceField(definitions, regionMap);
             foreach (var id in snapshot.RemovedTraceIds)
             {
                 if (!InformationReadings.HasId(id) || !field.removed.Add(id))
@@ -171,12 +175,10 @@ namespace MochiGrove.Agents.Runtime
             var start = destination.Count;
             foreach (var trace in traces.Values)
             {
-                if (!Matches(trace, query))
+                if (!TryMatch(trace, query, TraceQueryLane.Local, out var point, out _, out _))
                     continue;
 
-                var projected = new AgentTrace(trace.TraceId, trace.KindId, trace.Location, default,
-                    trace.CreatedTick, trace.RefreshedTick, trace.ExpiresTick, trace.Channels & query.Channels,
-                    trace.Intensity, trace.RangeMeters, trace.Cover01);
+                var projected = Project(trace, point, query.Channels);
                 var index = start;
                 while (index < destination.Count && Compare(destination[index], trace, query) <= 0)
                     index++;
@@ -189,6 +191,33 @@ namespace MochiGrove.Agents.Runtime
             }
         }
 
+        public void CollectCandidates(in AgentTraceQuery query, TraceQueryLane lane,
+            List<AgentTraceCandidate> destination)
+        {
+            if (destination == null)
+                throw new ArgumentNullException(nameof(destination));
+            if (!ValidQuery(query) || lane is not (TraceQueryLane.Local or TraceQueryLane.LongRange))
+                return;
+
+            int start = destination.Count;
+            foreach (var trace in traces.Values)
+            {
+                if (!TryMatch(trace, query, lane, out var point, out float distanceSquared, out float effectiveRange))
+                    continue;
+
+                var projected = Project(trace, point, query.Channels);
+                int index = start;
+                while (index < destination.Count && Compare(destination[index].Trace, projected, query) <= 0)
+                    index++;
+
+                if (index - start >= query.Limit)
+                    continue;
+                if (destination.Count - start == query.Limit)
+                    destination.RemoveAt(destination.Count - 1);
+                destination.Insert(index, new AgentTraceCandidate(projected, Mathf.Sqrt(distanceSquared), effectiveRange));
+            }
+        }
+
         /// <summary>Projects a localized trace as a clue after the host qualifies local sensing.</summary>
         public bool TryObserve(string traceId, in AgentTraceQuery query, string observationId,
             AgentId observer, in AgentWorldPoint perceivedLocation, float uncertaintyMeters, float confidence01,
@@ -196,7 +225,8 @@ namespace MochiGrove.Agents.Runtime
         {
             evidence = default;
             if (traceId == null || !ValidQuery(query) || !traces.TryGetValue(traceId, out var trace) ||
-                !Matches(trace, query) || perceivedLocation.RegionId != trace.Location.RegionId)
+                !TryMatch(trace, query, TraceQueryLane.Local, out _, out _, out _) ||
+                perceivedLocation.RegionId != trace.Location.RegionId)
                 return false;
 
             var observation = new AgentEvidence(observationId, AgentEvidenceKind.IndirectClue, trace.KindId,
@@ -220,16 +250,33 @@ namespace MochiGrove.Agents.Runtime
             query.Tick >= 0 && query.Limit > 0 && InformationReadings.HasPoint(query.Center) &&
             InformationReadings.NonNegative(query.RadiusMeters) && InformationReadings.HasChannels(query.Channels);
 
-        private bool Matches(in AgentTrace trace, in AgentTraceQuery query)
+        private bool TryMatch(in AgentTrace trace, in AgentTraceQuery query, TraceQueryLane lane,
+            out AgentWorldPoint point, out float distanceSquared, out float effectiveRange)
         {
-            if (trace.Location.RegionId != query.Center.RegionId || query.Tick < changedAt[trace.TraceId] ||
+            point = trace.Location;
+            distanceSquared = effectiveRange = 0;
+            var traceLane = definitions.TryGetValue(trace.KindId, out var definition)
+                ? definition.QueryLane : TraceQueryLane.Local;
+            if (traceLane != lane || query.Tick < changedAt[trace.TraceId] ||
                 query.Tick >= trace.ExpiresTick || (trace.Channels & query.Channels) == 0 ||
                 trace.Cover01 >= 1 || trace.Intensity <= 0)
                 return false;
 
-            var range = Math.Min(query.RadiusMeters, trace.RangeMeters * (1 - trace.Cover01));
-            return (trace.Location.Position - query.Center.Position).sqrMagnitude <= range * range;
+            if (point.RegionId != query.Center.RegionId &&
+                (lane != TraceQueryLane.LongRange || regionMap == null ||
+                 !regionMap.TryProject(trace.Location, query.Center.RegionId, out point) ||
+                 point.RegionId != query.Center.RegionId || !InformationReadings.HasPoint(point)))
+                return false;
+
+            effectiveRange = trace.RangeMeters * (1 - trace.Cover01);
+            float range = Math.Min(query.RadiusMeters, effectiveRange);
+            distanceSquared = (point.Position - query.Center.Position).sqrMagnitude;
+            return float.IsFinite(distanceSquared) && distanceSquared <= range * range;
         }
+
+        private static AgentTrace Project(in AgentTrace trace, in AgentWorldPoint point, StimulusChannel channels) =>
+            new(trace.TraceId, trace.KindId, point, default, trace.CreatedTick, trace.RefreshedTick,
+                trace.ExpiresTick, trace.Channels & channels, trace.Intensity, trace.RangeMeters, trace.Cover01);
 
         private static int Compare(in AgentTrace first, in AgentTrace second, in AgentTraceQuery query)
         {

@@ -43,5 +43,35 @@ namespace MochiGrove.Gameplay.Tests.EditMode
             Assert.That((int)ActionKind.Physical, Is.EqualTo(4));
             Assert.That((int)ActionKind.Mount, Is.EqualTo(5));
         }
+
+        [Test]
+        public void PairedParticipationRollsBackWhenTheLegacyCoordinatorIsBusy()
+        {
+            var driver = new SubjectRef(SubjectKind.Agent, "rider", 1);
+            var partner = new SubjectRef(SubjectKind.Agent, "horse", 2);
+            var driverActions = new ActionCoordinator();
+            var partnerActions = new ActionCoordinator();
+            var actors = new Dictionary<SubjectRef, ActionCoordinator> { [driver] = driverActions, [partner] = partnerActions };
+            IActionParticipation actions = new ActionParticipation(subject => actors.GetValueOrDefault(subject));
+            var execution = new ActionExecutionId(driver, 0);
+
+            Assert.That(driverActions.TryAcquire(ActionKind.Ability, out var legacy), Is.True);
+            Assert.That(actions.TryAcquire(execution, ActionKind.Mount, partner), Is.False);
+            Assert.That(partnerActions.IsBusy, Is.False);
+            Assert.That(driverActions.Release(legacy), Is.True);
+
+            Assert.That(actions.TryAcquire(execution, ActionKind.Mount, partner), Is.True);
+            Assert.That(actions.Owns(execution), Is.True);
+            Assert.That(driverActions.Kind, Is.EqualTo(ActionKind.Mount));
+            Assert.That(partnerActions.Kind, Is.EqualTo(ActionKind.Mount));
+
+            actors.Remove(partner);
+            partnerActions.CancelAll();
+            Assert.That(partnerActions.TryAcquire(ActionKind.Melee, out var newAction), Is.True);
+            Assert.That(actions.Owns(execution), Is.False);
+            Assert.That(actions.Release(execution), Is.True);
+            Assert.That(driverActions.IsBusy, Is.False);
+            Assert.That(partnerActions.Owns(newAction), Is.True);
+        }
     }
 }

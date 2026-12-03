@@ -85,9 +85,9 @@ Giữ 24 xương nguồn. Bổ sung 29 xương, tổng cộng 53.
 ## Xuất lại trong Blender
 
 - Mở [Tuxedo.blend](Tuxedo.blend) trong Blender 5.2.1 LTS. Ba texture đã đóng gói trong file. Scene dùng mét, 30 FPS. Tuxedo nhìn trục −Y, đầu hướng +Z. Gốc ở sàn giữa hai chân.
-- FBX model chọn `TuxedoRig`, ba lưới và các Empty gắn xương. Bật **Selected Objects**, **Apply Unit**, **FBX Units Scale**. Forward −Z, Up Y, primary bone axis Y, secondary X, scale 1. Tắt **Add Leaf Bones**, **Bake Animation** và **Apply Modifiers** để giữ shape keys. Blender lưu LOD1 và LOD2 đang ẩn trong viewport để dễ sửa LOD0. Hiện chúng trước khi xuất.
+- FBX model xuất bằng [export_unity_rig.py](export_unity_rig.py). Chạy Blender 5.2 với `--background Tuxedo.blend --python-exit-code 1 --python export_unity_rig.py -- <đường dẫn đến Model/Tuxedo.fbx>`. Script dựng tư thế bind chữ T từ bản sculpt, áp dụng lên ba LOD và các shape key, rồi xoay chung lưới, xương và socket để mặt nhìn +Z trong Unity. Gốc ở sàn. Script chỉ xuất model và rig.
 - Với từng FBX clip, chọn rig, gán Action trong Action Editor và khớp khoảng frame. Idle lấy thế nghỉ từ frame 1–31. Walk lấy 1–32, Run lấy 1–20 từ hai clip Meshy. Bật **Bake Animation**, tắt **NLA Strips** và **All Actions**, đặt **Simplify** về 0. Giữ scale và trục giống model.
-- Unity 6000.6.9f1 import Humanoid, bật **Bake Axis Conversion**. Prefab xoay model con 180° quanh Y để nhân vật nhìn +Z và socket balo nằm phía −Z. Các clip lặp và khóa chuyển dịch gốc để motor tiếp tục sở hữu vị trí. Giữ nguyên các file `.meta` khi xuất lại để prefab và avatar giữ tham chiếu.
+- Unity 6000.6.9f1 import Humanoid, bật **Bake Axis Conversion**, dùng ánh xạ xương đã lưu và giới hạn cơ mặc định. Prefab đặt model con với góc xoay 0°. Mặt nhìn +Z, socket balo nằm phía −Z. Motor sở hữu dịch chuyển của người chơi. Giữ GUID trong các file `.meta` khi xuất lại.
 
 ## Thử trong Unity và điều kiện bật trong sandbox
 

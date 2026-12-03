@@ -1,0 +1,43 @@
+filters:
+  and:
+    - 'file.ext == "md"'
+    - 'file.inFolder("Xưởng viết")'
+    - 'note.kind == "side-quest"'
+    - or:
+        - 'note.status == "nháp"'
+        - 'note.status == "xong"'
+properties:
+  file.name:
+    displayName: Ghi chú
+  note.status:
+    displayName: Trạng thái
+  note.giver:
+    displayName: Người giao
+  note.role:
+    displayName: Vai trò
+  note.trigger:
+    displayName: Mở lời
+  note.conditions:
+    displayName: Điều kiện
+  note.timeCost:
+    displayName: Thời gian
+  note.rewardType:
+    displayName: Loại thưởng
+views:
+  - type: table
+    name: Nhiệm vụ phụ
+    order:
+      - file.name
+      - note.giver
+      - note.role
+      - note.trigger
+      - note.conditions
+      - note.timeCost
+      - note.rewardType
+      - note.status
+    groupBy:
+      property: note.status
+      direction: ASC
+    sort:
+      - property: file.name
+        direction: ASC

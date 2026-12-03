@@ -25,12 +25,30 @@ namespace MochiGrove.Agents.Tests.EditMode.Information.Burst
                 Set(definition, "channels", StimulusChannel.Sight);
                 Set(definition, "queryLane", TraceQueryLane.LongRange);
                 Set(definition, "lifetimeTicks", 360);
-                var field = new AgentTraceField(new[] { definition });
+                var map = new BurstWitnessWorld();
+                var field = new AgentTraceField(new[] { definition }, map);
                 var adapter = new BurstFlareTrace(field, definition);
                 var first = new AgentWorldPoint("bank", Vector3.zero);
                 var high = new AgentWorldPoint("bank", Vector3.up * 20);
                 Assert.That(adapter.TryProject("light-1", first, 0, 0, 360, 350, 1, 0), Is.True);
                 Assert.That(adapter.TryProject("light-2", high, 0, 0, 360, 350, 1, 0), Is.True);
+                var hill = new AgentWorldPoint("hill", Vector3.zero);
+                field.Publish(new AgentTrace("footstep", "local", hill, new AgentId("walker"), 0, 0,
+                    10, StimulusChannel.Sight, 1, 10, 0));
+                var candidates = new List<AgentTraceCandidate>();
+                var limited = new AgentTraceQuery(hill, 350, StimulusChannel.Sight, 0, 1);
+                field.CollectCandidates(limited, TraceQueryLane.Local, candidates);
+                field.CollectCandidates(limited, TraceQueryLane.LongRange, candidates);
+                Assert.That(candidates.ConvertAll(candidate => candidate.Trace.TraceId),
+                    Is.EqualTo(new[] { "footstep", "light-1" }));
+                Assert.That(candidates[1].Trace.Location.RegionId, Is.EqualTo("hill"));
+                Assert.That(candidates[1].DistanceMeters, Is.EqualTo(60));
+                Assert.That(candidates[1].EffectiveRangeMeters, Is.EqualTo(350));
+                Assert.That(candidates[0].Trace.Source.IsValid, Is.False);
+                candidates.Clear();
+                field.CollectCandidates(new AgentTraceQuery(new AgentWorldPoint("unmapped", Vector3.zero), 350,
+                    StimulusChannel.Sight, 0, 2), TraceQueryLane.LongRange, candidates);
+                Assert.That(candidates, Is.Empty);
                 var perception = MakePerception();
                 var observed = new List<AgentEvidence>();
                 perception.Observed += observed.Add;
@@ -49,7 +67,7 @@ namespace MochiGrove.Agents.Tests.EditMode.Information.Burst
                 Assert.That(observed[1].UncertaintyMeters, Is.EqualTo(8));
                 Assert.That(observed[1].ObservedTick, Is.EqualTo(41));
 
-                var restoredField = AgentTraceField.Restore(field.CaptureSnapshot(), new[] { definition });
+                var restoredField = AgentTraceField.Restore(field.CaptureSnapshot(), new[] { definition }, map);
                 var restored = MakePerception();
                 Assert.That(restored.TryRestore(perception.CaptureSnapshot()), Is.True);
                 restored.Observed += observed.Add;
@@ -127,12 +145,13 @@ namespace MochiGrove.Agents.Tests.EditMode.Information.Burst
                 _ => profile, (_, _) => AgentDetail.Near, (_, _) => default);
         }
 
-        private static void Sense(AgentPerception perception, AgentTraceField field, SubjectRef observer, long tick)
+        private static void Sense(AgentPerception perception, IAgentTraceField field, SubjectRef observer, long tick)
         {
-            var traces = new List<AgentTrace>();
-            field.CollectActive("bank", tick, traces);
-            foreach (var trace in traces)
-                perception.SenseTrace(observer, new AgentTraceCandidate(trace, 60, trace.RangeMeters), tick);
+            var candidates = new List<AgentTraceCandidate>();
+            field.CollectCandidates(new AgentTraceQuery(new AgentWorldPoint("hill", Vector3.zero), 350,
+                StimulusChannel.Sight, tick, 4), TraceQueryLane.LongRange, candidates);
+            foreach (var candidate in candidates)
+                perception.SenseTrace(observer, candidate, tick);
         }
 
         private static void Set(AgentTraceDefinition asset, string field, object value) =>

@@ -1,0 +1,6 @@
+T4_DIAG BIND hips=(0.0017, 0.9256, 0.0051) chest=(0.0017, 1.1900, 0.1098) back=(0.0017, 1.1980, -0.1532)
+T4_DIAG slope=0 speed=2.43 steps=14 slideMedian=0.000 slideMax=0.000 hover=0.000..0.000 sweptFacing=0.2572
+T4_DIAG BIND hips=(0.0017, 0.9256, 0.0051) chest=(0.0017, 1.1900, 0.1098) back=(0.0017, 1.1980, -0.1532)
+T4_DIAG slope=7 speed=2.43 steps=14 slideMedian=0.000 slideMax=0.000 hover=0.000..0.000 sweptFacing=0.2572
+T4_DIAG BIND hips=(0.0017, 0.9256, 0.0051) chest=(0.0017, 1.1900, 0.1098) back=(0.0017, 1.1980, -0.1532)
+T4_DIAG slope=5 speed=4.33 steps=17 slideMedian=6.516 slideMax=13.418 hover=0.000..0.000 sweptFacing=0.2130

@@ -1,0 +1,127 @@
+{
+  "nodes": [
+    {
+      "id": "world",
+      "type": "file",
+      "file": "Thế giới/Thế giới.md",
+      "x": 400,
+      "y": 0,
+      "width": 320,
+      "height": 170,
+      "color": "4"
+    },
+    {
+      "id": "north",
+      "type": "file",
+      "file": "Thế giới/Cao Nguyên Tuyết/Cao Nguyên Tuyết.md",
+      "x": 0,
+      "y": 250,
+      "width": 320,
+      "height": 170,
+      "color": "5"
+    },
+    {
+      "id": "east",
+      "type": "file",
+      "file": "Thế giới/Rừng Đông/Rừng Đông.md",
+      "x": 400,
+      "y": 250,
+      "width": 320,
+      "height": 170,
+      "color": "4"
+    },
+    {
+      "id": "kingdom",
+      "type": "file",
+      "file": "Thế giới/Vương Quốc Ánh Sáng/Vương Quốc Ánh Sáng.md",
+      "x": 800,
+      "y": 250,
+      "width": 320,
+      "height": 170,
+      "color": "3"
+    },
+    {
+      "id": "village",
+      "type": "file",
+      "file": "Thế giới/Cao Nguyên Tuyết/Làng Phép Thuật/Làng Phép Thuật.md",
+      "x": 0,
+      "y": 500,
+      "width": 320,
+      "height": 170,
+      "color": "5"
+    },
+    {
+      "id": "forest",
+      "type": "file",
+      "file": "Thế giới/Rừng Đông/Rừng Nguyên Sinh.md",
+      "x": 400,
+      "y": 500,
+      "width": 320,
+      "height": 170,
+      "color": "4"
+    },
+    {
+      "id": "capital",
+      "type": "file",
+      "file": "Thế giới/Vương Quốc Ánh Sáng/Kinh Đô Vương Quốc Ánh Sáng.md",
+      "x": 800,
+      "y": 500,
+      "width": 320,
+      "height": 170,
+      "color": "3"
+    },
+    {
+      "id": "legend",
+      "type": "text",
+      "x": 800,
+      "y": 0,
+      "width": 320,
+      "height": 175,
+      "text": "## Quan hệ vùng\n\nBố cục theo các mục trong [[Thế giới]]. Mỗi thẻ mở một hồ sơ địa danh. Vị trí thẻ dùng để đọc sơ đồ."
+    }
+  ],
+  "edges": [
+    {
+      "id": "world-north",
+      "fromNode": "world",
+      "fromSide": "bottom",
+      "toNode": "north",
+      "toSide": "top"
+    },
+    {
+      "id": "world-east",
+      "fromNode": "world",
+      "fromSide": "bottom",
+      "toNode": "east",
+      "toSide": "top"
+    },
+    {
+      "id": "world-kingdom",
+      "fromNode": "world",
+      "fromSide": "bottom",
+      "toNode": "kingdom",
+      "toSide": "top"
+    },
+    {
+      "id": "north-village",
+      "fromNode": "north",
+      "fromSide": "bottom",
+      "toNode": "village",
+      "toSide": "top"
+    },
+    {
+      "id": "east-forest",
+      "fromNode": "east",
+      "fromSide": "bottom",
+      "toNode": "forest",
+      "toSide": "top"
+    },
+    {
+      "id": "kingdom-capital",
+      "fromNode": "kingdom",
+      "fromSide": "bottom",
+      "toNode": "capital",
+      "toSide": "top"
+    }
+  ]
+}

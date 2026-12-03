@@ -1,0 +1,34 @@
+filters:
+  and:
+    - 'file.ext == "md"'
+    - 'file.inFolder("Xưởng viết")'
+    - 'note.kind == "story-beat"'
+    - or:
+        - 'note.status == "nháp"'
+        - 'note.status == "xong"'
+properties:
+  file.name:
+    displayName: Ghi chú
+  note.status:
+    displayName: Trạng thái
+  note.participants:
+    displayName: Nhân vật
+  note.role:
+    displayName: Vai trò chính
+  note.conditions:
+    displayName: Điều kiện
+views:
+  - type: table
+    name: Mốc cốt truyện
+    order:
+      - file.name
+      - note.participants
+      - note.role
+      - note.conditions
+      - note.status
+    groupBy:
+      property: note.status
+      direction: ASC
+    sort:
+      - property: file.name
+        direction: ASC

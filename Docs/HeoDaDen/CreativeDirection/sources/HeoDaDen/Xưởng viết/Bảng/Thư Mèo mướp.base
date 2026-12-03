@@ -1,0 +1,46 @@
+filters:
+  and:
+    - 'file.ext == "md"'
+    - 'file.inFolder("Xưởng viết")'
+    - 'note.kind == "tabby-letter"'
+    - or:
+        - 'note.status == "nháp"'
+        - 'note.status == "xong"'
+properties:
+  file.name:
+    displayName: Ghi chú
+  note.status:
+    displayName: Trạng thái
+  note.role:
+    displayName: Người gửi
+  note.placeType:
+    displayName: Loại nơi
+  note.dayEvents:
+    displayName: Chuyện trong ngày
+  note.affinity:
+    displayName: Thiện cảm
+  note.health:
+    displayName: Sức khỏe
+  note.mission:
+    displayName: Nhiệm vụ
+  note.conditions:
+    displayName: Điều kiện
+views:
+  - type: table
+    name: Thư Mèo mướp
+    order:
+      - file.name
+      - note.role
+      - note.placeType
+      - note.dayEvents
+      - note.affinity
+      - note.health
+      - note.mission
+      - note.conditions
+      - note.status
+    groupBy:
+      property: note.status
+      direction: ASC
+    sort:
+      - property: file.name
+        direction: ASC

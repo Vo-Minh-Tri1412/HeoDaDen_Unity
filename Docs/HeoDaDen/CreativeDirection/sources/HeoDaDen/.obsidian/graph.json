@@ -1,0 +1,49 @@
+{
+  "search": "-path:\"Mẫu ghi chú/\"",
+  "hideUnresolved": false,
+  "showOrphans": true,
+  "colorGroups": [
+    {
+      "query": "path:\"Thế giới/\"",
+      "color": {
+        "a": 1,
+        "rgb": 4962712
+      }
+    },
+    {
+      "query": "path:\"Lịch sử/\"",
+      "color": {
+        "a": 1,
+        "rgb": 15052116
+      }
+    },
+    {
+      "query": "path:\"Tuyến truyện/\"",
+      "color": {
+        "a": 1,
+        "rgb": 11306723
+      }
+    },
+    {
+      "query": "path:\"Misson_Draft/\"",
+      "color": {
+        "a": 1,
+        "rgb": 14383243
+      }
+    },
+    {
+      "query": "path:\"Ma lực/\"",
+      "color": {
+        "a": 1,
+        "rgb": 5745117
+      }
+    },
+    {
+      "query": "path:\"Sinh vật/\"",
+      "color": {
+        "a": 1,
+        "rgb": 12899175
+      }
+    }
+  ]
+}

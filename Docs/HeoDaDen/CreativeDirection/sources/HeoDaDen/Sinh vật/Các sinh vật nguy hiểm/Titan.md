@@ -1,0 +1,1 @@
+Đây là sinh vật đặc trưng và chỉ xuất hiện ở [[Vùng Đất Chết]] thuộc vùng [[Phía Bên Kia Lục Địa]]. Các sinh vật này hấp thụ nguồn [[Ma lực]] dồi dào từ dưới biển và sau một khoảng thời gian tiến hoá đã có thể tiến lên bờ được. Chúng thường có xu hướng rất to lớn , sống độc lập và coi mọi sinh vật nằm ở vùng lãnh thổ của bản thân là mối đe doạ.

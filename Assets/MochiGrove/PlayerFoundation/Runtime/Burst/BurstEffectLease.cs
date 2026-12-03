@@ -20,6 +20,9 @@ namespace MochiGrove.PlayerFoundation.Runtime.Burst
         public AbilityFailure Revalidate() => activate == null ? AbilityFailure.StaleHandle :
             validate?.Invoke() ?? AbilityFailure.None;
 
+        internal static AbilityFailure CheckReadiness(IBurstReservation reservation) =>
+            reservation is BurstEffectLease lease ? lease.Revalidate() : AbilityFailure.None;
+
         public void Activate()
         {
             var commit = activate ?? throw new InvalidOperationException("Inactive Burst reservation.");

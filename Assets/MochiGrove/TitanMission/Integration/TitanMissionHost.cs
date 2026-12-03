@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.IO;
 using System.Linq;
+using MochiGrove.Environment.Integration;
 using MochiGrove.Gameplay.Runtime.Abilities;
 using MochiGrove.Gameplay.Runtime.Actor;
 using MochiGrove.Gameplay.Runtime.Input;
@@ -184,7 +185,7 @@ namespace MochiGrove.TitanMission.Integration
                 store = new MissionStore(SaveDirectoryOverride ?? Path.Combine(Application.persistentDataPath, "MochiGrove", slot), sharedWorld);
                 field.BindLayout(tuning.Layout);
                 Session = store.Load(tuning, titan.transform.position, FieldStart,
-                    candidate => ValidatePayload(candidate, selectCandidate: true), shellRequireCheckpoint);
+                    (candidate, changes) => ValidatePayload(candidate, changes, selectCandidate: true), shellRequireCheckpoint);
                 if (Session.Data.stage == MissionStage.Hub) Session.StartRouteSlice();
                 if (sandbox.UsesThermalCrossing)
                 {
@@ -274,7 +275,7 @@ namespace MochiGrove.TitanMission.Integration
             }
         }
 
-        private void ValidatePayload(MissionSession restored, bool selectCandidate)
+        private void ValidatePayload(MissionSession restored, WorldObjectChange[] changes, bool selectCandidate)
         {
             if (witnesses == null || witnesses.Length != tuning.witnesses.Length ||
                 witnesses.Any(witness => !witness || restored.Fact(witness.Identity) == null) ||
@@ -296,6 +297,8 @@ namespace MochiGrove.TitanMission.Integration
             {
                 try { snapshot = JsonUtility.FromJson<FoundationSnapshot>(restored.Data.playerData); }
                 catch (ArgumentException error) { throw new InvalidDataException("Invalid mission inventory payload.", error); }
+                if (snapshot != null && snapshot.schemaVersion > FoundationSnapshot.Version)
+                    throw new NotSupportedException("Unsupported mission inventory version: " + snapshot.schemaVersion);
                 if (snapshot == null || snapshot.schemaVersion != FoundationSnapshot.Version)
                     throw new InvalidDataException("Unknown or missing mission inventory version.");
             }
@@ -312,6 +315,7 @@ namespace MochiGrove.TitanMission.Integration
                 if (sandboxSave.eggOwner == SandboxEggOwner.Player && check.CountEverywhere(TitanSandbox.EggItemId) == 0)
                     sandboxSave.eggOwner = SandboxEggOwner.Nest;
             }
+            sandbox.ValidateWorldChanges(changes);
             PrepareAgentCheckpoint(restored, restoredBag.Bag.Ledger, selectCandidate);
         }
 
@@ -596,7 +600,8 @@ namespace MochiGrove.TitanMission.Integration
                 stats.waypointUv = waypoint.GetValueOrDefault();
                 Session.Data.playerData = JsonUtility.ToJson(stats);
                 CaptureAgentCheckpoint();
-                store.Save(Session, sandbox.CaptureWorldChanges(), candidate => ValidatePayload(candidate, selectCandidate: false));
+                store.Save(Session, sandbox.CaptureWorldChanges(),
+                    (candidate, changes) => ValidatePayload(candidate, changes, selectCandidate: false));
                 try { shellCheckpointSaved?.Invoke(Session.Data.stage.ToString(), sandbox.WorldHour, Session.Data.deaths); }
                 catch (Exception problem) { Debug.LogWarning("[Titan save] Slot metadata: " + problem.Message, this); }
                 if (feedback) Say(GameStrings.Get("notice.save_succeeded"));

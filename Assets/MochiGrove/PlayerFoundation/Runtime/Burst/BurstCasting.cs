@@ -141,11 +141,8 @@ namespace MochiGrove.PlayerFoundation.Runtime.Burst
                 {
                     if (status != AbilityFailure.None) return End(status);
                     if (reservation == null) return End(AbilityFailure.InvalidRequest);
-                    if (reservation is BurstEffectLease checkedLease)
-                    {
-                        status = checkedLease.Revalidate();
-                        if (status != AbilityFailure.None) return End(status);
-                    }
+                    status = BurstEffectLease.CheckReadiness(reservation);
+                    if (status != AbilityFailure.None) return End(status);
                     if (!active.Equals(plan.Execution) || !actions.Owns(active) || !canCast(plan.ElementId, plan.MethodId))
                         return End(AbilityFailure.Cancelled);
                     if ((double)budget.Mana - cost < reserve) return End(AbilityFailure.InsufficientMana);

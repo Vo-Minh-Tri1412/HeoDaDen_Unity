@@ -139,7 +139,7 @@ namespace MochiGrove.TitanMission.Tests.EditMode
                 File.WriteAllText(primary, JsonUtility.ToJson(damaged));
                 using (var store = new MissionStore(directory))
                 {
-                    var restored = store.Load(tuning, default, default, loaded =>
+                    var restored = store.Load(tuning, default, default, (loaded, _) =>
                         _ = new ExpeditionSupplies(Bag(catalog), loaded.Expedition, tuning.expedition, Saddle));
                     Assert.That(restored.Capture().clock, Is.Zero);
                 }

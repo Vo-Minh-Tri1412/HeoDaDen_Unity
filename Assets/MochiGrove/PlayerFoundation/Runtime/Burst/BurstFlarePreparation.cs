@@ -7,10 +7,10 @@ namespace MochiGrove.PlayerFoundation.Runtime.Burst
     public sealed class BurstFlarePreparation
     {
         private readonly Func<string, Vector3, Vector3, AbilityFailure> corridor;
-        private readonly Func<BurstFlareState, (AbilityFailure, BurstEffectLease)> reserveTrace;
+        private readonly Func<BurstFlareState, (AbilityFailure, IBurstReservation)> reserveTrace;
 
         public BurstFlarePreparation(Func<string, Vector3, Vector3, AbilityFailure> corridor,
-            Func<BurstFlareState, (AbilityFailure, BurstEffectLease)> reserveTrace)
+            Func<BurstFlareState, (AbilityFailure, IBurstReservation)> reserveTrace)
         {
             this.corridor = corridor ?? throw new ArgumentNullException(nameof(corridor));
             this.reserveTrace = reserveTrace ?? throw new ArgumentNullException(nameof(reserveTrace));
@@ -33,7 +33,7 @@ namespace MochiGrove.PlayerFoundation.Runtime.Burst
             return (AbilityFailure.None, new BurstEffectLease(lease.Activate, lease.Dispose, () =>
             {
                 var ready = corridor(region, origin, top);
-                return ready == AbilityFailure.None ? lease.Revalidate() : ready;
+                return ready == AbilityFailure.None ? BurstEffectLease.CheckReadiness(lease) : ready;
             }));
         }
     }

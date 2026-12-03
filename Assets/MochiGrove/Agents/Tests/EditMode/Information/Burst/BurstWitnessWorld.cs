@@ -1,11 +1,20 @@
 using System.Collections.Generic;
 using MochiGrove.Agents.Runtime;
 using MochiGrove.Gameplay.Runtime.Contracts.Actions;
+using UnityEngine;
 
 namespace MochiGrove.Agents.Tests.EditMode.Information.Burst
 {
-    internal sealed class BurstWitnessWorld : IPerceptionWorld
+    internal sealed class BurstWitnessWorld : IPerceptionWorld, ITraceRegionMap
     {
+        public bool TryProject(in AgentWorldPoint point, string targetRegionId, out AgentWorldPoint projected)
+        {
+            projected = default;
+            if (point.RegionId != "bank" || targetRegionId != "hill") return false;
+            projected = new AgentWorldPoint(targetRegionId, point.Position + Vector3.right * 60);
+            return true;
+        }
+
         public SightStatus Sample(in SubjectRef observer, in SubjectRef subject, long tick, List<SightPoint> points,
             List<PerceivedSignal> signals, List<string> tags, out AgentWorldPoint observedPoint, out float motionGain,
             out bool sightSuppressed)

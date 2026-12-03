@@ -11,13 +11,29 @@ namespace MochiGrove.Gameplay.Runtime.Presentation
         [SerializeField, Min(.01f)] private float minimumSpeed = .16f;
         [SerializeField, Min(.01f)] private float probeAboveSole = .15f;
         [SerializeField, Min(.01f)] private float probeBelowSole = .20f;
+        [SerializeField] private bool groundFeet;
+        [SerializeField, Tooltip("Motor speeds in m/s at full walk, run and sprint weight.")]
+        private Vector3 gaitSpeeds;
 
         internal bool Matches(CharacterClipSet clips) => walk != null && run != null &&
             walk.Matches(clips.Walk) && run.Matches(clips.Run) &&
             (!clips.Sprint || sprint != null && sprint.Matches(clips.Sprint)) &&
             minimumSpeed > 0f && float.IsFinite(minimumSpeed) &&
             probeAboveSole > 0f && float.IsFinite(probeAboveSole) &&
-            probeBelowSole > 0f && float.IsFinite(probeBelowSole);
+            probeBelowSole > 0f && float.IsFinite(probeBelowSole) &&
+            (!groundFeet || float.IsFinite(gaitSpeeds.x) && float.IsFinite(gaitSpeeds.y) &&
+                gaitSpeeds.x > minimumSpeed && gaitSpeeds.y > gaitSpeeds.x &&
+                (!clips.Sprint || float.IsFinite(gaitSpeeds.z) && gaitSpeeds.z > gaitSpeeds.y));
+        internal bool GroundFeet => groundFeet;
+        internal void BlendBySpeed(float speed, bool hasSprint, out float idleWeight, out float walkWeight,
+            out float runWeight, out float sprintWeight)
+        {
+            idleWeight = 1f - Mathf.InverseLerp(minimumSpeed, gaitSpeeds.x, speed);
+            float running = Mathf.InverseLerp(gaitSpeeds.x, gaitSpeeds.y, speed);
+            walkWeight = 1f - idleWeight - running;
+            sprintWeight = hasSprint ? Mathf.InverseLerp(gaitSpeeds.y, gaitSpeeds.z, speed) : 0f;
+            runWeight = running - sprintWeight;
+        }
         internal bool IsMoving(float speed) => speed >= minimumSpeed;
         internal double Advance(float speed, float runWeight, float sprintWeight, double elapsed) =>
             speed * elapsed / Mathf.Lerp(Mathf.Lerp(walk.MetersPerContact, run.MetersPerContact, runWeight),

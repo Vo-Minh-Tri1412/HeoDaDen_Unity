@@ -28,7 +28,7 @@ namespace MochiGrove.TitanMission.Integration
         }
 
         internal MissionSession Load(MissionTuning tuning, Vector3 titan, Vector3 player,
-            Action<MissionSession> validatePayload = null, bool requireCheckpoint = false)
+            Action<MissionSession, WorldObjectChange[]> validatePayload = null, bool requireCheckpoint = false)
         {
             try
             {
@@ -49,15 +49,15 @@ namespace MochiGrove.TitanMission.Integration
             if (File.Exists(primary + ".tmp")) throw new InvalidDataException("Interrupted first save requires recovery.");
             if (requireCheckpoint) throw new FileNotFoundException("The selected checkpoint is missing.", primary);
             var fresh = new MissionSession(tuning, titan, player);
-            validatePayload?.Invoke(fresh);
+            validatePayload?.Invoke(fresh, Array.Empty<WorldObjectChange>());
             return fresh;
         }
 
         private MissionSession LoadFile(string path, MissionTuning tuning, Vector3 titan, Vector3 player,
-            Action<MissionSession> validatePayload)
+            Action<MissionSession, WorldObjectChange[]> validatePayload)
         {
             var session = Read(path, tuning, titan, player, out int version, out var changes);
-            validatePayload?.Invoke(session);
+            validatePayload?.Invoke(session, changes);
             WorldObjects = changes;
             migrationSource = tuning.sandbox && version < MissionSnapshot.SandboxVersion ? path : null;
             migrationVersion = version;
@@ -124,7 +124,7 @@ namespace MochiGrove.TitanMission.Integration
             version >= MissionSnapshot.LegacyEggVersion && version < MissionSnapshot.FlowSandboxVersion;
 
         internal void Save(MissionSession session, WorldObjectChange[] changes = null,
-            Action<MissionSession> validatePayload = null)
+            Action<MissionSession, WorldObjectChange[]> validatePayload = null)
         {
             string temporary = primary + ".tmp";
             var mission = session.Capture();
@@ -145,8 +145,8 @@ namespace MochiGrove.TitanMission.Integration
                 file.Flush(true);
             }
             if (File.ReadAllText(temporary) != text) throw new IOException("Mission save verification failed.");
-            var written = Read(temporary, session.Tuning, default, default, out _, out _);
-            validatePayload?.Invoke(written);
+            var written = Read(temporary, session.Tuning, default, default, out _, out var writtenChanges);
+            validatePayload?.Invoke(written, writtenChanges);
             if (migrationSource != null)
             {
                 // Keep the validated input even when it came from .bak. Ordinary autosaves rotate .bak.

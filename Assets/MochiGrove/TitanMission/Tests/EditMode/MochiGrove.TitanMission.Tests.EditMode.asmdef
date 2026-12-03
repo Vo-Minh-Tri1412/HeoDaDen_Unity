@@ -3,6 +3,7 @@
     "rootNamespace": "MochiGrove.TitanMission.Tests.EditMode",
     "references": [
         "MochiGrove.TitanMission.Runtime",
+        "MochiGrove.Agents.Runtime",
         "MochiGrove.Inventory.Runtime",
         "MochiGrove.TitanMission.Integration",
         "MochiGrove.TitanMission.Editor",

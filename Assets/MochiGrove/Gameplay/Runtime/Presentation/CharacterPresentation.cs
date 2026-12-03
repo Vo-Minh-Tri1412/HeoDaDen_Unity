@@ -34,6 +34,8 @@ namespace MochiGrove.Gameplay.Runtime.Presentation
         private bool wasGrounded = true;
         private ActorPhysicsQuery contactQuery;
         private GaitPhase gait;
+        private GroundedLeg leftLeg, rightLeg;
+        private Transform hips;
         private double lastPoseSeconds;
         public event Action<FootContact> FootPlanted;
         public Transform CastingSocket => castingSocket;
@@ -47,7 +49,8 @@ namespace MochiGrove.Gameplay.Runtime.Presentation
             if (animator == null || clips == null || castingSocket == null) throw new InvalidOperationException("Presentation requires Animator, clip set and casting socket.");
             clips.Validate();
             if (footContacts && (!footContacts.Matches(clips) || !leftSole || !rightSole ||
-                leftSole == rightSole || !leftSole.IsChildOf(ModelRoot) || !rightSole.IsChildOf(ModelRoot)))
+                leftSole == rightSole || !leftSole.IsChildOf(ModelRoot) || !rightSole.IsChildOf(ModelRoot) ||
+                (footContacts.GroundFeet && !animator.isHuman)))
                 throw new InvalidOperationException("Foot contact profile must match the clip set and have two rig sole bindings.");
         }
 
@@ -55,6 +58,8 @@ namespace MochiGrove.Gameplay.Runtime.Presentation
         internal void ResetFootContacts()
         {
             gait.Reset();
+            leftLeg?.Reset();
+            rightLeg?.Reset();
             airborneStart = 0;
             landingStart = double.NegativeInfinity;
             airWeight = 0;
@@ -81,6 +86,12 @@ namespace MochiGrove.Gameplay.Runtime.Presentation
             if (clips.Land) Add(LandSlot, clips.Land);
             reactionBone = animator.isHuman ? animator.GetBoneTransform(HumanBodyBones.Spine) : ModelRoot;
             if (!reactionBone) reactionBone = ModelRoot;
+            if (footContacts && footContacts.GroundFeet && leftLeg == null)
+            {
+                hips = animator.GetBoneTransform(HumanBodyBones.Hips);
+                leftLeg = new GroundedLeg(animator, leftSole, FootSide.Left);
+                rightLeg = new GroundedLeg(animator, rightSole, FootSide.Right);
+            }
             var output = AnimationPlayableOutput.Create(graph, "Character", animator);
             output.SetSourcePlayable(mixer);
             graph.Play();
@@ -143,21 +154,24 @@ namespace MochiGrove.Gameplay.Runtime.Presentation
             float walk = Mathf.Max(0, 1 - idle - fast * (clips.Sprint ? 2 : 1));
             float sprint = clips.Sprint ? Mathf.Max(0, fast * 2 - 1) : 0;
             float run = clips.Sprint ? 1 - idle - walk - sprint : fast;
+            if (footContacts && footContacts.GroundFeet)
+                footContacts.BlendBySpeed(pose.HorizontalSpeed, clips.Sprint, out idle, out walk, out run, out sprint);
             FootSide side = default;
             bool planted = false;
+            bool moving = false;
             long contactIndex = 0;
             float runBlend = 0;
             float sprintBlend = 0;
             if (footContacts)
             {
-                bool moving = pose.Grounded && pose.Action == ActionKind.None && footContacts.IsMoving(pose.HorizontalSpeed);
+                moving = pose.Grounded && pose.Action == ActionKind.None && footContacts.IsMoving(pose.HorizontalSpeed);
                 runBlend = walk + run > 0 ? run / (walk + run) : 0;
                 sprintBlend = walk + run + sprint > 0 ? sprint / (walk + run + sprint) : 0;
                 planted = gait.Advance(moving, moving ? footContacts.Advance(pose.HorizontalSpeed, runBlend, sprintBlend, elapsed) : 0,
                     out side);
                 contactIndex = (long)Math.Floor(gait.Steps);
                 // A delayed frame presents the newest plant pose. The next frame resumes from the gait clock.
-                double visualPhase = planted ? contactIndex : gait.Steps;
+                double visualPhase = planted && leftLeg == null ? contactIndex : gait.Steps;
                 motions[1].SetTime(footContacts.WalkSeconds(visualPhase));
                 motions[2].SetTime(footContacts.RunSeconds(visualPhase));
                 if (clips.Sprint) motions[SprintSlot].SetTime(footContacts.SprintSeconds(visualPhase));
@@ -188,6 +202,24 @@ namespace MochiGrove.Gameplay.Runtime.Presentation
                 mixer.SetInputWeight(i + 4, actionWeights[i] * (1 - clipWeight));
             // The same tick-derived timeline drives clip position and action ownership.
             graph.Evaluate(0);
+            if (leftLeg != null)
+            {
+                if (pose.Grounded && pose.Action == ActionKind.None && contactQuery != null && !killed)
+                {
+                    float leftDrop = leftLeg.SetTarget(contactQuery, footContacts, moving, planted && side == FootSide.Left,
+                        gait.Steps, (1 - airWeight) * locomotion);
+                    float rightDrop = rightLeg.SetTarget(contactQuery, footContacts, moving, planted && side == FootSide.Right,
+                        gait.Steps, (1 - airWeight) * locomotion);
+                    hips.position -= Vector3.up * Mathf.Min(.16f, Mathf.Max(leftDrop, rightDrop));
+                    leftLeg.Solve();
+                    rightLeg.Solve();
+                }
+                else
+                {
+                    leftLeg.Reset();
+                    rightLeg.Reset();
+                }
+            }
             float recoil = reactionClip ? 0 : reactionWeight;
             float dodgeLean = !clips.HasDodge && pose.Action == ActionKind.Dodge
                 ? Mathf.Sin(Mathf.PI * Mathf.Clamp01(pose.MotionProgress)) * actionWeights[2] : 0;

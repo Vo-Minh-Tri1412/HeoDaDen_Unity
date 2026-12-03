@@ -15,24 +15,26 @@ MonoBehaviour:
   walk:
     clip: {fileID: 3094330708855449807, guid: c133e3c197c12e04a9dd23bd0966910f, type: 3}
     markers:
-    - 0.42708334
-    - 0.8958333
+    - 0.083333336
+    - 0.5416667
     supportOffsets: []
-    metersPerContact: 1.2
+    metersPerContact: 0.71
   run:
     clip: {fileID: 3094330708855449807, guid: 6deac83e30d8acd4cbb8c7d8a11545bd, type: 3}
     markers:
-    - 0.33333334
-    - 0.8333333
+    - 0.104166664
+    - 0.6041667
     supportOffsets: []
-    metersPerContact: 1.35
+    metersPerContact: 1.07
   sprint:
     clip: {fileID: 3094330708855449807, guid: cf78dc5ec3b949d47839771b740e655a, type: 3}
     markers:
-    - 0.29166666
-    - 0.7916667
+    - 0.125
+    - 0.625
     supportOffsets: []
-    metersPerContact: 1.6000001
+    metersPerContact: 1.42
   minimumSpeed: 0.16
-  probeAboveSole: 0.15
-  probeBelowSole: 0.2
+  probeAboveSole: 0.19
+  probeBelowSole: 0.33
+  groundFeet: 1
+  gaitSpeeds: {x: 2.43, y: 4.33, z: 5.7}

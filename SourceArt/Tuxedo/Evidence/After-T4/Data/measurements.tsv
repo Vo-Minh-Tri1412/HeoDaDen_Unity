@@ -1,0 +1,213 @@
+route_markers	2108.284|776.1808|4821.355	1968.984|770.7714|4734.381
+studio	1968.984|770.7713|4734.381	Snow(Clone)
+snow_route	1960.984|771.0947|4724.381	0.8482|0|0.5296	Snow(Clone)	Snow(Clone)
+grass_route	2103.284|771.2914|4777.355	-0.9743|0|0.2253	Tundra	Tundra
+biome	snow	0	0	1
+biome	snow	3	0	1
+biome	snow	6	0	1
+biome	snow	9	0	1
+biome	snow	12	0	1
+biome	grass	0	0.3930981	0.09803922
+biome	grass	3	0.3930981	0.09803922
+biome	grass	6	0.4076863	0.07450981
+biome	grass	9	0.4076863	0.07450981
+biome	grass	12	0.4076863	0.07450981
+environment	6000.6.9f1	NVIDIA GeForce RTX 3050 Laptop GPU	12th Gen Intel(R) Core(TM) i5-12450H	PC	2.2	70	Greybox Sun	True	Direct3D11
+lod	0	55502	1	0.46	6.30099	9.045942	1.845019	None
+mesh	0	34845	55502	1.88148816608773	0.480920421452494	1035.41825190114	4	0	2.384186E-07	9802705	Auto	2
+lod	1	25000	1	0.2	14.49228	20.80567	1.845019	None
+mesh	1	18467	25000	1.88159285495362	0.480874400015185	1035.33990525844	4	0	2.384186E-07	3681655	Auto	0
+lod	2	10000	1	0.018	161.0253	231.1741	1.845019	None
+mesh	2	9224	10000	1.8817456397955	0.479099843466979	1033.38584301686	4	0	1.788139E-07	1812300	Auto	0
+rig	53	49	True	True	False	47854	2
+texture	_BaseMap	Tuxedo_BaseColor	2048	2048	12	DXT1	True	Default	5593360
+texture	_BumpMap	Tuxedo_Normal	2048	2048	12	DXT5	False	NormalMap	11185792
+texture	_MetallicGlossMap	Tuxedo_MetalSmooth	2048	2048	12	DXT5	False	Default	11185792
+material	Universal Render Pipeline/Lit	6356	2	1
+clip	Idle	HumanM@Idle01	2.7	True	True	586352
+clip	Walk	HumanM@Walk01_Forward	0.8000001	True	True	208544
+clip	Run	HumanM@Run01_Forward	0.6	True	True	168784
+clip	Sprint	HumanM@Sprint01_Forward	0.5333334	True	True	155520
+clip	Jump	HumanM@Jump01 - Begin	0.6666667	True	False	182032
+clip	Fall	HumanM@Fall01	1	True	True	248320
+clip	Land	HumanM@Jump01 - Land	0.6	True	False	168784
+clip	Melee	Unarmed-Attack-R1	0.8000001	True	False	102672
+clip	Cast	2Hand-Sword-Unsheath-Back-Unarmed	1	True	False	257584
+clip	Dodge	Unarmed-DiveRoll-Forward1	1.2	True	False	160192
+clip	Hurt	missing	0	False	False	0
+clip	Death	missing	0	False	False	0
+socket	back	Spine	-0.0181|1.1845|-0.1165	0|-0.0594|0.1636	-0.0565|-0.9943|-0.0905
+socket	hand_R	RightHand	0.24|0.7467|-0.0444	-0.0136|0.086|0.0105	-0.3916|-0.9034|-0.1745
+socket	hand_L	LeftHand	-0.2408|0.7694|0.1029	0.0065|0.0903|0.0055	0.3577|-0.925|-0.1282
+socket	head	Head	0.0093|1.5548|0.0545	-0.0184|0.1906|0.0526	0.0029|-0.9997|-0.0226
+socket	hips	Hips	0.0091|0.9135|0.1178	0|0.0212|-0.0903	0.005|-0.9995|-0.0317
+socket	chest	Spine	0.0173|1.1509|0.142	0|-0.0622|-0.0995	-0.0565|-0.9943|-0.0905
+socket	accessory	neck	0.0037|1.272|0.124	0|0.0155|-0.0658	0.0169|-0.9381|-0.3459
+socket	foot_R	RightFoot	0.1763|0.0555|-0.0652	0.0016|0.117|0.0186	-0.0707|-0.9974|0.0139
+socket	foot_L	LeftFoot	-0.1917|0.0467|0.1023	-0.0055|0.1027|0.0063	0.0519|-0.9986|0.0049
+collider	torso	torso.Hit	False	True	0.117	0.5033375	-0.0005|1.0648|0.0361
+collider_fit	torso	3479	2030	0	5.162366	7.283292
+collider	head	head.Hit	False	True	0.125	0.25	0.0093|1.452|0.0896
+collider_fit	head	9592	1746	4.157869	12.4846	14.0092
+collider	arm.l	arm.l.upper.Hit	False	True	0.045	0.2737537	-0.1892|1.1449|0.0013
+collider	arm.l	arm.l.lower.Hit	False	True	0.038	0.261406	-0.2504|0.9464|0.0314
+collider_fit	arm.l	2587	1114	0.2268177	2.067327	6.892696
+collider	hand.l	hand.l.Hit	False	True	0.034	0.1657239	-0.2498|0.7922|0.0987
+collider_fit	hand.l	1417	341	0.8927839	3.923725	4.795254
+collider	leg.l	leg.l.upper.Hit	False	True	0.079	0.4206146	-0.1139|0.6525|0.0887
+collider	leg.l	leg.l.lower.Hit	False	True	0.056	0.4285464	-0.1614|0.3144|0.0974
+collider_fit	leg.l	6227	1565	1.607671	8.063049	12.10202
+collider	foot.l	foot.l.Hit	False	True	0.041	0.136	-0.1913|0.0467|0.1048
+collider_fit	foot.l	1142	181	1.557067	8.468064	9.381871
+collider	arm.r	arm.r.upper.Hit	False	True	0.045	0.2772459	0.1873|1.1316|-0.0568
+collider	arm.r	arm.r.lower.Hit	False	True	0.038	0.2579483	0.2509|0.9283|-0.0812
+collider_fit	arm.r	2536	828	0.4207444	2.131001	6.61148
+collider	hand.r	hand.r.Hit	False	True	0.034	0.162697	0.25|0.7675|-0.0477
+collider_fit	hand.r	1416	304	1.209436	3.672065	4.329093
+collider	leg.r	leg.r.upper.Hit	False	True	0.079	0.4235214	0.1126|0.6422|0.0264
+collider	leg.r	leg.r.lower.Hit	False	True	0.056	0.4335622	0.1432|0.3063|-0.0528
+collider_fit	leg.r	5273	1828	0.9597281	6.541477	9.884115
+collider	foot.r	foot.r.Hit	False	True	0.041	0.136	0.1771|0.0555|-0.063
+collider_fit	foot.r	1176	183	1.573062	9.017659	9.739117
+plant	slope-walk	3	Left	0	0.666666666666667	0.4245604	1961.323	4724.734	0.01220703	7.549616	Snow(Clone)
+plant	slope-walk	10	Right	1	0.95	0.4229445	1962.033	4724.894	-0.006103516	7.549616	Snow(Clone)
+plant	slope-walk	17	Left	2	1.25	0.4229445	1962.533	4725.486	-0.01220703	7.549616	Snow(Clone)
+plant	slope-walk	24	Right	3	1.53333333333333	0.4256478	1963.239	4725.648	-0.006103516	7.549616	Snow(Clone)
+plant	slope-walk	31	Left	4	1.83333333333333	0.4256478	1963.738	4726.238	0	5.070877	Snow(Clone)
+plant	slope-walk	38	Right	5	2.11666666666667	0.4256478	1964.444	4726.402	0.006103516	5.070877	Snow(Clone)
+plant	slope-walk	45	Left	6	2.41666666666667	0.4245604	1964.942	4726.989	-0.006103516	5.070877	Snow(Clone)
+plant	slope-walk	52	Right	7	2.7	0.4256478	1965.649	4727.153	0.006103516	5.070877	Snow(Clone)
+plant	slope-walk	59	Left	8	3	0.4256478	1966.147	4727.742	-0.006103516	5.070877	Snow(Clone)
+plant	slope-walk	66	Right	9	3.28333333333333	0.4256478	1966.854	4727.907	0.01220703	5.070877	Snow(Clone)
+plant	slope-walk	73	Left	10	3.58333333333333	0.4256478	1967.352	4728.493	0	5.070877	Snow(Clone)
+plant	slope-walk	80	Right	11	3.86666666666667	0.4229445	1968.058	4728.658	0.01831055	5.070877	Snow(Clone)
+plant	slope-walk	87	Left	12	4.16666666666667	0.4218501	1968.555	4729.244	0.006103516	5.070877	Snow(Clone)
+plant	slope-walk	95	Right	13	4.5	0.4256478	1969.25	4729.398	0.006103516	5.070877	Snow(Clone)
+plant	slope-walk	101	Left	14	4.75	0.4256478	1969.761	4729.997	-0.01220703	5.070877	Snow(Clone)
+path_distance_m	slope-walk	10.58226
+plant	slope-run	3	Left	0	5.58333333333333	0.5829102	2102.848	4777.313	0.01220703	5.794136	Tundra
+plant	slope-run	9	Right	1	5.83333333333333	0.7586048	2101.986	4777.785	0.01220703	5.070877	Tundra
+plant	slope-run	15	Left	2	6.08333333333333	0.7597683	2100.82	4777.796	0.006103516	5.070877	Tundra
+plant	slope-run	21	Right	3	6.33333333333333	0.7597683	2099.892	4778.267	0	5.070877	Tundra
+plant	slope-run	27	Left	4	6.58333333333333	0.7586048	2098.738	4778.278	0	4.450167	Tundra
+plant	slope-run	33	Right	5	6.83333333333333	0.7586048	2097.799	4778.749	0.01220703	4.450167	Tundra
+plant	slope-run	39	Left	6	7.08333333333333	0.7586048	2096.654	4778.761	0	4.450167	Tundra
+plant	slope-run	45	Right	7	7.33333333333333	0.7586048	2095.708	4779.229	0.01220703	3.981871	Tundra
+plant	slope-run	51	Left	8	7.58333333333333	0.7597683	2094.562	4779.248	0	2.817931	Tundra
+plant	slope-run	57	Right	9	7.83333333333333	0.7597683	2093.618	4779.71	0	2.817931	Tundra
+plant	slope-run	62	Left	10	8.03333333333333	0.7586048	2092.465	4779.718	0.006103516	2.817931	Tundra
+plant	slope-run	68	Right	11	8.28333333333333	0.7586048	2091.545	4780.206	0	2.817931	Tundra
+plant	slope-run	74	Left	12	8.53333333333333	0.7611076	2090.378	4780.203	-0.006103516	2.817931	Tundra
+plant	slope-run	80	Right	13	8.78333333333333	0.7611076	2089.457	4780.687	0.006103516	2.817931	Tundra
+plant	slope-run	86	Left	14	9.03333333333333	0.7622673	2088.29	4780.688	-0.01220703	2.817931	Tundra
+path_distance_m	slope-run	15.4153
+plant	12-gameplay-snow	3	Left	0	10.5	0.4419828	1961.317	4724.733	-0.01220703	7.549616	Snow(Clone)
+plant	12-gameplay-snow	10	Right	1	10.7833333333333	0.43926	1962.041	4724.896	-0.006103516	7.549616	Snow(Clone)
+plant	12-gameplay-snow	17	Left	2	11.0833333333333	0.43926	1962.554	4725.503	0	7.549616	Snow(Clone)
+plant	12-gameplay-snow	24	Right	3	11.3666666666667	0.4419828	1963.269	4725.663	0.006103516	7.549616	Snow(Clone)
+plant	12-gameplay-snow	31	Left	4	11.6666666666667	0.4419828	1963.783	4726.271	0	5.070877	Snow(Clone)
+plant	12-gameplay-snow	38	Right	5	11.95	0.43926	1964.499	4726.431	0.006103516	5.070877	Snow(Clone)
+plant	12-gameplay-snow	45	Left	6	12.25	0.43926	1965.016	4727.041	0.01220703	5.070877	Snow(Clone)
+plant	12-gameplay-snow	51	Right	7	12.5	0.4419828	1965.736	4727.204	0.01220703	5.070877	Snow(Clone)
+plant	12-gameplay-snow	59	Left	8	12.8333333333333	0.4381687	1966.248	4727.808	-0.006103516	5.070877	Snow(Clone)
+plant	12-gameplay-snow	65	Right	9	13.0833333333333	0.4381687	1966.967	4727.974	0.01220703	5.070877	Snow(Clone)
+plant	12-gameplay-snow	72	Left	10	13.3666666666667	0.4419828	1967.473	4728.573	0	5.070877	Snow(Clone)
+plant	12-gameplay-snow	79	Right	11	13.6666666666667	0.43926	1968.194	4728.739	0.01220703	5.070877	Snow(Clone)
+plant	12-gameplay-snow	86	Left	12	13.95	0.4408984	1968.705	4729.341	0	5.070877	Snow(Clone)
+plant	12-gameplay-snow	93	Right	13	14.25	0.4408984	1969.422	4729.506	0.01220703	5.070877	Snow(Clone)
+plant	12-gameplay-snow	100	Left	14	14.5333333333333	0.43926	1969.936	4730.11	-0.01220703	5.070877	Snow(Clone)
+plant	12-gameplay-snow	107	Right	15	14.8333333333333	0.43926	1970.652	4730.273	0	3.981871	Snow(Clone)
+plant	12-gameplay-snow	114	Left	16	15.1166666666667	0.4408984	1971.165	4730.879	-0.01220703	3.981871	Snow(Clone)
+path_distance_m	12-gameplay-snow	12.41467
+plant	13-gameplay-grass	3	Left	0	16	0.4408984	2102.799	4777.341	0.006103516	5.794136	Tundra
+plant	13-gameplay-grass	10	Right	1	16.2833333333333	0.4397306	2102.171	4777.738	0.006103516	5.070877	Tundra
+plant	13-gameplay-grass	17	Left	2	16.5833333333333	0.4397306	2101.38	4777.672	0	5.070877	Tundra
+plant	13-gameplay-grass	24	Right	3	16.8666666666667	0.4408984	2100.761	4778.064	-0.006103516	5.070877	Tundra
+plant	13-gameplay-grass	31	Left	4	17.1666666666667	0.4397306	2099.966	4777.999	0	5.070877	Tundra
+plant	13-gameplay-grass	38	Right	5	17.45	0.4397306	2099.349	4778.391	0	5.070877	Tundra
+plant	13-gameplay-grass	45	Left	6	17.75	0.4408984	2098.553	4778.325	0	4.450167	Tundra
+plant	13-gameplay-grass	51	Right	7	18	0.4397306	2097.925	4778.718	0.01220703	4.450167	Tundra
+plant	13-gameplay-grass	59	Left	8	18.3333333333333	0.4397306	2097.138	4778.653	0	4.450167	Tundra
+plant	13-gameplay-grass	65	Right	9	18.5833333333333	0.4397306	2096.513	4779.045	-0.006103516	4.450167	Tundra
+plant	13-gameplay-grass	72	Left	10	18.8666666666667	0.4397306	2095.73	4778.981	0	3.981871	Tundra
+plant	13-gameplay-grass	79	Right	11	19.1666666666667	0.4408984	2095.104	4779.372	0.006103516	2.817931	Tundra
+plant	13-gameplay-grass	86	Left	12	19.45	0.4397306	2094.316	4779.308	0	2.817931	Tundra
+plant	13-gameplay-grass	93	Right	13	19.75	0.4397306	2093.693	4779.698	0	2.817931	Tundra
+plant	13-gameplay-grass	100	Left	14	20.0333333333333	0.4408984	2092.903	4779.634	-0.006103516	2.817931	Tundra
+plant	13-gameplay-grass	107	Right	15	20.3333333333333	0.4397306	2092.281	4780.025	0	2.817931	Tundra
+plant	13-gameplay-grass	114	Left	16	20.6166666666667	0.4397306	2091.489	4779.96	0.006103516	2.817931	Tundra
+path_distance_m	13-gameplay-grass	12.41518
+grip_pose	-0.0148|1.1162|0.3239
+game_action	15-gameplay-jump-land	0	None	True	1968.984|770.8119|4734.381	0	0
+game_action	15-gameplay-jump-land	6	None	True	1968.984|770.8119|4734.381	0	0
+game_action	15-gameplay-jump-land	12	None	True	1968.984|770.8119|4734.381	0	0
+game_action	15-gameplay-jump-land	13	None	False	1968.984|770.987|4734.381	0	0
+game_action	15-gameplay-jump-land	18	None	False	1968.984|771.8599|4734.381	0	0
+game_action	15-gameplay-jump-land	24	None	False	1968.984|772.2947|4734.381	0	0
+game_action	15-gameplay-jump-land	30	None	False	1968.984|772.1165|4734.381	0	0
+game_action	15-gameplay-jump-land	36	None	False	1968.984|771.3251|4734.381	0	0
+game_action	15-gameplay-jump-land	42	None	True	1968.984|770.8118|4734.381	0	0
+game_action	15-gameplay-jump-land	48	None	True	1968.984|770.8118|4734.381	0	0
+game_action	15-gameplay-jump-land	54	None	True	1968.984|770.8118|4734.381	0	0
+game_action	15-gameplay-jump-land	60	None	True	1968.984|770.8118|4734.381	0	0
+game_action	15-gameplay-jump-land	66	None	True	1968.984|770.8118|4734.381	0	0
+game_action	15-gameplay-jump-land	72	None	True	1968.984|770.8118|4734.381	0	0
+game_action	15-gameplay-jump-land	78	None	True	1968.984|770.8118|4734.381	0	0
+game_action	15-gameplay-jump-land	84	None	True	1968.984|770.8118|4734.381	0	0
+game_action	16-gameplay-punch	0	None	True	1968.984|770.8119|4734.381	0	0
+game_action	16-gameplay-punch	6	None	True	1968.984|770.8119|4734.381	0	0
+game_action	16-gameplay-punch	12	None	True	1968.984|770.8119|4734.381	0	0
+game_action	16-gameplay-punch	13	Melee	True	1968.984|770.8119|4734.381	0	0
+game_action	16-gameplay-punch	18	Melee	True	1968.984|770.8119|4734.381	0	0
+game_action	16-gameplay-punch	24	Melee	True	1968.984|770.8119|4734.381	0	0
+game_action	16-gameplay-punch	30	Melee	True	1968.984|770.8119|4734.381	0	0
+game_action	16-gameplay-punch	36	None	True	1968.984|770.8119|4734.381	0	0
+game_action	16-gameplay-punch	42	None	True	1968.984|770.8119|4734.381	0	0
+game_action	16-gameplay-punch	48	None	True	1968.984|770.8119|4734.381	0	0
+game_action	16-gameplay-punch	54	None	True	1968.984|770.8119|4734.381	0	0
+game_action	16-gameplay-punch	60	None	True	1968.984|770.8119|4734.381	0	0
+game_action	16-gameplay-punch	66	None	True	1968.984|770.8119|4734.381	0	0
+game_action	16-gameplay-punch	72	None	True	1968.984|770.8119|4734.381	0	0
+game_action	16-gameplay-punch	78	None	True	1968.984|770.8119|4734.381	0	0
+game_action	16-gameplay-punch	84	None	True	1968.984|770.8119|4734.381	0	0
+game_action	17-gameplay-cast	0	None	True	1968.984|770.8119|4734.381	0	0
+game_action	17-gameplay-cast	6	None	True	1968.984|770.8119|4734.381	0	0
+game_action	17-gameplay-cast	12	None	True	1968.984|770.8119|4734.381	0	0
+game_action	17-gameplay-cast	13	Ability	True	1968.984|770.8119|4734.381	1	1
+game_action	17-gameplay-cast	18	Ability	True	1968.984|770.8119|4734.381	1	1
+game_action	17-gameplay-cast	24	None	True	1968.984|770.8119|4734.381	1	0
+game_action	17-gameplay-cast	30	None	True	1968.984|770.8119|4734.381	1	0
+game_action	17-gameplay-cast	36	None	True	1968.984|770.8119|4734.381	1	0
+game_action	17-gameplay-cast	42	None	True	1968.984|770.8119|4734.381	1	0
+game_action	17-gameplay-cast	48	None	True	1968.984|770.8119|4734.381	1	0
+game_action	17-gameplay-cast	54	None	True	1968.984|770.8119|4734.381	1	0
+game_action	17-gameplay-cast	60	None	True	1968.984|770.8119|4734.381	1	0
+game_action	17-gameplay-cast	66	None	True	1968.984|770.8119|4734.381	1	0
+game_action	17-gameplay-cast	72	None	True	1968.984|770.8119|4734.381	1	0
+game_action	17-gameplay-cast	78	None	True	1968.984|770.8119|4734.381	1	0
+game_action	17-gameplay-cast	84	None	True	1968.984|770.8119|4734.381	1	0
+game_action	18-gameplay-dodge	0	None	True	1968.984|770.8119|4734.381	1	0
+game_action	18-gameplay-dodge	6	None	True	1968.984|770.8119|4734.381	1	0
+game_action	18-gameplay-dodge	12	None	True	1968.984|770.8119|4734.381	1	0
+game_action	18-gameplay-dodge	13	Dodge	True	1969.07|770.8148|4734.435	1	0
+game_action	18-gameplay-dodge	18	Dodge	True	1970.533|770.8643|4735.348	1	0
+game_action	18-gameplay-dodge	24	None	True	1970.533|770.8643|4735.348	1	0
+game_action	18-gameplay-dodge	30	None	True	1970.533|770.8643|4735.348	1	0
+game_action	18-gameplay-dodge	36	None	True	1970.533|770.8643|4735.348	1	0
+game_action	18-gameplay-dodge	42	None	True	1970.533|770.8643|4735.348	1	0
+game_action	18-gameplay-dodge	48	None	True	1970.533|770.8643|4735.348	1	0
+game_action	18-gameplay-dodge	54	None	True	1970.533|770.8643|4735.348	1	0
+game_action	18-gameplay-dodge	60	None	True	1970.533|770.8643|4735.348	1	0
+game_action	18-gameplay-dodge	66	None	True	1970.533|770.8643|4735.348	1	0
+game_action	18-gameplay-dodge	72	None	True	1970.533|770.8643|4735.348	1	0
+game_action	18-gameplay-dodge	78	None	True	1970.533|770.8643|4735.348	1	0
+game_action	18-gameplay-dodge	84	None	True	1970.533|770.8643|4735.348	1	0
+profile_start	22	1816042273	2978848768
+profile_start	23	1815958837	2978848768
+profile	81	7.6126	15.771	81	4.573184	10.65882	81	4320	81	4311	1816038301	2978848768
+isolated_draws	0	55	37	37
+isolated_draws	1	55	53	53
+isolated_draws	2	55	53	53
+isolated_draws	3	55	53	53
+isolated_draws	4	55	59	59
+cast_releases	1

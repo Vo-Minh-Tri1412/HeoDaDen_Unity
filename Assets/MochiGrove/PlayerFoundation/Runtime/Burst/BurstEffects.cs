@@ -70,7 +70,7 @@ namespace MochiGrove.PlayerFoundation.Runtime.Burst
                     {
                         traceLease.Activate();
                         flares.Add(traceId, state);
-                    }, traceLease.Dispose, traceLease is BurstEffectLease checkedLease ? checkedLease.Revalidate : null);
+                    }, traceLease.Dispose, () => BurstEffectLease.CheckReadiness(traceLease));
                     return AbilityFailure.None;
 
                 default:

@@ -232,7 +232,7 @@ namespace MochiGrove.Agents.Runtime
         }
 
         private void Publish(in PhysicalActionEffect effect, in PhysicalActionOutcome outcome) =>
-            Committed?.Invoke(new PhysicalActionOutcome(effect, outcome.TargetCondition, outcome.Body));
+            Committed?.Invoke(new PhysicalActionOutcome(effect, outcome.TargetCondition, outcome.Body, outcome.ReleaseCause));
 
         private static PhysicalContact CopyContact(in PhysicalContact contact)
         {

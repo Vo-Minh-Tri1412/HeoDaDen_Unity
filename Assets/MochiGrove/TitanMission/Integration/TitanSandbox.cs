@@ -119,6 +119,10 @@ namespace MochiGrove.TitanMission.Integration
 
         internal bool HasReactiveWorld => reactiveWorld;
         internal WorldObjectChange[] CaptureWorldChanges() => reactiveWorld ? reactiveWorld.Capture() : null;
+        internal void ValidateWorldChanges(WorldObjectChange[] changes)
+        {
+            if (reactiveWorld) reactiveWorld.ValidateCheckpoint(changes);
+        }
 
         internal void Bind(TitanMissionHost owner, FoundationProgress inventory, WorldObjectChange[] changes)
         {

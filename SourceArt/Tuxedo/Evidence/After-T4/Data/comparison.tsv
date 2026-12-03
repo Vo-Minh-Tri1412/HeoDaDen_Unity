@@ -1,0 +1,5 @@
+stage	route	steps	median_speed_mps	slide_median_cm	slide_max_cm	hover_min_cm	hover_max_cm	grounded_frames	frames
+T3	slope-walk	8	2.428	48.411	51.284	6.818	12.579	100	100
+T3	slope-run	10	4.328	75.376	80.453	7.666	14.014	100	100
+T4	slope-walk	14	2.428	0.1	0.1	-0.012	0.018	100	100
+T4	slope-run	14	4.328	5.145	13.964	-0.012	0.012	100	100

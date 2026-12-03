@@ -1,0 +1,37 @@
+filters:
+  and:
+    - 'file.ext == "md"'
+    - 'file.inFolder("Xưởng viết")'
+    - 'note.kind == "npc-story"'
+    - or:
+        - 'note.status == "nháp"'
+        - 'note.status == "xong"'
+properties:
+  file.name:
+    displayName: Ghi chú
+  note.status:
+    displayName: Trạng thái
+  note.who:
+    displayName: Nhân vật
+  note.role:
+    displayName: Vai trò
+  note.audience:
+    displayName: Người nghe
+  note.conditions:
+    displayName: Điều kiện
+views:
+  - type: table
+    name: Câu chuyện NPC
+    order:
+      - file.name
+      - note.who
+      - note.role
+      - note.audience
+      - note.conditions
+      - note.status
+    groupBy:
+      property: note.status
+      direction: ASC
+    sort:
+      - property: file.name
+        direction: ASC

@@ -1,5 +1,6 @@
 using System.IO;
 using MochiGrove.Environment.Integration;
+using MochiGrove.Gameplay.Runtime.WorldObjects;
 using MochiGrove.TitanMission.Integration;
 using MochiGrove.TitanMission.Runtime;
 using NUnit.Framework;
@@ -24,6 +25,47 @@ namespace MochiGrove.TitanMission.Tests.EditMode
         }
 
         [TearDown] public void Cleanup() => Object.DestroyImmediate(sandbox);
+
+        [Test]
+        public void CandidateWithIncompatibleWorldCapabilityFallsBackBeforeBinding()
+        {
+            string directory = Path.Combine(Application.temporaryCachePath, System.Guid.NewGuid().ToString("N"));
+            var root = new GameObject("Checkpoint world");
+            try
+            {
+                var cells = root.AddComponent<ReactiveWorldObjects>();
+                var anchored = new GameObject("Anchored object");
+                anchored.transform.SetParent(root.transform);
+                var identity = new SerializedObject(anchored.AddComponent<WorldObjectIdentity>());
+                string id = System.Guid.NewGuid().ToString("N");
+                identity.FindProperty("instanceGuid").stringValue = id;
+                identity.ApplyModifiedPropertiesWithoutUndo();
+                var world = new SerializedObject(cells);
+                var cellList = world.FindProperty("cells");
+                cellList.arraySize = 1;
+                cellList.GetArrayElementAtIndex(0).FindPropertyRelative("contents").objectReferenceValue = anchored.transform;
+                world.ApplyModifiedPropertiesWithoutUndo();
+
+                using var store = new MissionStore(directory, includesWorldObjects: true);
+                var session = new MissionSession(sandbox, default, default);
+                var noChanges = System.Array.Empty<WorldObjectChange>();
+                store.Save(session, noChanges);
+                store.Save(session, new[] { new WorldObjectChange { id = id, toppled = true, fallRotation = Quaternion.identity } });
+                MissionSession recovered = store.Load(sandbox, default, default, (_, changes) => cells.ValidateCheckpoint(changes));
+
+                Assert.That(recovered, Is.Not.Null);
+                Assert.That(store.WorldObjects, Is.Empty);
+                Assert.That(anchored.activeSelf, Is.True);
+                Assert.Throws<InvalidDataException>(() => store.Save(recovered,
+                    new[] { new WorldObjectChange { id = id, spent = true } }, (_, changes) => cells.ValidateCheckpoint(changes)));
+                Assert.That(store.Load(sandbox, default, default, (_, changes) => cells.ValidateCheckpoint(changes)), Is.Not.Null);
+            }
+            finally
+            {
+                Object.DestroyImmediate(root);
+                if (Directory.Exists(directory)) Directory.Delete(directory, recursive: true);
+            }
+        }
 
         [Test]
         public void SandboxPreservesSpatialBaitAndMemoryAndOldProfilesRejectIt()

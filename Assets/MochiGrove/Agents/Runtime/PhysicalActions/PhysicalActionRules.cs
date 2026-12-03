@@ -129,7 +129,7 @@ namespace MochiGrove.Agents.Runtime
             if (string.IsNullOrEmpty(id))
                 return true;
             var plan = actor.Archetype ? actor.Archetype.Body : null;
-            if (!plan || !plan.TryResolvePart(id, out var part) || !Same(part.Id, id))
+            if (!plan || !plan.TryResolveExactPart(id, out _))
                 return false;
             if (requireCondition && actor.Parts != null)
                 foreach (var status in actor.Parts)

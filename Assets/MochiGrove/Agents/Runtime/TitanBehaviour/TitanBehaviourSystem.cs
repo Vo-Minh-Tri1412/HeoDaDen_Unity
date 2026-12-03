@@ -94,11 +94,7 @@ namespace MochiGrove.Agents.Runtime.TitanBehaviour
                 Radius = evidence.UncertaintyMeters, Confidence = evidence.Confidence01,
                 Observed = evidence.ObservedTick, Expires = evidence.ExpiresTick
             };
-            bool sameRegion = memory.TryGetValue(row.ObservationId ?? string.Empty, out var former) &&
-                former.ConfidenceAt(row.Observed) > 0 && former.Region.RegionId == row.Region.RegionId &&
-                former.Region.Position.Equals(row.Region.Position) && former.Radius.Equals(row.Radius);
-            if (sameRegion) row.CheckedLocations = former.CheckedLocations;
-            if (!Remember(row)) return false;
+            if (!RememberSensedRegion(row)) return false;
             if (recognized is { } subject && Nullable.Equals(state.Threat, subject) && IsDirect(evidence, subject))
             {
                 var threat = row;
@@ -112,9 +108,25 @@ namespace MochiGrove.Agents.Runtime.TitanBehaviour
                 }
                 else if (Remember(threat)) state.ThreatExpires = threat.Expires;
             }
-            if (!sameRegion && kind is (TitanMemoryKind.EggScent or TitanMemoryKind.Novelty))
-                state.Curiosity = Math.Min(1, state.Curiosity + profile.CuriosityGain * row.Confidence);
             return true;
+        }
+
+        // A new estimate may move an already qualified egg clue without publishing another observation.
+        public bool RefreshEggScent(in SubjectRef observer, in TraceEstimate estimate, long tick)
+        {
+            if (!observer.Equals(state.Mother) || estimate.Channel != StimulusChannel.Scent ||
+                tick < state.Tick || estimate.SampleTick > tick || estimate.ExpiresTick <= tick ||
+                estimate.ObservationId == null || !memory.TryGetValue(estimate.ObservationId, out var row) ||
+                row.Kind != TitanMemoryKind.EggScent)
+                return false;
+
+            row.Region = estimate.Location;
+            row.Radius = estimate.UncertaintyMeters;
+            row.Confidence = estimate.Confidence01;
+            row.Observed = estimate.SampleTick;
+            row.Expires = estimate.ExpiresTick;
+            row.CheckedLocations = 0;
+            return RememberSensedRegion(row);
         }
 
         public bool ReceiveHit(string observationId, in HitResolved hit, SubjectRef? recognized,
@@ -349,6 +361,18 @@ namespace MochiGrove.Agents.Runtime.TitanBehaviour
             if (!ValidMemory(row) || memory.TryGetValue(row.ObservationId, out var former) &&
                 (former.Kind != row.Kind || former.Observed >= row.Observed)) return false;
             memory[row.ObservationId] = row;
+            return true;
+        }
+
+        private bool RememberSensedRegion(TitanMemory row)
+        {
+            bool sameRegion = memory.TryGetValue(row.ObservationId ?? string.Empty, out var former) &&
+                former.ConfidenceAt(row.Observed) > 0 && former.Region.RegionId == row.Region.RegionId &&
+                former.Region.Position.Equals(row.Region.Position) && former.Radius.Equals(row.Radius);
+            if (sameRegion) row.CheckedLocations = former.CheckedLocations;
+            if (!Remember(row)) return false;
+            if (!sameRegion && row.Kind is (TitanMemoryKind.EggScent or TitanMemoryKind.Novelty))
+                state.Curiosity = Math.Min(1, state.Curiosity + profile.CuriosityGain * row.Confidence);
             return true;
         }
 

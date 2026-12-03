@@ -1,0 +1,49 @@
+filters:
+  and:
+    - 'file.ext == "md"'
+    - 'note.loai == "su-kien"'
+    - '!file.inFolder("Mẫu ghi chú")'
+properties:
+  file.name:
+    displayName: Sự kiện
+  note.tuyen:
+    displayName: Tuyến
+  note.thu_tu:
+    displayName: Thứ tự
+  note.moc:
+    displayName: Mốc trong lore
+  note.trang_thai:
+    displayName: Trạng thái
+  note.nguon:
+    displayName: Ghi chú nguồn
+views:
+  - type: table
+    name: Theo thứ tự từng tuyến
+    filters:
+      and:
+        - 'note.thu_tu.isType("number")'
+    groupBy:
+      property: note.tuyen
+      direction: ASC
+    sort:
+      - property: note.thu_tu
+        direction: ASC
+    order:
+      - file.name
+      - note.thu_tu
+      - note.moc
+      - note.trang_thai
+      - note.nguon
+  - type: table
+    name: Chờ xếp thứ tự
+    filters:
+      and:
+        - '!note.thu_tu.isType("number")'
+    groupBy:
+      property: note.tuyen
+      direction: ASC
+    order:
+      - file.name
+      - note.moc
+      - note.trang_thai
+      - note.nguon
