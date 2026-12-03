@@ -9,7 +9,7 @@ Trạng thái các mục dưới là **Mở**. Mặc định ghi ở đây dùng
 | Cách dạy người chơi dần trong Chương 2 (lén, bản đồ, trứng, quả cầu, Mèo mướp). | Chưa có. Tác giả và Lead thiết kế cùng nhau. |
 | Thân nhiệt thấp ở cảnh mở đầu dẫn tới việc gì đầu tiên. | Tính sau (tác giả, 04/12). |
 | Cách Mèo nho kể chuyện cho dân, các mức độ căng và các kết thúc. | Hướng đã chốt 04/12 (đánh vào dân chúng). Chi tiết tác giả viết sau. |
-| T5: Mèo mướp phản ứng thế nào khi Tuxedo giết lính? | Tác giả muốn sửa. Bản thử giữ hành vi cũ cho tới khi có thiết kế mới. |
+| T5: thiết kế riêng (nói dối khi cô vắng mặt, đối thoại và leo thang khi có cô, phản ứng theo loại xác). | Hướng đã chốt 04/12. Bản thử giữ hành vi cũ cho tới khi có thiết kế mới. |
 | Cách cho người chơi biết tình hình vương quốc (bất an, thú hung hăng, thú to bất thường). | Chưa thiết kế, làm cùng phần dạy chơi. |
 | Khu mở đầu dạy những phép nào, phép nào học trên đường. | Ví dụ của tác giả: quả cầu trinh sát, ẩn thân ở khu mở đầu. |
 | Chương 1 (không thuộc bản nộp): vị trí phố neon, thư viện, đặt hub kinh đô ra sao, hai hoạt động nào. | Hub ba trạm có ranh giới, dùng đánh bạc tối giản và đọc lore. Cảnh 09 là mốc hình, chưa đặt tọa độ. |

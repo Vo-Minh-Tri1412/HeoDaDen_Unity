@@ -16,7 +16,7 @@ Giao việc, cân nhắc độ nguy hiểm và mana của cô. Theo dấu quả 
 | T2 | Thấy lính trên tuyến | Vòng tránh hoặc chờ, hoặc đánh nếu nhiệm vụ cho phép | Gửi vị trí lính bằng quả cầu | Đã chốt · 03/12/2026 |
 | T3 | Bị lính phát hiện | Chạy về phía Tuxedo, trốn, hoặc chiến đấu | Đường của cô có "?"; tin đến muộn | Đã chốt · 03/12/2026 |
 | T4 | Thấy The Blue lại gần | Giữ khoảng cách, theo dõi | Báo vị trí và hướng đi | Đã chốt · 03/12/2026 |
-| T5 | Thấy Tuxedo giết lính | Bản 03/12: **không bận tâm**. Tác giả muốn điều chỉnh vì giết lính làm tăng độ căng, đẩy làng về phía chiến tranh | — | Cần thiết kế lại · 04/12/2026 |
+| T5 | Tuxedo giết lính | Thiết kế riêng sau. Hướng tác giả 04/12: xem mục T5 bên dưới | — | Cần thiết kế lại · 04/12/2026 |
 | T6 | Tuxedo tha lính đã thấy The Blue | Quyết tâm làm nhiệm vụ → **trận đấu với cô** | Đối mặt trực tiếp | Đã chốt · 03/12/2026 |
 | T7 | Thấy pháo sáng của Tuxedo | **Lập tức chạy tới, bất kể chuyện gì.** Tới nơi mà không có chuyện gì → **giảm thiện cảm** | — | Đã chốt · 03/12/2026 |
 | T8 | Trứng gặp nguy | Báo động; ở gần thì tự ra tay | Cảnh báo trên bản đồ | Đã chốt · 03/12/2026 |
@@ -29,6 +29,17 @@ Giao việc, cân nhắc độ nguy hiểm và mana của cô. Theo dấu quả 
 | W24 | Hai bên gửi quả cầu. Tin chỉ đến khi gói tới nơi. T7 áp dụng khi cô thấy pháo của Tuxedo. Giảm thiện cảm khi tới và xác nhận không có chuyện. | Đã chốt · 03/12/2026 |
 | Q5 | Năng lực phép của Tuxedo có thể ảnh hưởng việc cô chấp nhận đi xa hoặc muốn ở gần. Các ngưỡng và ví dụ nơi trú còn chờ thử. | Đã chốt · 03/12/2026 |
 | W29–W30 | Cô có thể gửi thư, ảnh, clip hoặc tin đính kèm do tác giả kiểm soát. Tuxedo được gửi hồi âm. | Đã chốt · 03/12/2026 |
+
+### T5 · Hướng thiết kế lại (tác giả · 04/12/2026)
+
+Bản 03/12 "không bận tâm" bị thay. Giết lính làm tăng độ căng và đẩy làng về phía chiến tranh, nên Mèo mướp có lý do rất lớn để ngăn, không chỉ là chuyện thiện cảm.
+
+| Tình huống | Hướng | Trạng thái |
+| --- | --- | --- |
+| Cô không ở gần | Tuxedo có thể giết rồi nói dối cô. Lời nói dối đứng được tới khi cô có bằng chứng (thấy xác, nghe tin…). | Đã chốt hướng · 04/12/2026 |
+| Tuxedo cố giết khi có cô | Phải nói chuyện với cô. Căng thẳng leo thang; nếu cô thấy không thể ngăn được, cô có thể muốn tiêu diệt Tuxedo. | Đã chốt hướng · 04/12/2026 |
+| Cô thấy xác | Phản ứng khác nhau khi thấy xác lính, xác dân hay xác chỉ huy. | Đã chốt hướng · 04/12/2026 |
+| Chi tiết | Ngưỡng, lời thoại, cách nói dối và cách cô kiểm chứng cần thiết kế riêng. | Mở |
 
 ## Phản ứng của thế giới
 
