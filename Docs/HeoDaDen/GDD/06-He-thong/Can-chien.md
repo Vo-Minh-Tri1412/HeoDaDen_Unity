@@ -28,6 +28,8 @@ Chọn hướng, đòn, thời điểm và khoảng cách, đọc lúc đối ph
 
 ## Câu hỏi mở
 
+**Phản hồi chơi thử 04/12/2026:** đòn đánh hiện quá đơn giản và không combo được. Cần thiết kế combo cùng tác giả trước khi làm.
+
 Cần chốt clip tham chiếu, hạ sống ở mức nào, độ đọc máu, lựa đòn thấp/cao hoặc để quỹ đạo quyết. Mẫu đầu dùng quỹ đạo, một đòn đấm rồi một cặp giữ/thả.
 
 ## Tham chiếu kỹ thuật
