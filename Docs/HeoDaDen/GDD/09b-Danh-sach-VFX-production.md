@@ -1,6 +1,6 @@
 # Danh sách VFX production
 
-**Đề xuất của Lead · 04/12/2026, chờ tác giả duyệt.** Danh sách này chỉ bắt đầu làm khi tác giả xem GIF V6 và **ưng chất lượng bản mẫu**. Trước mốc đó, mọi dòng dưới đây chỉ là kế hoạch.
+**Đã duyệt · 04/12/2026:** tác giả thấy V6 ổn và yêu cầu làm đầy đủ các VFX cần thiết; danh sách còn có thể thêm. Đang làm theo 3 nhóm: A (VX1–VX13), B (VX14–VX29), C (VX30–VX56). Danh sách này chỉ bắt đầu làm khi tác giả xem GIF V6 và **ưng chất lượng bản mẫu**. Trước mốc đó, mọi dòng dưới đây chỉ là kế hoạch.
 
 ## Chuẩn nghệ thuật cho mọi VFX
 
