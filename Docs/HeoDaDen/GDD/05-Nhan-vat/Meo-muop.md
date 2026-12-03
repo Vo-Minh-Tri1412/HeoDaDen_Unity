@@ -39,7 +39,7 @@ Hướng tác giả: cô không cấm giết người. Cô chỉ sợ **Tuxedo b
 | T5-1 | Cô biết Tuxedo vừa bị thấy làm điều đáng ngờ và người thấy còn sống | Muốn chặn người đó trước khi báo, hoặc giục Tuxedo chặn |
 | T5-2 | Mô tả "mèo đen trắng" đang lan (K1, K2) | Bảo cậu tránh đường lớn, chỗ đông; cô nhận làm thay việc phải lộ mặt |
 | T5-3 | Tuxedo đang bị truy hoặc bị vây | Bỏ việc, tới giúp cậu thoát |
-| T5-4 | Tuxedo bị bắt | Mở: cứu hay coi như mất |
+| T5-4 | Tuxedo bị bắt | Thiện cảm đủ: cô cố cứu, bị thương và rời nhiệm vụ. Thiện cảm thấp: có thể tiêu diệt Tuxedo cùng lính canh (BB3, BB4) |
 | T5-7 | Tuxedo lộ đi lộ lại, bất cẩn | Thiện cảm giảm, trách móc, ít muốn đi xa khỏi cậu |
 
 ### T5 · Hướng cũ (04/12/2026, đã thay bằng bảng trên)

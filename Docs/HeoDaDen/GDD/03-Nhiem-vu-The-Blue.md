@@ -83,6 +83,21 @@ Thay A4 cũ. Game chỉ có **một** nhánh phản bội.
 | RM7 | Tuxedo thắng khi đối chất | Mèo mướp gục xuống (nằm hoặc ngồi), không qua menu. Người chơi làm gì tùy ý bằng hành động: có thể kết liễu cô; nếu thân thiết thật sự tốt, có thể thuyết phục cô cùng phản bội làng; nếu không, cô bỏ nhiệm vụ và Tuxedo đi hẳn theo hướng Rich man. Khi đó cậu vẫn dẫn dụ Titan (vì thỏa thuận với Rich man và vì tình cảm với Mèo mướp và ông thầy) nhưng không nhận thưởng của làng. | Đã chốt · 04/12/2026 |
 | RM8 | Liên quan Mèo nho | Chưa viết tuyến Mèo nho, để sau. | Mở |
 
+## Bị bắt (tác giả · 04/12/2026)
+
+| ID | Mục | Nội dung | Trạng thái |
+| --- | --- | --- | --- |
+| BB1 | Khi nào | Lính bắt Tuxedo theo S1, S5, H5 (mức C3) hoặc K3. | Đã chốt · 03–04/12/2026 |
+| BB2 | Cảnh bị bắt | Màn hình xám lại. Tuxedo tỉnh dậy trong lồng giam trên xe, đám lính đang đưa cậu về đồn gần nhất. | Đã chốt · 04/12/2026 |
+| BB3 | Mèo mướp thiện cảm đủ | Cô cố cứu Tuxedo nhưng bị thương và không thể tiếp tục nhiệm vụ. Tuxedo phải làm tiếp một mình. | Đã chốt · 04/12/2026 |
+| BB4 | Mèo mướp thiện cảm thấp | Cô có thể tiêu diệt Tuxedo cùng đám lính canh. | Đã chốt · 04/12/2026 |
+| BB5 | Sau khi thoát | Tuxedo gần như bị truy nã. | Đã chốt · 04/12/2026 |
+| BB6 | Còn mở | Ngưỡng thiện cảm; Tuxedo có tự thoát được không; nếu không ai cứu và xe về tới đồn thì sao; "gần như truy nã" tương ứng mức nào. | Mở |
+
+## Biểu diễn trạng thái truy nã (ý tác giả · 04/12/2026)
+
+Tác giả thích cách GTA hiện trạng thái truy nã vì dễ quan sát: mỗi điều phe lính đã biết là một biểu tượng. Ví dụ: mặt người = đã biết mặt/mô tả, hình Titan = đã biết có Titan, đầu lâu = đã biết có người chết. **Mở:** cách nối với luật "chỉ biết điều đã biết" chờ chốt.
+
 ## K0–K3 · Lính biết gì về người dẫn dụ
 
 | ID | Mức | Khi nào | Hậu quả | Trạng thái |
