@@ -11,7 +11,7 @@ Trạng thái các mục dưới là **Mở**. Mặc định ghi ở đây dùng
 | Cách Mèo nho kể chuyện cho dân, các mức độ căng và các kết thúc. | Hướng đã chốt 04/12 (đánh vào dân chúng). Chi tiết tác giả viết sau. |
 | T5: xác nhận bảng "Mèo mướp sợ Tuxedo bị lộ" và chốt T5-4 (Tuxedo bị bắt). | Bản thử giữ hành vi cũ cho tới khi có thiết kế mới. |
 | Danh sách bằng chứng Rich man nhận, phần thưởng, vị trí ông trên bản đồ, ngưỡng "thân thiết thật sự tốt" ở RM7. | Chờ tác giả; vị trí đặt khi có map. |
-| Bị bắt (BB6): ngưỡng thiện cảm, tự thoát, xe về tới đồn thì sao, mức truy nã sau khi thoát. Biểu tượng truy nã kiểu GTA hiện sự thật hay điều Tuxedo đoán. | Luật chính đã chốt 04/12. Bản thử hiện tại: lính đánh, thua theo luật chết. |
+| Bị bắt (BB6): ngưỡng thiện cảm, tự thoát, xe về tới đồn thì sao, mức truy nã sau khi thoát. | Luật chính đã chốt 04/12. Bản thử hiện tại: lính đánh, thua theo luật chết. |
 | Cách cho người chơi biết tình hình vương quốc (bất an, thú hung hăng, thú to bất thường). | Chưa thiết kế, làm cùng phần dạy chơi. |
 | Khu mở đầu dạy những phép nào, phép nào học trên đường. | Ví dụ của tác giả: quả cầu trinh sát, ẩn thân ở khu mở đầu. |
 | Chương 1 (không thuộc bản nộp): vị trí phố neon, thư viện, đặt hub kinh đô ra sao, hai hoạt động nào. | Hub ba trạm có ranh giới, dùng đánh bạc tối giản và đọc lore. Cảnh 09 là mốc hình, chưa đặt tọa độ. |

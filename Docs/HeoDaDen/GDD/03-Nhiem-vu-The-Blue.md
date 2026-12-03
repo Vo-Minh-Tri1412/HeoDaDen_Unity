@@ -98,7 +98,13 @@ Thay A4 cũ. Game chỉ có **một** nhánh phản bội.
 
 Mỗi đồn quản một vùng và có hiểu biết riêng. Bản đồ vẽ vùng của từng đồn. Khi Tuxedo đứng trong vùng nào thì biểu tượng của đồn đó hiện lên. Rê chuột vào vùng trên bản đồ thì thấy đồn đó đang nhận biết gì về Tuxedo (tác giả · 04/12/2026, Đã chốt).
 
-Tác giả thích cách GTA hiện trạng thái truy nã vì dễ quan sát: mỗi điều phe lính đã biết là một biểu tượng. Ví dụ: mặt người = đã biết mặt/mô tả, hình Titan = đã biết có Titan, đầu lâu = đã biết có người chết. **Mở:** cách nối với luật "chỉ biết điều đã biết" chờ chốt.
+Tác giả thích cách GTA hiện trạng thái truy nã vì dễ quan sát: mỗi điều phe lính đã biết là một biểu tượng. Ví dụ: mặt người = đã biết mặt/mô tả, hình Titan = đã biết có Titan, đầu lâu = đã biết có người chết. **Đã chốt · 04/12/2026:** biểu tượng hiện **điều đồn thật sự biết** (giống GTA, cùng tinh thần thông báo X3), kể cả khi Tuxedo không tự thấy người báo. Điều đồn chưa chắc (lời đồn, tin một nguồn) hiện **biểu tượng mờ**, chắc chắn thì hiện rõ. Thư lấy được của lính vẫn có giá trị vì cho biết lính **định làm gì tiếp**.
+
+| ID | Biểu tượng | Mờ (đồn chưa chắc) | Rõ (đồn chắc chắn) | Trạng thái |
+| --- | --- | --- | --- | --- |
+| TN1 | Titan | Mới nghe báo dấu chân to hoặc lời đồn của dân | Lính tận mắt thấy Titan, hoặc đủ tin trùng | Đề xuất · 04/12/2026 |
+| TN2 | Mặt người | K1: nghi có người liên quan | K2: có mô tả "mèo đen trắng". K3 hiện thêm dấu riêng (đã xác nhận kẻ dẫn dụ) | Đề xuất · 04/12/2026 |
+| TN3 | Đầu lâu | Có đội lỡ hẹn báo cáo, lính mất tích | Đã thấy xác | Đề xuất · 04/12/2026 |
 
 ## K0–K3 · Lính biết gì về người dẫn dụ
 
