@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
   Delegates one task to a headless worker agent (Codex CLI or Antigravity CLI) and records the run.
 
@@ -36,7 +36,9 @@ param(
     [int]$TimeoutMinutes = 90,
     [string]$CodexProfile = 'delegate',
     # Codex only: enable Desktop apps/plugins (e.g. the Adobe image generation connector) for art tasks.
-    [switch]$CodexApps
+    [switch]$CodexApps,
+    # Codex only: bypass the local CLIProxyAPI and use the CLI's own ChatGPT login (the Desktop app's account).
+    [switch]$Direct
 )
 $ErrorActionPreference = 'Stop'
 $utf8 = New-Object System.Text.UTF8Encoding($false)
@@ -102,6 +104,7 @@ if ($Agent -eq 'codex') {
     if ($Model) { $args_ += @('-m', $Model) }
     if ($Effort) { $args_ += @('-c', "model_reasoning_effort=`"$Effort`"") }
     if ($CodexApps) { $args_ += @('-c', 'features.apps=true', '-c', 'features.plugins=true') }
+    if ($Direct) { $args_ += @('-c', 'model_provider="openai"') }
     if ($Resume) { $args_ += @('resume', $Resume) }
     $args_ += $prompt
     $stdout = Join-Path $runDir 'events.jsonl'
