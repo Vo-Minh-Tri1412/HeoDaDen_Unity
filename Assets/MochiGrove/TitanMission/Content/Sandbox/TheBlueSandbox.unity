@@ -15717,6 +15717,20 @@ MonoBehaviour:
   playerCatalog: {fileID: 11400000, guid: d7bd2b4372ad4074e8b78b2801195cb2, type: 2}
   bindings: {fileID: 11400000, guid: d358caacf8367504e98a37b792af1210, type: 2}
   missionControls: {fileID: -944628639613478452, guid: 867483c469ac0e1409017b9aca73c6b0, type: 3}
+  patrolDisclosure:
+    id: sandbox.first-patrol-window
+    edition: v004-demo-1
+    regionId: the-blue.v004
+    sourceId: trusted-route
+    subjectId: guard-route
+    routineId: sandbox-patrol-routine
+    blockId: patrol
+    startMinute: 486
+    endMinute: 527
+    points:
+    - {x: 2077.172, y: 770.2343, z: 4706.804}
+    - {x: 2070.101, y: 771.89966, z: 4742.159}
+  dialogueSpeechTrace: {fileID: 11400000, guid: c744f8c546f64e54894110a1dd31fc5f, type: 2}
   localizedStrings: {fileID: 4900000, guid: 2233da978a8ad024d876d2f373692591, type: 3}
   groundPileMarkerPrefab: {fileID: 0}
   droppedBackpackMarkerPrefab: {fileID: 0}
@@ -15748,6 +15762,8 @@ MonoBehaviour:
   field: {fileID: 396925071}
   sandbox: {fileID: 396925075}
   sandboxEggTarget: {fileID: 30797860}
+  travellerWithTitanSignal: {fileID: 11400000, guid: c2923ad9f5e64197bf4db5e87106ec7e, type: 2}
+  travellerTitanRange: 6
   castingSignal: {fileID: 11400000, guid: 39fe911c7295426393862595d759672a, type: 2}
   patrolAppraisal: {fileID: 11400000, guid: 351bb0df837b4f269468d8d058856099, type: 2}
   seniorAppraisal: {fileID: 11400000, guid: bdc52ec132324ea3939d58d5fbc477be, type: 2}

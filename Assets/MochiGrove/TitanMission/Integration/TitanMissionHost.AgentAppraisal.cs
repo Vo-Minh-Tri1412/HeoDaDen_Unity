@@ -24,6 +24,8 @@ namespace MochiGrove.TitanMission.Integration
         internal static readonly AgentId PlayerAgentId = new("player");
 
         [SerializeField] private AgentSignalDefinition castingSignal;
+        [SerializeField] private AgentSignalDefinition travellerWithTitanSignal;
+        [SerializeField, Min(1)] private float travellerTitanRange = 6;
         [SerializeField] private AppraisalProfile patrolAppraisal, seniorAppraisal, civilianAppraisal;
         private readonly AgentSignalValue[] castSignalFrame = new AgentSignalValue[1];
         private readonly PerceivedSignal[] perceivedCast = new PerceivedSignal[1];
@@ -70,6 +72,7 @@ namespace MochiGrove.TitanMission.Integration
             var service = new AgentAppraisal(source, memory);
             if (!castingSignal && !patrolAppraisal && !seniorAppraisal && !civilianAppraisal) return service;
             source.Register(castingSignal);
+            if (travellerWithTitanSignal) source.Register(travellerWithTitanSignal);
             service.RegisterProfile(patrolAppraisal);
             service.RegisterProfile(seniorAppraisal);
             service.RegisterProfile(civilianAppraisal);
@@ -143,6 +146,9 @@ namespace MochiGrove.TitanMission.Integration
             long tick, long expires)
         {
             var observerSubject = WitnessSubject(witness);
+            if (travellerWithTitanSignal && Session.Data.titanHp > 0 &&
+                (player.Position - Session.Data.titan).sqrMagnitude <= travellerTitanRange * travellerTitanRange)
+                missionPerception.Scan(observerSubject, titanSubject, tick, expires);
             missionPerception.Scan(observerSubject, TravellerSubject, tick, expires);
             if (!missionPerception.TryReadActorSample(observerSubject, TravellerSubject, tick,
                     out var perception, out var tags))
@@ -205,7 +211,8 @@ namespace MochiGrove.TitanMission.Integration
                 string.IsNullOrEmpty(decision.DialogueHookId) ||
                 decision.Attitude >= AgentAttitude.Alarmed) return;
             witness.SpokenToPlayer = true;
-            Say(GameStrings.Get(decision.DialogueHookId));
+            if (!RaiseWitnessDialogue(witness, decision.DialogueHookId))
+                Say(GameStrings.Get(decision.DialogueHookId));
             RememberPlayer(observerIds[index], AgentPoint(player), tick, 1, TravellerDescription);
         }
 

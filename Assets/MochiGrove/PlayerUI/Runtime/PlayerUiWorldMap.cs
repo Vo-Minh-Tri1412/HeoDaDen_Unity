@@ -16,6 +16,8 @@ namespace MochiGrove.PlayerUI
             "Settlements", "Landmarks", "Rivers & Water", "Regions", "Routes (Discovered)", "Undiscovered POI"
         };
         private readonly PlayerUiLayout _ui;
+        internal PlayerUiKnowledgeMap Knowledge { get; private set; }
+        private readonly RectTransform _root;
         private readonly Action<PlayerUiCommand> _command;
         private readonly RectTransform _viewport, _content, _player, _waypoint, _points;
         private readonly RawImage _terrain, _featureImage, _water;
@@ -46,6 +48,7 @@ namespace MochiGrove.PlayerUI
         internal PlayerUiWorldMap(PlayerUiLayout ui, RectTransform root, Action<PlayerUiCommand> command)
         {
             _ui = ui;
+            _root = root;
             _command = command;
             ui.Heading(root, "MAP FILTERS", 26, 69, 338);
             var filters = ui.Frame(root, "MapFilters", 26, 104, 343, 250).transform;
@@ -140,6 +143,23 @@ namespace MochiGrove.PlayerUI
                 30, 891, 1612, 48, 14, TextAnchor.MiddleCenter);
         }
 
+        internal void BindKnowledge(MochiGrove.PlayerMap.Runtime.Knowledge.PlayerKnowledgeMap knowledge,
+            MochiGrove.PlayerMap.Runtime.Knowledge.ScoutOrbMap orbs, Func<string, Vector3, Vector2?> toUv,
+            Func<long, string> timestamp, Func<string, PlayerUiOrbLetter> readLetter)
+        {
+            ClearKnowledge();
+            Knowledge = new PlayerUiKnowledgeMap(_ui, _root, _viewport, knowledge, orbs, Position, toUv,
+                _ => new Rect(0, 0, 1, 1), timestamp, readLetter: readLetter);
+        }
+
+        internal void RefreshKnowledgeLayer() => RenderMarkers();
+
+        internal void ClearKnowledge()
+        {
+            Knowledge?.Dispose();
+            Knowledge = null;
+        }
+
         private void Legend(Transform root)
         {
             string[] biomes = { "Snow", "Arid", "Forest", "Meadow", "Sand", "Tundra", "Rock" };
@@ -179,6 +199,7 @@ namespace MochiGrove.PlayerUI
 
         internal void UpdateInput(PlayerUiActionBindings input)
         {
+            if (Knowledge?.BlocksMapShortcuts == true) return;
             if (_map?.Texture == null) return;
             if (input.CenterMap.WasPressedThisFrame()) Recenter();
             if (input.MapWaypoint.WasPressedThisFrame())
@@ -292,6 +313,7 @@ namespace MochiGrove.PlayerUI
             Vector2 max = Vector2.Min(Vector2.one, _center + halfView);
             _overview.Render(_map, true, Rect.MinMaxRect(min.x, min.y, max.x, max.y));
             RenderMarkers();
+            Knowledge?.LayoutChanged();
         }
 
         private void RenderMarkers()
@@ -303,7 +325,8 @@ namespace MochiGrove.PlayerUI
             {
                 foreach (var marker in _map.Markers)
                 {
-                    if (marker == null || !_filters[(int)marker.Category] || !IsMapPoint(marker.Position)) continue;
+                    if (marker == null || (Knowledge?.KnowledgeMode == true && marker.Observation) ||
+                        !_filters[(int)marker.Category] || !IsMapPoint(marker.Position)) continue;
                     bool picked = marker.Id == _selected;
                     if (picked)
                     {

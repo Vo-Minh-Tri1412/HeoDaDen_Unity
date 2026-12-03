@@ -64,7 +64,8 @@ namespace MochiGrove.TitanMission.Integration
             characterFeedback = actor.GetComponentInChildren<CharacterPresentation>();
             combatFeedback?.Bind(Feedback, time, characterFeedback ? characterFeedback.CastingSocket : actor.transform,
                 actor.Interaction, () => CurrentElement ? CurrentElement.Id : null, characterFeedback);
-            feedbackAudio?.Bind(Feedback);
+            BindSandboxAcoustics();
+            feedbackAudio?.Bind(Feedback, RouteSpatialCue, RouteSpatialLoop);
             strikeGround = GroundForTelegraph;
             previousFeedbackEggOwner = Session.Data.sandbox.eggOwner;
             previousFireSequence = Session.Data.sandbox.fireSequence;
@@ -119,18 +120,21 @@ namespace MochiGrove.TitanMission.Integration
             if (Mounted) return;
             string surface = FootstepSurface(contact);
             CommitAnimationContact(contact, surface);
+            if (playerLocomotion == null) CommitPlayerFootfall(contact, surface);
             Feedback.Publish(new CombatFeedbackEvent(FeedbackKind.Footstep, contact.Position, contact.Normal,
                 cueId: "move.footstep." + surface, intensity: Mathf.Lerp(.65f, 1, contact.MovementBlend)));
         }
 
-        private string FootstepSurface(FootContact contact)
+        private string FootstepSurface(FootContact contact) => FootstepSurface(contact.Collider, contact.Position);
+
+        private string FootstepSurface(Collider collider, Vector3 point)
         {
-            if (!contact.Collider) return field.Progress(contact.Position) < .5f ? "snow" : "grass";
-            if (contact.Collider is TerrainCollider terrain && terrain.terrainData)
+            if (!collider) return field.Progress(point) < .5f ? "snow" : "grass";
+            if (collider is TerrainCollider terrain && terrain.terrainData)
             {
                 var data = terrain.terrainData;
                 var size = data.size;
-                var local = contact.Position - terrain.transform.position;
+                var local = point - terrain.transform.position;
                 int x = Mathf.Clamp((int)(local.x / size.x * data.alphamapWidth), 0, data.alphamapWidth - 1);
                 int z = Mathf.Clamp((int)(local.z / size.z * data.alphamapHeight), 0, data.alphamapHeight - 1);
                 float[,,] weights = data.GetAlphamaps(x, z, 1, 1);
@@ -140,10 +144,10 @@ namespace MochiGrove.TitanMission.Integration
                 var layers = data.terrainLayers;
                 if (strongest < layers.Length && layers[strongest] && TrySurfaceCue(layers[strongest].name, out var surface))
                     return surface;
-                return field.Progress(contact.Position) < .5f ? "snow" : "grass";
+                return field.Progress(point) < .5f ? "snow" : "grass";
             }
-            var material = contact.Collider.sharedMaterial;
-            return TrySurfaceCue(material ? material.name : contact.Collider.name, out var cue) ? cue : "stone";
+            var material = collider.sharedMaterial;
+            return TrySurfaceCue(material ? material.name : collider.name, out var cue) ? cue : "stone";
         }
 
         private static bool TrySurfaceCue(string name, out string surface)
@@ -235,7 +239,7 @@ namespace MochiGrove.TitanMission.Integration
             var data = Session.Data;
             Vector3 player = actor.transform.position;
             float hour = sandbox.WorldHour;
-            feedbackAudio?.SetArea(field.Progress(player) < .5f, hour < 6 || hour >= 19, data.sandbox.titanPursuing);
+            PresentAmbientAcoustics(player, hour, data.sandbox.titanPursuing);
             feedbackAudio?.SetChannelMana(actor.MaximumMana > 0 ? actor.Mana / actor.MaximumMana : 1);
             if (combatFeedback)
             {
@@ -362,12 +366,18 @@ namespace MochiGrove.TitanMission.Integration
         private void ObserveSandbox()
         {
             ObserveFeedback();
+            ObserveKnowledgeSight();
+        }
+
+        private void ObserveKnowledgeSight(bool force = false)
+        {
             double now = Session.Data.clock;
-            if (now < nextObservation) return;
+            if (!force && now < nextObservation) return;
             nextObservation = now + .2;
             float range = (sandbox.Orb.Active ? sandbox.Orb.SightRange : tuning.scoutRange) * field.Visibility;
             PrepareScoutSight(range, Mathf.Clamp(view.Camera.fieldOfView, 1, 170));
             var state = Session.Data.sandbox;
+            BeginKnowledgeSight();
 
             Record(titanTarget, titanSubject, "the-blue", SandboxObservationKind.TheBlue, true, titan.Activity);
             foreach (var guard in sandbox.Orb.WatchTargets)
@@ -388,7 +398,9 @@ namespace MochiGrove.TitanMission.Integration
             {
                 if (!target || !target.isActiveAndEnabled || !ScoutSees(subject, AgentTick)) return;
                 var point = target.transform.position;
-                state.Remember(id, kind, point, heading ? target.transform.eulerAngles.y : 0, heading, detail, now);
+                float yaw = heading ? target.transform.eulerAngles.y : 0;
+                state.Remember(id, kind, point, yaw, heading, detail, now);
+                RecordKnowledgeSight(id, kind, point, heading ? yaw : null);
             }
         }
     }

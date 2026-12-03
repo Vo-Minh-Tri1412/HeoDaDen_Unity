@@ -44,7 +44,8 @@ namespace MochiGrove.TitanMission.Integration
                 warning => Debug.LogWarning(warning, this));
             var player = TravellerSubject;
             animationTimeline.Register(player);
-            playerLocomotion = new LocomotionStream(player, long.MaxValue);
+            playerLocomotion = new LocomotionStream(player, ++sessionExecution);
+            playerLocomotion.GroundContactCommitted += CommitAuthoredFootfall;
             actor.Presentation.BindLocomotion(playerLocomotion, animationProfile.ContactSpacing);
             actor.Presentation.BindUpperBodyMask(animationProfile.CastMask);
             actor.BindActionView(new CharacterActionFeed(animationTimeline,
@@ -189,6 +190,7 @@ namespace MochiGrove.TitanMission.Integration
             scoutModel = null;
             scoutRig = null;
             scoutActions = null;
+            if (playerLocomotion != null) playerLocomotion.GroundContactCommitted -= CommitAuthoredFootfall;
             playerLocomotion = null;
             animationTimeline = null;
         }

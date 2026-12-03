@@ -8,6 +8,7 @@ namespace MochiGrove.Gameplay.Runtime.Actions
         private long sequence;
         private ActionToken current;
         public ActionKind Kind { get; private set; }
+        internal long ActiveExecutionNumber => IsBusy ? current.Value : 0;
         public bool IsBusy => Kind != ActionKind.None;
 
         public bool TryAcquire(ActionKind kind, out ActionToken token)

@@ -118,7 +118,7 @@ namespace MochiGrove.TitanMission.Integration
 
         private void Cue(AudioClip clip)
         {
-            if (audioSource && clip) audioSource.PlayOneShot(clip, .45f);
+            if (host && !host.HasSystemicAudio && audioSource && clip) audioSource.PlayOneShot(clip, .45f);
         }
 
         private void OnDisable() => End();

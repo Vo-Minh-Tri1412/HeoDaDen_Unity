@@ -418,6 +418,7 @@ namespace MochiGrove.TitanMission.Integration
             actions.AddRange(props.Interactions);
             host.AddWildlifeInteractions(actions);
             host.AddVendorInteraction(actions);
+            host.AddPatrolDisclosureInteraction(actions);
             host.AddTabbyInteraction(actions);
             host.AddAgentCarryInteractions(actions);
             host.AddContainerInteractions(actions);
@@ -648,7 +649,7 @@ namespace MochiGrove.TitanMission.Integration
 
         private void EggSound(Vector3 point, float pitch)
         {
-            if (!worldAudio || !eggCue) return;
+            if (host.HasSystemicAudio || !worldAudio || !eggCue) return;
             worldAudio.transform.position = point;
             worldAudio.pitch = pitch;
             worldAudio.PlayOneShot(eggCue, .55f);

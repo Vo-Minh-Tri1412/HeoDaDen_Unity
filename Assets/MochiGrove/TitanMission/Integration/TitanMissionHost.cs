@@ -15,6 +15,7 @@ using MochiGrove.NpcReaction.Runtime;
 using MochiGrove.PlayerAvatar.Runtime;
 using MochiGrove.PlayerFoundation.Contracts;
 using MochiGrove.PlayerFoundation.Runtime;
+using MochiGrove.PlayerUI;
 using MochiGrove.TitanMission.Runtime;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -256,8 +257,8 @@ namespace MochiGrove.TitanMission.Integration
                 sandbox.Bind(this, inventory, store.WorldObjects);
                 titan.BindCreatureThermal(sandbox);
                 BindSandboxCombat();
-                BindSandboxAnimation();
                 BindSandboxMelee();
+                BindSandboxAnimation();
                 BindSandboxBurst();
                 BindMountTravel();
                 BindEggCondition();
@@ -265,6 +266,8 @@ namespace MochiGrove.TitanMission.Integration
                 BindTabby();
                 dryPlayer = actor.transform.position;
                 dryTitan = Session.Data.titan;
+                BindKnowledge();
+                BindDialogue();
                 BindFoundationView(saved);
                 BindAgentHud();
                 shellInputsReady?.Invoke(this);
@@ -347,6 +350,7 @@ namespace MochiGrove.TitanMission.Integration
             var frame = controls.Read();
             if (recovering || TradeOpen || sandbox.Orb.Active || pause != null || panel != PlayerPanel.None || frame.Pause)
                 ReadBurstInput(ref frame, false);
+            SyncActingInput();
             TickFoundationView();
             if (ShellPaused && shellBack != null)
             {
@@ -370,6 +374,12 @@ namespace MochiGrove.TitanMission.Integration
                 AdvanceClock();
                 return;
             }
+            if (ReadSandboxDialogueInput(frame.Pause))
+            {
+                actor.SuppressInput();
+                AdvanceClock();
+                return;
+            }
             if (TradeOpen)
             {
                 ReleaseSandboxVerb(PhysicalReleaseCause.Interrupted);
@@ -381,7 +391,17 @@ namespace MochiGrove.TitanMission.Integration
             }
             if (commands.Pressed(MissionAction.Inventory))
                 SetPanel(panel == PlayerPanel.Inventory ? PlayerPanel.None : PlayerPanel.Inventory);
-            if (commands.Pressed(MissionAction.Map))
+            if (commands.PerformedControl(MissionAction.ActingPalette) is string actingControl)
+                ToggleActing(actingControl);
+            if (acting.PaletteOpen)
+            {
+                if (frame.Pause) CloseActing();
+                actor.SuppressInput();
+                AdvanceClock();
+                return;
+            }
+            if (commands.Pressed(MissionAction.Map) &&
+                (foundationView is not PlayerUiView mapUi || !mapUi.KnowledgeBlocksMapShortcuts))
                 SetPanel(panel == PlayerPanel.WorldMap ? PlayerPanel.None : PlayerPanel.WorldMap);
             if (frame.Pause)
             {
@@ -389,7 +409,8 @@ namespace MochiGrove.TitanMission.Integration
                 ReleaseQuickWheelLease();
                 if (panel != PlayerPanel.None)
                 {
-                    if (foundationView is not MochiGrove.PlayerUI.PlayerUiView playerUi || !playerUi.ConsumeInventoryCancel())
+                    if (foundationView is not PlayerUiView playerUi ||
+                        !playerUi.ConsumeKnowledgeCancel() && !playerUi.ConsumeInventoryCancel())
                         SetPanel(PlayerPanel.None);
                 }
                 else TogglePause();
@@ -511,6 +532,8 @@ namespace MochiGrove.TitanMission.Integration
             StepCasting(dt);
             StepAgents(dt);
             StepSandboxMelee();
+            StepSpatialLoops();
+            MaintainAcoustics();
             StepTabby();
             StepScoutAnimation();
             AdvanceAnimation();
@@ -672,6 +695,8 @@ namespace MochiGrove.TitanMission.Integration
         }
         private void OnDisable()
         {
+            UnbindDialogue();
+            CloseActing();
             UnbindSandboxAnimation();
             UnbindAgentRoutines();
             if (birdMaterial) Destroy(birdMaterial);

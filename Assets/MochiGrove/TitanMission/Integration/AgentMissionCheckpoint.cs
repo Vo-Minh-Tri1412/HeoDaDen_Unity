@@ -24,6 +24,8 @@ namespace MochiGrove.TitanMission.Integration
         public bool hasBurstWater;
         public float riverWater, bankWater;
         public SandboxTabbySave tabby;
+        public SandboxKnowledgeSave[] knowledge;
+        public SandboxDialogueSave[] dialogue;
         public SandboxEggSave egg;
         public AgentPhysicalState[] physicalActors;
         public long physicalExecution, heldPhysicalExecution;

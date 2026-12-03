@@ -66,9 +66,15 @@ namespace MochiGrove.TitanMission.Integration
                     _ = new VendorTrade(ledger, preparedRoutines, attention, memory, this,
                         Array.ConvertAll(checkpoint.trades, value => value.ToReceipt()));
                 }
+                string candidateAttempt = string.IsNullOrEmpty(checkpoint?.attemptId)
+                    ? Guid.NewGuid().ToString("N") : checkpoint.attemptId;
+                var preparedKnowledge = PrepareKnowledge(candidate, checkpoint, candidateAttempt, tick);
+                var preparedDialogue = PrepareDialogue(checkpoint, candidateAttempt, tick, candidate.TraceField);
                 if (!selectCandidate) return;
                 agentCheckpoint = checkpoint;
-                attemptId = string.IsNullOrEmpty(checkpoint?.attemptId) ? Guid.NewGuid().ToString("N") : checkpoint.attemptId;
+                attemptId = candidateAttempt;
+                knowledge = preparedKnowledge;
+                dialogue = preparedDialogue;
                 encounterMemory = memory;
                 signals = source;
                 appraisal = attention;
@@ -114,6 +120,8 @@ namespace MochiGrove.TitanMission.Integration
                 riverWater = riverBurstWater ? riverBurstWater.Amount : agentCheckpoint?.riverWater ?? 0,
                 bankWater = bankBurstWater ? bankBurstWater.Amount : agentCheckpoint?.bankWater ?? 0,
                 tabby = CaptureTabby(),
+                knowledge = CaptureKnowledge(),
+                dialogue = CaptureDialogue(),
                 egg = CaptureEggCondition(),
                 physicalActors = physical == null ? null :
                     Array.ConvertAll(witnesses, witness => witness.Physical.Capture(witness.transform)),

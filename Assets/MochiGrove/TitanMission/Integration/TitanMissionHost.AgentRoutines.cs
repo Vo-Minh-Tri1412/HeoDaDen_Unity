@@ -46,6 +46,7 @@ namespace MochiGrove.TitanMission.Integration
             if (saved != null && (saved.progress == null || saved.checkIns == null ||
                 Array.Exists(saved.progress, value => value == null || value.lastTick > tick) ||
                 Array.Exists(saved.checkIns, value => value == null || value.missed > tick || value.received > tick) ||
+                saved.learned != null && Array.Exists(saved.learned, row => row == null || row.tick > tick) ||
                 !service.TryRestore(saved.ToSnapshot())))
                 throw new InvalidDataException("The saved routines do not match the sandbox route or clock.");
             return service;

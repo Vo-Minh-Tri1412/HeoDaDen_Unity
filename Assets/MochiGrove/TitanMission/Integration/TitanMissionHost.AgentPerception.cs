@@ -101,6 +101,10 @@ namespace MochiGrove.TitanMission.Integration
             return AgentDetail.Near;
         }
 
+        internal bool WitnessHeardTrace(MissionWitnessView witness, string traceId) =>
+            missionPerception.TryReadTraceEstimate(WitnessSubject(witness), traceId, AgentTick, out var estimate) &&
+            estimate.Channel == StimulusChannel.Hearing;
+
         private bool WitnessSees(MissionWitnessView witness, in SubjectRef subject, long tick) =>
             missionPerception.TryReadSight(WitnessSubject(witness), subject, tick, out var sight) &&
             sight.Status == SightStatus.Visible;
@@ -150,8 +154,10 @@ namespace MochiGrove.TitanMission.Integration
                 StimulusChannel.Sight | StimulusChannel.Hearing | StimulusChannel.Scent, tick, WitnessTraceLimit);
             Session.TraceField.CollectCandidates(query, TraceQueryLane.Local, witnessTraces);
             Session.TraceField.CollectCandidates(query, TraceQueryLane.LongRange, witnessTraces);
+            var witnessId = new AgentId(witness.Identity);
             foreach (var candidate in witnessTraces)
-                missionPerception.SenseTrace(observer, candidate, tick);
+                if (!candidate.Trace.Source.Equals(witnessId))
+                    missionPerception.SenseTrace(observer, candidate, tick);
         }
 
         private void RouteWitnessObservation(AgentEvidence fact)
@@ -175,6 +181,13 @@ namespace MochiGrove.TitanMission.Integration
             {
                 if (witness.Route.Military && information?.CanFindMoreEvidence(witness.Identity) == true)
                     witness.Investigate(fact.Location.Position - Vector3.up * 8, Session.Data.clock);
+                return;
+            }
+            if (fact.EvidenceTypeId == SandboxNoise)
+            {
+                if (witness.Route.Military && witness.AtPost && witness.CanInvestigate(Session) &&
+                    fact.Confidence01 >= .55f)
+                    appraisal.Investigate(fact.Observer, fact);
                 return;
             }
             if (!Enum.TryParse<MissionClue>(fact.EvidenceTypeId, out var kind)) return;
@@ -216,6 +229,20 @@ namespace MochiGrove.TitanMission.Integration
                     SightRangeScale(point) * (quiet ? .68f : 1), quiet ? .6f : 2.5f, points);
                 candidateDescriptionTags.AddRange(casting ? CasterDescription : TravellerDescription);
                 if (casting) candidateSignals.Add(perceivedCast[0]);
+                bool appearsFrightened = false;
+                if (acting?.TryReadSightCandidate(tick, out var reaction) == true)
+                {
+                    appearsFrightened = reaction.QualifierId == "frightened";
+                    candidateSignals.Add(new PerceivedSignal(
+                        new AgentSignalValue(reaction.SignalId, 1, new[] { reaction.QualifierId }), StimulusChannel.Sight));
+                }
+                if (!appearsFrightened && travellerWithTitanSignal &&
+                    missionPerception.TryReadSight(observer, titanSubject, tick, out var titanSight) &&
+                    titanSight.SampleTick == tick && titanSight.Status == SightStatus.Visible &&
+                    titanSight.LastSeen is { } titanPoint &&
+                    (titanPoint.Position - feet).sqrMagnitude <= travellerTitanRange * travellerTitanRange)
+                    candidateSignals.Add(new PerceivedSignal(
+                        new AgentSignalValue(travellerWithTitanSignal.Id, 1, null), StimulusChannel.Sight));
             }
             else if (subject.Kind == SubjectKind.Body)
             {
@@ -286,6 +313,9 @@ namespace MochiGrove.TitanMission.Integration
                     tabbyAvatar.position + Vector3.up * .65f, trace.Location.Position, blockers);
             var witness = PerceptionWitness(observer);
             if (trace.Channels == StimulusChannel.Scent) return true;
+            if (trace.KindId is SandboxNoise or "sandbox.speech")
+                return SampleAcousticTrace(trace, AgentPoint(witness.Eyes.position), tick,
+                    out estimate, out uncertaintyMeters, out channelGain01);
             Vector3 point = trace.KindId == BirdTrace ? trace.Location.Position : trace.Location.Position + Vector3.up * .35f;
             if (trace.KindId == BirdTrace && Vector3.Angle(witness.Eyes.forward, point - witness.Eyes.position) >
                 witness.ReactionProfile.FieldOfView * .5f) return false;

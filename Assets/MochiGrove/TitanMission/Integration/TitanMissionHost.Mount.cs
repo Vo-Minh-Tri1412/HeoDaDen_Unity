@@ -139,6 +139,7 @@ namespace MochiGrove.TitanMission.Integration
                 mountTravel.Steer(TravellerSubject, new Vector2(direction.x, direction.z), horseSprint ? HorseRun : HorseWalk, tick);
             }
             mountTravel.Step(HorseSubject, tick);
+            CommitHorseFootfall();
             if (mountTravel.TryRead(HorseSubject, out var seat)) state.mountStamina = seat.stamina01 * 100;
             if (!PairingMount && !Mounted && !actor.Motor.Controller.enabled) actor.Motor.Controller.enabled = true;
             if (!NearHorse || Mounted) cargoOpen = false;

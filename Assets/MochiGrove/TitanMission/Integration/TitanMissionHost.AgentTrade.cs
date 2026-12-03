@@ -57,7 +57,7 @@ namespace MochiGrove.TitanMission.Integration
         {
             if (trade == null) return;
             actions.Add(new WorldInteraction("agent.trade", "interact.trade",
-                () => CanTradeNow() ? vendorWitness.transform.position : null, OpenAgentTrade));
+                () => CanTradeNow() ? vendorWitness.transform.position : null, StartVendorDialogue));
         }
 
         internal bool OpenAgentTrade()

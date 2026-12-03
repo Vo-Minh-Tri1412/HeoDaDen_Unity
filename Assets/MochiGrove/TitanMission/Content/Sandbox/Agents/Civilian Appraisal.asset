@@ -23,6 +23,11 @@ MonoBehaviour:
     minimumStrength: 0.1
     attitudeSteps: 3
     priority: 20
+  - signal: {fileID: 11400000, guid: c2923ad9f5e64197bf4db5e87106ec7e, type: 2}
+    channels: 1
+    minimumStrength: 0.1
+    attitudeSteps: 2
+    priority: 15
   responses:
   - intentId: greet
     requiredCapabilityId: greet

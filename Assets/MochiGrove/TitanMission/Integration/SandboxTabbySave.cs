@@ -11,6 +11,8 @@ namespace MochiGrove.TitanMission.Integration
         public bool responding;
         public string flareId, packetId;
         public long lastFlareTick, observedTick, receivedTick, expiresTick;
+        public bool packetLost;
+        public long lostTick;
         public CompanionSaveSection companion;
     }
 }

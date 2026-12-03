@@ -62,9 +62,14 @@ namespace MochiGrove.TitanMission.Integration
             if (tabbyState.companion != null) tabby.RestoreSection(tabbyState.companion, AgentTick);
             tabby.AffinityChanged += (_, affinity, reason) => Say(GameStrings.Format(reason, affinity));
             var flight = new OrbTransitProfile(15, 1.8f, 20);
-            tabbyOrb = new OrbTransitLane(Session.TraceRegion, TabbySubject, TravellerSubject, this, flight, flight, flight);
-            tabbyOrb.Received += receipt => tabbyState.receivedTick = receipt.ReceivedTick;
-            if (tabbyState.packetId != null && tabbyState.receivedTick < 0 && tabbyState.expiresTick > AgentTick)
+            tabbyOrb = new OrbTransitLane(attemptId, TabbySubject, TravellerSubject, this, flight, flight, flight);
+            tabbyOrb.Received += receipt =>
+            {
+                tabbyState.receivedTick = receipt.ReceivedTick;
+                RecordTabbyKnowledge(receipt.Message.MessageId, receipt.ReceivedTick);
+            };
+            if (tabbyState.packetId != null && !tabbyState.packetLost && tabbyState.receivedTick < 0 &&
+                tabbyState.expiresTick > AgentTick)
                 QueueSavedTabbyPacket(AgentTick);
         }
 
@@ -86,12 +91,17 @@ namespace MochiGrove.TitanMission.Integration
             }
             var request = new CompanionRequest(PlayerAgentId, TabbyId, "tabby-job-" + ++sessionExecution,
                 ScoutJob, ScoutPlan, null, 0, 1, AgentPoint(goal), AgentPoint(tabbyAvatar.position), AgentTick + 4800);
-            if (!tabby.TryPropose(request, AgentTick, out var reply) || reply.Answer != Answer.Accepted)
+            if (!tabby.TryPropose(request, AgentTick, out var reply))
             {
                 Say(GameStrings.Get("notice.tabby_refused"));
                 return false;
             }
-            Say(GameStrings.Get("notice.tabby_scouting"));
+            if (reply.Answer != Answer.Accepted)
+            {
+                if (!RaiseTabbyDialogue(false)) Say(GameStrings.Get("notice.tabby_refused"));
+                return false;
+            }
+            if (!RaiseTabbyDialogue(true)) Say(GameStrings.Get("notice.tabby_scouting"));
             return true;
         }
 
@@ -127,6 +137,13 @@ namespace MochiGrove.TitanMission.Integration
                 else tabby.Step(TabbyId, tick);
             }
             tabbyOrb.Step(tick);
+            if (!tabbyState.packetLost && tabbyState.packetId != null &&
+                tabbyOrb.TryRead(tabbyState.packetId, TravellerSubject, out var packet) &&
+                packet.Status == OrbTransitStatus.Lost)
+            {
+                tabbyState.packetLost = true;
+                tabbyState.lostTick = packet.StatusTick;
+            }
         }
 
         private void SenseTabbyFlare(long tick)
@@ -197,19 +214,21 @@ namespace MochiGrove.TitanMission.Integration
         {
             reasonId = null;
             if (stepId == "walk") return MoveTabby(request.Goal.Position, 3.8f) ? StepResult.Committed : StepResult.Waiting;
-            if (tabbyState.packetId != null && tabbyState.receivedTick < 0 && tick < tabbyState.expiresTick) return StepResult.Waiting;
+            if (tabbyState.packetId != null && tabbyState.receivedTick < 0 && !tabbyState.packetLost && tick < tabbyState.expiresTick) return StepResult.Waiting;
             tabbyState.packetId = request.RequestId;
             tabbyState.reportAt = tabbyAvatar.position;
             tabbyState.orbAt = tabbyAvatar.position;
             tabbyState.observedTick = tick;
             tabbyState.expiresTick = tick + 1800;
             tabbyState.receivedTick = -1;
+            tabbyState.packetLost = false;
+            tabbyState.lostTick = 0;
             return QueueSavedTabbyPacket(tick) ? StepResult.Committed : StepResult.Interrupted;
         }
 
         private bool QueueSavedTabbyPacket(long tick)
         {
-            var message = new OrbMessageRef(Session.TraceRegion, tabbyState.packetId, TabbySubject, TravellerSubject, OrbPurpose.Tactical, 1);
+            var message = new OrbMessageRef(attemptId, tabbyState.packetId, TabbySubject, TravellerSubject, OrbPurpose.Tactical, 1);
             var evidence = new AgentEvidence(tabbyState.packetId + ":seen", AgentEvidenceKind.ConfirmedSighting, "scout-waypoint",
                 TabbyId, TabbyId, AgentPoint(tabbyState.reportAt), 0, StimulusChannel.Sight, 1,
                 tabbyState.observedTick, tabbyState.expiresTick);
@@ -240,7 +259,7 @@ namespace MochiGrove.TitanMission.Integration
             bool received = tabbyState.receivedTick >= 0;
             Vector3 point = received ? tabbyState.reportAt : tabbyState.orbAt;
             string detail = GameStrings.Get(received ? "map.tabby_delivered" :
-                AgentTick >= tabbyState.expiresTick ? "map.tabby_lost" : "map.tabby_in_transit");
+                tabbyState.packetLost || AgentTick >= tabbyState.expiresTick ? "map.tabby_lost" : "map.tabby_in_transit");
             if (!received && tabbyOrb.TryRead(tabbyState.packetId, TravellerSubject, out var flight) &&
                 flight.DisclosedPosition is { } position) point = position.Position;
             observations.Add(new PlayerMapObservation(tabbyState.packetId, GameStrings.Get("map.tabby_packet"),

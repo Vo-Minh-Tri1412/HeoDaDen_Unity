@@ -197,13 +197,14 @@ namespace MochiGrove.Shell.Runtime
             if (action.enabled) throw new InvalidOperationException("Rebinding requires an inactive draft action.");
             var binding = action.bindings[index];
             string old = binding.effectivePath;
-            operation = action.PerformInteractiveRebinding(index)
+            var capture = action.PerformInteractiveRebinding(index)
                 .WithControlsHavingToMatchPath(binding.groups == "Gamepad" ? "<Gamepad>" : "<Keyboard>")
                 .WithCancelingThrough("<Keyboard>/escape")
                 .WithControlsExcluding("<Gamepad>/rightShoulder")
                 .WithControlsExcluding("<Gamepad>/leftShoulder")
-                .WithTimeout(10)
-                .OnApplyBinding((_, path) =>
+                .WithTimeout(10);
+            if (action.name == "ActingPalette") capture.WithControlsExcluding("<Keyboard>/tab");
+            operation = capture.OnApplyBinding((_, path) =>
                 {
                     foreach (var other in EditableActions())
                     {
@@ -216,7 +217,10 @@ namespace MochiGrove.Shell.Runtime
                             int otherIndex = i;
                             conflict(other, i, path, () =>
                             {
-                                other.ApplyBindingOverride(otherIndex, old);
+                                if (other.name == "ActingPalette" &&
+                                    string.Equals(old, "<Keyboard>/tab", StringComparison.OrdinalIgnoreCase))
+                                    other.RemoveBindingOverride(otherIndex);
+                                else other.ApplyBindingOverride(otherIndex, old);
                                 action.ApplyBindingOverride(index, path);
                             });
                             return;

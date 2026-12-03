@@ -19,7 +19,7 @@ namespace MochiGrove.Gameplay.Runtime.Actions
         {
             var first = execution.Driver;
             var second = partner;
-            if (execution.Number < 0 || !Valid(first) || kind is < ActionKind.Melee or > ActionKind.Mount ||
+            if (execution.Number < 0 || !Valid(first) || kind is < ActionKind.Melee or > ActionKind.Dialogue ||
                 leases.ContainsKey(execution))
                 return false;
             if (second is SubjectRef other)

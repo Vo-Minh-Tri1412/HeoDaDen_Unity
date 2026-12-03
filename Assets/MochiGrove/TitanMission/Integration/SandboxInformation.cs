@@ -28,6 +28,7 @@ namespace MochiGrove.TitanMission.Integration
         private readonly HashSet<string> legacySightings = new(StringComparer.Ordinal);
         private readonly EncounterMemory memory;
         internal event Action<ReportReceipt> CheckInReceived;
+        internal event Action<ReportReceipt> CivilianReportReceived;
         internal BodyEvidenceStore Bodies { get; }
         internal IAgentCommand Command => command;
         private long Tick => At(mission.Data.clock);
@@ -268,6 +269,7 @@ namespace MochiGrove.TitanMission.Integration
             else if (pendingBodyReports.Remove(sender, out var fact)) fact.bodyReportedAt = mission.Data.clock;
             command.AcceptReceipt(CommandSite, receipt);
             memory?.AcceptReport(receipt);
+            if (!routes[sender].Military) CivilianReportReceived?.Invoke(receipt);
         }
 
         private void Deploy(SearchOrder order)

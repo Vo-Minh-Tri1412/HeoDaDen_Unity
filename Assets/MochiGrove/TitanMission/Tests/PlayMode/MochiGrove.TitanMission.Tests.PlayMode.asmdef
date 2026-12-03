@@ -3,6 +3,8 @@
     "rootNamespace": "MochiGrove.TitanMission.Tests.PlayMode",
     "references": [
         "MochiGrove.TitanMission.Integration",
+        "MochiGrove.Dialogue.Runtime",
+        "MochiGrove.PlayerMap.Runtime",
         "MochiGrove.TitanMission.Runtime",
         "MochiGrove.Agents.Runtime",
         "MochiGrove.Agents.Runtime.Trade",

@@ -127,7 +127,7 @@ namespace MochiGrove.Shell.Runtime
                 string next = action.actionMap == bindings.Ui ? "panel_group" : action.name switch
                 {
                     "Move" or "Look" or "Jump" or "Dodge" or "Sprint" => "move_group",
-                    "Map" or "Inventory" or "Spellbook" or "Pause" or "Save" => "panel_group",
+                    "Map" or "Inventory" or "Spellbook" or "Pause" or "Save" or "ActingPalette" => "panel_group",
                     "Interact" or "Mount" or "Backpack" or "AutoRide" or "Rest" or "PlaceEgg" => "interaction_group",
                     _ => "combat_group"
                 };

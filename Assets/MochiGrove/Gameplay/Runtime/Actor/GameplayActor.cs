@@ -64,9 +64,9 @@ namespace MochiGrove.Gameplay.Runtime.Actor
         public void BindMeleeOwner(Func<bool> start) =>
             startExternalMelee = start ?? throw new ArgumentNullException(nameof(start));
 
-        public void BeginExternalMeleePresentation(long execution)
+        public void BeginExternalMeleePresentation()
         {
-            externalMeleeNumber = execution;
+            externalMeleeNumber = actions.ActiveExecutionNumber;
             externalMeleeStart = services.Clock.Tick;
         }
 

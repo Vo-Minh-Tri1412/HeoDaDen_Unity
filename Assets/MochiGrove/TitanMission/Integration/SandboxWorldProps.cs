@@ -102,7 +102,7 @@ namespace MochiGrove.TitanMission.Integration
             double now = host.Session.Data.clock;
             if (speed < 2.5f || now < nextImpact) return;
             nextImpact = now + .4;
-            host.Session.Signal(MissionClue.Sound, point, Mathf.Clamp(speed * 5, 8, 30), 3.5f);
+            host.CommitWorldImpact("combat.hit_armor", point, "wood", Mathf.Clamp01(speed / 7));
         }
 
         internal void ReadControl(bool pressed, bool held)
@@ -151,7 +151,7 @@ namespace MochiGrove.TitanMission.Integration
                 {
                     if (entry.prop.gameObject.activeSelf)
                     {
-                        host.Session.Signal(MissionClue.Sound, entry.prop.Center, 24, 4);
+                        host.CommitWorldImpact("combat.hit_armor", entry.prop.Center, "wood", 1);
                         objects.SetPlacement(entry.id, null);
                     }
                     continue;

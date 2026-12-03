@@ -51,6 +51,7 @@ namespace MochiGrove.TitanMission.Integration
             information?.Step();
             StepAgentAppraisal();
             StepAgentTrade();
+            StepDialogue();
         }
     }
 }

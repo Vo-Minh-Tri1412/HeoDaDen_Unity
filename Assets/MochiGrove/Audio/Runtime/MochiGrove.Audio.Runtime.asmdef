@@ -1,0 +1,8 @@
+{
+    "name": "MochiGrove.Audio.Runtime",
+    "rootNamespace": "MochiGrove.Audio.Runtime",
+    "references": [
+        "MochiGrove.Gameplay.Runtime",
+        "MochiGrove.Agents.Runtime"
+    ]
+}

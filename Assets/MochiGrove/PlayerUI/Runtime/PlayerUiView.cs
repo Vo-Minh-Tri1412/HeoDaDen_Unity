@@ -123,6 +123,7 @@ namespace MochiGrove.PlayerUI
         public void Unbind()
         {
             if (_session == null) return;
+            UnbindKnowledge();
             _session.Changed -= Refresh;
             _session = null;
             _projection.Reset();
@@ -181,6 +182,8 @@ namespace MochiGrove.PlayerUI
             var overlay = PlayerUiLayout.Rect(transform, "PlayerOverlays", 0, 0, 0, 0);
             PlayerUiLayout.Stretch(overlay);
             _toasts = new PlayerUiToasts(_layout, overlay);
+            _knowledgeOverlay = root;
+            _cornerNotices = new PlayerUiCornerNotices(_layout, overlay);
             _hud = new PlayerUiHud(_layout, AddScreen(PlayerUiScreen.Hud), Command, () => Open(PlayerUiScreen.WorldMap), _toasts);
             _gear = new PlayerUiGear(_layout, AddScreen(PlayerUiScreen.Equipment), Command,
                 id => PlayerUiProjection.Comparison(_session, id), value => _session?.RotateEquipmentPreview(value),
@@ -334,6 +337,7 @@ namespace MochiGrove.PlayerUI
                 case PlayerUiScreen.WorldMap: _map.Render(data); break;
                 case PlayerUiScreen.StyleGuide: _styleGuide.Render(data); break;
             }
+            RefreshKnowledge(next);
             _radialWheel.Render(data);
             if (data.Recovering || next != PlayerUiScreen.Hud) _radialWheel.Close();
             _recoveryOverlay.Render(state);
@@ -401,6 +405,8 @@ namespace MochiGrove.PlayerUI
             TickLoading(dt);
             if (_session.State == null) return;
             _layout.Tick(dt);
+            if (_map.Knowledge?.NeedsRefresh == true) _renderKnowledge?.Invoke();
+            _actingPalette?.Render();
             _hud.Tick(dt);
             if (_active == PlayerUiScreen.StyleGuide) _styleGuide?.Tick(dt);
             _radialWheel.Tick(dt);
@@ -433,7 +439,7 @@ namespace MochiGrove.PlayerUI
             var input = _layout.Input;
             if (_active == PlayerUiScreen.Hud)
             {
-                bool canWheel = !_session.State.Recovering && !_session.State.IsPaused && !_showStyleGuide && Time.timeScale > 0f;
+                bool canWheel = _acting?.PaletteOpen != true && !_session.State.Recovering && !_session.State.IsPaused && !_showStyleGuide && Time.timeScale > 0f;
                 var wheel = input?.QuickWheel ?? quickWheelAction?.action;
                 bool wheelHeld = canWheel && wheel?.IsPressed() == true;
                 if (wheelHeld)
@@ -449,7 +455,7 @@ namespace MochiGrove.PlayerUI
                 return;
             }
             if (_radialWheel.IsOpen) _radialWheel.Close();
-            if (input == null || ConsumeInventoryCancel()) return;
+            if (input == null || KnowledgeBlocksMapShortcuts || ConsumeInventoryCancel()) return;
             if (input.PreviousTab.WasPressedThisFrame()) FocusNext(true);
             else if (input.NextTab.WasPressedThisFrame()) FocusNext(false);
             if (_active == PlayerUiScreen.WorldMap) _map.UpdateInput(input);

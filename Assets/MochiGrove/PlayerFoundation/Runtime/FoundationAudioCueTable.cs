@@ -41,6 +41,14 @@ namespace MochiGrove.PlayerFoundation.Runtime
             return index.TryGetValue(id, out cue);
         }
 
+        internal void CollectSpatialCues(List<(string Id, float Range)> destination)
+        {
+            if (cues == null) return;
+            foreach (var cue in cues)
+                if (cue != null && cue.Bus is "SFX" or "Voice" && cue.MaxDistance > 0)
+                    destination.Add((cue.Id, cue.MaxDistance));
+        }
+
         internal AudioMixerGroup Group(string bus)
         {
             groups ??= new Dictionary<string, AudioMixerGroup>(StringComparer.Ordinal);

@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using MochiGrove.Gameplay.Runtime.Feedback;
 using UnityEngine;
@@ -12,15 +13,25 @@ namespace MochiGrove.PlayerFoundation.Runtime
         private readonly string[] playing = new string[16];
         private readonly Dictionary<string, float> lastPlayed = new();
         private FoundationAudioCrossfade music, ambience;
-        private AudioSource channel, drawLoop;
+        private AudioSource channel, drawLoop, campfire;
         private Transform voiceRoot;
         private bool drawing;
         private CombatFeedbackBus bus;
+        private Action<CombatFeedbackEvent, string> routeSpatialCue;
+        private Action<string, Vector3, bool> routeSpatialLoop;
 
-        public void Bind(CombatFeedbackBus stream)
+        public void CollectSpatialCues(List<(string Id, float Range)> destination) => cues?.CollectSpatialCues(destination);
+
+        public void PlaySpatialCue(string cue, Vector3 point, float gain, float range) =>
+            Play(cue, new CombatFeedbackEvent(FeedbackKind.Footstep, point, intensity: gain), range, routed: true);
+
+        public void Bind(CombatFeedbackBus stream, Action<CombatFeedbackEvent, string> spatialRouter = null,
+            Action<string, Vector3, bool> loopRouter = null)
         {
             if (bus != null) bus.Received -= Receive;
             bus = stream;
+            routeSpatialCue = spatialRouter;
+            routeSpatialLoop = loopRouter;
             if (!cues) { Debug.LogError("Sandbox audio needs a cue table.", this); return; }
             if (music == null)
             {
@@ -28,15 +39,16 @@ namespace MochiGrove.PlayerFoundation.Runtime
                 ambience = new FoundationAudioCrossfade(CreateVoice("Ambience A"), CreateVoice("Ambience B"));
                 channel = CreateVoice("Channel loop");
                 drawLoop = CreateVoice("Draw loop");
+                campfire = CreateVoice("Campfire loop");
             }
             if (isActiveAndEnabled) bus.Received += Receive;
         }
 
-        public void SetArea(bool snow, bool night, bool pursuing)
+        public void SetArea(bool snow, bool night, bool pursuing, bool ambienceCommitted = true)
         {
             if (!isActiveAndEnabled || music == null) return;
             music.Select(pursuing ? "mus.titan_pursuit" : snow ? "mus.explore_snow" : "mus.explore_plains", pursuing ? 1.5f : 3, cues);
-            ambience.Select(snow ? "amb.snow_wind" : night ? "amb.plains_night" : "amb.plains_day", 3, cues);
+            if (ambienceCommitted) ambience.Select(snow ? "amb.snow_wind" : night ? "amb.plains_night" : "amb.plains_day", 3, cues);
         }
 
         private void Receive(CombatFeedbackEvent feedback)
@@ -44,22 +56,22 @@ namespace MochiGrove.PlayerFoundation.Runtime
             if (feedback.Kind == FeedbackKind.DrawStarted)
             {
                 SetDrawing(true);
-                PlayLoop(drawLoop, "magic.draw_loop");
+                ToggleFeedbackLoop(drawLoop, "magic.draw_loop", feedback.Point, true);
             }
             else if (feedback.Kind == FeedbackKind.DrawEnded)
             {
-                drawLoop.Stop();
+                ToggleFeedbackLoop(drawLoop, "magic.draw_loop", feedback.Point, false);
                 SetDrawing(false);
                 return;
             }
             if (feedback.Kind == FeedbackKind.ChannelEnded)
             {
-                channel.Stop();
+                ToggleFeedbackLoop(channel, "magic.channel_loop", feedback.Point, false);
                 Play(oneShot: "magic.channel_release", feedback);
                 return;
             }
             if (feedback.Kind == FeedbackKind.CastCommitted && feedback.Delivery == FeedbackDelivery.Channelled)
-                PlayLoop(channel, "magic.channel_loop");
+                ToggleFeedbackLoop(channel, "magic.channel_loop", feedback.Point, true);
             if (feedback.Kind == FeedbackKind.CastCommitted && feedback.Delivery == FeedbackDelivery.Placed)
                 Play("magic.place_release", feedback);
 
@@ -97,6 +109,37 @@ namespace MochiGrove.PlayerFoundation.Runtime
             if (channel && channel.isPlaying) channel.pitch = 1 + .12f * (1 - Mathf.Clamp01(fraction * 4));
         }
 
+        private void ToggleFeedbackLoop(AudioSource source, string cue, Vector3 point, bool playing)
+        {
+            if (routeSpatialLoop != null) routeSpatialLoop(cue, point, playing);
+            else if (playing) PlayLoop(source, cue);
+            else source.Stop();
+        }
+
+        public void SetSpatialLoop(string cue, Vector3 point, float intensity, float range, bool playing)
+        {
+            var source = cue switch
+            {
+                "magic.draw_loop" => drawLoop,
+                "magic.channel_loop" => channel,
+                "magic.campfire_loop" => campfire,
+                _ => null
+            };
+            if (!source) return;
+            if (!playing)
+            {
+                source.Stop();
+                return;
+            }
+            if (!cues.TryCue(cue, out var entry)) return;
+            source.spatialBlend = 1;
+            source.rolloffMode = AudioRolloffMode.Linear;
+            source.maxDistance = Mathf.Max(source.minDistance + .1f, range);
+            source.transform.position = point;
+            if (!source.isPlaying) PlayLoop(source, cue);
+            source.volume = Mathf.Clamp01(entry.Gain * intensity);
+        }
+
         private void PlayLoop(AudioSource source, string id)
         {
             source.Stop();
@@ -118,9 +161,15 @@ namespace MochiGrove.PlayerFoundation.Runtime
                     filter.enabled = active && voice.spatialBlend > 0;
         }
 
-        private void Play(string oneShot, CombatFeedbackEvent feedback)
+        private void Play(string oneShot, CombatFeedbackEvent feedback, float? audibleRange = null, bool routed = false)
         {
             if (!cues.TryCue(oneShot, out var cue)) return;
+            bool spatial = cue.Bus is "SFX" or "Voice" && cue.MaxDistance > 0;
+            if (spatial && !routed && routeSpatialCue != null)
+            {
+                routeSpatialCue(feedback, oneShot);
+                return;
+            }
             var clip = cue.Select();
             if (!clip) return;
             float now = Time.unscaledTime;
@@ -141,7 +190,6 @@ namespace MochiGrove.PlayerFoundation.Runtime
             var voice = voices[free];
             if (!voice) voice = voices[free] = CreateVoice("Feedback voice");
             voice.outputAudioMixerGroup = group;
-            bool spatial = cue.Bus is "SFX" or "Voice" && cue.MaxDistance > 0;
             voice.spatialBlend = spatial ? 1 : 0;
             if (!voice.TryGetComponent<AudioLowPassFilter>(out var lowPass))
             {
@@ -151,7 +199,7 @@ namespace MochiGrove.PlayerFoundation.Runtime
             lowPass.enabled = spatial && drawing && feedback.Kind != FeedbackKind.DrawStarted;
             voice.transform.position = feedback.Point;
             voice.rolloffMode = AudioRolloffMode.Linear;
-            voice.maxDistance = Mathf.Max(voice.minDistance + .1f, cue.MaxDistance);
+            voice.maxDistance = Mathf.Max(voice.minDistance + .1f, audibleRange ?? cue.MaxDistance);
             voice.pitch = cue.Pitch;
             voice.clip = clip;
             voice.volume = Mathf.Clamp01(cue.Gain * cue.Volume * feedback.Intensity);
@@ -188,6 +236,7 @@ namespace MochiGrove.PlayerFoundation.Runtime
             ambience?.Stop();
             if (channel) channel.Stop();
             if (drawLoop) drawLoop.Stop();
+            if (campfire) campfire.Stop();
             foreach (var voice in voices)
                 if (voice) voice.Stop();
             lastPlayed.Clear();

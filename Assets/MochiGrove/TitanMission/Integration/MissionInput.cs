@@ -15,7 +15,7 @@ namespace MochiGrove.TitanMission.Integration
             "<Keyboard>/g", "<Keyboard>/leftCtrl", "<Keyboard>/space", "<Keyboard>/x",
             "<Keyboard>/5", "<Keyboard>/6", "<Keyboard>/7", "<Keyboard>/8",
             "<Keyboard>/c", "<Keyboard>/v", "<Keyboard>/t",
-            "<Keyboard>/tab", "<Keyboard>/z", "<Keyboard>/leftAlt", "<Keyboard>/j", "<Keyboard>/y", "<Keyboard>/u"
+            "<Keyboard>/tab", "<Keyboard>/z", "<Keyboard>/leftAlt", "<Keyboard>/j", "<Keyboard>/y", "<Keyboard>/u", "<Keyboard>/f2"
         };
 
         private readonly InputActionAsset ownedAsset;
@@ -57,6 +57,7 @@ namespace MochiGrove.TitanMission.Integration
         }
 
         internal bool Pressed(MissionAction action) => actions[(int)action]?.WasPerformedThisFrame() == true;
+        internal string PerformedControl(MissionAction action) => Pressed(action) ? actions[(int)action].activeControl?.path : null;
         internal bool Held(MissionAction action) => actions[(int)action]?.IsPressed() == true;
         // The old Shift+Q and Shift+Q+E chords have no replacement modifier on keyboard.
         internal bool AlternateModifier => false;

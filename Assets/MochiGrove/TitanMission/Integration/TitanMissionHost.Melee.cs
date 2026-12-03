@@ -90,7 +90,7 @@ namespace MochiGrove.TitanMission.Integration
         {
             long number = ++sessionExecution;
             if (!TrySubmitPunch(TravellerSubject, number, actor.transform.eulerAngles.y)) return false;
-            actor.BeginExternalMeleePresentation(number);
+            actor.BeginExternalMeleePresentation();
             return true;
         }
 
@@ -112,8 +112,9 @@ namespace MochiGrove.TitanMission.Integration
             foreach (var hit in punchHits)
             {
                 var point = Point(hit.Contact.Point);
-                if (hit.Kind == ImpactKind.World || hit.Health.appliedHp > 0)
-                    Session.Signal(MissionClue.Sound, point, 6, 1, new AgentId(hit.Key.Execution.Driver.InstanceId), continuous: false);
+                if (hit.Kind == ImpactKind.World)
+                    CommitWorldImpact("combat.hit_armor", point, hit.Contact.SurfaceId, .72f,
+                        new AgentId(hit.Key.Execution.Driver.InstanceId));
                 if (!hit.Key.Recipient.HasValue || hit.Health.appliedHp <= 0) continue;
                 var request = PunchHitRequest(hit.Key, hit.Contact, hit.Health.appliedHp);
                 var result = new DamageResult(hit.Health.appliedHp, hit.Health.remainingHp);

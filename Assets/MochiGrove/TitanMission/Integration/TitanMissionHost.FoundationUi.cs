@@ -104,6 +104,7 @@ namespace MochiGrove.TitanMission.Integration
             PublishFoundationView();
             if (foundationView is PlayerUiView playerUi) playerUi.BindActionMaps(controls.Actions, commands.Asset);
             foundationView.Bind(this);
+            BindKnowledgeView();
         }
 
         private void CreateFoundationView()
@@ -162,6 +163,7 @@ namespace MochiGrove.TitanMission.Integration
                 }
                 else hotbarViews[i] = new HotbarView(slot, HotbarKind.Empty, null, null, null, 0, 0);
             }
+            ReadKnowledgePackets();
             observationViews.Clear();
             foreach (var observation in Session.Data.sandbox.observations)
             {
@@ -348,6 +350,7 @@ namespace MochiGrove.TitanMission.Integration
             if (wasPreviewOpen != nextPreviewOpen)
                 equipmentAvatar?.SetPreviewOpen(nextPreviewOpen);
             panel = target;
+            if (panel == PlayerPanel.WorldMap) ObserveKnowledgeSight(force: true);
             if (panel == PlayerPanel.None)
             {
                 ui?.Dispose(); ui = null;
