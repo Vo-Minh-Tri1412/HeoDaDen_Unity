@@ -2,6 +2,8 @@
 
 ## Mục đích trong gameplay
 
+**Vì sao có lính canh (tác giả · 04/12/2026).** Ma lực biến động lạ khiến vương quốc bất an, nên lính canh mới được triển khai, dù trước giờ gần như không có kẻ thù đáng kể.
+
 Vai trò lính tạo cơ hội và áp lực theo lịch, quyền ở chốt và điều họ thực sự biết. Người chơi cần phân biệt thấy, báo, truy quét và nhận ra kẻ dẫn dụ.
 
 ## Người chơi làm gì

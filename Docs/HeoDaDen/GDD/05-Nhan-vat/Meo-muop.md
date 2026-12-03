@@ -2,7 +2,7 @@
 
 ## Mục đích trong gameplay
 
-Đồng đội độc lập, có thể chiến đấu. Quan hệ với cô giúp người chơi nhìn ra tác động của lựa chọn lên người khác. Cô từ Làng Phép Thuật, tự thám thính kinh đô và chọn Tuxedo. Hai người đã thân nhau từ Chương 1; lúc đó Tuxedo không biết gì về việc cô thám thính (cốt truyện Chương 1, tác giả viết sau). Thầy của cô là mèo trắng già, người giao nhiệm vụ (04/12/2026). Nhân vật Mèo trắng (mèo nhỏ) trong vault là người khác, có tuyến riêng.
+Đồng đội độc lập, có thể chiến đấu. Quan hệ với cô giúp người chơi nhìn ra tác động của lựa chọn lên người khác. Cô từ Làng Phép Thuật, tự thám thính kinh đô và chọn Tuxedo. Hai người đã thân nhau từ Chương 1; lúc đó Tuxedo không biết gì về việc cô thám thính (cốt truyện Chương 1, tác giả viết sau). Thầy của cô là mèo trắng già, người giao nhiệm vụ (04/12/2026). Mèo nho (nhân vật Mèo trắng trong vault) là người khác, có tuyến riêng.
 
 ## Người chơi làm gì
 
@@ -16,7 +16,7 @@ Giao việc, cân nhắc độ nguy hiểm và mana của cô. Theo dấu quả 
 | T2 | Thấy lính trên tuyến | Vòng tránh hoặc chờ, hoặc đánh nếu nhiệm vụ cho phép | Gửi vị trí lính bằng quả cầu | Đã chốt · 03/12/2026 |
 | T3 | Bị lính phát hiện | Chạy về phía Tuxedo, trốn, hoặc chiến đấu | Đường của cô có "?"; tin đến muộn | Đã chốt · 03/12/2026 |
 | T4 | Thấy The Blue lại gần | Giữ khoảng cách, theo dõi | Báo vị trí và hướng đi | Đã chốt · 03/12/2026 |
-| T5 | Thấy Tuxedo giết lính | **Không bận tâm** | — | Đã chốt · 03/12/2026 |
+| T5 | Thấy Tuxedo giết lính | Bản 03/12: **không bận tâm**. Tác giả muốn điều chỉnh vì giết lính làm tăng độ căng, đẩy làng về phía chiến tranh | — | Cần thiết kế lại · 04/12/2026 |
 | T6 | Tuxedo tha lính đã thấy The Blue | Quyết tâm làm nhiệm vụ → **trận đấu với cô** | Đối mặt trực tiếp | Đã chốt · 03/12/2026 |
 | T7 | Thấy pháo sáng của Tuxedo | **Lập tức chạy tới, bất kể chuyện gì.** Tới nơi mà không có chuyện gì → **giảm thiện cảm** | — | Đã chốt · 03/12/2026 |
 | T8 | Trứng gặp nguy | Báo động; ở gần thì tự ra tay | Cảnh báo trên bản đồ | Đã chốt · 03/12/2026 |

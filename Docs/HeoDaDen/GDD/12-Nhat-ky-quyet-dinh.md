@@ -42,11 +42,13 @@ Mỗi dòng ghi thay đổi hoặc nhóm quyết định cùng ngày. File chủ
 | Đã chốt | Kiến thức học ở kinh đô (lịch lính, NPC) vẫn tồn tại; người chơi vào Chương 2 với phần đó có sẵn. | [Nhiệm vụ](03-Nhiem-vu-The-Blue.md) |
 | Đã chốt | Người chơi học dần trong Chương 2; cách dạy thiết kế cùng tác giả. | [Vòng chơi](04-Vong-choi.md) |
 | Đã chốt | Vẽ phép thì thời gian luôn chậm lại như bản hiện tại. | [Phép thuật](06-He-thong/Phep-thuat.md) |
-| Đã chốt | Mèo trắng già (thầy Mèo mướp) là người giao nhiệm vụ, ứng cử viên trưởng làng. Khác nhân vật Mèo trắng (mèo nhỏ) trong vault. | [Nhiệm vụ](03-Nhiem-vu-The-Blue.md) |
+| Đã chốt | Mèo trắng già (thầy Mèo mướp) là người giao nhiệm vụ, ứng cử viên trưởng làng. Khác Mèo nho (nhân vật Mèo trắng trong vault). | [Nhiệm vụ](03-Nhiem-vu-The-Blue.md) |
 | Đã chốt | Tuxedo và Mèo mướp thân nhau từ Chương 1; Tuxedo không biết gì về việc cô thám thính. Chi tiết là cốt truyện Chương 1, tác giả viết sau. | [Mèo mướp](05-Nhan-vat/Meo-muop.md) |
 | Đã chốt hướng | Nguyên tố mở dần theo cốt truyện, Chương 2 có thể chưa mở hết; hiện để đủ bảy để thử hệ thống. | [Phép thuật](06-He-thong/Phep-thuat.md) · [Tiến triển](06-He-thong/Tien-trien-cua-Tuxedo.md) |
 | Đã chốt | Nơi Tuxedo tỉnh dậy là một chỗ bí mật, không phải Làng Phép Thuật; người giao việc đến từ làng. Khu này là một phần nhiệm vụ: đi lại tự do, nhận nhiệm vụ, học, chuẩn bị, học một số phép. Titan khổng lồ ở cảnh mở đầu chỉ giới thiệu khu vực. | [Nhiệm vụ](03-Nhiem-vu-The-Blue.md) |
-| Mở | Nhiệm vụ cố ý vi phạm Cam kết bảo vệ song phương; lý do biện minh của làng chờ tác giả. | [Nhiệm vụ](03-Nhiem-vu-The-Blue.md) |
+| Đã chốt | Hiệp định là của bên thắng; vương quốc mạnh hơn hẳn; vi phạm coi như tuyên chiến nhưng còn đàm phán được nếu không quá căng và trong nước biểu tình nhiều. Kế hoạch: đánh vào dân chúng bằng truyền thông. Mèo nho (vị trí cao trong vương quốc) là người kể chuyện, nối sang tuyến của anh. Ma lực biến động lạ làm vương quốc bất an, lính được triển khai. Người chơi thấy dấu hiệu trên đường: thú hung hăng hơn, thú to bất thường. | [Nhiệm vụ](03-Nhiem-vu-The-Blue.md) |
+| Đề xuất, không phản đối | Độ căng: giết lính, thiệt hại thật, lộ kẻ dẫn dụ đẩy về chiến tranh; nhiều nhóm dân thấy và chặn kịp giúp ván cược. Kết thúc đọc từ A6 và K. | [Nhiệm vụ](03-Nhiem-vu-The-Blue.md) |
+| Cần thiết kế lại | T5 Mèo mướp "không bận tâm" khi Tuxedo giết lính. | [Mèo mướp](05-Nhan-vat/Meo-muop.md) |
 | Đã chốt | Cảnh mở đầu: đá ma lực chỉ là chi tiết truyện; bắn trượt thì làm lại từ lúc thời gian chậm. Thân nhiệt ở cảnh này tính sau. | [Nhiệm vụ](03-Nhiem-vu-The-Blue.md) |
 
 ## W1–W32 · Sổ thiết kế chiến thuật

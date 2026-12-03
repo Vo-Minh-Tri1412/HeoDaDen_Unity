@@ -13,6 +13,7 @@ Quan sát đàn chạy, nghe hoặc tìm dấu chân, đọc chim bay vòng. L�
 | ID | Luật | Trạng thái |
 | --- | --- | --- |
 | W4 | Chim ăn xác bay vòng trên chỗ có xác, làm vị trí lộ được từ xa. | Đã chốt · 03/12/2026 |
+| Dấu hiệu biến động | Do ma lực biến động lạ, thú hung hăng hơn và có con to bất thường trong rừng rậm, nhưng chưa tới mức quá đáng lo. Người chơi đọc được tình hình qua các dấu hiệu này. Loài, mức và chỗ xuất hiện chờ tác giả. | Đã chốt hướng · 04/12/2026 |
 | W6 | Thú sợ và tránh The Blue. Bỏ tình huống thú lớn đối đầu Titan. | Đã chốt · 03/12/2026 |
 | W9 | Tác giả thích hình và clip mẫu thú từ Rip Vertices Studio và nhóm miễn phí của Animated3D. | Đã chốt · 03/12/2026 |
 | M6 | Con vật hiện trên bản đồ khi người chơi đã có kiến thức về loài. | Đã chốt · 03/12/2026 |
