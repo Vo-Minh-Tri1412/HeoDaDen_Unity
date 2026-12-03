@@ -9,6 +9,7 @@
 
 | Muốn xem | Tài liệu | Cách sử dụng |
 | --- | --- | --- |
+| Nhật ký quyết định gameplay | [Nhật ký theo hệ thống](GAMEPLAY_DECISIONS.md) | Tra quyết định có ngày, đề xuất của Lead và câu hỏi còn mở. |
 | Thế giới và câu hỏi thiết kế của nhiệm vụ | [Thế giới và tuyến The Blue](WORLD_AND_MISSION.md) | Tra tiền đề, sinh thái, người thuê việc, thứ tự nhân chứng, điểm đổi mục tiêu và những ý tưởng còn mở. |
 | Tác nhân, phép, ngựa và balo | [Gameplay handoff 26/11](sources/HeoDaDen_Gameplay_Agent_Handoff.docx) · Phạm vi tích hợp (`TitanMissionImplementation.md`, không còn trong repo) | Tra mục đã duyệt, thông số thử và câu hỏi lore. Tác giả bổ sung động vật rơi thức ăn và vật phẩm để người chơi tự tiếp tế. |
 | Bản vẽ thế giới từ trên cao | [Bản đồ quy hoạch](WORLD_PLAN.png) · [Luận cứ và giả định](WORLD_PLAN.md) | Đọc hình dáng đảo, địa hình và hành lang nhiệm vụ. Các vị trí mới là phương án gửi tác giả duyệt. |

@@ -14,6 +14,9 @@ namespace MochiGrove.Gameplay.Runtime.Presentation
         [SerializeField] private AnimationClip dodge;
         [SerializeField] private AnimationClip hurt;
         [SerializeField] private AnimationClip death;
+        [SerializeField] private AnimationClip sprint;
+        [SerializeField] private AnimationClip fall;
+        [SerializeField] private AnimationClip land;
         public AnimationClip Idle => idle;
         public AnimationClip Walk => walk;
         public AnimationClip Run => run;
@@ -24,11 +27,15 @@ namespace MochiGrove.Gameplay.Runtime.Presentation
         public bool HasDodge => dodge != null;
         public AnimationClip Hurt => hurt;
         public AnimationClip Death => death;
+        public AnimationClip Sprint => sprint;
+        public AnimationClip Fall => fall;
+        public AnimationClip Land => land;
         public void Validate()
         {
             foreach (var clip in new[] { idle, walk, run, jump, melee, cast })
                 if (clip == null || clip.length <= 0 || clip.legacy) throw new InvalidOperationException("Six non-legacy animation clips are required.");
             ValidateOptional(dodge); ValidateOptional(hurt); ValidateOptional(death);
+            ValidateOptional(sprint); ValidateOptional(fall); ValidateOptional(land);
         }
 
         private static void ValidateOptional(AnimationClip clip)

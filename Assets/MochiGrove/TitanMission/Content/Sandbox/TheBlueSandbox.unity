@@ -15719,6 +15719,8 @@ MonoBehaviour:
   groundPileMarkerPrefab: {fileID: 0}
   droppedBackpackMarkerPrefab: {fileID: 0}
   playerPrefab: {fileID: 369110642942505811, guid: 6ab0b027b39b0d7469542eb7823758e4, type: 3}
+  tuxedoPlayerPrefab: {fileID: 4936264568335181975, guid: 3f670ce0b5eafb3438f4478b7506c7bd, type: 3}
+  useLegacyPlayerAvatar: 0
   view: {fileID: 596351595}
   fieldSpawn: {fileID: 1651532651}
   projectiles: {fileID: 2018401869}

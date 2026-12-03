@@ -15,6 +15,7 @@ namespace MochiGrove.Gameplay.Runtime.Movement
         private float statusMultiplier = 1;
         private float EffectiveMultiplier => speedMultiplier * statusMultiplier;
         public bool Grounded => controller != null && controller.isGrounded;
+        internal bool Rising => vertical > 0;
         public float HorizontalSpeed { get; private set; }
         public float RunBlend => settings.Run > 0 ? Mathf.Clamp01(HorizontalSpeed / (settings.Run * EffectiveMultiplier)) : 0;
         public CharacterController Controller => controller;

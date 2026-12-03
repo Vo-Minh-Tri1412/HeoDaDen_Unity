@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7af76edf11855374e9d334d31c2a51c3, type: 3}
+  m_Name: TuxedoFootContacts
+  m_EditorClassIdentifier: MochiGrove.Gameplay.Runtime::MochiGrove.Gameplay.Runtime.Presentation.FootContactProfile
+  walk:
+    clip: {fileID: 3094330708855449807, guid: c133e3c197c12e04a9dd23bd0966910f, type: 3}
+    markers:
+    - 0.42708334
+    - 0.8958333
+    supportOffsets: []
+    metersPerContact: 1.2
+  run:
+    clip: {fileID: 3094330708855449807, guid: 6deac83e30d8acd4cbb8c7d8a11545bd, type: 3}
+    markers:
+    - 0.33333334
+    - 0.8333333
+    supportOffsets: []
+    metersPerContact: 1.35
+  sprint:
+    clip: {fileID: 3094330708855449807, guid: cf78dc5ec3b949d47839771b740e655a, type: 3}
+    markers:
+    - 0.29166666
+    - 0.7916667
+    supportOffsets: []
+    metersPerContact: 1.6000001
+  minimumSpeed: 0.16
+  probeAboveSole: 0.15
+  probeBelowSole: 0.2

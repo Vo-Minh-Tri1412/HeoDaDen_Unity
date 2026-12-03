@@ -1,0 +1,25 @@
+{
+  "source": "Unity Asset Store",
+  "listingUrl": "https://assetstore.unity.com/packages/3d/animations/human-basic-motions-free-154271",
+  "publisher": "Kevin Iglesias",
+  "license": "Standard Unity Asset Store EULA",
+  "package": "Human Basic Motions FREE.unitypackage",
+  "packageSha256": "b643840ec91e711cd2368fe0a2062ad4f78242f8700685ec4da88132eb690b7a",
+  "stagedAt": "2026-12-03T06:37:26",
+  "files": 8,
+  "skippedUnsafePaths": [],
+  "packageId": 154271,
+  "version": "2.4.2",
+  "versionEvidence": "AssetOrigin of the bundled source avatar and listing",
+  "admittedPaths": [
+    "Assets/Kevin Iglesias/Human Animations/Animations/Male/Idles/HumanM@Idle01.fbx",
+    "Assets/Kevin Iglesias/Human Animations/Animations/Male/Movement/Jump/HumanM@Fall01.fbx",
+    "Assets/Kevin Iglesias/Human Animations/Animations/Male/Movement/Jump/HumanM@Jump01 - Begin.fbx",
+    "Assets/Kevin Iglesias/Human Animations/Animations/Male/Movement/Jump/HumanM@Jump01 - Land.fbx",
+    "Assets/Kevin Iglesias/Human Animations/Animations/Male/Movement/Run/HumanM@Run01_Forward.fbx",
+    "Assets/Kevin Iglesias/Human Animations/Animations/Male/Movement/Sprint/HumanM@Sprint01_Forward.fbx",
+    "Assets/Kevin Iglesias/Human Animations/Animations/Male/Movement/Walk/HumanM@Walk01_Forward.fbx",
+    "Assets/Kevin Iglesias/Human Animations/Models/HumanM_Model.fbx"
+  ],
+  "notes": "The cached free-package archive includes shared clip metadata from product 157744 v2.5. The FBX payloads and their source avatar came from the recorded free-package archive."
+}

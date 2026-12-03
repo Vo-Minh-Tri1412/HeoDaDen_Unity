@@ -10,6 +10,7 @@ using MochiGrove.Gameplay.Runtime.Movement;
 using MochiGrove.Gameplay.Runtime.Timing;
 using MochiGrove.Gameplay.Runtime.View;
 using MochiGrove.NpcReaction.Runtime;
+using MochiGrove.PlayerAvatar.Runtime;
 using MochiGrove.PlayerFoundation.Contracts;
 using MochiGrove.PlayerFoundation.Runtime;
 using MochiGrove.TitanMission.Runtime;
@@ -29,6 +30,9 @@ namespace MochiGrove.TitanMission.Integration
         [SerializeField] private TextAsset localizedStrings;
         [SerializeField] private GameObject groundPileMarkerPrefab, droppedBackpackMarkerPrefab;
         [SerializeField] private GameplayActor playerPrefab;
+        [SerializeField] private GameplayActor tuxedoPlayerPrefab;
+        [SerializeField, Tooltip("Spawn the original player avatar the next time the sandbox loads.")]
+        private bool useLegacyPlayerAvatar;
         [SerializeField] private ThirdPersonView view;
         [SerializeField] private Transform fieldSpawn, projectiles, staging;
         [SerializeField] private TitanLure titan;
@@ -41,6 +45,7 @@ namespace MochiGrove.TitanMission.Integration
         [SerializeField] private ReactionTarget sandboxEggTarget;
         private MissionStore store;
         private GameplayActor actor;
+        private PlayerBackpackView backpackView;
         private FoundationProgress inventory;
         private FoundationVitals vitals;
         private SimulationClock clock;
@@ -211,7 +216,9 @@ namespace MochiGrove.TitanMission.Integration
                 modes = new InputModeRouter(new UnityCursorBackend());
                 controls = new GameplayInputSource(bindings, modes);
                 commands = new MissionInput(missionControls);
-                actor = Instantiate(playerPrefab, Session.Data.player, Quaternion.identity);
+                var avatarPrefab = tuxedoPlayerPrefab && !useLegacyPlayerAvatar ? tuxedoPlayerPrefab : playerPrefab;
+                actor = Instantiate(avatarPrefab, Session.Data.player, Quaternion.identity);
+                backpackView = actor.GetComponentInChildren<PlayerBackpackView>();
                 view.AlignHeading(field.Heading);
                 var observers = sandbox.InitializeEnvironment(field, clock);
                 actor.Bind(new ActorServices(1, clock, time, modes, view, this, projectiles, staging, observers));
@@ -501,6 +508,7 @@ namespace MochiGrove.TitanMission.Integration
 
         private void ApplyWorld()
         {
+            if (backpackView) backpackView.SetWorn(inventory.Bag.WearingBackpack);
             var state = Session.Data;
             bool withEgg = Session.TryEggPosition(out var bait) && Session.ShowingField;
             switch (state.sandbox.eggOwner)

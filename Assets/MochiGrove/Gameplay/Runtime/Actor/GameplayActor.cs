@@ -151,7 +151,7 @@ namespace MochiGrove.Gameplay.Runtime.Actor
             if (projectileImpact != null) projectileImpact.Initialize();
             flights.Impacted += OnImpact;
             abilities = new AbilityExecutor(context.ActorId, actions, budget, context.Clock, context.Time, flights);
-            interaction.Bind(new AbilityInteractionContext(abilities, context.Input, context.View, query, presentation.CastingSocket));
+            interaction.Bind(new AbilityInteractionContext(abilities, context.Input, context.View, query, presentation.CastOrigin));
             motor.Initialize(movement.Snapshot(), context.MovementGate);
             context.View.BindTarget(cameraAnchor, true);
             active = true;
@@ -182,7 +182,7 @@ namespace MochiGrove.Gameplay.Runtime.Actor
                 // Releasing a completed stroke wins when aim and draw end in the same input frame.
                 if (frame.DrawReleased)
                 {
-                    Vector3 origin = presentation.CastingSocket.position;
+                    Vector3 origin = presentation.CastOrigin.position;
                     interaction.Release();
                     if (active && abilities.Phase == AbilityPhase.Releasing && interaction.LastFailure == AbilityFailure.None)
                         ProjectileCommitted?.Invoke(origin, true);
@@ -211,7 +211,7 @@ namespace MochiGrove.Gameplay.Runtime.Actor
                     ProjectileSettings? aimed = elementInput ? elementAimed : ability.AllowsAimedCast ? ability.Snapshot() : null;
                     if (frame.Aim && aimed.HasValue)
                     {
-                        Vector3 origin = presentation.CastingSocket.position;
+                        Vector3 origin = presentation.CastOrigin.position;
                         var result = interaction.CastAimed(aimed.Value);
                         if (result == AbilityFailure.None)
                         {
@@ -297,7 +297,7 @@ namespace MochiGrove.Gameplay.Runtime.Actor
                 progress = (float)elapsed / (duration - exit);
                 blend = exit > 0 ? (float)(elapsed - duration + exit) / exit : 0;
             }
-            presentation.Evaluate(new CharacterPose(motor.RunBlend, motor.Grounded, kind, progress, blend, motor.HorizontalSpeed),
+            presentation.Evaluate(new CharacterPose(motor.RunBlend, motor.Grounded, kind, progress, blend, motor.HorizontalSpeed, motor.Rising),
                 services.Clock.Seconds);
         }
 

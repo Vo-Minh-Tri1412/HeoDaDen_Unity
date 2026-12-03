@@ -1,0 +1,20 @@
+{
+  "source": "Unity Asset Store",
+  "listingUrl": "https://assetstore.unity.com/packages/3d/animations/rpg-character-mecanim-animation-pack-free-65284",
+  "publisher": "Explosive",
+  "license": "Standard Unity Asset Store EULA",
+  "package": "RPG Character Mecanim Animation Pack FREE.unitypackage",
+  "packageSha256": "dc1a1e26e14c9a2ad5db5a5a90dee6ea036078c23f3bf49a2738909090a290b2",
+  "stagedAt": "2026-12-03T06:37:35",
+  "files": 4,
+  "skippedUnsafePaths": [],
+  "packageId": 65284,
+  "version": "2.5.2",
+  "versionEvidence": "Publisher and Asset Store listing; cached archive has no embedded release number",
+  "admittedPaths": [
+    "Assets/ExplosiveLLC/RPG Character Mecanim Animation Pack FREE/Animations/2Hand-Sword/RPG-Character@2Hand-Sword-Unsheath-Back-Unarmed.FBX",
+    "Assets/ExplosiveLLC/RPG Character Mecanim Animation Pack FREE/Animations/Unarmed/RPG-Character@Unarmed-Attack-R1.FBX",
+    "Assets/ExplosiveLLC/RPG Character Mecanim Animation Pack FREE/Animations/Unarmed/RPG-Character@Unarmed-DiveRoll-Forward1.FBX",
+    "Assets/ExplosiveLLC/RPG Character Mecanim Animation Pack FREE/Models/Characters/RPG-Character.FBX"
+  ]
+}

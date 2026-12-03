@@ -11,6 +11,7 @@ namespace MochiGrove.PlayerAvatar.Runtime
         private readonly Dictionary<string, GameObject> instances = new();
         private readonly Dictionary<string, GameObject> prefabs = new();
         private Transform modelRoot;
+        private AvatarBodyBindings bodyBindings;
         private uint? renderingLayerMask;
 
         public void Bind(Transform root, uint? previewRenderingLayerMask = null)
@@ -20,6 +21,7 @@ namespace MochiGrove.PlayerAvatar.Runtime
 
             ResetVisuals();
             modelRoot = root;
+            bodyBindings = root ? root.GetComponentInParent<AvatarBodyBindings>() : null;
             renderingLayerMask = previewRenderingLayerMask;
             sockets.Clear();
             if (!modelRoot)
@@ -38,7 +40,7 @@ namespace MochiGrove.PlayerAvatar.Runtime
                 "feet" => "foot_R",
                 "main-hand" => "hand_R",
                 "off-hand" => "hand_L",
-                "accessory" => "neck",
+                "accessory" => bodyBindings ? "accessory" : "neck",
                 _ => string.Empty
             }, attachmentPrefab);
 
@@ -52,8 +54,10 @@ namespace MochiGrove.PlayerAvatar.Runtime
                 return true;
             }
 
-            if (!modelRoot || string.IsNullOrEmpty(boneName) ||
-                !sockets.TryGetValue(boneName, out var socket) || !socket)
+            if (!modelRoot || string.IsNullOrEmpty(boneName))
+                return false;
+            if ((!bodyBindings || !bodyBindings.TryGetSocket(boneName, out var socket)) &&
+                (!sockets.TryGetValue(boneName, out socket) || !socket))
                 return false;
 
             if (prefabs.TryGetValue(slot, out var previous) && previous == attachmentPrefab &&
