@@ -8,6 +8,8 @@ Trạng thái các mục dưới là **Mở**. Mặc định ghi ở đây dùng
 | --- | --- |
 | Cách dạy người chơi dần trong Chương 2 (lén, bản đồ, trứng, quả cầu, Mèo mướp). | Chưa có. Tác giả và Lead thiết kế cùng nhau. |
 | Thân nhiệt thấp ở cảnh mở đầu dẫn tới việc gì đầu tiên. | Tính sau (tác giả, 04/12). |
+| Làng Phép Thuật biện minh thế nào khi cố ý vi phạm hiệp định (để Titan vào Đồng Bằng Trung Tâm)? | Tác giả đang cân nhắc. Lead đã đưa vài hướng để chọn. Tuyến qua đồng bằng giữ nguyên. |
+| Khu mở đầu dạy những phép nào, phép nào học trên đường. | Ví dụ của tác giả: quả cầu trinh sát, ẩn thân ở khu mở đầu. |
 | Chương 1 (không thuộc bản nộp): vị trí phố neon, thư viện, đặt hub kinh đô ra sao, hai hoạt động nào. | Hub ba trạm có ranh giới, dùng đánh bạc tối giản và đọc lore. Cảnh 09 là mốc hình, chưa đặt tọa độ. |
 | Người thuê, ứng cử viên, liên hệ cam kết với việc dẫn Titan, lý do Tuxedo ở Cảnh 09, nguồn gốc The Blue, Mèo trắng/Heo đen và nhóm đánh chặn, lời cuối và cảnh trị quốc. | Giữ A1–A6 để thử. Chừa lời và cảnh do tác giả viết, trỏ về vault. Giữ phép triệu hồi, để vòng triệu hồi, 5.000 Ture, heo giày đỏ ở bản nháp. |
 | Trứng cuối mất, màn tổng kết hay vào lượt mới ngay? Bản lưu thiếu trứng xử lý thế nào? | Giữ lượt kết thúc, cho bấm chơi lại. Trứng còn sống ở tổ/vùng chưa tải vẫn tính. Đối chiếu quyền giữ giữa túi, yên, đất, tổ và mẹ. Nếu thiếu dữ liệu, thử bản lưu hợp lệ hoặc chờ ánh xạ, không suy ra mất trứng. |

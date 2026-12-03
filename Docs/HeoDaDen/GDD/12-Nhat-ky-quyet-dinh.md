@@ -45,6 +45,8 @@ Mỗi dòng ghi thay đổi hoặc nhóm quyết định cùng ngày. File chủ
 | Đã chốt | Mèo trắng già (thầy Mèo mướp) là người giao nhiệm vụ, ứng cử viên trưởng làng. Khác nhân vật Mèo trắng (mèo nhỏ) trong vault. | [Nhiệm vụ](03-Nhiem-vu-The-Blue.md) |
 | Đã chốt | Tuxedo và Mèo mướp thân nhau từ Chương 1; Tuxedo không biết gì về việc cô thám thính. Chi tiết là cốt truyện Chương 1, tác giả viết sau. | [Mèo mướp](05-Nhan-vat/Meo-muop.md) |
 | Đã chốt hướng | Nguyên tố mở dần theo cốt truyện, Chương 2 có thể chưa mở hết; hiện để đủ bảy để thử hệ thống. | [Phép thuật](06-He-thong/Phep-thuat.md) · [Tiến triển](06-He-thong/Tien-trien-cua-Tuxedo.md) |
+| Đã chốt | Nơi Tuxedo tỉnh dậy là một chỗ bí mật, không phải Làng Phép Thuật; người giao việc đến từ làng. Khu này là một phần nhiệm vụ: đi lại tự do, nhận nhiệm vụ, học, chuẩn bị, học một số phép. Titan khổng lồ ở cảnh mở đầu chỉ giới thiệu khu vực. | [Nhiệm vụ](03-Nhiem-vu-The-Blue.md) |
+| Mở | Nhiệm vụ cố ý vi phạm Cam kết bảo vệ song phương; lý do biện minh của làng chờ tác giả. | [Nhiệm vụ](03-Nhiem-vu-The-Blue.md) |
 | Đã chốt | Cảnh mở đầu: đá ma lực chỉ là chi tiết truyện; bắn trượt thì làm lại từ lúc thời gian chậm. Thân nhiệt ở cảnh này tính sau. | [Nhiệm vụ](03-Nhiem-vu-The-Blue.md) |
 
 ## W1–W32 · Sổ thiết kế chiến thuật

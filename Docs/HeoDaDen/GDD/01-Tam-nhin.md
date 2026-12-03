@@ -1,6 +1,6 @@
 # Tầm nhìn
 
-**Đã chốt · 25/11–03/12/2026.** HeoDaDen là RPG sandbox 3D chơi đơn. Người chơi học quy luật ma pháp qua việc vẽ, tác động lên vật chất, chiến đấu, xây dựng, sản xuất và thử cách giải. Game hoàn chỉnh gồm nhiều chương và nhiều vùng. **Bản nộp bài thi là Chương 2**, nhiệm vụ The Blue: bắt đầu ở Làng Phép Thuật trên Cao Nguyên Tuyết, qua đồng bằng, tới nơi Thành ngoài có thể thấy The Blue (chốt 04/12/2026). [Chỉ dẫn gameplay của tác giả](../CreativeDirection/sources/Core-Gameplay-Directive.txt) · [Nhiệm vụ The Blue](03-Nhiem-vu-The-Blue.md)
+**Đã chốt · 25/11–03/12/2026.** HeoDaDen là RPG sandbox 3D chơi đơn. Người chơi học quy luật ma pháp qua việc vẽ, tác động lên vật chất, chiến đấu, xây dựng, sản xuất và thử cách giải. Game hoàn chỉnh gồm nhiều chương và nhiều vùng. **Bản nộp bài thi là Chương 2**, nhiệm vụ The Blue: bắt đầu ở một nơi bí mật trên Cao Nguyên Tuyết (người giao việc đến từ Làng Phép Thuật), qua đồng bằng, tới nơi Thành ngoài có thể thấy The Blue (chốt 04/12/2026). [Chỉ dẫn gameplay của tác giả](../CreativeDirection/sources/Core-Gameplay-Directive.txt) · [Nhiệm vụ The Blue](03-Nhiem-vu-The-Blue.md)
 
 | Trụ cột | Trải nghiệm cần có |
 | --- | --- |

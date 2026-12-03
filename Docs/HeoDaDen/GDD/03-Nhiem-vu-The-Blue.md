@@ -7,13 +7,16 @@
 | Mục | Quyết định |
 | --- | --- |
 | Bản nộp | Chỉ Chương 2 (nhiệm vụ này). Chương 1 ở kinh đô làm sau, không bỏ. |
-| Mở đầu Chương 2 | Tuxedo tỉnh dậy ở Làng Phép Thuật, gặp Mèo mướp và thầy của cô (mèo trắng già). Lời và dàn cảnh do tác giả viết: [Cảnh mở đầu Chương 2](../CreativeDirection/idea_for_misson.md). |
+| Mở đầu Chương 2 | Tuxedo tỉnh dậy ở một nơi bí mật trên Cao Nguyên Tuyết, không phải Làng Phép Thuật. Người giao nhiệm vụ đến từ làng. Cậu gặp Mèo mướp và thầy của cô (mèo trắng già). Lời và dàn cảnh do tác giả viết: [Cảnh mở đầu Chương 2](../CreativeDirection/idea_for_misson.md). |
 | Người giao nhiệm vụ | Mèo trắng già, thầy của Mèo mướp, chính là ứng cử viên trưởng làng trong bản nháp. Đây không phải nhân vật Mèo trắng (mèo nhỏ) trong vault. |
 | Tuxedo và Mèo mướp | Đã thân nhau từ Chương 1, trong thời gian cô thám thính kinh đô. Lúc đó Tuxedo không biết gì về việc cô thám thính. Chi tiết thuộc cốt truyện Chương 1, tác giả viết sau. |
 | Kiến thức từ Chương 1 | Lịch lính và NPC học ở kinh đô vẫn tồn tại. Trong bản nộp, người chơi vào Chương 2 với phần kiến thức đó có sẵn. |
 | Đá ma lực ở cảnh mở đầu | Tuxedo mượn ma lực từ đá của Mèo mướp vì lúc đó cậu chưa tự thi triển được. Chỉ là chi tiết truyện, không thành luật chơi. |
 | Bắn trượt trong cảnh mở đầu | Làm lại từ lúc thời gian bắt đầu chậm. |
+| Khu mở đầu | Là một phần của nhiệm vụ. Người chơi đi lại tự do trong khu này để nhận và nghe phổ biến nhiệm vụ, học kiến thức, chuẩn bị và học một số phép (ví dụ quả cầu trinh sát, ẩn thân). Các phép khác học trên đường đi. Phép nào học ở đây còn tùy thiết kế. |
+| Titan khổng lồ ở cảnh mở đầu | Chỉ là cảnh giới thiệu khu vực, không phải The Blue. |
 | Dạy người chơi | Người chơi học dần trong Chương 2. Cách dạy chưa thiết kế, tác giả và Lead làm cùng nhau. |
+| Hiệp định và Đồng Bằng Trung Tâm | **Mở.** Cam kết bảo vệ song phương buộc Làng Phép Thuật giữ Titan khỏi Đồng Bằng Trung Tâm và vương quốc. Nhiệm vụ này cố ý vi phạm hiệp định. Tác giả đang tìm lý do để phía làng biện minh (mục tiêu của làng là tăng viện trợ). Tuyến của The Blue vẫn qua đồng bằng như trước. |
 
 ## A1–A6
 
