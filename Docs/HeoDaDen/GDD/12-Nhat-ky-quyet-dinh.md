@@ -15,7 +15,7 @@ Mỗi dòng ghi thay đổi hoặc nhóm quyết định cùng ngày. File chủ
 | 02/12/2026 | Đã chốt | Ưu tiên gameplay thống nhất và mở rộng được. Lead được thử số cân bằng. Khung tương tác chung theo động từ/hướng nhìn, tác động theo cơ thể/giáp/vật chất. Cách giết/tha diễn ra trong thế giới. | [Tầm nhìn](01-Tam-nhin.md) · [Hành động thể chất](06-He-thong/Hanh-dong-the-chat.md) |
 | 02/12/2026 | Đã chốt | Về điểm nghỉ lần cuối, rất mệt, khoảng 35% HP thử, tiến thời gian thật, giữ tin đã cũ, rơi trứng mang trên người. Thua Mèo mướp xét thiện cảm. | [Chết và hồi sinh](06-He-thong/Chet-va-hoi-sinh.md) · [Mèo mướp](05-Nhan-vat/Meo-muop.md) |
 | 02/12/2026 | Đã chốt | Bốn ô trên người, đồ cồng kềnh chiếm nhiều ô, balo lưới có chồng, tải làm chậm, tràn thành đống có lưu. Thả/nhặt bất kỳ đâu, đổi đồ khi thiếu balo. Giữ Tab cho vòng, thanh nhanh riêng và đồ trong túi dùng qua nút. | [Túi đồ](06-He-thong/Tui-do.md) · [Giao diện và điều khiển](08-Giao-dien-va-dieu-khien.md) |
-| 02/12/2026 | Đã chốt | Bảy nguyên tố và ô 8 cho đồ. Cùng cách vẽ/ngắm/đặt/duy trì, thuộc tính × vật chất quyết kết quả, phép đặc biệt mở bằng dữ liệu. Bỏ phép tiện ích riêng, hồi chiêu riêng, vẽ khi rơi chậm, thử mana theo nét/vật chất. Nhiệt dùng chung, phòng thủ tách cách nhiệt, 2→3 để sau. | [Phép thuật](06-He-thong/Phep-thuat.md) · [Thế giới sống](06-He-thong/The-gioi-song.md) |
+| 02/12/2026 | Đã chốt | Bảy nguyên tố và ô 8 cho đồ. Cùng cách vẽ/ngắm/đặt/duy trì, thuộc tính × vật chất quyết kết quả, phép đặc biệt mở bằng dữ liệu. Bỏ phép tiện ích riêng (dùng hành động chung). Mỗi kỹ năng hồi chiêu riêng. Vẽ trên không làm chậm thời gian và nhân vật vẫn rơi. Thử mana theo nét/vật chất. Nhiệt dùng chung, phòng thủ tách cách nhiệt, 2→3 để sau. | [Phép thuật](06-He-thong/Phep-thuat.md) · [Thế giới sống](06-He-thong/The-gioi-song.md) |
 | 02/12/2026 | Đã chốt | Ánh sáng và bóng tối là ma lực thuần. Vùng tối đặt giảm sáng/tầm nhìn, bị thấy là lạ, không xóa dấu, mùi, nhiệt, tiếng. | [Phép thuật](06-He-thong/Phep-thuat.md) · [Lén lút](06-He-thong/Lan-lut.md) |
 | 02/12/2026 | Đã chốt | Ngựa cưỡi tay hoặc theo waypoint, có thể ngắm/thi triển trên yên, chở trứng theo nhiệt thật. Lead có thể thử hành vi hoảng đơn giản. | [Ngựa](05-Nhan-vat/Ngua.md) · [Túi đồ](06-He-thong/Tui-do.md) |
 | 02/12/2026 | Đã chốt | Giết và thương vong theo sự cố, kể cả xóa dấu, giấu/vác/đốt xác. Khoảng 10 lính trong cùng sự cố có thể dẫn tới truy quét; sự cố nhỏ, nếu không có người sống báo thì cần phát hiện xác/dấu rồi báo. Cơ thể có bộ phận gắn đồ. | [Hành động thể chất](06-He-thong/Hanh-dong-the-chat.md) · [Thông tin và tin tức](06-He-thong/Thong-tin-va-tin-tuc.md) · [Lính](07-NPC-va-sinh-vat/Linh.md) |
@@ -33,6 +33,19 @@ Mỗi dòng ghi thay đổi hoặc nhóm quyết định cùng ngày. File chủ
 | 03/12/2026 | Đã chốt | Fab/Megascans và Unity Asset Store được xem xét. Lead có thể dùng nguồn miễn phí đủ phép qua phiên đã đăng nhập; chốt từng gói trước My Assets/EULA. | [Môi trường](10-Moi-truong.md) |
 | 03/12/2026 | Đã chốt | Trả nợ trước hệ mới; Lead quản tiến độ. Chọn effort Codex theo brief, medium tra cứu, high triển khai thường, xhigh/max cho hệ khó. Neon cho Antigravity, effort tùy việc. | [Quy trình sáng tác](13-Quy-trinh-sang-tac.md) |
 | 03/12/2026 | Mở | Độ dài hồi, kích cỡ đồ, mana, cửa sổ thương vong, tầm vượt, quyền đồng hành, tiền/giá, clip, nước, crafting, thưởng, vị trí, thoại, tài nguyên và bản nộp giữ mặc định theo bảng mở. | [Câu hỏi mở](11-Cau-hoi-mo.md) |
+
+## 04/12/2026
+
+| Trạng thái | Quyết định | Tra luật |
+| --- | --- | --- |
+| Đã chốt | Bản nộp chỉ gồm Chương 2. Chương 1 ở kinh đô làm sau, không bỏ. Repo hướng tới game hoàn chỉnh mọi vùng. | [Tầm nhìn](01-Tam-nhin.md) · [Nhiệm vụ](03-Nhiem-vu-The-Blue.md) |
+| Đã chốt | Kiến thức học ở kinh đô (lịch lính, NPC) vẫn tồn tại; người chơi vào Chương 2 với phần đó có sẵn. | [Nhiệm vụ](03-Nhiem-vu-The-Blue.md) |
+| Đã chốt | Người chơi học dần trong Chương 2; cách dạy thiết kế cùng tác giả. | [Vòng chơi](04-Vong-choi.md) |
+| Đã chốt | Vẽ phép thì thời gian luôn chậm lại như bản hiện tại. | [Phép thuật](06-He-thong/Phep-thuat.md) |
+| Đã chốt | Mèo trắng già (thầy Mèo mướp) là người giao nhiệm vụ, ứng cử viên trưởng làng. Khác nhân vật Mèo trắng (mèo nhỏ) trong vault. | [Nhiệm vụ](03-Nhiem-vu-The-Blue.md) |
+| Đã chốt | Tuxedo và Mèo mướp thân nhau từ Chương 1. | [Mèo mướp](05-Nhan-vat/Meo-muop.md) |
+| Đã chốt hướng | Nguyên tố mở dần theo cốt truyện, Chương 2 có thể chưa mở hết; hiện để đủ bảy để thử hệ thống. | [Phép thuật](06-He-thong/Phep-thuat.md) · [Tiến triển](06-He-thong/Tien-trien-cua-Tuxedo.md) |
+| Đã chốt | Cảnh mở đầu: đá ma lực chỉ là chi tiết truyện; bắn trượt thì làm lại từ lúc thời gian chậm. Thân nhiệt ở cảnh này tính sau. | [Nhiệm vụ](03-Nhiem-vu-The-Blue.md) |
 
 ## W1–W32 · Sổ thiết kế chiến thuật
 
@@ -55,7 +68,7 @@ Mỗi dòng ghi thay đổi hoặc nhóm quyết định cùng ngày. File chủ
 | W15 | 03/12/2026 | Đã chốt | Đòn nặng, chân thực, vị trí và giáp quan trọng; 2–3 người đã nguy hiểm. | [Cận chiến](06-He-thong/Can-chien.md) |
 | W16 | 03/12/2026 | Đã chốt | Mẫu V4 tạm đạt hướng, cần tươi và rực hơn. | [Hình ảnh, VFX và âm thanh](09-Hinh-anh-VFX-am-thanh.md) |
 | W17 | 03/12/2026 | Mở | Cần bằng chứng trong game để nghiệm thu Tuxedo. | [Tuxedo](05-Nhan-vat/Tuxedo.md) · [Hình ảnh, VFX và âm thanh](09-Hinh-anh-VFX-am-thanh.md) |
-| W18 | 03/12/2026 | Ghi nhận · cần đối chiếu | Lead ghi V5 thiếu lớp và T3 chưa đạt hướng/động tác/chân. Dùng làm đầu việc kiểm. | [Hình ảnh, VFX và âm thanh](09-Hinh-anh-VFX-am-thanh.md) · [Tuxedo](05-Nhan-vat/Tuxedo.md) |
+| W18 | 03/12/2026 | Đã chốt | Tác giả: V5 màu ổn ở mức mẫu nhưng quá ít lớp hiệu ứng; Tuxedo T3 không đạt (nhầm trước sau, chân không chạm đất). | [Hình ảnh, VFX và âm thanh](09-Hinh-anh-VFX-am-thanh.md) · [Tuxedo](05-Nhan-vat/Tuxedo.md) |
 | W19 | 03/12/2026 | Đã chốt | Bảy nguyên tố có nước, gác điện và làm skill/VFX nước. | [Phép thuật](06-He-thong/Phep-thuat.md) · [Hình ảnh, VFX và âm thanh](09-Hinh-anh-VFX-am-thanh.md) |
 | W20 | 03/12/2026 | Đã chốt | Xem tool terrain, thử đi dạo đủ rộng trước bake toàn đảo. Luật phủ toàn đảo; gameplay ưu tiên. | [Môi trường](10-Moi-truong.md) |
 | W21 | 03/12/2026 | Đã chốt | Chốt phản ứng tuần tra 1–9, dấu chân lớn báo gấp. | [Lính](07-NPC-va-sinh-vat/Linh.md) |

@@ -17,7 +17,8 @@ Cưỡi, thu tin, mang đồ, giấu trứng, vẽ phép, chiến đấu hoặc 
 | P12 | Diễn là biểu hiện thật sự quan sát được, mở bằng phím riêng có thể đổi. | Đã chốt · 03/12/2026 |
 | Diện mạo | Giữ tỷ lệ, mặt, silhouette và màu lông đã duyệt. Bỏ đuôi. Meshy remesh/rig là nền để hoàn thiện model, bộ phận, điểm gắn và lông. | Đã chốt · 03/12/2026 |
 | W17 | Cần bằng chứng trong game để tác giả nghiệm thu model và chuyển động. | Mở · 03/12/2026 |
-| W18 | W18 ghi T3 sai hướng mặt, chuyển động lạ, chân nổi. Đây là ghi nhận của Lead, chưa đối chiếu được lời tác giả trong lượt chat cung cấp. | Mở · 03/12/2026 |
+| W18 | Tác giả xem bản T3 và không đạt: nhầm phía trước với phía sau, chân không chạm đất. T4 đã sửa hướng mặt và độ trượt, chờ tác giả duyệt lại trong game. | Mở · 03/12/2026 |
+| Cảnh mở đầu | Tuxedo mượn ma lực từ đá của Mèo mướp vì lúc đó chưa tự thi triển được. Chi tiết truyện, không thành luật chơi. | Đã chốt · 04/12/2026 |
 | Rig | Rig Humanoid để gắn clip có sẵn. Agent dựng model và rig. Clip thiếu được liệt kê để chọn nguồn. | Đã chốt · 03/12/2026 |
 
 ## Phản ứng của thế giới

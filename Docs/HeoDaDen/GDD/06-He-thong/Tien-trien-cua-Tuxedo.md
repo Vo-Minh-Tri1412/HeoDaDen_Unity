@@ -6,14 +6,14 @@ Người chơi mạnh lên bằng điều học được và khả năng mới, 
 
 ## Người chơi làm gì
 
-Học luật phép và thói quen qua kinh đô, thám sát, đồng hành và nhiệm vụ phụ. Chọn kỹ năng và công cụ giúp tạo cách giải mới.
+Học luật phép và thói quen qua kinh đô (Chương 1), thám sát, đồng hành và nhiệm vụ phụ. Chọn kỹ năng và công cụ giúp tạo cách giải mới.
 
 ## Luật
 
 | ID | Luật | Trạng thái |
 | --- | --- | --- |
 | A1 | Phần thưởng chính của nhiệm vụ là phép triệu hồi, hữu ích vì Tuxedo có ít ma lực và kiểm soát kém. | Đã chốt · 25/11/2026 |
-| M1 thử | Tuxedo có đủ bảy nguyên tố để thử. Mở khóa và cách lên sức mạnh chờ G5. | Đã chốt · 02/12/2026 |
+| M1 thử | Tuxedo có đủ bảy nguyên tố để thử hệ thống. Bản chơi thật mở nguyên tố dần theo cốt truyện; trong Chương 2 có thể chưa mở hết. Thứ tự và cách lên sức mạnh chờ G5. | Đã chốt · 04/12/2026 |
 | W31 | G5 đồng thiết kế với tác giả. Phần thưởng phụ, chỉ số và giới hạn kỹ năng chưa khóa. | Đã chốt · 03/12/2026 |
 
 | ID | Biểu hiện hoặc ảnh hưởng | Quyết định | Trạng thái |

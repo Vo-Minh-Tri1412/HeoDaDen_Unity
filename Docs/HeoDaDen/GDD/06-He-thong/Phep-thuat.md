@@ -12,7 +12,9 @@ Chọn nguyên tố, chọn cách thi triển, cân ma lực, vật chất ở �
 
 | ID | Luật | Trạng thái |
 | --- | --- | --- |
-| Thanh nhanh | Bảy nguyên tố lửa, băng, nước, đất, gió, ánh sáng, bóng tối. Một nguyên tố mỗi ô, ô 8 là vật phẩm. Tuxedo có đủ bảy trong thử M1. Cách và thứ tự mở khóa chờ thiết kế. | Đã chốt · 02–03/12/2026 |
+| Thanh nhanh | Bảy nguyên tố lửa, băng, nước, đất, gió, ánh sáng, bóng tối. Một nguyên tố mỗi ô, ô 8 là vật phẩm. Tuxedo có đủ bảy trong bản thử. Thứ tự mở theo cốt truyện chờ thiết kế. | Đã chốt · 02–03/12/2026 |
+| Thời gian chậm khi vẽ | Khi người chơi vẽ phép, thời gian luôn chậm lại, như bản chạy hiện tại. Nếu đang trên không thì nhân vật vẫn rơi. | Đã chốt · 04/12/2026 |
+| Mở nguyên tố | Nguyên tố mở dần theo cốt truyện. Trong Chương 2 Tuxedo có thể chưa mở hết bảy. Hiện để đủ bảy để thử hệ thống, thứ tự mở thiết kế sau. | Đã chốt hướng · 04/12/2026 |
 | Cách thi triển | Mỗi nguyên tố dùng được vẽ bằng Q, ngắm, đặt và duy trì. Hệ mở rộng tổ hợp và có thể thêm chiêu đặc biệt bằng điều kiện. Mỗi kỹ năng có hồi chiêu riêng. | Đã chốt · 02/12/2026 |
 | Chi phí | Thử mức cơ sở × độ dài nét × lượng vật chất, giảm khi dùng vật chất sẵn có. Hệ số và lúc bật giảm còn mở. | Đề xuất · 02/12/2026 |
 | Tương tác | Lửa gặp nhiên liệu phù hợp thành lửa trại, lạnh tác động lên nước hiện có. Dùng chung nhiệt của Environment. Phòng thủ và cách nhiệt là hai thuộc tính. | Đã chốt · 02/12/2026 |

@@ -35,6 +35,6 @@ Cách trình bày bốn lớp là cách đọc GDD. Mục tiêu bài toán thôn
 | X6 | Áp lực thời gian và tài nguyên | Trứng cũ dần, mana, thức ăn, độ lạnh, thiện cảm Mèo mướp | Đã chốt · 03/12/2026 |
 | X7 | Khám phá luật chơi | Học tập tính The Blue, con vật, lính; ghi vào kiến thức | Đã chốt · 03/12/2026 |
 | X8 | Câu chuyện tự nảy sinh | Từ luật hệ thống | Đã chốt · 03/12/2026 |
-| X9 | Hướng dẫn tự nhiên | Học ở kinh đô trước chiến dịch | Đã chốt · 03/12/2026 |
+| X9 | Hướng dẫn tự nhiên | Người chơi học dần trong Chương 2, bắt đầu từ cảnh mở đầu (chuột trái, Q và thời gian chậm). Cách dạy các phần còn lại chưa thiết kế, tác giả và Lead làm cùng. Học ở kinh đô thuộc Chương 1 | Đã chốt · 04/12/2026 (sửa bản 03/12) |
 
 Nhiệm vụ phụ đổi thời gian lấy năng lực hoặc thông tin. Một lần rẽ đường có thể cho công thức, vật phẩm, phép, kiến thức thú hoặc lịch tuần. Tác giả viết nội dung. Theo W31, phần sinh tồn làm trước là thu thịt và nấu. [Nhiệm vụ phụ](06-He-thong/Nhiem-vu-phu.md) · [Sinh tồn](06-He-thong/Sinh-ton-san-va-nau.md)

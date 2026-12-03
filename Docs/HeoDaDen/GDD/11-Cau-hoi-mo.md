@@ -6,7 +6,9 @@ Trạng thái các mục dưới là **Mở**. Mặc định ghi ở đây dùng
 
 | Cần chốt | Mặc định trong khi chờ |
 | --- | --- |
-| Vị trí mở màn, phố neon, thư viện, đúng vòng nào, đặt hub ra sao, hai hoạt động nào. | Hub ba trạm có ranh giới, dùng đánh bạc tối giản và đọc lore. Dùng khối có thể dời cho neon và thư viện. Cảnh 09 là mốc hình, chưa đặt tọa độ. |
+| Cách dạy người chơi dần trong Chương 2 (lén, bản đồ, trứng, quả cầu, Mèo mướp). | Chưa có. Tác giả và Lead thiết kế cùng nhau. |
+| Thân nhiệt thấp ở cảnh mở đầu dẫn tới việc gì đầu tiên. | Tính sau (tác giả, 04/12). |
+| Chương 1 (không thuộc bản nộp): vị trí phố neon, thư viện, đặt hub kinh đô ra sao, hai hoạt động nào. | Hub ba trạm có ranh giới, dùng đánh bạc tối giản và đọc lore. Cảnh 09 là mốc hình, chưa đặt tọa độ. |
 | Người thuê, ứng cử viên, liên hệ cam kết với việc dẫn Titan, lý do Tuxedo ở Cảnh 09, nguồn gốc The Blue, Mèo trắng/Heo đen và nhóm đánh chặn, lời cuối và cảnh trị quốc. | Giữ A1–A6 để thử. Chừa lời và cảnh do tác giả viết, trỏ về vault. Giữ phép triệu hồi, để vòng triệu hồi, 5.000 Ture, heo giày đỏ ở bản nháp. |
 | Trứng cuối mất, màn tổng kết hay vào lượt mới ngay? Bản lưu thiếu trứng xử lý thế nào? | Giữ lượt kết thúc, cho bấm chơi lại. Trứng còn sống ở tổ/vùng chưa tải vẫn tính. Đối chiếu quyền giữ giữa túi, yên, đất, tổ và mẹ. Nếu thiếu dữ liệu, thử bản lưu hợp lệ hoặc chờ ánh xạ, không suy ra mất trứng. |
 | Cái chết đưa qua bao lâu, hồi 35% có hợp, cho người chơi làm gì trong lúc hồi? | Về điểm nghỉ gần nhất, khoảng 35% và rất mệt, thế giới vẫn tiến, tin cũ, trứng đang mang rơi. Số 600 giây mô phỏng và đề xuất đẩy nhanh từ khoảng 20 xuống 6 giây thật chỉ để đo UX, chờ thiết kế đoạn có việc để làm. |

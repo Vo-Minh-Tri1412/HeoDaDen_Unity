@@ -2,7 +2,22 @@
 
 **Mượn chân của tôi từ người khổng lồ.** Dẫn một Titan từ vùng tuyết qua Đồng Bằng Trung Tâm tới gần Thành ngoài. Dùng trứng, địa hình và lịch di chuyển của người có thể chứng kiến. Tuxedo biết đến lúc Titan tới gần thành sẽ cần đánh chặn. [Bản nháp của tác giả](<../CreativeDirection/sources/HeoDaDen/Misson_Draft/Mượn chân của tôi từ người khổng lồ.md>) · [Quy hoạch đảo](10-Moi-truong.md)
 
+## Chương và phạm vi (Đã chốt · 04/12/2026)
+
+| Mục | Quyết định |
+| --- | --- |
+| Bản nộp | Chỉ Chương 2 (nhiệm vụ này). Chương 1 ở kinh đô làm sau, không bỏ. |
+| Mở đầu Chương 2 | Tuxedo tỉnh dậy ở Làng Phép Thuật, gặp Mèo mướp và thầy của cô (mèo trắng già). Lời và dàn cảnh do tác giả viết: [Cảnh mở đầu Chương 2](../CreativeDirection/idea_for_misson.md). |
+| Người giao nhiệm vụ | Mèo trắng già, thầy của Mèo mướp, chính là ứng cử viên trưởng làng trong bản nháp. Đây không phải nhân vật Mèo trắng (mèo nhỏ) trong vault. |
+| Tuxedo và Mèo mướp | Đã thân nhau từ Chương 1, trong thời gian cô thám thính kinh đô. |
+| Kiến thức từ Chương 1 | Lịch lính và NPC học ở kinh đô vẫn tồn tại. Trong bản nộp, người chơi vào Chương 2 với phần kiến thức đó có sẵn. |
+| Đá ma lực ở cảnh mở đầu | Tuxedo mượn ma lực từ đá của Mèo mướp vì lúc đó cậu chưa tự thi triển được. Chỉ là chi tiết truyện, không thành luật chơi. |
+| Bắn trượt trong cảnh mở đầu | Làm lại từ lúc thời gian bắt đầu chậm. |
+| Dạy người chơi | Người chơi học dần trong Chương 2. Cách dạy chưa thiết kế, tác giả và Lead làm cùng nhau. |
+
 ## A1–A6
+
+A1 và A2 dưới đây mô tả Chương 1 ở kinh đô. Chúng vẫn đúng cho game hoàn chỉnh, nhưng không nằm trong bản nộp.
 
 | ID | Giai đoạn hoặc luật | Trạng thái |
 | --- | --- | --- |
