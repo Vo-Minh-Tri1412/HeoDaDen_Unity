@@ -27,6 +27,7 @@ Tác giả: UI hiện tại cứng, cái gì cũng đóng khung nên giống b�
 | UI17 | Biểu tượng bị truy | Khi Tuxedo đứng trong vùng của một đồn đang nghi hoặc biết về mình, hiện **hàng biểu tượng nhỏ thống nhất** (Titan, mặt người, đầu lâu… mờ hoặc rõ như bản đồ) ngay **dưới thanh máu và mana ở góc trên trái**, để người chơi biết mình đang bị nghi điều gì. | Đã chốt · 04/12/2026 |
 | UI18 | Thoại | Thoại nằm ở **dưới màn hình**, né bản đồ nhỏ ở góc dưới trái. Chữ nổi lên khi nói chuyện với NPC và menu vào game làm theo ảnh concept tác giả đã chốt hướng; làm xong phải chụp cho tác giả so. | Đã chốt · 04/12/2026 |
 | UI19 | Bản đồ là ưu tiên | Bản đồ lớn (bốn tầm, thẻ rê chuột) phải **nối thẳng với hệ thống gameplay** và hoàn thiện sớm: nó giúp người chơi hiểu chuyện gì đang xảy ra, đồng thời giúp tác giả debug các hệ thống. | Đã chốt · 04/12/2026 |
+| UI20 | Phong cách hình | **Theo ảnh A** của vòng concept 2 (`UI_Mockups/concepts-r2/*-A.png`): kính mờ, viền kim loại mảnh, mana như đá quý. **Font là tài nguyên thay được**: tác giả tự chọn lại font viết tay cho tên game và đổi chữ sau này mà không phải sửa code. | Đã chốt · 04/12/2026 |
 
 ## HUD và luồng màn hình
 
