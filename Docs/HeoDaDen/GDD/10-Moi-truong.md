@@ -1,5 +1,7 @@
 # Môi trường và đảo v005
 
+**Đã chốt · 04/12/2026: đảo v005 là đảo chính thức. Bỏ đảo v004 và mọi thứ thuộc về nó** (scene, ô, prefab, ca kiểm, đường chơi). Đường bờ và sơ đồ v004 bên dưới chỉ còn là tư liệu lịch sử. Trước khi xóa, Lead lập danh sách ảnh hưởng và kế hoạch chuyển để các hệ gameplay, lab và ca kiểm chạy trên v005.
+
 **Đã chốt · 01–03/12/2026.** Khi làm lại đảo, giữ đường bờ v004 nhìn từ trên cao và vị trí tương đối của các vùng từ tư liệu tác giả. Tập trung Rừng Đông, Đồng Bằng Trung Tâm và Cao Nguyên Tuyết. Dùng lại thư viện phù hợp, kê phần thiếu. Dừng Infinigen ngày 02/12, dùng phân bố sinh thái bằng dữ liệu trong Unity. Mặt đất, địa hình, phủ vật liệu và quần thể phải tuân luật trên toàn v005. Cảnh cắt chỉ cho xem luật ở một chỗ. [Hồ sơ môi trường](../../Environment/) · [Bàn giao v005](../../Environment/Ecosystem/HANDOFF-20261203.md)
 
 | Vùng | Hướng thử |
