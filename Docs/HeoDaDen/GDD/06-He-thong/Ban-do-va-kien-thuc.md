@@ -33,7 +33,7 @@ Muốn biết thêm thì phải tự đi tìm: dùng mắt, quả cầu, thư, t
 | ID | Dạng | Nội dung | Trạng thái |
 | --- | --- | --- | --- |
 | BD1 | **Bản đồ nhỏ** (góc dưới bên trái, UI16) | Luôn nổi bật và vẫn hiện khi tắt HUD (UI1, UI3). Hiện vị trí và hướng của Tuxedo, giờ và thời tiết. Cũng hiện những thứ đang ở gần: trứng, Mèo mướp, ngựa, mốc gần nhất, lính đang thấy tận mắt, vùng đồn đang đứng. Không hiện tin cũ hay tin đồn, để khỏi rối. | Đã chốt phần sống còn · 04/12/2026. Nội dung chi tiết: Đề xuất · 04/12/2026 |
-| BD2 | **Bản đồ lớn** (phím M) | Đủ mọi lớp, mọi công cụ: lọc, tìm, kéo thời gian, sổ ghi, đặt mốc. Mở bản đồ lớn **không dừng thời gian** của thế giới. | Đã chốt mở bằng M · 02/12/2026. Thời gian chạy khi mở: Đề xuất · 04/12/2026 |
+| BD2 | **Bản đồ lớn** (phím M) | Đủ mọi lớp, mọi công cụ: lọc, tìm, kéo thời gian, sổ ghi, đặt mốc. Mở bản đồ lớn **dừng thời gian** của thế giới. | Đã chốt mở bằng M · 02/12/2026. Dừng thời gian khi mở: Đã chốt · 04/12/2026 |
 | BD3 | **Chế độ gọn** (trong bản đồ lớn) | Chỉ giữ thứ thiết yếu để xem nhanh khi đang di chuyển: mình, trứng, Mèo mướp, mốc, tuyến định đi, lính đang thấy, vùng báo động. | Đề xuất · 04/12/2026 |
 
 ## Nền bản đồ
@@ -205,8 +205,8 @@ Luật đọc dùng chung cho mọi tầm (B1–B5, M1–M24): màu cho biết *
 
 | ID | Tính năng | Người chơi thấy gì | Rõ / mờ |
 | --- | --- | --- | --- |
-| CL1 | Kế hoạch của mình | Mốc, tuyến định đi; dọc tuyến có **mốc giờ dự kiến tới** từng chặng theo tốc độ đi bộ hoặc cưỡi ngựa; kéo giờ xuất phát thì các mốc giờ dịch theo | Luôn rõ (là kế hoạch của mình) |
-| CL2 | Lịch xuất hiện của NPC trên tuyến | Tuyến tuần, đường đi của dân và NPC theo lịch đã biết. **Ở chỗ tuyến của họ cắt tuyến của mình** (cầu, ngã ba, đèo) có nhãn khung giờ họ có mặt, ví dụ "14:00–14:20". Bản đồ không tự kết luận an toàn hay không; người chơi tự so với mốc giờ của mình | Rõ = lịch đã kiểm chứng; mờ = lịch cũ hoặc một nguồn; nét chấm = nghe đồn |
+| CL1 | Kế hoạch của mình | Mốc và tuyến định đi. **Không ghi giờ dự kiến tới**: không thể biết chính xác lúc người chơi tới đâu, kể cả khi ngựa tự đi (tác giả · 04/12/2026) | Luôn rõ (là kế hoạch của mình) |
+| CL2 | Lịch xuất hiện của NPC trên tuyến | Tuyến tuần, đường đi của dân và NPC theo lịch đã biết. **Ở chỗ tuyến của họ cắt tuyến của mình** (cầu, ngã ba, đèo) có nhãn khung giờ họ có mặt, ví dụ "14:00–14:20". Bản đồ không tự kết luận an toàn hay không; người chơi tự ước lượng lúc mình tới | Rõ = lịch đã kiểm chứng; mờ = lịch cũ hoặc một nguồn; nét chấm = nghe đồn |
 | CL3 | Từng đồn: biết gì, nghi gì | Vùng của đồn, hàng biểu tượng truy nã (Titan, mặt người, đầu lâu…) và **mức cảnh giác** của đồn (bình thường, bất an, cảnh giác, truy quét). Rê vào vùng: thẻ chia hai phần **"Biết"** và **"Nghi"**, mỗi dòng có nguồn và lúc đồn biết | Biết = rõ; nghi = mờ |
 | CL4 | Tin đang trên đường tới đồn | Người đưa tin Tuxedo đã thấy: mũi tên tới đồn và giờ dự kiến tới. Thẻ đồn ghi "sẽ biết thêm lúc 13:14: …" nếu Tuxedo biết nội dung | Rõ khi thấy tận mắt; mờ khi đoán |
 | CL5 | Mèo mướp | Vị trí (hoặc chỗ báo tin cuối), **việc đang làm**, tuyến định đi, **giờ hẹn báo tin tiếp theo**, dấu "?" khi trễ hẹn | Rõ khi thấy hoặc vừa nhận tin; mờ theo tuổi tin |
@@ -252,7 +252,6 @@ Luật đọc dùng chung cho mọi tầm (B1–B5, M1–M24): màu cho biết *
 | CĐ2 | Trạng thái từng tên | Chưa biết gì, nghi ngờ, đang tìm, **đã phát hiện và đang tấn công mình** (có đường nối tới Tuxedo) | Rõ khi đang thấy |
 | CĐ3 | Địch chỉ nghe thấy | Chấm xám ở hướng phát ra tiếng, độ xa ước lượng | Mờ |
 | CĐ4 | Địch vừa khuất | Chỗ thấy cuối và hướng đi khi khuất, mờ dần nhanh | Mờ |
-| CĐ5 | Tiếng động của chính mình | Vòng tiếng động khi chạy, đánh, ra phép, theo mặt nền | Rõ |
 | CĐ6 | Địa hình chiến đấu | Chỗ nấp, độ cao, mép vách (gió có thể đẩy rơi), băng trơn, nước, vùng đang cháy hoặc đóng băng do phép | Rõ |
 | CĐ7 | Đồng minh và mối nguy lớn | Mèo mướp, ngựa; The Blue khi ở gần (bước chân của nó cũng là mối nguy) | Rõ khi thấy |
 
@@ -267,15 +266,15 @@ Luật đọc dùng chung cho mọi tầm (B1–B5, M1–M24): màu cho biết *
 | BN3 | Vùng báo động | Khi Tuxedo đứng trong hoặc gần vùng lục soát |
 | BN4 | Giờ và thời tiết | Dòng nhỏ dưới bản đồ |
 
-Bản đồ nhỏ không hiện tin cũ, tin đồn hay lịch.
+Bản đồ nhỏ không hiện tin cũ, tin đồn hay lịch. Ở mọi tầm, Tuxedo chỉ là một chấm có hướng.
 
 ### Câu hỏi về bốn tầm
 
 | # | Câu hỏi |
 | --- | --- |
-| Z-Q1 | CL2: bản đồ chỉ ghi khung giờ ở chỗ giao nhau để người chơi tự so (Lead đề xuất), hay tự tô đỏ đoạn đường trùng giờ? |
-| Z-Q2 | Mở bản đồ lớn thì thời gian có dừng không? Ở tầm chiến đấu, nếu thời gian chạy thì bản đồ dùng được như một màn hình theo dõi trận. |
-| Z-Q3 | CĐ5: hiện vòng tiếng động của chính mình trên bản đồ chiến đấu có quá dễ không? |
+| Z-Q1 | Đã bỏ: không ghi giờ dự kiến tới của người chơi (CL1). |
+| Z-Q2 | Đã chốt: mở bản đồ lớn thì thời gian dừng. |
+| Z-Q3 | Đã bỏ: không có vòng tiếng động của chính mình. Tuxedo trên mọi bản đồ chỉ là một chấm có hướng (tác giả · 04/12/2026). |
 | Z-Q4 | CT2: hiện "có giáp hay không" của từng nhóm khi đã quan sát? |
 
 ## Những điều bản đồ không làm
@@ -301,7 +300,7 @@ Tin cũ dần thì mờ đi và hiện tuổi. Tin đến muộn giữ thời đ
 | Q1 | Có vùng chưa khám phá (sương mờ) không (BD6)? |
 | Q2 | Giao việc cho Mèo mướp phải gặp mặt, hay giao được qua quả cầu, hay ngay trên bản đồ (BD34)? |
 | Q3 | Số mốc tối đa (BD11) và có ghi chú cho mốc không (BD15)? |
-| Q4 | Mở bản đồ lớn thì thời gian có chạy tiếp không (BD2)? |
+| Q4 | Đã chốt 04/12/2026: mở bản đồ lớn thì thời gian dừng. |
 | Q5 | Thời gian dấu chi tiết còn trên bản đồ, phạm vi và tốc độ quả cầu (BD62, BD68)? |
 | Q6 | Lịch có sẵn trong bản nộp Chương 2 gồm chỉ giờ hay cả tuyến đi? |
 | Q7 | Mức mờ/rõ của TN1–TN3 (đang là đề xuất). |
