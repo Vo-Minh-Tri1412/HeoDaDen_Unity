@@ -66,6 +66,7 @@ Mỗi dòng ghi thay đổi hoặc nhóm quyết định cùng ngày. File chủ
 | Duyệt | Tác giả duyệt hình lửa trong game (FX1, 6733d1ed): lửa V6 tự gắn vào mọi đám lửa thật qua trường nhiệt. Cách đưa một hiện tượng VFX vào game theo luật thế giới được dùng cho các hiện tượng sau. | [VFX production](09b-Danh-sach-VFX-production.md) |
 | Đã chốt | Đảo v005 là đảo chính thức; bỏ đảo v004 và mọi thứ thuộc về nó. Trước mắt đưa 1–2 vùng nhỏ của v005 vào chơi được (ENV3d), đốt và đóng băng được. | [Môi trường](10-Moi-truong.md) |
 | Đã chốt | Trứng to cỡ vài mét để The Blue ôm trước ngực; Tuxedo không bế hay chở trên yên được nữa; mô hình trứng làm đơn giản, không dùng Meshy. Cách Tuxedo di chuyển trứng: đang bàn. | [The Blue](05-Nhan-vat/The-Blue.md) |
+| Đã chốt | Thay dòng trên: trứng là vật phẩm nhặt và mang được như cũ; chỉ khi đặt ra thế giới mới to cỡ vài mét. Không xây hệ di chuyển trứng bằng lực (quá phức tạp cho một thao tác dụ mồi). | [The Blue](05-Nhan-vat/The-Blue.md) |
 
 ## W1–W32 · Sổ thiết kế chiến thuật
 
