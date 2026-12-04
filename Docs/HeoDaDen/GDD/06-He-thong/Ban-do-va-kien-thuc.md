@@ -127,7 +127,7 @@ Mỗi tính năng dưới đây ghi rõ: bản đồ hiện gì, Tuxedo có tin 
 | BD40 | Lính đang thấy | Nét liền đỏ, chỉ vị trí hiện tại | Tận mắt, cầu trinh sát | Nhỏ + Lớn | Đã chốt · 03/12/2026 (M8) |
 | BD41 | Lịch tuần đã học | Nét đứt đỏ theo tuyến. Hover vào một điểm trên tuyến thì hiện khung giờ lính ở đó (M22) | Kiến thức từ kinh đô (có sẵn trong bản Chương 2) | Lớn | Đã chốt · 03–04/12/2026 |
 | BD42 | Tin đồn về lính | Nét chấm đỏ | Lời dân, thư | Lớn | Đã chốt · 03/12/2026 (M10) |
-| BD43 | Tầm nhìn của lính | Quạt mờ, chỉ có khi đã quan sát lính đó đủ kỹ | Tận mắt | Lớn | Đã chốt · 03/12/2026 (M17) |
+| BD43 | Tầm nhìn của lính | Chỉ ở tầm chiến đấu (CĐ1), cho lính Tuxedo đang thấy. Không có ở tầm chiến lược và chiến thuật | Tận mắt | Lớn | Đã chốt · 03/12/2026 (M17) |
 | BD44 | Vùng lục soát, báo động | Mảng đỏ trong suốt, rìa nhấp nháy | Tận mắt, nghe báo động, tin | Nhỏ + Lớn | Đã chốt · 03/12/2026 (M16) |
 | BD45 | Người đưa tin | Mũi tên đỏ từ người đưa tin về đồn, kèm thời gian dự kiến tới. Chỉ có khi đã thấy anh ta | Tận mắt | Lớn | Đã chốt · 03/12/2026 (M18) |
 | BD46 | Tín hiệu | Biểu tượng tỏa sáng tại chỗ bắn pháo sáng, đốt lửa hiệu hoặc thổi tù và. Chỉ cho biết "có báo động" và từ đâu (S3) | Thấy hoặc nghe | Nhỏ + Lớn | Đã chốt · 03/12/2026 (M19) |
@@ -191,73 +191,92 @@ Mỗi tính năng dưới đây ghi rõ: bản đồ hiện gì, Tuxedo có tin 
 | BD90 | Thông báo X3 | Sau một sự cố thật (ví dụ NPC đã báo lính) thì hiện thông báo nhỏ, và bản đồ có ghim tương ứng | Đã chốt · 03/12/2026 |
 | BD91 | Chỉ báo hướng | Mốc đang chọn hiện chỉ báo hướng trên màn chơi khi ở ngoài khung nhìn | Đề xuất · 04/12/2026 |
 
-## Các mức zoom (Đề xuất · 04/12/2026, chờ tác giả chốt)
+## Bốn tầm bản đồ
 
-Bản đồ phủ cả khu chơi, nên không thể hiện mọi thứ ở cùng một tầm. Mỗi mức trả lời một câu hỏi khác nhau của Tuxedo. Zoom ra thì các thứ nhỏ **gộp thành nhóm**, zoom vào thì nhóm **tách ra thành chi tiết**. Không tính năng nào bị bỏ: mỗi dòng BD được gán cho mức nó có ích.
+**Mục đích từng tầm: tác giả chốt · 04/12/2026.** Tính năng cụ thể trong từng tầm: Lead đề xuất · 04/12/2026, chờ tác giả góp ý.
 
-| Mức | Phạm vi | Tuxedo hỏi gì |
+Bản đồ lớn là **một bản đồ zoom liên tục**. Mở từ game (phím M) thì bản đồ bắt đầu ở tầm gần nhất quanh Tuxedo. Người chơi zoom ra dần để lên kế hoạch. Mỗi khoảng zoom là một tầm có mục đích riêng; chi tiết của tầm gần tự hiện dần khi zoom vào và tự gộp lại khi zoom ra. Góc bản đồ ghi tầm đang xem. Bấm một tin trong sổ ghi hoặc kết quả tìm thì bản đồ đưa tới đúng tầm của tin đó. Bản đồ nhỏ trên HUD là tầm thứ tư, tách riêng.
+
+Luật đọc dùng chung cho mọi tầm (B1–B5, M1–M24): màu cho biết **ai**; **rõ = biết chắc, mờ = nghi ngờ, tin đồn hoặc tin cũ**; nét liền = đang thấy, nét đứt = lịch hoặc kế hoạch, nét chấm = tin đồn. Mọi thứ đều chỉ là điều Tuxedo biết (N1). Tin mới từ lần mở bản đồ trước được làm nổi để người chơi thấy ngay **có gì vừa đổi**.
+
+### Tầm 1 · Bản đồ chiến lược (zoom xa nhất)
+
+**Lúc dùng.** Tuxedo chuẩn bị một chặng: "Mình phải đưa The Blue qua cầu Bắc trước khi trời tối. Đi đường nào, xuất phát lúc nào?" Người chơi cần **mọi thông tin có thể ảnh hưởng tới chặng đường**, mỗi thứ kèm độ tin cậy.
+
+| ID | Tính năng | Người chơi thấy gì | Rõ / mờ |
+| --- | --- | --- | --- |
+| CL1 | Kế hoạch của mình | Mốc, tuyến định đi; dọc tuyến có **mốc giờ dự kiến tới** từng chặng theo tốc độ đi bộ hoặc cưỡi ngựa; kéo giờ xuất phát thì các mốc giờ dịch theo | Luôn rõ (là kế hoạch của mình) |
+| CL2 | Lịch xuất hiện của NPC trên tuyến | Tuyến tuần, đường đi của dân và NPC theo lịch đã biết. **Ở chỗ tuyến của họ cắt tuyến của mình** (cầu, ngã ba, đèo) có nhãn khung giờ họ có mặt, ví dụ "14:00–14:20". Bản đồ không tự kết luận an toàn hay không; người chơi tự so với mốc giờ của mình | Rõ = lịch đã kiểm chứng; mờ = lịch cũ hoặc một nguồn; nét chấm = nghe đồn |
+| CL3 | Từng đồn: biết gì, nghi gì | Vùng của đồn, hàng biểu tượng truy nã (Titan, mặt người, đầu lâu…) và **mức cảnh giác** của đồn (bình thường, bất an, cảnh giác, truy quét). Rê vào vùng: thẻ chia hai phần **"Biết"** và **"Nghi"**, mỗi dòng có nguồn và lúc đồn biết | Biết = rõ; nghi = mờ |
+| CL4 | Tin đang trên đường tới đồn | Người đưa tin Tuxedo đã thấy: mũi tên tới đồn và giờ dự kiến tới. Thẻ đồn ghi "sẽ biết thêm lúc 13:14: …" nếu Tuxedo biết nội dung | Rõ khi thấy tận mắt; mờ khi đoán |
+| CL5 | Mèo mướp | Vị trí (hoặc chỗ báo tin cuối), **việc đang làm**, tuyến định đi, **giờ hẹn báo tin tiếp theo**, dấu "?" khi trễ hẹn | Rõ khi thấy hoặc vừa nhận tin; mờ theo tuổi tin |
+| CL6 | The Blue và trứng | Vị trí hoặc chỗ thấy cuối, hướng đang đi, **đang làm gì nếu biết** (đi theo mùi trứng, dừng, nổi giận); trứng ở đâu, ai đang giữ | Rõ khi đang thấy; mờ theo tuổi |
+| CL7 | NPC đặc biệt | Người giao nhiệm vụ, Rich man, thợ săn, thương nhân và các NPC đã gặp hoặc nghe nói: chỗ hay ở, lịch nếu biết | Rõ khi đã gặp; mờ khi chỉ nghe kể |
+| CL8 | Pháo sáng, lửa hiệu, tù và | Chỗ phát, lúc phát, phát về hướng đồn nào. Không ghi lý do vì người thấy không biết lý do (S3) | Rõ khi tự thấy; mờ khi nghe kể |
+| CL9 | Vùng lục soát, báo động | Vùng đang bị lục soát, lúc bắt đầu, đồn nào cử | Rõ khi thấy; mờ khi nghe |
+| CL10 | Nhân chứng tiềm năng | Nhóm dân rời làng theo lịch (đi chợ, đi săn, đi lấy củi) và hướng họ đi. Dân thấy Titan hay thấy Tuxedo đều có thể đi báo | Như CL2 |
+| CL11 | Bằng chứng mình để lại | Xác đã giấu, dấu chân Titan lớn, chỗ đánh nhau. Chỗ nào nằm trên tuyến tuần đã biết thì có dấu nhắc "có thể bị phát hiện lúc …" | Rõ (mình biết mình để lại gì) |
+| CL12 | Tin đồn | Lời dân, thư: "nghe nói lính lục rừng phía Đông" là một vùng chấm mờ | Luôn mờ |
+| CL13 | Gói tin qua quả cầu | Gói đang bay và giờ tới; gói đã tới (nội dung lên bản đồ); gói mất | Rõ |
+| CL14 | Thời gian và ánh sáng | Giờ hiện tại, **giờ mặt trời lặn và mọc**, thời tiết hiện tại. Đêm làm đổi tầm nhìn của lính nên ảnh hưởng thẳng tới kế hoạch | Rõ |
+| CL15 | Địa hình chiến lược | Đường, cầu (kể cả cầu đã gãy), đèo, chỗ lội sông, vách, rừng lớn, làng, đồn | Rõ khi đã thấy; mờ khi chỉ có trên bản đồ cũ |
+| CL16 | Kéo thời gian | Kéo giờ thì nhóm lính, dân và người đưa tin theo lịch đã biết dịch tới chỗ dự kiến. Thứ không có lịch đứng yên và ghi "không biết" | Theo nguồn của lịch |
+
+Ở tầm này lính và dân hiện theo **nhóm** (một biểu tượng cho một đội tuần, kèm số người nếu biết), không hiện từng người, không hiện hướng nhìn.
+
+### Tầm 2 · Bản đồ chiến thuật (zoom vừa)
+
+**Lúc dùng.** Tuxedo đã tới gần một khu nguy hiểm (quanh một đồn, một cây cầu có lính canh, một làng) và cần lên kế hoạch lén qua: "Đội tuần đi vòng này mất bao lâu, chỗ nào tối, chỗ nào có chỗ nấp?"
+
+| ID | Tính năng | Người chơi thấy gì | Rõ / mờ |
+| --- | --- | --- | --- |
+| CT1 | Khu vực tuần tra | Vùng mỗi đội phụ trách và đường đi vòng, có giờ đi qua từng đoạn; lính đứng gác cố định | Như CL2 |
+| CT2 | Từng nhóm lính | Vị trí cụ thể của từng nhóm, số người, **có giáp hay không**; chỗ thấy cuối kèm "thấy cách đây X phút" | Rõ khi đang thấy; mờ theo tuổi |
+| CT3 | Trạng thái của NPC | Đang làm gì (tuần, gác, ăn, ngủ, đổi ca) và mức cảnh giác (bình thường, bất an, đang tìm) nếu Tuxedo đã quan sát hoặc biết theo lịch | Rõ khi quan sát; mờ khi suy theo lịch |
+| CT4 | Địa hình để lén | **Chỗ nấp** (tảng đá, tường, rừng rậm), **chỗ sáng và tối** (lửa trại, đuốc, ban đêm), **nền ồn** (ván gỗ, băng), tuyết sâu dễ để dấu chân, lối hẹp, chỗ lội nước | Rõ khi đã thấy |
+| CT5 | Dân, thú ở gần | Dân đang ở đâu, làm gì (nhân chứng); thú đã biết loài (nguy hiểm, hoặc dùng để đánh lạc hướng) | Như CT2 |
+| CT6 | Dấu vết | Từng dấu: chân, khói, máu, xác, của mình và của người khác, kèm giờ phát hiện | Rõ khi mới; mờ theo tuổi |
+| CT7 | Vùng lục soát chi tiết | Ranh giới và **hướng quét** của đội lục soát | Rõ khi thấy |
+| CT8 | Mèo mướp và mốc | Tuyến chi tiết của cô, các mốc đã đặt để giao việc | Như CL5 |
+| CT9 | Kéo thời gian | Như CL16 nhưng từng người: thấy đội tuần sẽ đứng đâu vào giờ X | Theo nguồn |
+
+### Tầm 3 · Bản đồ chiến đấu (zoom gần nhất, kiểu bản đồ MOBA)
+
+**Lúc dùng.** Tuxedo đang ở ngay giữa vùng có địch, đang lén hoặc đang đánh: "Tên nào đang ở đâu, đang nhìn về đâu, tên nào đang lao về phía mình?"
+
+Ở tầm này bản đồ hiện **những gì Tuxedo đang nhận biết được ngay lúc này** (thấy hoặc nghe), nên mới có hướng nhìn và tầm nhìn của từng tên. Đây không phải radar: địch Tuxedo không thấy, không nghe thì chỉ còn chỗ biết cuối cùng.
+
+| ID | Tính năng | Người chơi thấy gì | Rõ / mờ |
+| --- | --- | --- | --- |
+| CĐ1 | Địch đang thấy | Vị trí thật, **hướng mặt** và **quạt tầm nhìn** của từng tên | Rõ |
+| CĐ2 | Trạng thái từng tên | Chưa biết gì, nghi ngờ, đang tìm, **đã phát hiện và đang tấn công mình** (có đường nối tới Tuxedo) | Rõ khi đang thấy |
+| CĐ3 | Địch chỉ nghe thấy | Chấm xám ở hướng phát ra tiếng, độ xa ước lượng | Mờ |
+| CĐ4 | Địch vừa khuất | Chỗ thấy cuối và hướng đi khi khuất, mờ dần nhanh | Mờ |
+| CĐ5 | Tiếng động của chính mình | Vòng tiếng động khi chạy, đánh, ra phép, theo mặt nền | Rõ |
+| CĐ6 | Địa hình chiến đấu | Chỗ nấp, độ cao, mép vách (gió có thể đẩy rơi), băng trơn, nước, vùng đang cháy hoặc đóng băng do phép | Rõ |
+| CĐ7 | Đồng minh và mối nguy lớn | Mèo mướp, ngựa; The Blue khi ở gần (bước chân của nó cũng là mối nguy) | Rõ khi thấy |
+
+### Tầm 4 · Bản đồ nhỏ trên HUD (kiểu FPS)
+
+**Lúc dùng.** Liếc nhanh trong lúc di chuyển hoặc đánh, không mở gì: "Tên nào ở đâu quanh mình?" Bản đồ nhỏ nằm ở góc dưới trái (UI16), không quá to.
+
+| ID | Tính năng | Người chơi thấy gì |
 | --- | --- | --- |
-| Z1 · Vùng | Cả khu chơi (vài km) | Đi đâu, tránh vùng nào, đồn nào đang biết gì về mình? |
-| Z2 · Khu | Quanh một đồn, làng, thung lũng (~1 km) | Đi qua đây lúc nào thì an toàn, ai đi tuyến nào, lúc nào? |
-| Z3 · Địa điểm | Một chỗ cụ thể (~200 m) | Lẻn qua chỗ này thế nào, dấu nào của ai, lúc nào? |
-| Bản đồ nhỏ | Quanh Tuxedo (~100 m), góc dưới trái | Ngay quanh mình đang có gì? |
+| BN1 | Địch quanh mình | Chấm cho từng tên **đang thấy**, có hướng mặt; chấm đổi màu theo mức cảnh giác; tiếng động nghe được hiện thành chấm xám thoáng qua |
+| BN2 | Hướng tới thứ quan trọng | Mũi tên ở mép cho trứng, Mèo mướp, mốc đang chọn khi chúng ở ngoài khung |
+| BN3 | Vùng báo động | Khi Tuxedo đứng trong hoặc gần vùng lục soát |
+| BN4 | Giờ và thời tiết | Dòng nhỏ dưới bản đồ |
 
-**Luật gộp nhóm.** Một nhóm mang màu của "ai" (B1), số lượng, kiểu nét chắc nhất trong nhóm (B2), tuổi của tin mới nhất (B3), và dấu "!" nếu trong nhóm có tin mâu thuẫn. Bấm vào nhóm thì zoom thẳng xuống mức dưới tại chỗ đó. Rê vào nhóm thì hiện danh sách ngắn.
+Bản đồ nhỏ không hiện tin cũ, tin đồn hay lịch.
 
-**Thao tác chung mọi mức.** Lăn chuột chuyển mức, zoom quanh con trỏ, kéo để di chuyển, góc bản đồ ghi mức hiện tại. Lọc (BD80), tìm (BD81), sổ ghi (BD82), chú thích (BD86, nội dung đổi theo mức), chế độ gọn (BD3, áp lên mức đang xem) có ở mọi mức. Tìm hoặc bấm một dòng sổ ghi thì bản đồ nhảy tới **đúng mức của thứ đó** (một đồn → Z1, một tuyến tuần → Z2, một dấu vết → Z3). Chữ trên bản đồ chỉ xuất hiện từ Z2; Z1 dùng biểu tượng và số.
+### Câu hỏi về bốn tầm
 
-Ký hiệu: ● hiện đầy đủ · ◐ hiện rút gọn hoặc gộp (ghi cách hiện) · — không hiện.
-
-| ID | Tính năng | Z1 Vùng | Z2 Khu | Z3 Địa điểm | Bản đồ nhỏ |
-| --- | --- | --- | --- | --- | --- |
-| BD4 | Nền địa hình | ◐ mảng lớn: rừng, tuyết, sông, vách, tên địa danh lớn | ● thêm đường mòn, cầu, nhà, làng, đồn | ● thêm chỗ che chắn: tảng đá, tường, bụi rậm, lối hẹp | ● như Z3, chỉ quanh mình |
-| BD5 | Đường, cầu đổi trạng thái | ● (cầu gãy làm đổi tuyến) | ● | ● | ● |
-| BD6 | Vùng chưa khám phá (Mở) | ● | ● | ● | ● |
-| BD10 | Vị trí và hướng Tuxedo | ● | ● | ● | ● |
-| BD11 | Mốc | ● ghim | ● ghim | ● ghim | ◐ mốc gần; mốc đang chọn ngoài khung thì chỉ hướng ở mép |
-| BD12 | Tuyến định đi | ● cả tuyến | ● | ● đoạn trong khung | ● đoạn gần |
-| BD13 | Ngựa đi theo mốc | ● ngựa trên tuyến | ● | ● | ● khi gần |
-| BD14 | Ngựa | ● | ● | ● | ● khi gần |
-| BD15 | Ghi chú mốc | ◐ chỉ biểu tượng | ● biểu tượng, rê thấy chữ | ● | — |
-| BD20 | Trứng | ● luôn hiện khi biết | ● | ● | ● (ngoài khung thì chỉ hướng ở mép) |
-| BD21 | Trứng gặp nguy | ● nổi bật | ● | ● | ● chỉ hướng ở mép |
-| BD22 | The Blue | ● vị trí / chỗ thấy cuối, mờ dần | ● | ● | ● khi đang thấy |
-| BD23 | Hướng đi The Blue | ● mũi tên dài | ● | ● | ● |
-| BD30 | Mèo mướp | ● | ● | ● | ● khi gần |
-| BD31 | Việc cô đang làm | ◐ biểu tượng việc | ● nhãn ngắn | ● nhãn | — |
-| BD32 | Tuyến cô định đi | ● cả tuyến nét đứt | ● kèm giờ hẹn báo tin | ● đoạn trong khung | ● đoạn gần |
-| BD33 | Quá hạn báo tin "?" | ● | ● | ● | — |
-| BD34 | Giao việc trinh sát (cách giao: Q2) | ● đặt mốc vùng | ● đặt mốc | ● đặt mốc | — |
-| BD35 | Tin cô báo về | ◐ theo loại tin, hiện ở mức hợp với tin đó, nguồn "Mèo mướp" | ● | ● | ◐ chỉ tin đang thấy |
-| BD40 | Lính đang thấy | ◐ gộp vào nhóm của đồn hoặc tuyến; nhóm sáng lên khi trong nhóm có người đang thấy | ● từng người | ● từng người | ● từng người |
-| BD41 | Lịch tuần, khung giờ | ◐ rê vào đồn: "N tuyến tuần đã biết" | ● tuyến nét đứt, rê thấy khung giờ | ● đoạn trong khung, giờ đi qua từng điểm | — |
-| BD42 | Tin đồn về lính | ◐ vùng chấm mờ nếu tin đồn ở cấp vùng ("lính lục rừng phía Đông") | ● tuyến nét chấm | ● | — |
-| BD43 | Tầm nhìn của lính | — | — | Q8: bỏ hẳn, hoặc chỉ một mũi tên "đang canh hướng…" khi đã quan sát, mờ dần | — |
-| BD44 | Vùng lục soát, báo động | ● vùng | ● rìa nhấp nháy | ● ranh giới rõ | ● khi đứng trong hoặc gần |
-| BD45 | Người đưa tin + ETA | ● mũi tên tới đồn + giờ tới (để quyết định có chặn không) | ● | ● | ● khi đang thấy |
-| BD46 | Pháo sáng, lửa hiệu, tù và | ● | ● | ● | ● |
-| BD47 | Vùng của từng đồn | ● | ● viền khi khu nằm trong vùng | ◐ viền mờ | ◐ tên đồn đang đứng trong; biểu tượng truy nã trên HUD (BD48) |
-| BD48 | Truy nã theo đồn | ● hàng biểu tượng ở mỗi đồn | ● ở đồn trong khung | ◐ chỉ khi rê | ◐ trên HUD khi trong vùng |
-| BD49 | Rê vùng: "đồn này biết" | ● | ● | ● | — |
-| BD50 | Kế hoạch lính đọc từ thư | ◐ mũi tên lớn nét đứt nếu là kế hoạch cấp vùng (dồn quân về hướng X) | ● tuyến cụ thể | ● | — |
-| BD55 | Dân, NPC quen + lịch | ◐ gộp ở làng ("làng: 12 người"), lịch rời làng | ● từng người + lịch | ● | ● khi đang thấy |
-| BD56 | NPC đã gặp (Rich man…) | ● chỗ gặp | ● | ● | — |
-| BD57 | Thú (đã biết loài) | ◐ vùng có bầy / khu săn | ● từng con hoặc bầy | ● | ● khi đang thấy |
-| BD58 | Chưa rõ là ai (xám) | — | ● | ● | ● |
-| BD60 | Dấu vết | ◐ chỉ khói lớn (cháy, lửa trại) vì thấy được từ xa | ◐ cụm "3 dấu vết" theo màu | ● từng dấu + giờ phát hiện | ● dấu mới ở gần |
-| BD61 | Dấu của chính mình (xác giấu…) | ◐ cụm theo khu, để nhớ chỗ có thể bị phát hiện | ● | ● | ● khi gần |
-| BD62 | Dấu chi tiết hết hạn | ● | ● | ● | ● |
-| BD65 | Gói đang bay | ● đường bay + thời gian còn lại | ● | — | ● khi gần |
-| BD66 | Gói đã tới | ◐ biểu tượng gói tới + số tin mới; nội dung xuống đúng mức của từng tin | ● | ● | — |
-| BD67 | Gói mất | ● | ● | — | — |
-| BD68 | Tầm cầu trinh sát | ● vòng phạm vi | ● | ● | ● |
-| BD70 | Tuổi của tin | ● (nhóm lấy tuổi tin mới nhất) | ● | ● | ● |
-| BD71 | Thanh kéo thời gian | ◐ nhóm lính trên tuyến và người đưa tin dịch theo lịch | ● từng người | ● | — |
-| BD72 | Sau khi chết | ● | ● | ● | ● |
-| BD73 | Giờ và thời tiết | ● thanh trên | ● | ● | ● |
-| BD83 | Tin mâu thuẫn | ◐ dấu "!" trên nhóm | ● cả hai nguồn | ● | — |
-| BD90 | Ghim sau thông báo X3 | ● | ● | ● | ● khi gần |
-| BD91 | Chỉ báo hướng trên màn chơi | (màn chơi, không thuộc mức zoom) | | | |
+| # | Câu hỏi |
+| --- | --- |
+| Z-Q1 | CL2: bản đồ chỉ ghi khung giờ ở chỗ giao nhau để người chơi tự so (Lead đề xuất), hay tự tô đỏ đoạn đường trùng giờ? |
+| Z-Q2 | Mở bản đồ lớn thì thời gian có dừng không? Ở tầm chiến đấu, nếu thời gian chạy thì bản đồ dùng được như một màn hình theo dõi trận. |
+| Z-Q3 | CĐ5: hiện vòng tiếng động của chính mình trên bản đồ chiến đấu có quá dễ không? |
+| Z-Q4 | CT2: hiện "có giáp hay không" của từng nhóm khi đã quan sát? |
 
 ## Những điều bản đồ không làm
 
@@ -286,8 +305,6 @@ Tin cũ dần thì mờ đi và hiện tuổi. Tin đến muộn giữ thời đ
 | Q5 | Thời gian dấu chi tiết còn trên bản đồ, phạm vi và tốc độ quả cầu (BD62, BD68)? |
 | Q6 | Lịch có sẵn trong bản nộp Chương 2 gồm chỉ giờ hay cả tuyến đi? |
 | Q7 | Mức mờ/rõ của TN1–TN3 (đang là đề xuất). |
-| Q8 | Tầm nhìn của lính (BD43): bỏ hẳn khỏi bản đồ, hay chỉ ở Z3 một mũi tên "đang canh hướng…" khi đã quan sát? |
-| Q9 | Các mức zoom Z1–Z3 + bản đồ nhỏ và bảng gán tính năng theo mức. |
 
 ## Tham chiếu kỹ thuật
 
