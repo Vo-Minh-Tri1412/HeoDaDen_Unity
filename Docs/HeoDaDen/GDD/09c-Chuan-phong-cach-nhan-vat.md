@@ -36,3 +36,12 @@ Cùng hướng C: khối hình lớn, rõ, dễ đọc; da và chất liệu ch�
 ## Việc kéo theo
 
 Tuxedo giữ hình dáng; khi làm nhân vật tiếp theo, đối chiếu và nâng chất liệu lông/vải của Tuxedo cho cùng chuẩn PC6–PC7 (Đề xuất).
+
+## Concept đã duyệt
+
+| Nhân vật | Phương án | Trạng thái |
+| --- | --- | --- |
+| Mèo mướp | Vòng 5, thân phương án 1, mặt phương án 1 (`SourceArt/Characters/Concepts/round-5/Tabby/option-1/`) | Đã duyệt · 04/12/2026 |
+| The Blue | Vòng 5, phương án 1 (`SourceArt/Characters/Concepts/round-5/TheBlue/option-1/`) | Đã duyệt · 04/12/2026 |
+
+Bước tiếp: Meshy (smart topology, chữ A) rồi Blender, đạt chuẩn Humanoid như Tuxedo (PC5b).
