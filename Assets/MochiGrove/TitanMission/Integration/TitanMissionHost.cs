@@ -708,6 +708,7 @@ namespace MochiGrove.TitanMission.Integration
         private void LateUpdate()
         {
             if (!ready || !actor) return;
+            sandbox.PresentFire(view.Camera, Time.unscaledDeltaTime);
             PresentPlayerAnimationTargets();
             actor.Present();
             PresentScoutAnimation();

@@ -127,6 +127,7 @@ namespace MochiGrove.TitanMission.Editor
                 fields.FindProperty("influenceRadius").floatValue = 1.8f;
                 fields.FindProperty("falloffExponent").floatValue = 1;
                 fields.FindProperty("maximumSeconds").doubleValue = 3;
+                fields.FindProperty("fireIntensity").floatValue = .52f;
             });
             Fields(host.GetComponent<EnvironmentWorldHost>(), fields =>
             {

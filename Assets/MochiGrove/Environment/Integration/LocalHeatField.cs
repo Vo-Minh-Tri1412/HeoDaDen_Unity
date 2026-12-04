@@ -17,6 +17,8 @@ namespace MochiGrove.Environment.Integration
         private readonly List<Bounds> activationAreas = new();
         private readonly HashSet<EnvironmentKey> surfaceKeys = new();
         private readonly Stack<List<LocalHeatSource>> emptyBuckets = new();
+        private readonly List<FireReaction> fireReactions = new();
+        private long nextFireId;
 
         internal LocalHeatField(EnvironmentWorldHost host) => this.host = host;
 
@@ -36,6 +38,34 @@ namespace MochiGrove.Environment.Integration
             EditBuckets(source, true);
             sources.Add(source);
             source.Indexed = true;
+            if (source.FireId == 0 && source.Profile.FireIntensity > 0 && !source.Emitter)
+                source.FireId = ++nextFireId;
+        }
+
+        internal bool ActiveAt(Vector3 point) =>
+            host.Simulation.RegionActive(host.Grid.Region(host.Grid.X(point.x), host.Grid.Z(point.z)));
+
+        internal void CopyFirePresentation(List<FireSourceSnapshot> active, List<FireReaction> reactions)
+        {
+            foreach (var source in sources)
+                if (source.FireId != 0 && ActiveAt(source.To))
+                    active.Add(new FireSourceSnapshot(source));
+            reactions.AddRange(fireReactions);
+            fireReactions.Clear();
+        }
+
+        internal void RecordFireReaction(Vector3 point, float intensity, bool snowMelt)
+        {
+            var reaction = new FireReaction(point, Mathf.Clamp(intensity, .3f, 2.8f), snowMelt);
+            for (int i = 0; i < fireReactions.Count; i++)
+            {
+                var previous = fireReactions[i];
+                // A single water contact can extinguish both a prop and its patch of grass.
+                if (previous.SnowMelt != snowMelt || (previous.Position - point).sqrMagnitude > .0625f) continue;
+                if (reaction.Intensity > previous.Intensity) fireReactions[i] = reaction;
+                return;
+            }
+            if (fireReactions.Count < 64) fireReactions.Add(reaction);
         }
 
         internal void Remove(LocalHeatSource source)
@@ -169,6 +199,7 @@ namespace MochiGrove.Environment.Integration
             creatureFires.Clear();
             buckets.Clear();
             emptyBuckets.Clear();
+            fireReactions.Clear();
         }
 
         private void EditBuckets(LocalHeatSource source, bool add)

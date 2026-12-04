@@ -31,7 +31,7 @@ namespace MochiGrove.Environment.Integration
             if (!matter || !matter.Profile || !body || !host.Bodies.TryKey(body, out bodyKey))
                 throw new InvalidOperationException("MatterStateDriver requires bound ReactiveMatter, profile, and EnvironmentBody.");
             matter.Profile.Validate();
-            presenter = new MatterStatePresenter(matter, pool);
+            presenter = new MatterStatePresenter(matter, pool, host.UsesFirePresentation);
             presenter.Apply(matter.CurrentState);
             host.AfterThermalSolve += Step;
         }
@@ -46,13 +46,14 @@ namespace MochiGrove.Environment.Integration
             stateChanged = null;
         }
 
-        internal void ApplyWet(float amount)
+        internal void ApplyWet(float amount, Vector3 contact)
         {
             if (!matter || !matter.Profile || !matter.Profile.AbsorbsWater) return;
             matter.Wetness = Mathf.Clamp01(matter.Wetness + amount);
             matter.IdleSeconds = 0f;
             if (matter.CurrentState == MatterState.Burning && matter.Wetness >= 0.45f)
             {
+                host.RecordFireReaction(contact, emittedHeat is ThermalInfluence source ? source.Profile.FireIntensity : .7f);
                 matter.RemainingBurnSeconds = 0f;
                 StopHeat();
                 Transition(MatterState.Wet);
@@ -86,7 +87,10 @@ namespace MochiGrove.Environment.Integration
             var fireProfile = matter.Profile.HeatWhileBurning;
             if (!fireProfile && host.UsesLocalHeat) fireProfile = host.DefaultFireHeat;
             if (matter.CurrentState == MatterState.Burning && fireProfile)
+            {
                 EmitHeat(fireProfile, Math.Min(Math.Max(seconds, 0.05), Math.Max(0.05, burnRem)));
+                EnvironmentWorldHost.SetFireFuel(emittedHeat, burnRem / matter.Profile.BurnSeconds);
+            }
             else if (matter.CurrentState != MatterState.Burning)
                 StopHeat();
         }
@@ -142,6 +146,8 @@ namespace MochiGrove.Environment.Integration
 
         private void Transition(MatterState next)
         {
+            if (next == MatterState.Melted)
+                host.RecordFireReaction(body.CaptureVolume().Bounds.center, .65f, snowMelt: true);
             matter.CurrentState = next;
             matter.IdleSeconds = 0f;
             presenter?.Apply(next);

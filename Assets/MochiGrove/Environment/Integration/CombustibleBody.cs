@@ -51,6 +51,13 @@ namespace MochiGrove.Environment.Integration
             ReturnOrDestroyFlame();
         }
 
+        internal void QuenchByWater(Vector3 contact)
+        {
+            if (!IsBurning) return;
+            host?.RecordFireReaction(contact, heat is ThermalInfluence source ? source.Profile.FireIntensity : .7f);
+            Quench();
+        }
+
         internal void Bind(EnvironmentWorldHost environment)
         {
             if (host == environment) return;
@@ -103,6 +110,7 @@ namespace MochiGrove.Environment.Integration
                 if (!fireProfile && host.UsesLocalHeat) fireProfile = host.DefaultFireHeat;
                 if (fireProfile) EmitHeat(fireProfile, interval);
                 SecondsRemaining -= interval;
+                EnvironmentWorldHost.SetFireFuel(heat, (float)(SecondsRemaining / material.BurnSeconds));
                 if (SecondsRemaining <= .000001) FinishBurn();
             }
             else if (host.TryReadBody(body, out var sample) && sample.Active)
@@ -170,7 +178,7 @@ namespace MochiGrove.Environment.Integration
 
         private void ShowFlame()
         {
-            if (flame) return;
+            if (flame || host && host.UsesFirePresentation) return;
             if (host != null && host.VfxPool != null)
             {
                 Vector3 pos = firePoint.HasValue ? transform.TransformPoint(firePoint.Value) : fireAnchor.position;

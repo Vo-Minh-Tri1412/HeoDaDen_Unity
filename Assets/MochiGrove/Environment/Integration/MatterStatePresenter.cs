@@ -10,15 +10,17 @@ namespace MochiGrove.Environment.Integration
 
         private readonly ReactiveMatter matter;
         private readonly ReactiveVfxPool vfxPool;
+        private readonly bool sharedFirePresentation;
         private readonly Renderer[] renderers;
         private readonly MaterialPropertyBlock block = new();
         private GameObject persistentVfx;
         private MatterState lastState = (MatterState)(-1);
 
-        internal MatterStatePresenter(ReactiveMatter owner, ReactiveVfxPool pool)
+        internal MatterStatePresenter(ReactiveMatter owner, ReactiveVfxPool pool, bool sharedFirePresentation)
         {
             matter = owner;
             vfxPool = pool;
+            this.sharedFirePresentation = sharedFirePresentation;
             var root = owner.VisualRoot ? owner.VisualRoot : owner.transform;
             renderers = root.GetComponentsInChildren<Renderer>(true);
         }
@@ -61,7 +63,8 @@ namespace MochiGrove.Environment.Integration
             Color tint = hasVisual && visual.tint.a > 0.001f ? visual.tint : Color.white;
             ApplyTint(state == MatterState.Normal ? Color.white : tint, clear: state == MatterState.Normal && tint == Color.white);
 
-            if (hasVisual && visual.vfxPrefab && vfxPool != null)
+            bool sharedEffect = sharedFirePresentation && state is MatterState.Burning or MatterState.Charred or MatterState.Melted;
+            if (!sharedEffect && hasVisual && visual.vfxPrefab && vfxPool != null)
             {
                 Transform anchor = matter.EffectAnchor ? matter.EffectAnchor : matter.transform;
                 Vector3 pos = matter.ContactPoint ?? anchor.position;

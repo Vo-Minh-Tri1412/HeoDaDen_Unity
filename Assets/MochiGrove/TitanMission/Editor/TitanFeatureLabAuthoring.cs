@@ -188,6 +188,7 @@ namespace MochiGrove.TitanMission.Editor
                     new Vector3(.16f, .62f, .16f), "Wood", new Color(.36f, .18f, .09f), true);
                 var tip = Box(pole.transform, "Torch flame", PrimitiveType.Sphere, new Vector3(2.5f, 1.27f, -3.8f),
                     new Vector3(1.5f, .18f, 1.5f), "Flame", new Color(1, .49f, .18f), false);
+                tip.GetComponent<Renderer>().enabled = false;
                 var emitter = tip.AddComponent<EnvironmentThermalEmitter>();
                 torchTip = tip.transform;
                 torchHeat = AssetDatabase.LoadAssetAtPath<ThermalSourceProfile>(

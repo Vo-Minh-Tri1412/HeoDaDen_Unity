@@ -84,18 +84,9 @@ namespace MochiGrove.TitanMission.Integration
                     text.AppendLine(sandbox.IsWarm ? "Player is being warmed." : "Player is outside the effective heat.");
                     text.AppendLine($"Warmth {vitals.Warmth:0.0} · {(sandbox.IsChilled ? "Chilled" : "Not chilled")}");
                     if (Session.Data.sandbox.fireUntil > Session.Data.clock)
-                    {
-                        var point = Session.Data.sandbox.firePosition;
-                        var radius = sandbox.LabCampfireRadius;
-                        text.AppendLine($"Campfire heat radius {radius:0.0} m");
-                        LabRing(lines[0], point + Vector3.up * .04f, radius, new Color(1, .52f, .22f));
-                    }
+                        text.AppendLine($"Campfire heat radius {sandbox.LabCampfireRadius:0.0} m");
                     if (featureLab.TorchTip)
-                    {
-                        var point = featureLab.TorchTip.position;
                         text.AppendLine($"Torch heat radius {featureLab.TorchRadius:0.0} m");
-                        LabRing(lines[1], new Vector3(point.x, .07f, point.z), featureLab.TorchRadius, new Color(1, .8f, .25f));
-                    }
                     DescribeLabMaterials(text, materials);
                     break;
                 case 3:

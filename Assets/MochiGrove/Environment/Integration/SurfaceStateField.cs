@@ -190,13 +190,17 @@ namespace MochiGrove.Environment.Integration
                 if (nextMelt > cell.r) { cell.r = nextMelt; mod = true; }
                 if (cell.g > 0) { cell.g = (byte)Math.Max(0, cell.g - 40); mod = true; }
                 if (cell.a < 180) { cell.a = 180; mod = true; }
-                if (steamPrefab && host && host.Terrain != null && (!steamCooldown.TryGetValue(key, out float readyAt) || now >= readyAt))
+                if ((steamPrefab || host && host.UsesFirePresentation && mod) && host && host.Terrain != null &&
+                    (!steamCooldown.TryGetValue(key, out float readyAt) || now >= readyAt))
                 {
                     steamCooldown[key] = now + 0.75f;
                     Vector3 spawnPos = worldPos;
                     if (host.Terrain.Height(worldPos.x, worldPos.z, out float gy))
                         spawnPos.y = gy + 0.08f;
-                    vfxPool?.Rent(steamPrefab, null, spawnPos, Quaternion.identity, Vector3.one, 1.8f);
+                    if (host.UsesFirePresentation)
+                        host.RecordFireReaction(spawnPos, .6f, snowMelt: true);
+                    else
+                        vfxPool?.Rent(steamPrefab, null, spawnPos, Quaternion.identity, Vector3.one, 1.8f);
                 }
             }
             else if (profile.CanFreeze && temperatureCelsius <= profile.FreezeBelowCelsius)
@@ -273,12 +277,15 @@ namespace MochiGrove.Environment.Integration
                 {
                     burnTimer[idx] = 0f;
                     burningCount = Mathf.Max(0, burningCount - 1);
-                    if (steamPrefab && vfxPool != null && host && host.Ready)
+                    if (host && host.Ready && (host.UsesFirePresentation || steamPrefab && vfxPool != null))
                     {
                         int tx = idx % Resolution;
                         int tz = idx / Resolution;
                         Vector3 pos = TexelCenterToWorld(tx, tz) + Vector3.up * 0.08f;
-                        vfxPool.Rent(steamPrefab, null, pos, Quaternion.identity, Vector3.one * 0.85f, 1.4f);
+                        if (host.UsesFirePresentation)
+                            host.RecordFireReaction(pos, .5f);
+                        else
+                            vfxPool.Rent(steamPrefab, null, pos, Quaternion.identity, Vector3.one * 0.85f, 1.4f);
                     }
                     continue;
                 }
@@ -353,7 +360,7 @@ namespace MochiGrove.Environment.Integration
                 activeVfxCenters.Add(wp);
             }
 
-            if (burningPrefab && vfxPool != null)
+            if (!host.UsesFirePresentation && burningPrefab && vfxPool != null)
             {
                 chosenVfxCenters.Clear();
                 for (int i = 0; i < activeVfxCenters.Count && chosenVfxCenters.Count < MaxFireVfx; i++)
@@ -447,13 +454,15 @@ namespace MochiGrove.Environment.Integration
         {
             liveGrass.Clear();
             expiredGrass.Clear();
-            var profile = fireHeatProfile.Snapshot().ForFireSize(TexelSize * .3f);
+            var profile = fireHeatProfile.Snapshot().ForFireSize(TexelSize * .3f).WithFire(.34f, scorchesSurface: true);
             foreach (var position in activeVfxCenters)
             {
                 var key = new Vector2Int(Mathf.FloorToInt(position.x), Mathf.FloorToInt(position.z));
                 liveGrass.Add(key);
                 if (!grassHeat.TryGetValue(key, out var source))
                     grassHeat.Add(key, source = new LocalHeatSource(Guid.Empty, profile));
+                if (TryWorldToTexel(position.x, position.z, out int tx, out int tz))
+                    source.FireFuel = Mathf.Clamp01(burnTimer[tz * Resolution + tx] / FireLifetimeSeconds);
                 Vector3 flame = position + Vector3.up * .2f;
                 host.LocalHeat.Move(source, flame, flame);
             }
@@ -472,6 +481,7 @@ namespace MochiGrove.Environment.Integration
             UpdateOrigin();
             int r = radius <= TexelSize * 0.5f ? 0 : Mathf.Clamp(Mathf.CeilToInt(radius / TexelSize), 1, 6);
             if (!TryWorldToTexel(worldPos.x, worldPos.z, out int cx, out int cz)) return;
+            bool quenched = false;
             for (int dz = -r; dz <= r; dz++)
             for (int dx = -r; dx <= r; dx++)
             {
@@ -483,10 +493,12 @@ namespace MochiGrove.Environment.Integration
                 cell.a = 220;
                 cell.b = (byte)Math.Max(0, cell.b - 60);
                 pixels[idx] = cell;
+                quenched |= burnTimer[idx] > 0f;
                 burnTimer[idx] = 0f;
                 spreadCooldown[idx] = 0f;
             }
             dirty = true;
+            if (quenched && host) host.RecordFireReaction(worldPos, .65f);
         }
 
         public bool IgniteGrassImpact(Vector3 worldPos, float radius)
@@ -523,7 +535,7 @@ namespace MochiGrove.Environment.Integration
             if (!anyIgnited) return false;
             dirty = false;
             PushGlobals();
-            if (burningPrefab && vfxPool != null && host && host.Ready)
+            if (host && host.Ready && !host.UsesFirePresentation && burningPrefab && vfxPool != null)
             {
                 Vector3 flamePos = worldPos;
                 if (host.Terrain != null && host.Terrain.Height(worldPos.x, worldPos.z, out float gy))

@@ -28,7 +28,8 @@ namespace MochiGrove.Environment.Integration
             Profile = profile;
             Footprint = footprint;
             CacheLocalExposure = cacheLocalExposure;
-            if (lease == null) LocalSource = new LocalHeatSource(identity.Owner, profile);
+            if (lease == null)
+                LocalSource = new LocalHeatSource(identity.Owner, cacheLocalExposure ? profile : profile.WithFire(0));
         }
         public ThermalFailure Apply(SweptInfluenceInterval interval) => IsActive ? owner.Apply(this, interval) : ThermalFailure.StaleLease;
         public void Dispose() { var previous = owner; owner = null; if (previous != null) previous.Close(this); }

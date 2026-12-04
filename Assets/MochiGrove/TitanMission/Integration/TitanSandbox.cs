@@ -21,6 +21,7 @@ namespace MochiGrove.TitanMission.Integration
     public sealed class TitanSandbox : MonoBehaviour
     {
         private static readonly AgentId CampfireSource = new("campfire");
+        private FireVfxPresenter fireVfx;
         [SerializeField] private EnvironmentWorldHost environment;
         [SerializeField] private Transform placedMatter;
         [SerializeField] private ReactiveWorldObjects reactiveWorld;
@@ -112,12 +113,13 @@ namespace MochiGrove.TitanMission.Integration
             if (!environment || !field)
                 throw new InvalidOperationException("Sandbox projectiles require a streamed field and a thermal host.");
             environment.Initialize(field.World, clock, true);
+            if (environment.UsesLocalHeat) environment.EnableFirePresentation();
             field.BindEnvironment(environment);
             return environment.ProjectileObservers;
         }
 
         internal void BindCreatureThermal(ElementalActorState state) =>
-            state.BindEnvironment(environment, fireView ? fireView.gameObject : null);
+            state.BindEnvironment(environment, !environment.UsesFirePresentation && fireView ? fireView.gameObject : null);
 
         internal bool HasReactiveWorld => reactiveWorld;
         internal WorldObjectChange[] CaptureWorldChanges() => reactiveWorld ? reactiveWorld.Capture() : null;
@@ -132,6 +134,11 @@ namespace MochiGrove.TitanMission.Integration
                 owner.Session.Data.sandbox == null || !inventory.Items.ContainsKey(lureEgg.Id))
                 throw new InvalidOperationException("Sandbox scene bindings are incomplete.");
             host = owner; bag = inventory;
+            if (environment.UsesFirePresentation)
+            {
+                fireVfx = new FireVfxPresenter(environment, transform);
+                fireView.gameObject.SetActive(false);
+            }
             environment.SetFocusTarget(host.Actor.transform);
             if (meadowGrass)
                 meadowGrass.Bind(host.Field, environment, host.Actor.transform,
@@ -301,7 +308,7 @@ namespace MochiGrove.TitanMission.Integration
 
         private bool OpenFire(Vector3 point, int sequence, out IThermalInfluence effect)
         {
-            var profile = heat.Snapshot();
+            var profile = heat.Snapshot().WithFire(1, scorchesSurface: true);
             return environment.Influences.TryOpen(new SourceIdentity(runtimeScope, sequence), profile,
                 new Bounds(point, Vector3.one * (2 * profile.Radius)), out effect) == ThermalFailure.None;
         }
@@ -493,6 +500,7 @@ namespace MochiGrove.TitanMission.Integration
                 if (pendingHeatSeconds > 0 && (expired || clock.Tick % 6 == 0))
                 {
                     expired |= fire.Apply(new SweptInfluenceInterval(State.firePosition, State.firePosition, pendingHeatSeconds)) != ThermalFailure.None;
+                    EnvironmentWorldHost.SetFireFuel(fire, (float)((State.fireUntil - now) / fireSeconds));
                     pendingHeatSeconds = 0;
                 }
                 if (expired)
@@ -605,6 +613,7 @@ namespace MochiGrove.TitanMission.Integration
 
         private void ShowFire(bool active)
         {
+            if (fireVfx != null) return;
             fireView.position = State.firePosition;
             fireView.gameObject.SetActive(active);
         }
@@ -670,6 +679,8 @@ namespace MochiGrove.TitanMission.Integration
 
         internal void Close()
         {
+            fireVfx?.Dispose();
+            fireVfx = null;
             if (bag?.Bag?.Ledger != null) bag.Bag.Ledger.Changed -= MarkInteractionsDirty;
             interactionsDirty = false;
             utilityCasts.Clear();
@@ -702,5 +713,7 @@ namespace MochiGrove.TitanMission.Integration
             warmthBody = null;
             eggBody = null;
         }
+
+        internal void PresentFire(Camera camera, float elapsed) => fireVfx?.Present(camera, elapsed);
     }
 }

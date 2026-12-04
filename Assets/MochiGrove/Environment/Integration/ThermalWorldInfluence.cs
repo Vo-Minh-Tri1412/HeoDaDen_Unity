@@ -87,7 +87,11 @@ namespace MochiGrove.Environment.Integration
             if (host.UsesLocalHeat)
             {
                 long duration = Math.Max(1, (long)Math.Ceiling(impactSeconds * SimulationClock.TicksPerSecond));
-                host.LocalHeat.StampContact(sourcePosition, profile, host.Simulation.Tick + duration + 1);
+                // Contact heat is still sampled at the original point. A visible residue is only
+                // authored for upward-facing world surfaces, such as where a bolt lands in grass.
+                bool ground = surface && normal.y > .55f && surface.GetComponentInParent<IElementalReactive>() == null;
+                var contactProfile = profile.WithFire(ground ? profile.FireIntensity : 0, ground);
+                host.LocalHeat.StampContact(sourcePosition, contactProfile, host.Simulation.Tick + duration + 1);
             }
             else if (!Apply(sourcePosition, sourcePosition, impactSeconds)) return false;
             notified.Clear();

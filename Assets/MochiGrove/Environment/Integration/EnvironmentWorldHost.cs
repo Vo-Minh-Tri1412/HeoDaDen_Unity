@@ -52,6 +52,30 @@ namespace MochiGrove.Environment.Integration
         public long TotalIntegratedInfluenceSamples => influences?.IntegratedSamples ?? 0;
         public ThermalWorld Simulation => domain;
         public bool UsesLocalHeat => LocalHeat != null;
+        public bool UsesFirePresentation { get; private set; }
+
+        public void EnableFirePresentation() => UsesFirePresentation = true;
+
+        public void ReadFirePresentation(List<FireSourceSnapshot> active, List<FireReaction> reactions)
+        {
+            active.Clear();
+            reactions.Clear();
+            if (Ready && UsesFirePresentation)
+                LocalHeat?.CopyFirePresentation(active, reactions);
+        }
+
+        public bool FireRegionActive(Vector3 point) => Ready && LocalHeat?.ActiveAt(point) == true;
+
+        internal void RecordFireReaction(Vector3 position, float intensity, bool snowMelt = false)
+        {
+            if (UsesFirePresentation) LocalHeat?.RecordFireReaction(position, intensity, snowMelt);
+        }
+
+        public static void SetFireFuel(IThermalInfluence influence, float fraction)
+        {
+            if (influence is ThermalInfluence { LocalSource: { } source })
+                source.FireFuel = Mathf.Clamp01(fraction);
+        }
         public long LocalHeatSample => domain == null ? -1 : domain.Tick / solveInterval;
         public double HeatDeltaAt(Vector3 point, Component excludedEmitter = null) =>
             Ready && ThermalVolume.Finite(point) ? LocalHeat?.DeltaAt(point, excludedEmitter) ?? 0 : 0;

@@ -17,3 +17,4 @@ MonoBehaviour:
   falloffExponent: 1
   maximumSeconds: 3
   peakDeltaCelsius: 320
+  fireIntensity: 0.52

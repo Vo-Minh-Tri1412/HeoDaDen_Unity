@@ -24,6 +24,7 @@
         "Unity.ugui",
         "MochiGrove.Environment.Runtime",
         "MochiGrove.Environment.Integration",
+        "MochiGrove.Vfx.Runtime",
         "Unity.RenderPipelines.Core.Runtime",
         "Unity.RenderPipelines.Universal.Runtime"
     ]

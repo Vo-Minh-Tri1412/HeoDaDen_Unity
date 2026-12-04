@@ -68,9 +68,9 @@ namespace MochiGrove.Environment.Integration
             if (surface)
             {
                 var directFuel = surface.GetComponentInParent<CombustibleBody>();
-                if (directFuel) directFuel.Quench();
+                if (directFuel) directFuel.QuenchByWater(point);
                 var driver = surface.GetComponentInParent<MatterStateDriver>();
-                if (driver) driver.ApplyWet(0.75f);
+                if (driver) driver.ApplyWet(0.75f, point);
             }
             QuenchAt(point);
             TrySpawnPuddle(point);
@@ -95,12 +95,12 @@ namespace MochiGrove.Environment.Integration
                 if (driver &&
                     (!Physics.Linecast(origin, collider.ClosestPoint(origin), out var dHit, walls, QueryTriggerInteraction.Ignore) ||
                      dHit.collider.transform.IsChildOf(driver.transform)))
-                    driver.ApplyWet(0.75f);
+                    driver.ApplyWet(0.75f, collider.ClosestPoint(origin));
                 var fuel = collider.GetComponentInParent<CombustibleBody>();
                 if (!fuel || !fuel.IsBurning) continue;
                 if (Physics.Linecast(origin, collider.ClosestPoint(origin), out var hit, walls, QueryTriggerInteraction.Ignore) &&
                     !hit.collider.transform.IsChildOf(fuel.transform)) continue;
-                fuel.Quench();
+                fuel.QuenchByWater(collider.ClosestPoint(origin));
             }
         }
 
@@ -120,12 +120,12 @@ namespace MochiGrove.Environment.Integration
                 if (driver &&
                     (!Physics.Linecast(point, collider.ClosestPoint(point), out var dHit, walls, QueryTriggerInteraction.Ignore) ||
                      dHit.collider.transform.IsChildOf(driver.transform)))
-                    driver.ApplyWet(0.75f);
+                    driver.ApplyWet(0.75f, collider.ClosestPoint(point));
                 var fuel = collider.GetComponentInParent<CombustibleBody>();
                 if (!fuel || !fuel.IsBurning) continue;
                 if (Physics.Linecast(point, collider.ClosestPoint(point), out var hit, walls, QueryTriggerInteraction.Ignore) &&
                     !hit.collider.transform.IsChildOf(fuel.transform)) continue;
-                fuel.Quench();
+                fuel.QuenchByWater(collider.ClosestPoint(point));
             }
         }
 
