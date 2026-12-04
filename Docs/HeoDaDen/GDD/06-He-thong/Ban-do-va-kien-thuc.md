@@ -2,13 +2,49 @@
 
 ## Mục đích trong gameplay
 
-Cho Tuxedo lập kế hoạch bằng dữ liệu nhân vật có thể biết. Bản đồ trống có thể vẫn có lính hoặc thú ở đó.
+Trò chơi là một câu đố về thông tin và thời điểm. Bản đồ chứa gần hết những gì Tuxedo biết, nên đây là màn hình người chơi dùng nhiều nhất để lập kế hoạch. Bản đồ chỉ hiện điều nhân vật thực sự biết. Một chỗ trống trên bản đồ vẫn có thể có lính hoặc thú (W29).
+
+Tác giả xếp bản đồ là phần quan trọng nhất của UI (04/12/2026). Tài liệu này ghi **toàn bộ tính năng** của bản đồ. Mọi ảnh concept, bản dựng UI và ca kiểm về bản đồ đều dựa vào đây. Các ảnh concept bản đồ ngày 04/12/2026 **không được duyệt**.
 
 ## Người chơi làm gì
 
-Tra tên hoặc nhóm, bật/tắt lớp theo màu/nguồn/dấu. Rê trên tuyến đã học để xem khung giờ, kéo thời gian để tra lịch đã biết. Đọc sổ nguồn, lúc quan sát và lúc nhận. Dùng mắt, quả cầu, tài liệu và lời kể để tìm thêm tin.
+- Mở bản đồ để biết mình, trứng, Mèo mướp, lính, dân và thú đang ở đâu, hoặc từng ở đâu.
+- Phân biệt điều thấy tận mắt, lịch đã học, tin đồn và tin cũ.
+- Đặt mốc, vạch đường, xem trước lính sẽ ở đâu vào một giờ nhất định.
+- Theo dõi gói tin qua quả cầu.
+- Biết từng đồn đang biết gì về mình.
+- Tra sổ để xem tin nào đến từ đâu và từ lúc nào.
 
-## Luật
+Muốn biết thêm thì phải tự đi tìm: dùng mắt, quả cầu, thư, tài liệu, lời kể.
+
+## Nguyên tắc chung
+
+| ID | Nguyên tắc | Trạng thái |
+| --- | --- | --- |
+| N1 | **Chỉ hiện điều Tuxedo biết.** Không có radar, không tự cập nhật vị trí của người đã khuất tầm nhìn. Bản đồ không thấy tương lai, trừ lịch và kế hoạch đã học (nét đứt). | Đã chốt · 03/12/2026 (W22, W29) |
+| N2 | **Bản đồ trống không có nghĩa là an toàn.** | Đã chốt · 03/12/2026 (W29) |
+| N3 | **Mọi tin đều có nguồn và tuổi.** Tin đến muộn vẫn giữ thời điểm quan sát gốc. Các nguồn khác nhau (tận mắt, lịch, lời đồn, thư) có thể mâu thuẫn; mỗi nguồn giữ riêng, không gộp làm một. | Đã chốt · 03/12/2026 |
+| N4 | **Tinh gọn.** Nền địa hình đơn giản để các lớp trạng thái nổi bật. Ít chữ, đọc bằng màu, kiểu nét, độ mờ và biểu tượng. | Đã chốt hướng · 04/12/2026 (UI15) |
+| N5 | **Một ngôn ngữ đọc cho mọi thứ.** Màu cho biết ai (B1), kiểu nét cho biết chắc tới đâu (B2), độ mờ cho biết tin cũ bao lâu (B3), biểu tượng cho biết là loại gì (B4). Bản đồ lớn, bản đồ nhỏ và sổ ghi dùng chung quy ước này. | Đã chốt · 03/12/2026 |
+| N6 | **Không có hành động đặt sẵn.** Bản đồ không có nút kiểu "tới đây để làm X". Mốc và đường đi là do người chơi tự đặt. | Đã chốt · 04/12/2026 (theo nguyên tắc "luật thế giới, không kịch bản") |
+
+## Ba dạng bản đồ
+
+| ID | Dạng | Nội dung | Trạng thái |
+| --- | --- | --- | --- |
+| BD1 | **Bản đồ nhỏ** (góc trên phải) | Luôn nổi bật và vẫn hiện khi tắt HUD (UI1, UI3). Hiện vị trí và hướng của Tuxedo, giờ và thời tiết. Cũng hiện những thứ đang ở gần: trứng, Mèo mướp, ngựa, mốc gần nhất, lính đang thấy tận mắt, vùng đồn đang đứng. Không hiện tin cũ hay tin đồn, để khỏi rối. | Đã chốt phần sống còn · 04/12/2026. Nội dung chi tiết: Đề xuất · 04/12/2026 |
+| BD2 | **Bản đồ lớn** (phím M) | Đủ mọi lớp, mọi công cụ: lọc, tìm, kéo thời gian, sổ ghi, đặt mốc. Mở bản đồ lớn **không dừng thời gian** của thế giới. | Đã chốt mở bằng M · 02/12/2026. Thời gian chạy khi mở: Đề xuất · 04/12/2026 |
+| BD3 | **Chế độ gọn** (trong bản đồ lớn) | Chỉ giữ thứ thiết yếu để xem nhanh khi đang di chuyển: mình, trứng, Mèo mướp, mốc, tuyến định đi, lính đang thấy, vùng báo động. | Đề xuất · 04/12/2026 |
+
+## Nền bản đồ
+
+| ID | Nội dung | Trạng thái |
+| --- | --- | --- |
+| BD4 | Các mảng đơn giản cho tuyết, rừng, sông và hồ, vách núi, đường mòn, cầu, làng, đồn, các mốc địa danh đã biết. **Bỏ** đường đồng mức, tọa độ, thước tỷ lệ, chú thích sinh cảnh và số liệu kiểu "Mapped settlements" (C4). | Đã chốt hướng · 04/12/2026 |
+| BD5 | Đường đi và cầu có thể đổi trạng thái theo luật thế giới (cầu bị phá, đường bị chặn). Bản đồ chỉ cập nhật khi Tuxedo biết, và ghi nguồn như mọi tin khác. | Đề xuất · 04/12/2026 |
+| BD6 | Có hay không vùng chưa khám phá (sương mờ) cho những chỗ Tuxedo chưa từng đến hay chưa có bản đồ. | **Mở**: cần tác giả chốt |
+
+## Cách đọc (quy ước chung)
 
 | Trục | Câu hỏi | Giá trị | Trạng thái |
 |---|---|---| --- |
@@ -17,14 +53,6 @@ Tra tên hoặc nhóm, bật/tắt lớp theo màu/nguồn/dấu. Rê trên tuy�
 | **B3 Độ mờ** | Biết từ bao giờ? | Vừa biết (rõ) · Đang cũ dần (mờ dần, hover hiện "thấy cách đây X phút") · Rất cũ (sau khi chết và thế giới tua thời gian) | Đã chốt · 03/12/2026 |
 | **B4 Biểu tượng** | Đó là loại gì? | Người · Thú · Dấu vết (chân, khói, máu, xác) · Tín hiệu (pháo sáng) · Vùng (lục soát, tầm nhìn) · Gói tin | Đã chốt · 03/12/2026 |
 | **B5 Gói tin** | Tin đã tới chưa? | Đang bay (quả cầu di chuyển, có thời gian còn lại) · Đã tới (nội dung hiện lên bản đồ, kèm thời điểm tới) · Mất hoặc bị chặn | Đã chốt · 03/12/2026 |
-
-| ID | Luật | Trạng thái |
-| --- | --- | --- |
-| X3 | Thông báo nhỏ sau sự cố thực sự đã xảy ra, ví dụ khi NPC báo lính xong. | Đã chốt · 03/12/2026 |
-| W22 | Thấy qua mắt/cầu cho vị trí hiện tại. Tuyến đã học là dự đoán có nguồn. Tuyến lính đỏ, tuyến đồng minh xanh dương, thêm nét đứt hoặc dấu hỏi khi không chắc. Màu theo B1 quyết định cách đọc thống nhất. | Đã chốt · 03/12/2026 |
-| W24 | Chỉ hiển thị nội dung gói đã tới, đánh dấu nơi quả cầu đang bay và tình trạng giao. | Đã chốt · 03/12/2026 |
-| W29 | Chưa thấy trên bản đồ ≠ không tồn tại. | Đã chốt · 03/12/2026 |
-| Công cụ | Sổ lưu tuổi và nguồn. Vùng lục soát mảng đỏ, quạt mờ cho tầm nhìn đã quan sát. Người đưa tin đã thấy dùng mũi tên đỏ và thời gian tới; pháo sáng có ký hiệu riêng. | Đã chốt · 03/12/2026 |
 
 ### M1–M24 · Quy ước bản đồ của người chơi
 
@@ -57,17 +85,139 @@ W23 ghi nhận tác giả đồng ý với M1–M24. M6 áp dụng điều kiệ
 | M23 | Thanh kéo thời gian | Kéo tới giờ X để xem lính sẽ ở đâu — chỉ cho tuyến đã biết lịch (M9) | Đã chốt · 03/12/2026 |
 | M24 | Sổ ghi | Danh sách mọi thứ đã biết kèm nguồn và thời gian | Đã chốt · 03/12/2026 |
 
+## Danh mục tính năng
+
+Mỗi tính năng dưới đây ghi rõ: bản đồ hiện gì, Tuxedo có tin đó từ đâu, người chơi thao tác thế nào. "Nhỏ" và "Lớn" cho biết tính năng có trên bản đồ nhỏ (BD1) hay bản đồ lớn (BD2).
+
+### A. Tuxedo và kế hoạch của mình (trắng)
+
+| ID | Tính năng | Hiện gì | Thao tác | Ở đâu | Trạng thái |
+| --- | --- | --- | --- | --- | --- |
+| BD10 | Vị trí của mình | Biểu tượng Tuxedo kèm hướng nhìn, luôn chính xác | Phím về vị trí mình trên bản đồ lớn | Nhỏ + Lớn | Đã chốt · 02/12/2026 |
+| BD11 | Đặt mốc | Ghim trắng tại chỗ người chơi chọn | **Chuột trái** để đặt (C1). Có thể đặt nhiều mốc. Chọn mốc rồi xoá | Lớn (mốc gần hiện cả trên Nhỏ) | Đã chốt chuột trái · 04/12/2026. Số mốc tối đa: Mở |
+| BD12 | Tuyến định đi | Nét đứt trắng nối các mốc theo thứ tự đặt | Tự hiện khi có từ hai mốc | Nhỏ + Lớn | Đề xuất · 04/12/2026 |
+| BD13 | Đi theo mốc | Cưỡi ngựa theo waypoint (phím Z) | Bật hoặc tắt tự đi; ngựa hoảng thì tự đi bị ngắt | Lớn | Đã chốt ngựa theo waypoint · 02/12/2026. Phím Z: Đề xuất |
+| BD14 | Ngựa | Vị trí ngựa (xanh dương) khi thấy hoặc khi nó đang đi theo mốc | — | Nhỏ + Lớn | Đã chốt · 03/12/2026 (M2) |
+| BD15 | Ghi chú cho mốc | Một chữ hoặc biểu tượng ngắn người chơi tự gắn cho mốc ("đặt trứng", "chỗ phục") | Chọn mốc rồi chọn biểu tượng | Lớn | Đề xuất · 04/12/2026 |
+
+### B. Trứng và The Blue (tím)
+
+| ID | Tính năng | Hiện gì | Có tin từ đâu | Ở đâu | Trạng thái |
+| --- | --- | --- | --- | --- | --- |
+| BD20 | Trứng | Trứng tím **luôn hiện khi Tuxedo biết nó ở đâu**: đang mang, vừa đặt, Mèo mướp đang giữ, ở trong tổ. Nếu trứng bị di chuyển mà Tuxedo không thấy thì giữ vị trí cuối, mờ dần (M13) | Tận mắt, tự đặt, báo của Mèo mướp | Nhỏ + Lớn | Đã chốt · 04/12/2026 (C3, M5) |
+| BD21 | Trứng gặp nguy | Cảnh báo trên bản đồ khi Mèo mướp báo trứng gặp nguy (T8) | Mèo mướp | Nhỏ + Lớn | Đã chốt · 03/12/2026 |
+| BD22 | The Blue | Vị trí khi thấy tận mắt (nét liền). Khi khuất thì giữ vị trí cuối và mờ dần. Dấu chân lớn là dấu vết (BD60), không tự xác nhận là Titan | Tận mắt, dấu chân, báo của đồng minh | Nhỏ + Lớn | Đã chốt · 03/12/2026 |
+| BD23 | Hướng đi của The Blue | Mũi tên tím theo hướng thấy nó đi lần cuối | Tận mắt | Lớn | Đề xuất · 04/12/2026 |
+
+### C. Mèo mướp (xanh dương)
+
+| ID | Tính năng | Hiện gì | Có tin từ đâu | Ở đâu | Trạng thái |
+| --- | --- | --- | --- | --- | --- |
+| BD30 | Vị trí Mèo mướp | Nét liền khi thấy tận mắt. Khi không thấy thì hiện vị trí theo báo cáo cuối, mờ theo tuổi | Tận mắt, gói tin quả cầu | Nhỏ + Lớn | Đã chốt · 03/12/2026 |
+| BD31 | Việc đang làm | Nhãn ngắn cạnh biểu tượng: trinh sát, canh trứng, dọn thú… | Lúc giao việc, báo cáo | Lớn | Đã chốt · 03/12/2026 (T1) |
+| BD32 | Tuyến cô định đi | Nét đứt xanh dương từ lúc nhận việc | Lúc giao việc | Nhỏ + Lớn | Đã chốt · 03/12/2026 (T1) |
+| BD33 | Quá hạn báo tin | Dấu "?" cạnh tuyến khi tới giờ hẹn mà chưa có tin | Đồng hồ hẹn | Lớn | Đã chốt · 03/12/2026 (M11) |
+| BD34 | Giao việc trinh sát | Người chơi đặt mốc (BD11) rồi giao việc cho cô. Cô có thể từ chối nếu tuyến quá nhiều lính hoặc cô thiếu mana (T1) | Mốc + lời nói | Lớn | Luật giao việc: Đã chốt · 03/12/2026. **Giao qua đâu (gặp mặt hay qua quả cầu, từ xa trên bản đồ được không): Mở** |
+| BD35 | Thứ cô biết | Những gì cô báo về đều hiện lên bản đồ theo màu và kiểu nét thường, với nguồn ghi "Mèo mướp" | Gói tin | Lớn | Đã chốt · 03/12/2026 |
+
+### D. Lính và đồn (đỏ)
+
+| ID | Tính năng | Hiện gì | Có tin từ đâu | Ở đâu | Trạng thái |
+| --- | --- | --- | --- | --- | --- |
+| BD40 | Lính đang thấy | Nét liền đỏ, chỉ vị trí hiện tại | Tận mắt, cầu trinh sát | Nhỏ + Lớn | Đã chốt · 03/12/2026 (M8) |
+| BD41 | Lịch tuần đã học | Nét đứt đỏ theo tuyến. Hover vào một điểm trên tuyến thì hiện khung giờ lính ở đó (M22) | Kiến thức từ kinh đô (có sẵn trong bản Chương 2) | Lớn | Đã chốt · 03–04/12/2026 |
+| BD42 | Tin đồn về lính | Nét chấm đỏ | Lời dân, thư | Lớn | Đã chốt · 03/12/2026 (M10) |
+| BD43 | Tầm nhìn của lính | Quạt mờ, chỉ có khi đã quan sát lính đó đủ kỹ | Tận mắt | Lớn | Đã chốt · 03/12/2026 (M17) |
+| BD44 | Vùng lục soát, báo động | Mảng đỏ trong suốt, rìa nhấp nháy | Tận mắt, nghe báo động, tin | Nhỏ + Lớn | Đã chốt · 03/12/2026 (M16) |
+| BD45 | Người đưa tin | Mũi tên đỏ từ người đưa tin về đồn, kèm thời gian dự kiến tới. Chỉ có khi đã thấy anh ta | Tận mắt | Lớn | Đã chốt · 03/12/2026 (M18) |
+| BD46 | Tín hiệu | Biểu tượng tỏa sáng tại chỗ bắn pháo sáng, đốt lửa hiệu hoặc thổi tù và. Chỉ cho biết "có báo động" và từ đâu (S3) | Thấy hoặc nghe | Nhỏ + Lớn | Đã chốt · 03/12/2026 (M19) |
+| BD47 | **Vùng của từng đồn** | Mỗi đồn quản một vùng, vẽ bằng đường viền | Kiến thức sẵn có | Lớn | Đã chốt · 04/12/2026 |
+| BD48 | **Truy nã theo đồn** | Hàng biểu tượng cho biết đồn đó biết gì: Titan (TN1), mặt người (TN2), đầu lâu (TN3). Mờ = đồn chưa chắc, rõ = đồn chắc chắn. Hiện **điều đồn thật sự biết**, kể cả khi Tuxedo không thấy người báo (giống GTA). Khi Tuxedo đứng trong vùng của đồn nào, biểu tượng của đồn đó hiện trên màn chơi | Luật nhận biết K của đồn | Lớn + màn chơi | Đã chốt cách hiện · 04/12/2026. Mức mờ/rõ TN1–TN3: Đề xuất · 04/12/2026 |
+| BD49 | Hover vào vùng đồn | Hiện bảng "Đồn này biết: …" liệt kê từng điều đồn đã biết về Tuxedo | Như BD48 | Lớn | Đã chốt · 04/12/2026 |
+| BD50 | Thư lấy được của lính | Nội dung thư cho biết lính **định làm gì tiếp** → hiện thành kế hoạch nét đứt đỏ, nguồn ghi "thư" | Thư (I3) | Lớn | Đã chốt · 04/12/2026 |
+
+### E. Dân, NPC và thú
+
+| ID | Tính năng | Hiện gì | Có tin từ đâu | Ở đâu | Trạng thái |
+| --- | --- | --- | --- | --- | --- |
+| BD55 | Dân và NPC quen | Xanh lá: vị trí khi thấy, lịch đã học (nét đứt, kèm khung giờ) | Tận mắt, lịch kinh đô (A2) | Nhỏ (khi thấy) + Lớn | Đã chốt · 03/12/2026 |
+| BD56 | NPC gặp dọc đường | Ví dụ chỗ gặp Rich man (RM2) chỉ hiện sau khi đã gặp hoặc nghe kể | Gặp, lời kể | Lớn | Đã chốt · 04/12/2026 |
+| BD57 | Thú | Vàng nâu, **chỉ hiện khi Tuxedo có kiến thức về loài đó** | Tận mắt + kiến thức loài | Nhỏ + Lớn | Đã chốt · 03/12/2026 (M6) |
+| BD58 | Chưa rõ là ai | Biểu tượng xám ở chỗ nghe động hoặc thấy bóng | Nghe, thấy mờ | Nhỏ + Lớn | Đã chốt · 03/12/2026 (M7) |
+
+### F. Dấu vết
+
+| ID | Tính năng | Hiện gì | Có tin từ đâu | Ở đâu | Trạng thái |
+| --- | --- | --- | --- | --- | --- |
+| BD60 | Dấu vết | Biểu tượng dấu chân, khói, máu, xác ngay tại chỗ, kèm thời gian phát hiện | Tận mắt | Lớn | Đã chốt · 03/12/2026 (M15) |
+| BD61 | Dấu của chính mình | Chỗ Tuxedo giấu xác hoặc để lại dấu mà người chơi biết. Giúp nhớ chỗ nào có thể bị lính phát hiện | Tự làm | Lớn | Đề xuất · 04/12/2026 |
+| BD62 | Dấu chi tiết hết hạn | Dấu chi tiết bị bỏ khỏi bản đồ sau một thời gian, chỉ còn trong sổ ghi | — | Lớn | Số thử: dấu cũ sau 30 s, bỏ dấu chi tiết sau 120 s. **Mở** |
+
+### G. Gói tin và quả cầu
+
+| ID | Tính năng | Hiện gì | Thao tác | Ở đâu | Trạng thái |
+| --- | --- | --- | --- | --- | --- |
+| BD65 | Gói đang bay | Quả cầu di chuyển trên bản đồ, kèm thời gian còn lại. **Nội dung chưa hiện** khi gói chưa tới | — | Nhỏ + Lớn | Đã chốt · 03/12/2026 (B5, W24) |
+| BD66 | Gói đã tới | Nội dung hiện lên bản đồ (vị trí, tuyến, thư, ảnh, phim), kèm thời điểm quan sát và thời điểm tới | Bấm vào để đọc thư hoặc xem ảnh | Lớn | Đã chốt · 03/12/2026 |
+| BD67 | Gói mất hoặc bị chặn | Biểu tượng gói hỏng tại chỗ mất liên lạc | — | Lớn | Đã chốt · 03/12/2026 |
+| BD68 | Cầu trinh sát | Trong tầm của cầu thì thấy như tận mắt (nét liền) | Thả cầu | Nhỏ + Lớn | Số thử: 500 m, 5 s. **Phạm vi và tốc độ: Mở** |
+
+### H. Thời gian
+
+| ID | Tính năng | Hiện gì | Thao tác | Ở đâu | Trạng thái |
+| --- | --- | --- | --- | --- | --- |
+| BD70 | Tuổi của tin | Rõ → mờ dần → mờ hẳn kèm đồng hồ. Hover vào thì hiện "thấy cách đây X phút" | Hover | Lớn | Đã chốt · 03/12/2026 (M12–M14) |
+| BD71 | Thanh kéo thời gian | Kéo tới giờ X: lính và dân theo **lịch đã biết** dịch tới chỗ dự kiến. Thứ không có lịch đứng yên ở chỗ cuối, ghi rõ "không biết". Thả ra thì về giờ hiện tại | Kéo | Lớn | Đã chốt · 03/12/2026 (M23). Cách hiện thứ không có lịch: Đề xuất · 04/12/2026 |
+| BD72 | Sau khi chết | Thế giới tiến thêm thời gian. Mọi tin trên bản đồ cũ đi đúng bằng ấy. Tin mới tới trong lúc đó hiện với đúng tuổi | — | Lớn | Đã chốt · 02/12/2026 |
+| BD73 | Giờ và thời tiết | Giờ trong ngày và thời tiết hiện tại | — | Nhỏ + Lớn | Đã chốt · 02/12/2026 |
+
+### I. Tra cứu và thao tác
+
+| ID | Tính năng | Hiện gì | Thao tác | Trạng thái |
+| --- | --- | --- | --- | --- |
+| BD80 | Lọc lớp | Bật/tắt theo màu (ai), theo nguồn (tận mắt, lịch, đồn, thư, Mèo mướp), theo dấu vết, gói tin, vùng đồn | Nút lọc gọn trên bản đồ lớn | Đã chốt · 03/12/2026 (M20) |
+| BD81 | Tìm | Tìm NPC theo tên hoặc nhóm; bấm vào kết quả thì bản đồ nhảy tới | Ô tìm | Đã chốt · 03/12/2026 (M21) |
+| BD82 | Sổ ghi | Danh sách mọi điều đã biết, mỗi dòng có nguồn, lúc quan sát, lúc nhận. Bấm vào một dòng thì bản đồ nhảy tới ghim tương ứng, và ngược lại | Mở từ bản đồ lớn | Đã chốt · 03/12/2026 (M24) |
+| BD83 | Tin mâu thuẫn | Hai nguồn nói khác nhau về cùng một người thì hiện cả hai, mỗi cái theo kiểu nét của nguồn mình. Sổ ghi đánh dấu là mâu thuẫn | — | Đã chốt · 03/12/2026 (N3). Cách đánh dấu: Đề xuất |
+| BD84 | Zoom | Zoom sâu đủ để thấy từng người, zoom quanh con trỏ, có gán phím | Lăn chuột, phím | Đã chốt là lỗi cần sửa · 04/12/2026 (C2) |
+| BD85 | Kéo bản đồ | Giữ và kéo để di chuyển bản đồ | Chuột | Đề xuất · 04/12/2026 |
+| BD86 | Chú thích | Chú thích gọn cho màu, kiểu nét và biểu tượng. Mở hoặc đóng được, không chiếm chỗ thường trực | Nút | Đề xuất · 04/12/2026 |
+| BD87 | Ít chữ | Không có dải hướng dẫn phím dài. Không đặt panel chồng lên nhau (C5) | — | Đã chốt hướng · 04/12/2026 |
+
+### J. Liên kết với màn chơi
+
+| ID | Tính năng | Nội dung | Trạng thái |
+| --- | --- | --- | --- |
+| BD90 | Thông báo X3 | Sau một sự cố thật (ví dụ NPC đã báo lính) thì hiện thông báo nhỏ, và bản đồ có ghim tương ứng | Đã chốt · 03/12/2026 |
+| BD91 | Chỉ báo hướng | Mốc đang chọn hiện chỉ báo hướng trên màn chơi khi ở ngoài khung nhìn | Đề xuất · 04/12/2026 |
+
+## Những điều bản đồ không làm
+
+- Không hiện người, thú hay vật mà Tuxedo chưa biết.
+- Không tự đi theo một người sau khi họ đã khuất tầm nhìn.
+- Không cho biết lính hay dân sẽ làm gì, trừ khi đã học được lịch hoặc đọc được thư.
+- Không có mốc nhiệm vụ tự đặt sẵn và không có nút hành động riêng cho từng chỗ.
+- Không hiện nội dung gói tin trước khi gói tới.
+
 ## Phản ứng của thế giới
 
-Khi cũ dần thì mờ và hiện tuổi. Tin muộn giữ thời điểm quan sát ban đầu. Dấu nhìn trực tiếp, lịch, lời đồn và lời thư có thể mâu thuẫn và giữ nguồn riêng. Hồi sinh làm thông tin cũ hơn.
+Tin cũ dần thì mờ đi và hiện tuổi. Tin đến muộn giữ thời điểm quan sát ban đầu. Dấu thấy tận mắt, lịch, lời đồn và thư có thể mâu thuẫn, mỗi thứ giữ nguồn riêng. Hồi sinh làm mọi thông tin cũ hơn.
 
 ## Liên kết với hệ khác
 
-[Kênh nhận và chuyển](../06-He-thong/Thong-tin-va-tin-tuc.md) · [Lịch](../06-He-thong/Lich-sinh-hoat.md) · [Tin đính kèm thư](../06-He-thong/Hoi-thoai-va-thu.md)
+[Kênh nhận và chuyển](../06-He-thong/Thong-tin-va-tin-tuc.md) · [Lịch](../06-He-thong/Lich-sinh-hoat.md) · [Tin đính kèm thư](../06-He-thong/Hoi-thoai-va-thu.md) · [Truy nã và vùng đồn](../03-Nhiem-vu-The-Blue.md) · [Mèo mướp](../05-Nhan-vat/Meo-muop.md) · [Giao diện UI1–UI15](../08-Giao-dien-va-dieu-khien.md) · [Kiểm tra UX bản đồ (C1–C5)](../../UX_AUDIT_04-12.md)
 
 ## Câu hỏi mở
 
-Lịch học ở kinh đô thuộc Chương 1; bản nộp Chương 2 cho người chơi có sẵn phần kiến thức đó (04/12/2026). Cần chốt lịch có sẵn gồm giờ hay cả tuyến, thời gian dấu chi tiết còn hiện và phạm vi/tốc độ quả cầu. Dùng lịch qua cổng, tin vùng cầu và số thử 500 m/5 s, cũ sau 30 s, bỏ dấu chi tiết sau 120 s khi chưa chốt.
+| # | Câu hỏi |
+| --- | --- |
+| Q1 | Có vùng chưa khám phá (sương mờ) không (BD6)? |
+| Q2 | Giao việc cho Mèo mướp phải gặp mặt, hay giao được qua quả cầu, hay ngay trên bản đồ (BD34)? |
+| Q3 | Số mốc tối đa (BD11) và có ghi chú cho mốc không (BD15)? |
+| Q4 | Mở bản đồ lớn thì thời gian có chạy tiếp không (BD2)? |
+| Q5 | Thời gian dấu chi tiết còn trên bản đồ, phạm vi và tốc độ quả cầu (BD62, BD68)? |
+| Q6 | Lịch có sẵn trong bản nộp Chương 2 gồm chỉ giờ hay cả tuyến đi? |
+| Q7 | Mức mờ/rõ của TN1–TN3 (đang là đề xuất). |
 
 ## Tham chiếu kỹ thuật
 

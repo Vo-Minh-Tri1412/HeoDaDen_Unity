@@ -58,6 +58,7 @@ Mỗi dòng ghi thay đổi hoặc nhóm quyết định cùng ngày. File chủ
 | Đã chốt | Ảnh/clip trong thư là kỹ thuật kể chuyện (truyện tranh, backstory), không phải ảnh chụp trong thế giới. | [Thoại và thư](06-He-thong/Hoi-thoai-va-thu.md) |
 | Đã chốt | Kế hoạch là của riêng vị ứng cử viên trưởng làng, không đại diện cho làng. Tối mật, chỉ người trong nhiệm vụ biết; công bố với làng khi xong việc. | [Nhiệm vụ](03-Nhiem-vu-The-Blue.md) |
 | Đã chốt | Cảnh mở đầu: đá ma lực chỉ là chi tiết truyện; bắn trượt thì làm lại từ lúc thời gian chậm. Thân nhiệt ở cảnh này tính sau. | [Nhiệm vụ](03-Nhiem-vu-The-Blue.md) |
+| Không duyệt | Ảnh concept nhân vật vòng 4 (Tabby, The Blue) và ảnh concept bản đồ 2D của Antigravity không được duyệt. Tác giả yêu cầu ghi kỹ toàn bộ tính năng bản đồ trước; Lead viết danh mục BD1–BD91 (phần mới là Đề xuất, câu hỏi Q1–Q7). | [Bản đồ](06-He-thong/Ban-do-va-kien-thuc.md) |
 
 ## W1–W32 · Sổ thiết kế chiến thuật
 
