@@ -18,8 +18,8 @@ Chọn đường và giờ theo ánh sáng, sương, lạnh và gió. Dùng lử
 | Ánh sáng và thời tiết | Thử chu kỳ 16 phút, mặt trời, ánh sáng địa phương, sương và tuyết làm đổi tầm nhìn; gió làm đổi tiếng và mùi. Thời tiết chiếu vào hiển thị và giác quan từ cùng trạng thái. | Đề xuất · 03/12/2026 |
 | Vết môi trường | Thử dấu chân/vó theo lần chạm thật, phụ thuộc tuyết và vật liệu. Lộ thiên và dưới mái có tốc độ xuống cấp khác. Nhiệt, mưa và gió làm thế giới đổi ngoài camera. | Đề xuất · 03/12/2026 |
 | Sinh thái | Luật địa hình, vật liệu và phân bố dùng toàn đảo ở ô phù hợp. Cảnh cắt là bản xem trước. Động vật hành động theo loài; vault giữ quy luật sinh sản và tuyệt chủng. | Đã chốt · 03/12/2026 |
-| Gió thế giới | Một hướng và sức gió chung cho cả đảo, đổi chậm theo thời tiết; chỗ khuất (sau vách, nhà, rừng rậm) gió yếu hơn. Lửa lan nhanh hơn xuôi gió, khói bay theo gió. Chưa áp lên mùi, tiếng, dấu chân hay độ ấm. VFX chưa gắn gió. Lực gió lên người chơi và vật: đang bàn. | Đã chốt phần lửa/khói · 04/12/2026 |
-| Phép gió | Chỉ là luồng tạm tại chỗ: đẩy vật, thổi khói trong vùng nhỏ một lúc, rồi gió thế giới trở lại như cũ. | Đã chốt · 04/12/2026 |
+| Gió thế giới | Một hướng và sức gió chung cho cả đảo, đổi liên tục theo thời tiết, từ lặng gió tới bão; chỗ khuất (sau vách, nhà, rừng rậm) gió yếu hơn. **Mọi tác động tỉ lệ liên tục với sức gió, không chia bậc kiểu "bão thì đẩy ngã"**: lực đẩy lên người và vật tính theo sức gió, phần thân hứng gió, độ khuất, khối lượng và độ bám của nền (băng trơn hơn tuyết). Lặng gió thì không có gì; gió thường đẩy nhẹ vật nhẹ; gió mạnh làm đi ngược gió chậm lại; khi lực vượt sức đứng vững thì bị đẩy lùi, trượt hoặc ngã, kể cả rơi khỏi vách nếu đứng sát mép. The Blue gần như không bị đẩy vì quá nặng. Lửa lan nhanh hơn xuôi gió, khói bay theo gió. Chưa áp lên mùi, tiếng, dấu chân hay độ ấm. VFX chưa gắn gió. | Đã chốt · 04/12/2026 |
+| Phép gió | Dùng cùng luật lực gió, chỉ là một luồng mạnh, tạm thời, tại chỗ: đẩy người và vật, thổi khói trong vùng nhỏ một lúc, rồi gió thế giới trở lại như cũ. | Đã chốt · 04/12/2026 |
 
 ## Phản ứng của thế giới
 
