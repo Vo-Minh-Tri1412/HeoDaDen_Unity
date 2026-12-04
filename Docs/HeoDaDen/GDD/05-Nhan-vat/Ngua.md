@@ -14,7 +14,7 @@ Lên yên, cưỡi tay hoặc chọn điểm tự đi trên bản đồ. Vừa c
 | --- | --- | --- |
 | Ngựa riêng | Tuxedo và Mèo mướp có ngựa riêng. | Đã chốt · 26/11/2026 |
 | Đi lại | Cưỡi tay và tự đi tới điểm đánh dấu. Có thể ngắm/thi triển trên lưng ngựa. | Đã chốt · 02/12/2026 |
-| Yên | Yên chở trứng nếu đủ chỗ. Trứng giữ nhiệt độ thật khi đổi chỗ mang. | Đã chốt · 02/12/2026 |
+| Yên | ~~Yên chở trứng~~ — thay ngày 04/12/2026: trứng to nên ngựa **kéo trứng bằng dây hoặc xe trượt**, không chở trên yên. Trứng giữ nhiệt độ thật khi đổi chỗ. | Đã chốt · 02/12/2026, sửa 04/12/2026 |
 | Dáng đi | Thử tải, sức bền, thương chân và nền đỡ cùng ảnh hưởng tốc độ và dáng đi. Tay lái có thể giành lại điều khiển từ tự đi. | Đề xuất · 03/12/2026 |
 | Hoảng | Tác giả cho Lead chọn phản ứng thử. Ngựa có người giảm dáng đi, dừng tự đi và giữ người; ngựa thả chạy lánh ngắn rồi đợi. Xuống yên cần nền an toàn. | Đề xuất · 02/12/2026 |
 

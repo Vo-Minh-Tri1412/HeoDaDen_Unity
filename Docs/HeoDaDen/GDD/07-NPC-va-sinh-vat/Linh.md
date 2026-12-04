@@ -36,7 +36,7 @@ Tác giả đánh giá bảng S và Sc “tương đối tốt rồi” ngày 03
 | S2 | Người lạ vòng tránh chốt | Để ý, không làm gì | Gọi lại hỏi | Đuổi theo một đoạn | Báo động, đuổi bắt | Đã chốt · 03/12/2026 |
 | S3 | Thấy The Blue từ xa | Đốt lửa hiệu / thổi tù và — **người nhận chỉ biết "có báo động" và từ đâu, không biết báo vì cái gì**; cử một người về báo chi tiết | Như C0 | Như C0, giữ nguyên chốt | Như C0 | Đã chốt (sửa theo tác giả) · 03/12/2026 |
 | S4 | Thấy khói, ánh lửa, pháo sáng ở xa | Ghi lại, báo khi đổi ca | Báo ngay khi có người qua | Cử một người đi xem | Báo động | Đã chốt · 03/12/2026 |
-| S5 | Người lạ mang vật lạ (trứng, xác) | Hỏi đó là gì | Giữ lại xem | Giữ lại, gọi người | Bắt | Đã chốt · 03/12/2026 |
+| S5 | Người lạ mang vật lạ (xác), hoặc ở cạnh / đang làm di chuyển một quả trứng lạ khổng lồ (sửa theo trứng to 04/12/2026) | Hỏi đó là gì | Giữ lại xem | Giữ lại, gọi người | Bắt | Đã chốt · 03/12/2026 |
 | S6 | Tiếng động lạ phía sau | Một người đi xem, người kia ở lại | Như C0 | Cả hai ở lại, hét hỏi | Báo động, không rời chốt | Đã chốt · 03/12/2026 |
 | S7 | Ban đêm, đuốc bị dập | Thắp lại | Thắp lại, cảnh giác | Báo động nhỏ, gọi đồng đội | Báo động | Đã chốt · 03/12/2026 |
 

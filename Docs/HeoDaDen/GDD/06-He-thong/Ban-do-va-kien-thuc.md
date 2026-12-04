@@ -104,7 +104,7 @@ Mỗi tính năng dưới đây ghi rõ: bản đồ hiện gì, Tuxedo có tin 
 
 | ID | Tính năng | Hiện gì | Có tin từ đâu | Ở đâu | Trạng thái |
 | --- | --- | --- | --- | --- | --- |
-| BD20 | Trứng | Trứng tím **luôn hiện khi Tuxedo biết nó ở đâu**: đang mang, vừa đặt, Mèo mướp đang giữ, ở trong tổ. Nếu trứng bị di chuyển mà Tuxedo không thấy thì giữ vị trí cuối, mờ dần (M13) | Tận mắt, tự đặt, báo của Mèo mướp | Nhỏ + Lớn | Đã chốt · 04/12/2026 (C3, M5) |
+| BD20 | Trứng | Trứng tím **luôn hiện khi Tuxedo biết nó ở đâu**: nằm yên, đang lăn hoặc được kéo, The Blue đang ôm, ở trong tổ. Nếu trứng bị di chuyển mà Tuxedo không thấy thì giữ vị trí cuối, mờ dần (M13) | Tận mắt, tự đặt, báo của Mèo mướp | Nhỏ + Lớn | Đã chốt · 04/12/2026 (C3, M5) |
 | BD21 | Trứng gặp nguy | Cảnh báo trên bản đồ khi Mèo mướp báo trứng gặp nguy (T8) | Mèo mướp | Nhỏ + Lớn | Đã chốt · 03/12/2026 |
 | BD22 | The Blue | Vị trí khi thấy tận mắt (nét liền). Khi khuất thì giữ vị trí cuối và mờ dần. Dấu chân lớn là dấu vết (BD60), không tự xác nhận là Titan | Tận mắt, dấu chân, báo của đồng minh | Nhỏ + Lớn | Đã chốt · 03/12/2026 |
 | BD23 | Hướng đi của The Blue | Mũi tên tím theo hướng thấy nó đi lần cuối | Tận mắt | Lớn | Đề xuất · 04/12/2026 |
@@ -317,7 +317,7 @@ Bản đồ nhỏ không hiện tin cũ, tin đồn hay lịch. Ở mọi tầm,
 | TT14 | **Thú** (chỉ khi đã biết loài) | Loài, **đàn mấy con**, hiền hay hung hăng (ma lực biến động làm thú hung hơn), đang làm gì (ăn, ngủ, săn, di chuyển), **có lăn hay dời trứng không**, có theo mùi máu, ăn xác không, sợ The Blue. |
 | TT15 | **Mèo mướp** | Việc đang làm, mốc được giao, **giờ hẹn báo tin tiếp theo**, tình trạng (khỏe hay bị thương), **mana ước lượng** theo lần báo gần nhất, đang ở với ngựa không, tin cuối cô gửi. Thiện cảm không hiện bằng số; người chơi cảm nhận qua lời và hành động của cô. |
 | TT16 | **The Blue** | Đang làm gì (tìm trứng, nghỉ, đuổi, giận, canh tổ), đang theo **mùi trứng ở đâu**, mệt hay khỏe, bị thương không, hướng đi, lần thấy cuối. |
-| TT17 | **Trứng** | Ai hoặc cái gì đang giữ (Tuxedo, yên ngựa, Mèo mướp, đặt trên đất, trong tổ), **nhiệt độ và độ tươi**, **mùi mạnh hay yếu** (The Blue lần theo được tới đâu), nguy cơ (lạnh quá, thú gần). |
+| TT17 | **Trứng** | Đang ở đâu và đang được gì làm di chuyển (nằm yên, đang lăn, ngựa kéo, The Blue ôm, trong tổ), vệt lăn để lại, **nhiệt độ và độ tươi**, **mùi mạnh hay yếu** (The Blue lần theo được tới đâu), nguy cơ (lạnh quá, thú gần). |
 | TT18 | **Ngựa** | Của ai, đang chở gì (trứng?), tải, sức, đang tự đi theo mốc hay đứng đợi, có đang hoảng không. |
 | TT19 | **Dấu vết** | Loại (chân, khói, máu, xác, xác đã giấu), **của ai** nếu đọc được, mới hay cũ, lúc phát hiện, **nằm trên tuyến tuần nào** và có thể bị phát hiện lúc nào. |
 | TT20 | **Tín hiệu** (pháo sáng, lửa hiệu, tù và) | Loại, lúc phát, phát từ đâu, phát về hướng đồn nào, ai có thể đã thấy hoặc nghe. |

@@ -26,7 +26,7 @@ Quan sát và chọn nơi đứng, thời điểm, người có thể chứng ki
 
 | ID | Ai đó thấy | Độ mạnh | Trạng thái |
 |---|---|---|---|
-| L1 | Tuxedo mang trứng chạy, The Blue đuổi theo sau | Rất mạnh, gần như xác nhận | Đã chốt · 03/12/2026 |
+| L1 | Tuxedo đang làm trứng di chuyển (lăn, trượt, kéo, dùng phép đẩy), The Blue đuổi theo sau | Rất mạnh, gần như xác nhận | Đã chốt · 03/12/2026, sửa theo trứng to 04/12/2026 |
 | L2 | Tuxedo đặt trứng hay mồi xuống, sau đó The Blue tới đúng chỗ đó | Mạnh | Đã chốt · 03/12/2026 |
 | L3 | Tuxedo bị bắt gặp ở cùng The Blue mà **không có biểu hiện hoảng sợ**. Tuxedo không điều khiển The Blue | Vừa | Đã chốt · 03/12/2026. Diễn "hoảng sợ" (P12) giúp né L3 |
 | L4 | Nhiều người, ở nhiều nơi, cùng kể "một con mèo đen trắng lạ" quanh chỗ Titan xuất hiện | Vừa, tăng dần khi càng nhiều tin trùng nhau | Đã chốt · 03/12/2026 |
