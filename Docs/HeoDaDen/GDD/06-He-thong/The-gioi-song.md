@@ -13,6 +13,7 @@ Chọn đường và giờ theo ánh sáng, sương, lạnh và gió. Dùng lử
 | ID | Luật | Trạng thái |
 | --- | --- | --- |
 | Đồng hồ | Chết, nghỉ và dỡ vùng vẫn cho thế giới tiến. Tuổi tin, lịch và hạn dùng theo cùng thời gian. | Đã chốt · 02/12/2026 |
+| Thế giới thống nhất | **Điều quan trọng nhất của đảo v005 (tác giả · 04/12/2026): thế giới phải thật sự thống nhất và đáng tin cho gameplay.** Mọi vật (vật đặt, cây và cỏ của địa hình, lớp mặt đất, nước) đều thuộc một loại vật chất. Cùng loại thì cùng hành vi ở mọi nơi: cháy, lan lửa, tan, đóng băng, ướt, bị gió đẩy, để dấu chân, nóng lên hay lạnh đi. Không có chuyện cây này cháy cây kia không, gió đẩy cái này không đẩy cái kia, tuyết chỗ này tan chỗ kia không. Có ca kiểm tự động lấy mẫu mọi loại trên cả vùng để chứng minh. | Đã chốt · 04/12/2026 |
 | Nhiệt | **Xấp xỉ, không giả lập**: mỗi nguồn nhiệt (lửa thật) có tầm và độ suy theo khoảng cách theo cỡ lửa; chỉ vật ở gần bị ảnh hưởng, cập nhật vài lần mỗi giây. Vật chất và sinh vật giữ trạng thái khi đổi vị trí hoặc vật chứa. | Đã chốt · 04/12/2026 (thay bản mô phỏng năng lượng) |
 | W8 | Asset có nhãn vật chất và shader phản ứng. Hiệu ứng động như cháy, ướt, sương lạnh, tuyết tan và vết sạm sử dụng trạng thái thực; texture gốc giữ được chất bề mặt. | Đã chốt · 03/12/2026 |
 | Ánh sáng và thời tiết | Thử chu kỳ 16 phút, mặt trời, ánh sáng địa phương, sương và tuyết làm đổi tầm nhìn; gió làm đổi tiếng và mùi. Thời tiết chiếu vào hiển thị và giác quan từ cùng trạng thái. | Đề xuất · 03/12/2026 |
