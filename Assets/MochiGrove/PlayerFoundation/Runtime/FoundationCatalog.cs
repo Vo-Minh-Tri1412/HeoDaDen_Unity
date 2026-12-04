@@ -39,6 +39,8 @@ namespace MochiGrove.PlayerFoundation.Runtime
         public float ThirstPerSecond => thirstPerSecond;
         public float FatiguePerSecond => fatiguePerSecond;
         public float ColdLossPerSecond => coldLossPerSecond;
+        [SerializeField, Min(1)] private float warmthReferenceCelsius = 55;
+        public float WarmthReferenceCelsius => Mathf.Max(1, warmthReferenceCelsius);
         public float ShelteredGainPerSecond => shelteredGainPerSecond;
         public float StarvationDamagePerSecond => starvationDamagePerSecond;
 

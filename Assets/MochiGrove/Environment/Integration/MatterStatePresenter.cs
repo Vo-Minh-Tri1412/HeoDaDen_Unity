@@ -45,6 +45,13 @@ namespace MochiGrove.Environment.Integration
                 if (matter.VolumeCollider) matter.VolumeCollider.enabled = false;
                 if (matter.RuntimeBody) matter.RuntimeBody.enabled = false;
             }
+            else if (state == MatterState.Melted)
+            {
+                if (matter.VolumeCollider) matter.VolumeCollider.enabled = false;
+                if (matter.RuntimeBody) matter.RuntimeBody.enabled = false;
+                foreach (var renderer in renderers)
+                    if (renderer) renderer.enabled = false;
+            }
             else if (previous == MatterState.Charred && state == MatterState.Normal)
             {
                 if (matter.VisualRoot) matter.VisualRoot.gameObject.SetActive(true);

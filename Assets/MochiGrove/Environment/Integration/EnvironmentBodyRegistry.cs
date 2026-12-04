@@ -34,11 +34,11 @@ namespace MochiGrove.Environment.Integration
             closingScenes.Remove(root.gameObject.scene.handle.GetRawData());
             foreach (var body in root.GetComponentsInChildren<EnvironmentBody>(true)) Bind(body, spawnScope, sceneOwned);
         }
-        internal void BindRestoredBody(EnvironmentBody body, Guid scope, double celsius, double fraction)
+        internal void BindRestoredBody(EnvironmentBody body, Guid scope, double celsius, double fraction, double? ambientCelsius)
         {
             if (bodies.ContainsKey(body) || body.GetComponentsInChildren<EnvironmentBody>(true).Length != 1)
                 throw new InvalidOperationException("Restore one unbound body per saved instance.");
-            Bind(body, scope, false, celsius, fraction);
+            Bind(body, scope, false, celsius, fraction, ambientCelsius);
         }
         internal void BindLazyBody(EnvironmentBody body, Guid scope, double celsius, double fraction)
         {
@@ -52,14 +52,15 @@ namespace MochiGrove.Environment.Integration
             Destroyed(body);
         }
 
-        private void Bind(EnvironmentBody body, Guid scope, bool sceneOwned, double? restoredCelsius = null, double? restoredFraction = null)
+        private void Bind(EnvironmentBody body, Guid scope, bool sceneOwned,
+            double? restoredCelsius = null, double? restoredFraction = null, double? ambientCelsius = null)
         {
             if (bodies.ContainsKey(body)) return;
             if (bodies.Count >= maximumBodies) throw new InvalidOperationException("Environment body capacity reached; no matter was silently excluded.");
             var key = EnvironmentKey.Body(body.Persistent ? body.LocalId : Combine(scope, body.LocalId));
             if (keys.ContainsKey(key)) throw new InvalidOperationException("Duplicate physical body identity in this world: " + key);
             var binding = new EnvironmentBodyBinding { Body = body, Key = key, Material = body.MaterialSnapshot(), Volume = body.CaptureVolume(),
-                SceneOwned = sceneOwned, SceneHandle = body.gameObject.scene.handle.GetRawData(), Colliders = body.GetComponentsInChildren<Collider>(true) };
+                AmbientCelsius = ambientCelsius ?? body.InitialCelsius, SceneOwned = sceneOwned, SceneHandle = body.gameObject.scene.handle.GetRawData(), Colliders = body.GetComponentsInChildren<Collider>(true) };
             ValidateSize(binding.Volume);
             var region = grid.Region(grid.X(binding.Volume.Centre.x), grid.Z(binding.Volume.Centre.z));
             var result = world.Register(key, region, binding.Material, binding.Volume.CubicMetres,
@@ -104,6 +105,12 @@ namespace MochiGrove.Environment.Integration
             else world.RemoveTransient(binding.Key);
         }
         internal void SceneUnloading(ulong handle) { closingScenes.Add(handle); ++TopologyRevision; }
+        internal void CopyBoundBodies(List<EnvironmentBodyBinding> destination)
+        {
+            destination.Clear();
+            foreach (var binding in bodies.Values)
+                if (binding.Bound && binding.Body) destination.Add(binding);
+        }
         internal bool TryKey(Collider collider, out EnvironmentKey key) => colliders.TryGetValue(collider, out key);
         internal bool TryKey(EnvironmentBody body, out EnvironmentKey key)
         { if (bodies.TryGetValue(body, out var binding)) { key = binding.Key; return true; } key = default; return false; }

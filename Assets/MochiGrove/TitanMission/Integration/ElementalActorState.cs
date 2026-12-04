@@ -11,6 +11,8 @@ namespace MochiGrove.TitanMission.Integration
         private static readonly int ColorProperty = Shader.PropertyToID("_Color");
         private EnvironmentWorldHost thermalWorld;
         private GameObject flamePrefab;
+        private long localHeatSample = -1;
+        private float localHeatDelta;
 
         [SerializeField] private ReactiveMaterialProfile materialProfile;
         [SerializeField, Min(.05f)] private float impulseScale = 1f;
@@ -62,7 +64,9 @@ namespace MochiGrove.TitanMission.Integration
 
         internal void BindEnvironment(EnvironmentWorldHost world, GameObject flame)
         {
+            ClearHeat();
             thermalWorld = world;
+            localHeatSample = -1;
             flamePrefab = flame;
         }
 
@@ -70,6 +74,17 @@ namespace MochiGrove.TitanMission.Integration
         {
             celsius = ambientCelsius;
             if (!thermalWorld) return true; // Standalone elemental targets have their authored ambient value.
+            if (thermalWorld.UsesLocalHeat)
+            {
+                long sampleIndex = thermalWorld.LocalHeatSample;
+                if (localHeatSample != sampleIndex)
+                {
+                    localHeatSample = sampleIndex;
+                    localHeatDelta = (float)thermalWorld.HeatDeltaAt(transform.position + Vector3.up * flameHeight, this);
+                }
+                celsius += localHeatDelta;
+                return true;
+            }
             if (!thermalWorld.TryReadAir(transform.position, out var sample)) return false;
             celsius = (float)sample.TemperatureCelsius;
             return float.IsFinite(celsius);
@@ -199,6 +214,9 @@ namespace MochiGrove.TitanMission.Integration
         private void RefreshVisuals()
         {
             bool burning = burnSeconds > 0f;
+            if (thermalWorld && (burning || lastVisualState == 1))
+                thermalWorld.SetCreatureFire(this, transform.position + Vector3.up * flameHeight,
+                    flameScale * transform.lossyScale.y, burning);
             if (burning && !activeFlame && flamePrefab)
             {
                 activeFlame = Instantiate(flamePrefab, transform, false);
@@ -263,6 +281,13 @@ namespace MochiGrove.TitanMission.Integration
                 }
             }
         }
+
+        private void ClearHeat()
+        {
+            if (thermalWorld) thermalWorld.SetCreatureFire(this, transform.position, 0, false);
+        }
+
+        private void OnDisable() => ClearHeat();
 
         private void OnDestroy()
         {

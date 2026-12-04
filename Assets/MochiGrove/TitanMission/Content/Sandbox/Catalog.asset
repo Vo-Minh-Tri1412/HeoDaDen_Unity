@@ -87,3 +87,4 @@ MonoBehaviour:
   fatiguePerSecond: 0.12
   coldLossPerSecond: 3
   shelteredGainPerSecond: 4
+  warmthReferenceCelsius: 55

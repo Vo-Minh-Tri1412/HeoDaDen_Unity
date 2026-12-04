@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using MochiGrove.Environment.Runtime;
 using MochiGrove.Gameplay.Runtime.Physics;
+using MochiGrove.Gameplay.Runtime.Timing;
 using MochiGrove.Gameplay.Runtime.WorldObjects;
 using UnityEngine;
 
@@ -14,20 +15,21 @@ namespace MochiGrove.Environment.Integration
         private readonly IThermalInfluence source;
         private readonly double impactSeconds;
         private readonly float radius;
-        private readonly double powerDensity;
+        private readonly ThermalSourceSnapshot profile;
+        private double PowerDensity => profile.PowerDensity;
         private readonly bool depositsHeat;
         private readonly ActorPhysicsQuery targets = new(null, ~0);
         private readonly HashSet<IElementalReactive> notified = new();
 
         private ThermalWorldInfluence(EnvironmentWorldHost host, IThermalInfluence source, double impactSeconds,
-            float radius, double powerDensity)
+            ThermalSourceSnapshot profile)
         {
             this.host = host;
             this.source = source;
             this.impactSeconds = impactSeconds;
-            this.radius = Mathf.Max(.2f, radius);
-            this.powerDensity = powerDensity;
-            depositsHeat = powerDensity > 0;
+            this.profile = profile;
+            radius = profile.Radius;
+            depositsHeat = PowerDensity > 0;
         }
 
         internal static ThermalWorldInfluence Open(EnvironmentWorldHost host, in WorldInfluenceContext context,
@@ -45,7 +47,7 @@ namespace MochiGrove.Environment.Integration
                 ? router.TryOpen(new SourceIdentity(owner, context.ExecutionId), profile, footprint, context.Path, out lease)
                 : host.Influences.TryOpen(new SourceIdentity(owner, context.ExecutionId), profile, footprint, out lease);
             if (result != ThermalFailure.None) throw new ThermalPreparationException(result);
-            return new ThermalWorldInfluence(host, lease, impactSeconds, profile.Radius, profile.PowerDensity);
+            return new ThermalWorldInfluence(host, lease, impactSeconds, profile);
         }
 
         public bool IsActive => source.IsActive;
@@ -82,7 +84,12 @@ namespace MochiGrove.Environment.Integration
         {
             if (impactSeconds <= 0) return true;
             host.ActivateMatter(new Bounds(point, Vector3.one * (radius * 2f)));
-            if (!Apply(sourcePosition, sourcePosition, impactSeconds)) return false;
+            if (host.UsesLocalHeat)
+            {
+                long duration = Math.Max(1, (long)Math.Ceiling(impactSeconds * SimulationClock.TicksPerSecond));
+                host.LocalHeat.StampContact(sourcePosition, profile, host.Simulation.Tick + duration + 1);
+            }
+            else if (!Apply(sourcePosition, sourcePosition, impactSeconds)) return false;
             notified.Clear();
             NotifyActors(point, point, impactSeconds, resetDedup: true);
             if (depositsHeat && surface)
@@ -104,8 +111,8 @@ namespace MochiGrove.Environment.Integration
 
         private void NotifyActors(Vector3 from, Vector3 to, double seconds, bool resetDedup)
         {
-            if (Math.Abs(powerDensity) < .001 || !host.Ready) return;
-            float sign = powerDensity > 0 ? 1f : -1f;
+            if (Math.Abs(PowerDensity) < .001 || !host.Ready) return;
+            float sign = PowerDensity > 0 ? 1f : -1f;
             float deltaCelsius = sign * Mathf.Clamp((float)(seconds * 45.0), 8f, 65f);
             Vector3 segment = to - from;
             bool swept = segment.sqrMagnitude > .0001f;

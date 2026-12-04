@@ -10,6 +10,7 @@ namespace MochiGrove.Environment.Integration
     {
         private readonly EnvironmentWorldHost host;
         private readonly UnityEnvironmentExposure geometry;
+        private readonly HashSet<SourceIdentity> localLeases = new();
         private readonly List<ThermalInfluence> owned = new List<ThermalInfluence>();
         private readonly List<EnvironmentSample> samples = new List<EnvironmentSample>();
         private readonly List<EnvironmentBodyBinding> bodyCandidates = new List<EnvironmentBodyBinding>();
@@ -27,7 +28,16 @@ namespace MochiGrove.Environment.Integration
             if (applying) return ThermalFailure.Reentrant;
             if (!identity.IsValid || !profile.IsValid || !ThermalVolume.Finite(preparedFootprint.center) || !ThermalVolume.Finite(preparedFootprint.size) ||
                 preparedFootprint.size.x <= 0 || preparedFootprint.size.y <= 0 || preparedFootprint.size.z <= 0) return ThermalFailure.InvalidInput;
-            var result = host.Simulation.TryOpenSource(identity, out var lease); if (result != ThermalFailure.None) return result;
+            ThermalSourceLease lease = null;
+            if (host.UsesLocalHeat)
+            {
+                if (!localLeases.Add(identity)) return ThermalFailure.DuplicateCommand;
+            }
+            else
+            {
+                var result = host.Simulation.TryOpenSource(identity, out lease);
+                if (result != ThermalFailure.None) return result;
+            }
             try
             {
                 // Reads/warming may allocate baseline storage but never deposits heat or triggers phase outcomes.
@@ -36,22 +46,22 @@ namespace MochiGrove.Environment.Integration
                 {
                     float segR = profile.Radius + pad;
                     host.ActivateMatter(new Bounds(path[0], Vector3.one * segR * 2f));
-                    host.PrepareSweptPath(path, segR);
+                    if (!host.UsesLocalHeat) host.PrepareSweptPath(path, segR);
                 }
                 else
                 {
                     var warm = preparedFootprint; warm.Expand(pad);
                     host.ActivateMatter(warm);
-                    host.PrepareArea(warm);
+                    if (!host.UsesLocalHeat) host.PrepareArea(warm);
                 }
                 // Fixed placements and Burst use a half-metre directional segment.
                 bool local = path == null || path.Count == 2 && (path[1] - path[0]).sqrMagnitude <= .26f;
-                var source = new ThermalInfluence(this, lease, profile, preparedFootprint, local); owned.Add(source); influence = source; host.LastPreparationError = null; return ThermalFailure.None;
+                var source = new ThermalInfluence(this, identity, lease, profile, preparedFootprint, local); owned.Add(source); influence = source; host.LastPreparationError = null; return ThermalFailure.None;
             }
-            catch (ThermalPreparationException error) { lease.Dispose(); host.LastPreparationError = error.Message; return error.Failure; }
-            catch (ArgumentException error) { lease.Dispose(); host.LastPreparationError = error.Message; return ThermalFailure.InvalidInput; }
-            catch (InvalidOperationException error) { lease.Dispose(); host.LastPreparationError = error.Message; return ThermalFailure.InvalidInput; }
-            catch { lease.Dispose(); throw; }
+            catch (ThermalPreparationException error) { Release(identity, lease); host.LastPreparationError = error.Message; return error.Failure; }
+            catch (ArgumentException error) { Release(identity, lease); host.LastPreparationError = error.Message; return ThermalFailure.InvalidInput; }
+            catch (InvalidOperationException error) { Release(identity, lease); host.LastPreparationError = error.Message; return ThermalFailure.InvalidInput; }
+            catch { Release(identity, lease); throw; }
         }
         internal ThermalFailure Apply(ThermalInfluence source, SweptInfluenceInterval interval)
         {
@@ -60,6 +70,14 @@ namespace MochiGrove.Environment.Integration
             if (!source.Footprint.Contains(interval.From) || !source.Footprint.Contains(interval.To)) return ThermalFailure.InvalidInput;
             double seconds = Math.Min(interval.Seconds, source.Profile.MaximumSeconds - source.Elapsed);
             if (seconds <= 0) { source.Dispose(); return ThermalFailure.StaleLease; }
+            if (source.LocalSource != null)
+            {
+                Vector3 end = Vector3.LerpUnclamped(interval.From, interval.To, (float)(seconds / interval.Seconds));
+                host.LocalHeat.Move(source.LocalSource, interval.From, end);
+                source.Elapsed += seconds;
+                if (source.Elapsed >= source.Profile.MaximumSeconds) source.Dispose();
+                return ThermalFailure.None;
+            }
             using (Marker.Auto())
             {
                 applying = true;
@@ -147,11 +165,27 @@ namespace MochiGrove.Environment.Integration
             foreach (var body in bodyCandidates) samples.Add(new EnvironmentSample(body.Key, body.Volume, body.Material));
             samples.Sort((a, b) => a.Key.CompareTo(b.Key));
         }
-        internal void Close(ThermalInfluence source) { source.Lease.Dispose(); owned.Remove(source); }
+        internal void Close(ThermalInfluence source)
+        {
+            host.LocalHeat?.Remove(source.LocalSource);
+            Release(source.Identity, source.Lease);
+            owned.Remove(source);
+        }
+        private void Release(SourceIdentity identity, ThermalSourceLease lease)
+        {
+            if (lease != null) lease.Dispose();
+            else localLeases.Remove(identity);
+        }
+
+        internal void CloseAll()
+        {
+            while (owned.Count > 0) owned[owned.Count - 1].Dispose();
+        }
+
         public void Dispose()
         {
             if (disposed) return; disposed = true;
-            while (owned.Count > 0) owned[owned.Count - 1].Dispose();
+            CloseAll();
             host.Simulation.Flush(); samples.Clear(); bodyCandidates.Clear();
         }
     }

@@ -267,7 +267,7 @@ namespace MochiGrove.TitanMission.Editor
                     new StateVisual { state = MatterState.Frozen, tint = new Color(0.78f, 0.90f, 1.0f, 1f), transitionSpeed = 4f, vfxPrefab = frostVfx, persistentVfx = false, vfxScale = Vector3.one }
                 }),
                 ["Snow"] = Make("Snow", groundMat, false, 999, 1, false, null, true, -5.0, 1.0, true, 0.5, false, System.Array.Empty<StateVisual>()),
-                ["Soil"] = Make("Soil", groundMat, true, 85, 4, false, null, true, -1.0, 2.0, false, 0, true, System.Array.Empty<StateVisual>()),
+                ["Soil"] = Make("Soil", groundMat, false, 85, 4, false, null, true, -1.0, 2.0, false, 0, true, System.Array.Empty<StateVisual>()),
                 ["Ice"] = Make("Ice", waterMat, false, 999, 1, false, null, false, -99, 99, true, 0.2, false, System.Array.Empty<StateVisual>()),
                 ["Water"] = Make("Water", waterMat, false, 999, 1, false, null, true, 0.0, 0.5, false, 0, false, System.Array.Empty<StateVisual>()),
                 ["Flesh"] = Make("Flesh", defaultSolid, true, 45, 6, false, null, true, 0.0, 2.0, false, 0, true, new[]

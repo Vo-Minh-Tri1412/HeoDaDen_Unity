@@ -90,7 +90,7 @@ namespace MochiGrove.TitanMission.Tests.PlayMode
             CaptureFrame(host.View.Camera, Path.Combine(output, $"L{index + 1}-02.png"));
         }
 
-        private static void CaptureFrame(Camera camera, string file)
+        internal static void CaptureFrame(Camera camera, string file)
         {
             // The batch Editor has no Game View. Render the same live camera and canvases to a temporary target.
             var canvases = UnityEngine.Object.FindObjectsByType<Canvas>(FindObjectsInactive.Exclude);

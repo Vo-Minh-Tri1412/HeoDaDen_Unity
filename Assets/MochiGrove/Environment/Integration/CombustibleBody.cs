@@ -99,7 +99,9 @@ namespace MochiGrove.Environment.Integration
                     return;
                 }
                 double interval = Math.Min(SecondsRemaining, seconds);
-                if (material.HeatWhileBurning) EmitHeat(interval);
+                var fireProfile = material.HeatWhileBurning;
+                if (!fireProfile && host.UsesLocalHeat) fireProfile = host.DefaultFireHeat;
+                if (fireProfile) EmitHeat(fireProfile, interval);
                 SecondsRemaining -= interval;
                 if (SecondsRemaining <= .000001) FinishBurn();
             }
@@ -124,13 +126,18 @@ namespace MochiGrove.Environment.Integration
             }
         }
 
-        private void EmitHeat(double seconds)
+        private void EmitHeat(ThermalSourceProfile fireProfile, double seconds)
         {
             Vector3 position = HeatPosition();
             if (heat != null && (!heat.IsActive || (position - heatPosition).sqrMagnitude > .0064f)) StopHeat();
             if (heat == null)
             {
-                var profile = material.HeatWhileBurning.Snapshot();
+                var profile = fireProfile.Snapshot();
+                if (host.UsesLocalHeat)
+                {
+                    var size = body.CaptureVolume().Bounds.size;
+                    profile = profile.ForFireSize(Mathf.Max(size.x, Mathf.Max(size.y, size.z)));
+                }
                 heatPosition = position;
                 var footprint = new Bounds(position, Vector3.one * profile.Radius * 2);
                 if (host.Influences.TryOpen(new SourceIdentity(heatKey.BodyId, ++emission), profile, footprint, out heat)

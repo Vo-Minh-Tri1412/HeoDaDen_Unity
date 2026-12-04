@@ -49,6 +49,9 @@ namespace MochiGrove.Environment.Integration
         private readonly List<Vector3> chosenVfxCenters = new();
         private readonly Dictionary<(int wx, int wz), float> fireVfxCooldown = new();
         private readonly List<ActiveFireHeat> activeHeatSources = new();
+        private readonly Dictionary<Vector2Int, LocalHeatSource> grassHeat = new();
+        private readonly HashSet<Vector2Int> liveGrass = new();
+        private readonly List<Vector2Int> expiredGrass = new();
         private GameObject steamPrefab;
         private GameObject burningPrefab;
         private ThermalSourceProfile fireHeatProfile;
@@ -118,16 +121,21 @@ namespace MochiGrove.Environment.Integration
                 }
             }
 
-            host.Simulation.CopyActiveKeys(activeKeys);
+            if (host.UsesLocalHeat) host.LocalHeat.CollectSurfaceKeys(activeKeys);
+            else host.Simulation.CopyActiveKeys(activeKeys);
             float now = Time.time;
             for (int i = 0; i < activeKeys.Count; i++)
             {
                 var key = activeKeys[i];
                 if (key.Kind != EnvironmentKind.Surface) continue;
-                if (!host.Simulation.TryRead(key, out var snap) || !snap.Active) continue;
-                if (!host.Terrain.TryDominantProfile(key.X, key.Z, out var profile)) continue;
-
                 Vector3 centre = host.Grid.SurfaceCentre(key.X, 0, key.Z);
+                ReactiveMaterialProfile profile = null;
+                bool read = host.UsesLocalHeat
+                    ? host.TryReadLocalSurface(key, centre, out var snap, out profile)
+                    : host.Simulation.TryRead(key, out snap) &&
+                      host.Terrain.TryDominantProfile(key.X, key.Z, out profile);
+                if (!read || !snap.Active || !profile) continue;
+
                 if (TryApplyThermalCell(centre, profile, snap.TemperatureCelsius, key, now))
                     anyChanged = true;
             }
@@ -372,6 +380,11 @@ namespace MochiGrove.Environment.Integration
             }
 
             if (!fireHeatProfile) return;
+            if (host.UsesLocalHeat)
+            {
+                UpdateGrassHeat();
+                return;
+            }
 
             for (int i = activeHeatSources.Count - 1; i >= 0; i--)
             {
@@ -428,6 +441,29 @@ namespace MochiGrove.Environment.Integration
                     break;
                 }
             }
+        }
+
+        private void UpdateGrassHeat()
+        {
+            liveGrass.Clear();
+            expiredGrass.Clear();
+            var profile = fireHeatProfile.Snapshot().ForFireSize(TexelSize * .3f);
+            foreach (var position in activeVfxCenters)
+            {
+                var key = new Vector2Int(Mathf.FloorToInt(position.x), Mathf.FloorToInt(position.z));
+                liveGrass.Add(key);
+                if (!grassHeat.TryGetValue(key, out var source))
+                    grassHeat.Add(key, source = new LocalHeatSource(Guid.Empty, profile));
+                Vector3 flame = position + Vector3.up * .2f;
+                host.LocalHeat.Move(source, flame, flame);
+            }
+            foreach (var pair in grassHeat)
+            {
+                if (liveGrass.Contains(pair.Key)) continue;
+                host.LocalHeat.Remove(pair.Value);
+                expiredGrass.Add(pair.Key);
+            }
+            foreach (var key in expiredGrass) grassHeat.Remove(key);
         }
 
         public void StampWet(Vector3 worldPos, float radius)
@@ -605,6 +641,8 @@ namespace MochiGrove.Environment.Integration
             for (int i = 0; i < activeHeatSources.Count; i++)
                 activeHeatSources[i].Lease?.Dispose();
             activeHeatSources.Clear();
+            foreach (var source in grassHeat.Values) host.LocalHeat?.Remove(source);
+            grassHeat.Clear();
             ClearPixels();
             Shader.SetGlobalVector(StateRectId, Vector4.zero);
             if (texture)

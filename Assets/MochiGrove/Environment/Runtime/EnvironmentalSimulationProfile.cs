@@ -15,6 +15,8 @@ namespace MochiGrove.Environment.Runtime
         [SerializeField, Min(0.001f)] private float surfaceThicknessMetres = 0.1f;
         [SerializeField, Min(0)] private float activationTemperatureDifference = 0.01f;
         [SerializeField, Range(0, 5)] private int volumeRefinement = 3;
+        [SerializeField] private bool useLocalHeat;
+        public bool UseLocalHeat => useLocalHeat;
         public float Spacing => sampleSpacing;
         public float AmbientCelsius => ambientCelsius;
         public float SurfaceThickness => surfaceThicknessMetres;

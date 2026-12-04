@@ -30,14 +30,17 @@ namespace MochiGrove.PlayerFoundation.Runtime
             Seconds = saved?.seconds ?? 0;
         }
 
-        public void Tick(float seconds, bool sheltered, float exposure, bool sleeping, PlayerStats stats)
+        public void Tick(float seconds, bool sheltered, float exposure, bool sleeping, PlayerStats stats) =>
+            Tick(seconds, sheltered ? 1 : 0, exposure, sleeping, stats);
+
+        public void Tick(float seconds, float warmthStrength, float exposure, bool sleeping, PlayerStats stats)
         {
             bool alreadyCritical = Mathf.Min(Warmth, Mathf.Min(Thirst, Hunger)) < CriticalNeed;
             Seconds += seconds;
             Hunger = Mathf.Clamp(Hunger - seconds * tuning.HungerPerSecond, 0, 100);
             Thirst = Mathf.Clamp(Thirst - seconds * tuning.ThirstPerSecond, 0, 100);
             float coldLoss = tuning.ColdLossPerSecond * exposure / 100 / (1 + stats.Insulation * .08f);
-            Warmth = Mathf.Clamp(Warmth + seconds * (sheltered ? tuning.ShelteredGainPerSecond : -coldLoss), 0, 100);
+            Warmth = Mathf.Clamp(Warmth + seconds * (warmthStrength > 0 ? tuning.ShelteredGainPerSecond * warmthStrength : -coldLoss), 0, 100);
             Rest = Mathf.Clamp(Rest + seconds * (sleeping ? 9 : -tuning.FatiguePerSecond), 0, 100);
 
             // Track time during which the warning is already visible, including when loading an

@@ -81,7 +81,7 @@ namespace MochiGrove.TitanMission.Integration
                     DescribeWitnesses(text, labels, lines);
                     break;
                 case 2:
-                    text.AppendLine(sandbox.IsWarm ? "Player is being warmed." : "Player warmth sensor has not reached the warming threshold.");
+                    text.AppendLine(sandbox.IsWarm ? "Player is being warmed." : "Player is outside the effective heat.");
                     text.AppendLine($"Warmth {vitals.Warmth:0.0} · {(sandbox.IsChilled ? "Chilled" : "Not chilled")}");
                     if (Session.Data.sandbox.fireUntil > Session.Data.clock)
                     {

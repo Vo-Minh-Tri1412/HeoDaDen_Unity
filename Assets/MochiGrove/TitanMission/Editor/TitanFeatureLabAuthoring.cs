@@ -443,8 +443,8 @@ namespace MochiGrove.TitanMission.Editor
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(1280, 720);
             scaler.matchWidthOrHeight = .5f;
-            var header = Label(canvas.transform, "Lab controls", new Vector2(450, 34), new Vector2(14, -165), 16, false);
-            var readings = Label(canvas.transform, "Diagnostics", new Vector2(450, 285), new Vector2(14, -204), 15, false);
+            var header = Label(canvas.transform, "Lab controls", new Vector2(450, 34), new Vector2(14, -240), 16, false);
+            var readings = Label(canvas.transform, "Diagnostics", new Vector2(450, 285), new Vector2(14, -279), 15, false);
             var labels = new TMP_Text[16];
             for (int i = 0; i < labels.Length; i++)
             {

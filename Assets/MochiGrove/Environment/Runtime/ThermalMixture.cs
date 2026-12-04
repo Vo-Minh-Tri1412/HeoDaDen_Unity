@@ -77,6 +77,7 @@ namespace MochiGrove.Environment.Runtime
             double temperature = high + (energyDensity - EnergyDensity(high)) / CapacityAt(high);
             liquidFraction = FractionAt(temperature, 1); return temperature;
         }
+        internal double LiquidFractionAt(double temperature, double transitionFraction) => FractionAt(temperature, transitionFraction);
         public bool HasTransition => transitions.Length > 0;
         private double CapacityAt(double temperature)
         { double capacity = 0; for (int i = 0; i < materials.Length; ++i) capacity += weights[i] * materials[i].CapacityAt(temperature); return capacity; }

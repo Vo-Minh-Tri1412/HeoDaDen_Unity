@@ -18,8 +18,8 @@ namespace MochiGrove.Environment.Integration
         private void Awake() => properties = new MaterialPropertyBlock();
         private void LateUpdate()
         {
-            if (host == null || body == null || renderers == null || !host.TryReadBody(body, out var state) || state.EnergyJoules == previous) return;
-            previous = state.EnergyJoules; float amount = Mathf.Clamp((float)(state.TemperatureCelsius - neutralCelsius) / Mathf.Max(0.01f, visualRangeCelsius), -1, 1);
+            if (host == null || body == null || renderers == null || !host.TryReadBody(body, out var state) || state.TemperatureCelsius == previous) return;
+            previous = state.TemperatureCelsius; float amount = Mathf.Clamp((float)(state.TemperatureCelsius - neutralCelsius) / Mathf.Max(0.01f, visualRangeCelsius), -1, 1);
             var colour = amount < 0 ? Color.Lerp(neutral, cold, -amount) : Color.Lerp(neutral, hot, amount);
             foreach (var target in renderers)
                 if (target != null) { target.GetPropertyBlock(properties); properties.SetColor(ColourId, colour); target.SetPropertyBlock(properties); }

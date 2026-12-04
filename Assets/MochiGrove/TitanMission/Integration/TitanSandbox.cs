@@ -89,7 +89,8 @@ namespace MochiGrove.TitanMission.Integration
         internal void RememberEgg(Vector3 position, string detail) =>
             State.Remember("the-blue-egg", SandboxObservationKind.Egg, position, 0, false, detail, Mission.Data.clock);
         internal int RawCount => production?.IngredientCount(0) ?? 0;
-        internal bool IsWarm { get; private set; }
+        internal bool IsWarm => WarmthStrength > 0;
+        internal float WarmthStrength { get; private set; }
         internal float LabCampfireRadius => heat.Snapshot().Radius;
         internal bool IsChilled { get; private set; }
         internal bool IsFoggy => weather.Fog > .1f;
@@ -186,7 +187,7 @@ namespace MochiGrove.TitanMission.Integration
             // The unique mission egg keeps its own thermal node across successive placements.
             Vector3 eggPosition = State.EggOnGround ? State.eggPosition : host.Actor.transform.position;
             eggBody = worldObjects.Spawn(BaitId, warmthPrefab, eggPosition + Vector3.up * .23f, State.EggOnGround);
-            environment.BindRestoredBody(eggBody, BaitId, Mission.Expedition.State.eggC, 0);
+            environment.BindRestoredBody(eggBody, BaitId, Mission.Expedition.State.eggC, 0, Mission.Tuning.expedition.ambientEggC);
             props = new SandboxWorldProps(host, environment, worldObjects, movableProps, reactiveWorld);
             if (iceTilePrefab) host.Field.BindThermalCrossing(environment, iceTilePrefab, iceSubdivisions, titanIceSupport);
             var anchors = new List<Vector3>();
@@ -527,7 +528,12 @@ namespace MochiGrove.TitanMission.Integration
             if (eggAt.HasValue && environment.TryReadBody(eggBody, out var bait) && bait.Active)
                 Mission.Expedition.State.eggC = (float)bait.TemperatureCelsius;
             bool hasBody = environment.TryReadBody(warmthBody, out var body) && body.Active;
-            IsWarm = hasBody && body.TemperatureCelsius >= warmAtCelsius;
+            if (environment.UsesLocalHeat)
+            {
+                float heatDelta = hasBody ? (float)body.LocalDeltaCelsius : 0;
+                WarmthStrength = heatDelta > 0 ? 2 * heatDelta / (heatDelta + host.WarmthReferenceCelsius) : 0;
+            }
+            else WarmthStrength = hasBody && body.TemperatureCelsius >= warmAtCelsius ? 1 : 0;
             if (hasBody && body.TemperatureCelsius <= chillAtCelsius)
                 movementEffects.Apply("cold-exposure", chilledSpeed, clock.Tick + SimulationClock.TicksPerSecond);
             else if (IsWarm) movementEffects.Remove("cold-exposure");

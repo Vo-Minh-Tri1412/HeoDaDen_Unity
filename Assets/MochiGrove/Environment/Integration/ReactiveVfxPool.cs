@@ -90,8 +90,9 @@ namespace MochiGrove.Environment.Integration
             foreach (var ps in instance.GetComponentsInChildren<ParticleSystem>(true))
                 ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
             instance.SetActive(false);
-            if (poolRoot) instance.transform.SetParent(poolRoot, false);
-            if (instanceToPrefab.TryGetValue(instance, out var prefab) && prefab)
+            // Returning during the anchor's OnDisable must leave its hierarchy alone.
+            // A later Rent reparents the inactive instance after the anchor finishes unloading.
+            if (instanceToPrefab.Remove(instance, out var prefab) && prefab)
             {
                 if (!inactive.TryGetValue(prefab, out var queue))
                 {
@@ -114,6 +115,7 @@ namespace MochiGrove.Environment.Integration
                 var entry = active[i];
                 if (!entry.Instance)
                 {
+                    instanceToPrefab.Remove(entry.Instance);
                     active.RemoveAt(i);
                     continue;
                 }

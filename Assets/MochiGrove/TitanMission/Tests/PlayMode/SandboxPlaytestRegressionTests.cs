@@ -5,6 +5,7 @@ using MochiGrove.Environment.Integration;
 using MochiGrove.Gameplay.Runtime.Abilities;
 using MochiGrove.Gameplay.Runtime.Input;
 using MochiGrove.PlayerFoundation.Contracts;
+using MochiGrove.TitanMission.Runtime;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
@@ -42,12 +43,43 @@ namespace MochiGrove.TitanMission.Tests.PlayMode
             float cold = vitals.Warmth;
             Assert.That(cold, Is.LessThan(15));
 
-            world.Advance(6);
+            world.Advance(1);
+            Assert.That(world.Host.Sandbox.IsWarm, Is.True, "The campfire should warm the player within a second.");
             Assert.That(vitals.Warmth, Is.GreaterThan(cold + 1), "Warmth should rise beside a burning campfire.");
             float beside = vitals.Warmth;
             world.PlacePlayer(ground);
-            world.Advance(3);
-            Assert.That(vitals.Warmth, Is.GreaterThan(beside), "Standing inside the flame also exposes the player to heat.");
+            world.Advance(1);
+            Assert.That(vitals.Warmth - beside, Is.GreaterThan(beside - cold), "Closer to the same fire, the player warms faster.");
+        }
+
+
+        [UnityTest, Timeout(240000)]
+        public IEnumerator EggAndFoodWarmThroughTheSameCampfireExposure()
+        {
+            yield return world.Load(manual: true);
+            Vector3 ground = world.Ground(world.Host.Actor.transform.position);
+            world.Egg.firePosition = ground + Vector3.up * .24f;
+            world.Egg.fireSequence = 1;
+            world.Egg.fireUntil = world.Mission.Data.clock + 36;
+            Vector3 near = world.Ground(ground + Vector3.right * .65f);
+            Vector3 outside = world.Ground(ground - Vector3.right * 3f);
+            world.PlaceEgg(near);
+            foreach (Vector3 point in new[] { near + Vector3.forward * .22f, outside })
+            {
+                var portion = PlacedFoodState.At(world.Ground(point), "cook-meat");
+                portion.hasThermalSample = true;
+                portion.celsius = 10;
+                world.Egg.portions.Add(portion);
+            }
+            yield return world.Reload();
+
+            world.Advance(4);
+            Assert.That(world.Mission.Expedition.State.eggC, Is.GreaterThan(55));
+            Assert.That(world.Egg.portions[0].cooked, Is.True);
+            Assert.That(world.Egg.portions[1].cooked, Is.False);
+            world.PlaceEgg(outside);
+            world.Advance(1);
+            Assert.That(world.Mission.Expedition.State.eggC, Is.LessThan(26));
         }
 
         [UnityTest, Timeout(240000)]

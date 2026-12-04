@@ -8,6 +8,8 @@ namespace MochiGrove.Environment.Integration
     {
         private EnvironmentInfluenceRouter owner;
         internal readonly ThermalSourceLease Lease;
+        internal readonly SourceIdentity Identity;
+        internal readonly LocalHeatSource LocalSource;
         internal readonly ThermalSourceSnapshot Profile;
         internal readonly Bounds Footprint;
         internal double Elapsed;
@@ -16,9 +18,18 @@ namespace MochiGrove.Environment.Integration
         internal readonly bool CacheLocalExposure;
         internal Vector3 CachedFrom, CachedTo;
         internal long CachedBodyRevision = -1, CachedTopologyRevision = -1, CachedTerrainRevision = -1;
-        public bool IsActive => owner != null && Lease.IsAlive;
-        internal ThermalInfluence(EnvironmentInfluenceRouter router, ThermalSourceLease lease, ThermalSourceSnapshot profile, Bounds footprint, bool cacheLocalExposure)
-        { owner = router; Lease = lease; Profile = profile; Footprint = footprint; CacheLocalExposure = cacheLocalExposure; }
+        public bool IsActive => owner != null && (Lease?.IsAlive ?? true);
+        internal ThermalInfluence(EnvironmentInfluenceRouter router, SourceIdentity identity, ThermalSourceLease lease,
+            ThermalSourceSnapshot profile, Bounds footprint, bool cacheLocalExposure)
+        {
+            owner = router;
+            Identity = identity;
+            Lease = lease;
+            Profile = profile;
+            Footprint = footprint;
+            CacheLocalExposure = cacheLocalExposure;
+            if (lease == null) LocalSource = new LocalHeatSource(identity.Owner, profile);
+        }
         public ThermalFailure Apply(SweptInfluenceInterval interval) => IsActive ? owner.Apply(this, interval) : ThermalFailure.StaleLease;
         public void Dispose() { var previous = owner; owner = null; if (previous != null) previous.Close(this); }
     }

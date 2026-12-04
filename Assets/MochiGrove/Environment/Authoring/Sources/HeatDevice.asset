@@ -16,3 +16,4 @@ MonoBehaviour:
   influenceRadius: 1.5
   falloffExponent: 1
   maximumSeconds: 600
+  peakDeltaCelsius: 60

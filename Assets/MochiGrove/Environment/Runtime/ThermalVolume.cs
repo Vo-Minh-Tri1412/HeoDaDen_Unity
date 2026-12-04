@@ -34,6 +34,17 @@ namespace MochiGrove.Environment.Runtime
         public static ThermalVolume Box(Vector3 centre, Vector3 halfSize, Quaternion rotation) => new ThermalVolume(ThermalVolumeKind.Box, centre, rotation, halfSize, 0, 0);
         public static ThermalVolume Sphere(Vector3 centre, float radius) => new ThermalVolume(ThermalVolumeKind.Sphere, centre, Quaternion.identity, Vector3.one * radius, radius, 0);
         public static ThermalVolume Capsule(Vector3 centre, Quaternion rotation, float radius, float halfSegment) => new ThermalVolume(ThermalVolumeKind.Capsule, centre, rotation, Vector3.zero, radius, halfSegment);
+        public Vector3 ClosestPoint(Vector3 point)
+        {
+            Vector3 local = inverseRotation * (point - Centre);
+            if (Kind == ThermalVolumeKind.Box)
+                return Centre + Rotation * new Vector3(Mathf.Clamp(local.x, -HalfSize.x, HalfSize.x),
+                    Mathf.Clamp(local.y, -HalfSize.y, HalfSize.y), Mathf.Clamp(local.z, -HalfSize.z, HalfSize.z));
+            var axis = Kind == ThermalVolumeKind.Capsule
+                ? Vector3.up * Mathf.Clamp(local.y, -HalfSegment, HalfSegment) : Vector3.zero;
+            return Centre + Rotation * (axis + Vector3.ClampMagnitude(local - axis, Radius));
+        }
+
         public bool Contains(Vector3 point)
         {
             Vector3 p = inverseRotation * (point - Centre);

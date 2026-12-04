@@ -10,6 +10,7 @@ namespace MochiGrove.Environment.Integration
         internal EnvironmentKey Key;
         internal ThermalMixture Material;
         internal ThermalVolume Volume;
+        internal double AmbientCelsius;
         internal Collider[] Colliders;
         internal bool Bound, SceneOwned;
         internal ulong SceneHandle;

@@ -15,10 +15,11 @@ MonoBehaviour:
   maximumSources: 24
   maximumActiveNodes: 32768
   maximumStoredNodes: 131072
-  solveEveryTicks: 6
+  solveEveryTicks: 12
   maximumSubsteps: 16
   sampleSpacing: 1.9841269
   ambientCelsius: 20
   surfaceThicknessMetres: 0.1
   activationTemperatureDifference: 0.01
   volumeRefinement: 1
+  useLocalHeat: 1

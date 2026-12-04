@@ -83,8 +83,10 @@ namespace MochiGrove.Environment.Integration
 
             if (next != matter.CurrentState) Transition(next);
 
-            if (matter.CurrentState == MatterState.Burning && matter.Profile.HeatWhileBurning)
-                EmitHeat(Math.Min(Math.Max(seconds, 0.05), Math.Max(0.05, burnRem)));
+            var fireProfile = matter.Profile.HeatWhileBurning;
+            if (!fireProfile && host.UsesLocalHeat) fireProfile = host.DefaultFireHeat;
+            if (matter.CurrentState == MatterState.Burning && fireProfile)
+                EmitHeat(fireProfile, Math.Min(Math.Max(seconds, 0.05), Math.Max(0.05, burnRem)));
             else if (matter.CurrentState != MatterState.Burning)
                 StopHeat();
         }
@@ -146,14 +148,19 @@ namespace MochiGrove.Environment.Integration
             stateChanged?.Invoke(matter, next);
         }
 
-        private void EmitHeat(double interval)
+        private void EmitHeat(ThermalSourceProfile fireProfile, double interval)
         {
             Vector3 position = matter.ContactPoint ?? (matter.EffectAnchor ? matter.EffectAnchor.position : transform.position + Vector3.up * 0.5f);
             if (emittedHeat != null && (!emittedHeat.IsActive || (position - emittedPosition).sqrMagnitude > 0.01f))
                 StopHeat();
             if (emittedHeat == null)
             {
-                var snap = matter.Profile.HeatWhileBurning.Snapshot();
+                var snap = fireProfile.Snapshot();
+                if (host.UsesLocalHeat)
+                {
+                    var size = body.CaptureVolume().Bounds.size;
+                    snap = snap.ForFireSize(Mathf.Max(size.x, Mathf.Max(size.y, size.z)));
+                }
                 emittedPosition = position;
                 var footprint = new Bounds(position, Vector3.one * (snap.Radius * 2f));
                 if (host.Influences.TryOpen(new SourceIdentity(bodyKey.BodyId, ++emissionSeq), snap, footprint, out emittedHeat)

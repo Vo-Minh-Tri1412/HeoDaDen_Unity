@@ -524,6 +524,8 @@ namespace MochiGrove.TitanMission.Integration
             while (!EggAttemptEnded && clock.TryStep()) Step();
         }
 
+        internal float WarmthReferenceCelsius => playerCatalog.WarmthReferenceCelsius;
+
         private void Step()
         {
             const float dt = (float)SimulationClock.StepSeconds;
@@ -540,7 +542,7 @@ namespace MochiGrove.TitanMission.Integration
             sandbox.Tick(clock, dt);
             StepEggCondition();
             if (field.HasThermalCrossing) RecoverFromThaw(state);
-            if (!recovering) vitals.Tick(dt, sandbox.IsWarm, cold, resting, inventory.Stats);
+            if (!recovering) vitals.Tick(dt, sandbox.WarmthStrength, cold, resting, inventory.Stats);
             StepRecovery(dt);
             ReadAnimationStance();
             punchCombat.BeginTick(AgentTick);

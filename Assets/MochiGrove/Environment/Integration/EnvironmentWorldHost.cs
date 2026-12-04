@@ -30,6 +30,7 @@ namespace MochiGrove.Environment.Integration
         private EnvironmentBodyRegistry bodies;
         private EnvironmentTerrainProvider terrain;
         private EnvironmentContactGraph contacts;
+        internal LocalHeatField LocalHeat { get; private set; }
         private EnvironmentInfluenceRouter influences;
         private EnvironmentProjectileObserverFactory projectileObservers;
         private LocalIllumination illumination;
@@ -50,6 +51,18 @@ namespace MochiGrove.Environment.Integration
         public long TotalStepAllocatedBytes { get; private set; }
         public long TotalIntegratedInfluenceSamples => influences?.IntegratedSamples ?? 0;
         public ThermalWorld Simulation => domain;
+        public bool UsesLocalHeat => LocalHeat != null;
+        public long LocalHeatSample => domain == null ? -1 : domain.Tick / solveInterval;
+        public double HeatDeltaAt(Vector3 point, Component excludedEmitter = null) =>
+            Ready && ThermalVolume.Finite(point) ? LocalHeat?.DeltaAt(point, excludedEmitter) ?? 0 : 0;
+
+        public void SetCreatureFire(Component emitter, Vector3 position, float extent, bool burning)
+        {
+            if (LocalHeat == null || !emitter) return;
+            ThermalSourceSnapshot? profile = burning && grassFireHeat
+                ? grassFireHeat.Snapshot().ForFireSize(extent) : null;
+            LocalHeat.SetCreatureFire(emitter, position, profile);
+        }
         public EnvironmentGrid Grid => grid;
         public string LastError { get; private set; }
         public string LastPreparationError { get; internal set; }
@@ -104,6 +117,7 @@ namespace MochiGrove.Environment.Integration
         internal SimulationClock Clock => clock;
         internal LayerMask OcclusionMask => occlusionMask;
         internal EnvironmentalSimulationProfile Profile => simulationProfile;
+        internal ThermalSourceProfile DefaultFireHeat => grassFireHeat;
         internal void SynchronizeGeometry() { if (!stepping) bodies.UpdatePoses(); }
 
         public void Initialize(WorldStreamer owner, SimulationClock hostClock, bool ownsWorldState)
@@ -120,9 +134,11 @@ namespace MochiGrove.Environment.Integration
             ownership.Claim(this);
             streamer = owner; clock = hostClock; ownsWorld = ownsWorldState;
             grid = new EnvironmentGrid(spacing, -owner.Definition.WorldSize * 0.5, -owner.Definition.WorldSize * 0.5, (owner.Definition.CellResolution - 1) * 2);
-            domain = new ThermalWorld(configuration, clock.Tick); bodies = new EnvironmentBodyRegistry(domain, grid, maximumBodies);
+            domain = new ThermalWorld(configuration, clock.Tick, simulationProfile.UseLocalHeat); bodies = new EnvironmentBodyRegistry(domain, grid, maximumBodies);
             terrain = new EnvironmentTerrainProvider(domain, grid, terrainMapping, simulationProfile, bodies, message => Fail(new InvalidOperationException(message)));
-            contacts = new EnvironmentContactGraph(this); solveInterval = configuration.SolveEveryTicks;
+            if (simulationProfile.UseLocalHeat) LocalHeat = new LocalHeatField(this);
+            else contacts = new EnvironmentContactGraph(this);
+            solveInterval = configuration.SolveEveryTicks;
             initialized = true; LastError = null;
             influences = new EnvironmentInfluenceRouter(this);
             projectileObservers = new EnvironmentProjectileObserverFactory(this, projectileInfluences);
@@ -163,12 +179,12 @@ namespace MochiGrove.Environment.Integration
             try { BindMatter(root, spawnScope, false); }
             catch (Exception error) { Fail(error); throw; }
         }
-        public void BindRestoredBody(EnvironmentBody body, Guid spawnScope, double celsius, double liquidFraction)
+        public void BindRestoredBody(EnvironmentBody body, Guid spawnScope, double celsius, double liquidFraction, double? ambientCelsius = null)
         {
             RequireReady();
             if (!body || body.Persistent || spawnScope == Guid.Empty) throw new ArgumentException("A spawned body instance and its stable scope are required.");
             EnvironmentCoverage.ValidateMatterHierarchy(body.transform);
-            bodies.BindRestoredBody(body, spawnScope, celsius, liquidFraction);
+            bodies.BindRestoredBody(body, spawnScope, celsius, liquidFraction, ambientCelsius);
             if (body.TryGetComponent<CombustibleBody>(out var fuel)) fuel.Bind(this);
         }
 
@@ -187,18 +203,33 @@ namespace MochiGrove.Environment.Integration
             {
                 try
                 {
-                    using (PoseMarker.Auto()) bodies.UpdatePoses(); stepping = true;
+                    if (!UsesLocalHeat) using (PoseMarker.Auto()) bodies.UpdatePoses();
+                    stepping = true;
                     while (domain.Tick < hostTick)
                     {
                         long next = domain.Tick + 1;
                         illumination.Expire(next);
                         BeforeThermalStep?.Invoke(next);
                         foreach (var emitter in emitters) if (emitter != null) emitter.Step(next);
-                        if (next % solveInterval == 0)
-                        { using (AirMarker.Auto()) terrain.RefreshAirOccupancy(); using (ContactMarker.Auto()) contacts.Refresh(); }
+                        bool solve = next % solveInterval == 0;
+                        double solvedSeconds = solveInterval / (double)SimulationClock.TicksPerSecond;
+                        if (solve && !UsesLocalHeat)
+                        {
+                            using (AirMarker.Auto()) terrain.RefreshAirOccupancy();
+                            using (ContactMarker.Auto()) contacts.Refresh();
+                        }
                         domain.Step(next);
+                        if (UsesLocalHeat)
+                        {
+                            LocalHeat.Expire(next);
+                            if (solve)
+                            {
+                                using (PoseMarker.Auto()) bodies.UpdatePoses();
+                                LocalHeat.StepBodies(solvedSeconds);
+                            }
+                        }
                         foreach (var policy in damagePolicies) if (policy != null) policy.Step(next);
-                        if (next % solveInterval == 0)
+                        if (solve)
                         {
                             foreach (var surface in phaseSurfaces) if (surface) surface.ReadPhase(this);
                             for (int i = dynamicPhaseSurfaces.Count - 1; i >= 0; i--)
@@ -207,7 +238,6 @@ namespace MochiGrove.Environment.Integration
                                 if (surface) surface.ReadPhase(this);
                                 else dynamicPhaseSurfaces.RemoveAt(i);
                             }
-                            double solvedSeconds = solveInterval / (double)SimulationClock.TicksPerSecond;
                             AfterThermalSolve?.Invoke(solvedSeconds);
                             matterActivator?.Step(solvedSeconds);
                             surfaceField?.Step(solvedSeconds);
@@ -221,13 +251,42 @@ namespace MochiGrove.Environment.Integration
         public bool TryReadSurface(Vector3 position, out ThermalSnapshot snapshot)
         {
             snapshot = default; if (!Ready) return false;
-            return domain.TryRead(EnvironmentKey.Surface(grid.X(position.x), grid.Z(position.z)), out snapshot);
+            var key = EnvironmentKey.Surface(grid.X(position.x), grid.Z(position.z));
+            return UsesLocalHeat ? TryReadLocalSurface(key, position, out snapshot, out _) :
+                domain.TryRead(key, out snapshot);
+        }
+
+        internal bool TryReadLocalSurface(EnvironmentKey key, Vector3 position, out ThermalSnapshot snapshot,
+            out ReactiveMaterialProfile material)
+        {
+            snapshot = default;
+            material = null;
+            if (!terrain.Height(position.x, position.z, out float height)) return false;
+            position.y = height + .02f;
+            var region = grid.Region(key.X, key.Z);
+            double ambient = simulationProfile.AmbientCelsius;
+            if (terrain.TryPeekSurfaceProfile(position, out material) && material.CanMelt)
+                ambient = Math.Min(ambient, material.MeltAboveCelsius - 2);
+            return ReadLocalPoint(key, region, position, ambient, out snapshot);
         }
         public bool TryReadAir(Vector3 position, out ThermalSnapshot snapshot)
         {
             snapshot = default; if (!Ready) return false;
-            return domain.TryRead(EnvironmentKey.Air(grid.X(position.x), grid.Y(position.y), grid.Z(position.z)), out snapshot);
+            var key = EnvironmentKey.Air(grid.X(position.x), grid.Y(position.y), grid.Z(position.z));
+            return UsesLocalHeat
+                ? ReadLocalPoint(key, grid.Region(key.X, key.Z), position, simulationProfile.AmbientCelsius, out snapshot)
+                : domain.TryRead(key, out snapshot);
         }
+        private bool ReadLocalPoint(EnvironmentKey key, EnvironmentRegion region, Vector3 point,
+            double ambient, out ThermalSnapshot snapshot)
+        {
+            snapshot = default;
+            if (!domain.RegionActive(region)) return false;
+            double celsius = Math.Max(ThermalMaterial.AbsoluteZeroC, ambient + LocalHeat.DeltaAt(point));
+            snapshot = ThermalSnapshot.LocalPoint(key, region, celsius, domain.Generation);
+            return true;
+        }
+
         public bool TryReadBody(EnvironmentBody body, out ThermalSnapshot snapshot)
         { snapshot = default; return Ready && bodies.TryKey(body, out var key) && domain.TryRead(key, out snapshot); }
         // Explicit preparation command. Observation methods never allocate authoritative samples.
@@ -276,6 +335,9 @@ namespace MochiGrove.Environment.Integration
         {
             RequireReady(); if (!ownsWorld) throw new InvalidOperationException("Borrowed environmental worlds cannot be reset by this host.");
             domain.ResetWorld();
+            if (LocalHeat == null) return;
+            influences.CloseAll();
+            LocalHeat.Clear();
         }
         internal bool TrySample(EnvironmentKey key, out EnvironmentSample sample) => key.Kind == EnvironmentKind.Body ? bodies.TrySample(key, out sample) : terrain.TrySample(key, out sample);
         internal void RequireReady() { if (!Ready) throw new InvalidOperationException(LastError ?? "Environment world is not initialized."); }
@@ -299,6 +361,8 @@ namespace MochiGrove.Environment.Integration
             projectileObservers?.Dispose(); projectileObservers = null;
             influences?.Dispose(); influences = null;
             if (streamer != null) { streamer.CellReady -= CellReady; streamer.CellUnloading -= CellUnloading; }
+            LocalHeat?.Clear();
+            LocalHeat = null;
             contacts?.Dispose(); terrain?.Dispose(); bodies?.Dispose(); domain?.Dispose();
             if (ownership != null) ownership.Release(this); ownership = null;
             terrain = null; bodies = null; domain = null; clock = null; streamer = null; contacts = null; initialCells.Clear();

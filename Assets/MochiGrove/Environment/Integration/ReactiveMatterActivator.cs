@@ -103,18 +103,20 @@ namespace MochiGrove.Environment.Integration
             Guid id = ResolveStableId(matter);
             WorldObjectChange saved = restoreLookup?.Invoke(id);
             double initialCelsius = host.Profile.AmbientCelsius;
+            if (host.UsesLocalHeat && matter.Profile.CanMelt)
+                initialCelsius = Math.Min(initialCelsius, matter.Profile.MeltAboveCelsius - 2);
             if (saved != null)
             {
-                if (saved.spent)
+                if (saved.spent && matter.Profile.CanBurn)
                 {
                     matter.CurrentState = MatterState.Charred;
                     matter.RemainingBurnSeconds = 0f;
                 }
-                else if (saved.burnSecondsRemaining > 0)
+                else if (saved.burnSecondsRemaining > 0 && matter.Profile.CanBurn)
                 {
                     matter.CurrentState = MatterState.Burning;
                     matter.RemainingBurnSeconds = (float)saved.burnSecondsRemaining;
-                    initialCelsius = Math.Max(initialCelsius, matter.Profile.IgnitionCelsius + 8.0);
+                    if (!host.UsesLocalHeat) initialCelsius = Math.Max(initialCelsius, matter.Profile.IgnitionCelsius + 8.0);
                 }
             }
 

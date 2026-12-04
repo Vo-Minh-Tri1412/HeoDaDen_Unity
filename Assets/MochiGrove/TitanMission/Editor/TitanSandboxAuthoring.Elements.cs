@@ -121,7 +121,12 @@ namespace MochiGrove.TitanMission.Editor
             var simulation = EnsureAsset<EnvironmentalSimulationProfile>(ElementAssets + "/WorldSimulation.asset");
             EditorUtility.CopySerialized(Required<EnvironmentalSimulationProfile>(ThermalAssets + "Simulation.asset"), simulation);
             simulation.name = "WorldSimulation";
-            Fields(simulation, fields => fields.FindProperty("maximumSources").intValue = 24);
+            Fields(simulation, fields =>
+            {
+                fields.FindProperty("maximumSources").intValue = 24;
+                fields.FindProperty("solveEveryTicks").intValue = 12;
+                fields.FindProperty("useLocalHeat").boolValue = true;
+            });
             Set(environment, "simulationProfile", simulation);
             Fields(environment, fields => fields.FindProperty("maximumBodies").intValue = 2048);
             ConfigureFuelHeat();

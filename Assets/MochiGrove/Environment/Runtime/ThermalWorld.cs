@@ -8,6 +8,7 @@ namespace MochiGrove.Environment.Runtime
     public sealed class ThermalWorld : IDisposable
     {
         private readonly ThermalSimulationSettings settings;
+        private readonly bool useLocalHeat;
         private readonly Dictionary<EnvironmentKey, ThermalNode> nodes;
         private readonly HashSet<EnvironmentRegion> regions = new HashSet<EnvironmentRegion>();
         private readonly Dictionary<EnvironmentRegion, List<ThermalNode>> regionNodes = new Dictionary<EnvironmentRegion, List<ThermalNode>>();
@@ -39,15 +40,18 @@ namespace MochiGrove.Environment.Runtime
         private static readonly ProfilerMarker TransferMarker = new ProfilerMarker("MochiGrove.Environment.HeatTransfer");
         private static readonly ProfilerMarker PublishMarker = new ProfilerMarker("MochiGrove.Environment.Outcomes");
 
-        public ThermalWorld(ThermalSimulationSettings configuration, long initialTick = 0)
+        public ThermalWorld(ThermalSimulationSettings configuration, long initialTick = 0, bool useLocalHeat = false)
         {
             if (configuration.MaximumSources < 1 || initialTick < 0) throw new ArgumentException("Valid thermal settings and host tick required.");
+            this.useLocalHeat = useLocalHeat;
             settings = configuration; Tick = lastSolveTick = initialTick;
             nodes = new Dictionary<EnvironmentKey, ThermalNode>(); active = new List<ThermalNode>(configuration.MaximumActiveNodes);
             pendingNodes = new List<ThermalNode>(configuration.MaximumActiveNodes);
-            outcomes = new ThermalSnapshot[configuration.MaximumActiveNodes]; previousEnergy = new double[configuration.MaximumActiveNodes];
-            solver = new ThermalSolver(configuration.MaximumActiveNodes);
-            sources = new ThermalSourceSlot[configuration.MaximumSources]; sourceOrder = new int[sources.Length];
+            outcomes = useLocalHeat ? Array.Empty<ThermalSnapshot>() : new ThermalSnapshot[configuration.MaximumActiveNodes];
+            previousEnergy = useLocalHeat ? Array.Empty<double>() : new double[configuration.MaximumActiveNodes];
+            if (!useLocalHeat) solver = new ThermalSolver(configuration.MaximumActiveNodes);
+            sources = useLocalHeat ? Array.Empty<ThermalSourceSlot>() : new ThermalSourceSlot[configuration.MaximumSources];
+            sourceOrder = new int[sources.Length];
             for (int i = 0; i < sources.Length; ++i) sources[i] = new ThermalSourceSlot();
         }
         public bool RegionActive(EnvironmentRegion region) => !disposed && regions.Contains(region);
@@ -85,10 +89,15 @@ namespace MochiGrove.Environment.Runtime
             }
             bool enabled = regions.Contains(region);
             if (nodes.Count >= settings.MaximumStoredNodes || (enabled && active.Count >= settings.MaximumActiveNodes)) return ThermalFailure.Capacity;
-            double energy = material.EnergyDensity(initialCelsius, initialFraction) * volume;
+            double energy = useLocalHeat ? 0 : material.EnergyDensity(initialCelsius, initialFraction) * volume;
             if (!ThermalMaterial.Finite(energy) || !ThermalMaterial.Positive(volume * material.MinimumCapacity)) return ThermalFailure.InvalidInput;
             var node = new ThermalNode { Key = key, Region = region, Material = material, Volume = volume, Energy = energy, BaselineEnergy = energy, BaselineDensity = energy / volume, Temperature = initialCelsius,
-                Active = enabled, Bound = true, Generation = generation, Pending = new double[sources.Length] };
+                Active = enabled, Bound = true, Generation = generation, Pending = useLocalHeat ? Array.Empty<double>() : new double[sources.Length] };
+            if (useLocalHeat)
+            {
+                node.StartingCelsius = initialCelsius;
+                node.LiquidFraction = node.StartingLiquidFraction = material.LiquidFractionAt(initialCelsius, initialFraction);
+            }
             nodes.Add(key, node);
             if (!regionNodes.TryGetValue(region, out var members)) regionNodes.Add(region, members = new List<ThermalNode>());
             members.Add(node); if (enabled) active.Add(node); orderDirty = true; ++MembershipVersion;
@@ -141,12 +150,12 @@ namespace MochiGrove.Environment.Runtime
             if (cubicMetres < node.Volume) node.Energy *= cubicMetres / node.Volume;
             else node.Energy += (cubicMetres - node.Volume) * incomingDensity;
             node.Volume = cubicMetres; node.BaselineEnergy = node.BaselineDensity * cubicMetres;
-            AirBoundaryJoules += node.Energy - previous; solver.Invalidate(); SetBound(key, cubicMetres > 0);
+            AirBoundaryJoules += node.Energy - previous; solver?.Invalidate(); SetBound(key, cubicMetres > 0);
         }
         public bool TryRead(EnvironmentKey key, out ThermalSnapshot snapshot)
         {
             snapshot = default; if (disposed || !nodes.TryGetValue(key, out var node)) return false;
-            snapshot = node.Snapshot(); return true;
+            snapshot = node.Snapshot(useLocalHeat); return true;
         }
         public int CopyActiveKeys(List<EnvironmentKey> destination)
         { RequireAlive(); if (destination == null) throw new ArgumentNullException(nameof(destination)); Order(); destination.Clear(); foreach (var node in active) destination.Add(node.Key); return destination.Count; }
@@ -170,6 +179,7 @@ namespace MochiGrove.Environment.Runtime
         {
             if (!Owns(lease)) return ThermalFailure.StaleLease;
             if (dispatching) return ThermalFailure.Reentrant;
+            if (useLocalHeat) return ThermalFailure.InvalidInput;
             if (!ThermalMaterial.Finite(joules) || command <= 0) return ThermalFailure.InvalidInput;
             var source = sources[lease.Index]; if (command <= source.LastCommand) return ThermalFailure.DuplicateCommand;
             source.LastCommand = command; // A suspended target is consumed, never replayed as reload catch-up.
@@ -202,9 +212,21 @@ namespace MochiGrove.Environment.Runtime
                 throw new InvalidOperationException("Thermal contact capacity reached; no recipients were silently skipped.");
             contacts[key] = new ThermalContact(key, first, second, wattsPerKelvin); contactsDirty = true;
         }
+        // Reuse body identity, saved phase decoding and snapshot readers in the local model.
+        public void SetApproximateTemperature(EnvironmentKey key, double celsius, double delta)
+        {
+            if (!useLocalHeat) throw new InvalidOperationException("A local temperature requires the local heat model.");
+            if (!nodes.TryGetValue(key, out var node) || !node.Active) return;
+            node.LocalDeltaCelsius = delta;
+            if (Math.Abs(node.Temperature - celsius) < .00001) return;
+            node.LiquidFraction = node.Material.LiquidFractionAt(celsius, celsius > node.Temperature ? 0 : 1);
+            node.Temperature = celsius;
+        }
+
         public void Step(long hostTick)
         {
             RequireAlive(); if (hostTick < Tick) throw new ArgumentException("Host tick cannot move backwards.");
+            if (useLocalHeat) { Tick = hostTick; return; }
             while (Tick < hostTick)
             {
                 ++Tick; bool closing = false; foreach (var source in sources) closing |= source.Closing;
@@ -213,7 +235,7 @@ namespace MochiGrove.Environment.Runtime
         }
         private void Order()
         {
-            if (orderDirty || contactsDirty) solver.Invalidate();
+            if (orderDirty || contactsDirty) solver?.Invalidate();
             if (orderDirty) { active.Sort((a, b) => a.Key.CompareTo(b.Key)); orderDirty = false; }
             if (contactsDirty)
             {
@@ -273,7 +295,18 @@ namespace MochiGrove.Environment.Runtime
             if (restored > settings.MaximumActiveNodes) throw new InvalidOperationException("Reset would exceed active thermal capacity; existing state retained.");
             ++generation; pending = false; AcceptedExternalJoules = UnabsorbedJoules = AirBoundaryJoules = 0; lastSolveTick = Tick;
             foreach (var source in sources) { source.Active = source.Closing = false; ++source.Generation; }
-            foreach (var pair in nodes) { var node = pair.Value; node.Energy = node.BaselineEnergy; Array.Clear(node.Pending, 0, node.Pending.Length); node.HasPending = false; node.Destroyed = false; node.Generation = generation; }
+            foreach (var pair in nodes)
+            {
+                var node = pair.Value;
+                node.Energy = node.BaselineEnergy;
+                Array.Clear(node.Pending, 0, node.Pending.Length);
+                node.HasPending = node.Destroyed = false;
+                node.Generation = generation;
+                if (!useLocalHeat) continue;
+                node.Temperature = node.StartingCelsius;
+                node.LiquidFraction = node.StartingLiquidFraction;
+                node.LocalDeltaCelsius = 0;
+            }
             pendingNodes.Clear();
             active.Clear(); foreach (var pair in nodes) { var node = pair.Value; node.Active = node.Bound && regions.Contains(node.Region); if (node.Active) active.Add(node); }
             orderDirty = contactsDirty = true; ++MembershipVersion;

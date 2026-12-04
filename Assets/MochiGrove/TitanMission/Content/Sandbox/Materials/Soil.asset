@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Soil
   m_EditorClassIdentifier: MochiGrove.Environment.Integration::MochiGrove.Environment.Integration.ReactiveMaterialProfile
   thermalMaterial: {fileID: 11400000, guid: c8b6d70f1da7f014daadc7f966dda188, type: 2}
-  canBurn: 1
+  canBurn: 0
   ignitionCelsius: 85
   burnSeconds: 4
   consumedOnBurn: 0

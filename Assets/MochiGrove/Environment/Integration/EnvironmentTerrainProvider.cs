@@ -35,7 +35,7 @@ namespace MochiGrove.Environment.Integration
             overrides = mapping.OverrideSnapshot();
             invalidated = onInvalidated;
             baseline = profile.AmbientCelsius; thickness = profile.SurfaceThickness; bodies = bodyOwner;
-            bodies.OccupancyChanged += MarkAirDirty;
+            if (!profile.UseLocalHeat) bodies.OccupancyChanged += MarkAirDirty;
             TerrainCallbacks.heightmapChanged += HeightChanged; TerrainCallbacks.textureChanged += TextureChanged;
         }
         private void HeightChanged(Terrain terrain, RectInt region, bool synched) => Invalidate(terrain, "heightmap");
