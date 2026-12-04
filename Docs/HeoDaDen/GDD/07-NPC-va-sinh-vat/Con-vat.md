@@ -18,7 +18,7 @@ Quan sát đàn chạy, nghe hoặc tìm dấu chân, đọc chim bay vòng. L�
 | W9 | Tác giả thích hình và clip mẫu thú từ Rip Vertices Studio và nhóm miễn phí của Animated3D. | Đã chốt · 03/12/2026 |
 | M6 | Con vật hiện trên bản đồ khi người chơi đã có kiến thức về loài. | Đã chốt · 03/12/2026 |
 | Nguồn tiếp tế | Động vật có thể rơi thức ăn và đồ. Thú có thể dời hoặc lăn trứng duy nhất, giữ trứng còn sống. | Đã chốt · 26/11–02/12/2026 |
-| Vai trò thử | Thú lớn có thể đẩy lăn trứng (thú nhỏ không còn lăn được vì trứng to, 04/12/2026), đàn tháo chạy làm mờ dấu chân Titan, thú săn mồi lần theo mùi máu hoặc tìm xác. Loài và số lượng chờ tác giả. | Đề xuất · 03/12/2026 |
+| Vai trò thử | Thú nhỏ lăn trứng, đàn tháo chạy làm mờ dấu chân Titan, thú săn mồi lần theo mùi máu hoặc tìm xác. Loài và số lượng chờ tác giả. | Đề xuất · 03/12/2026 |
 
 ## Phản ứng của thế giới
 
