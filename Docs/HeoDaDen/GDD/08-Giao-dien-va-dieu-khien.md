@@ -23,6 +23,7 @@ Tác giả: UI hiện tại cứng, cái gì cũng đóng khung nên giống b�
 | UI13 | Nhắc tương tác | **Kiểu hiển thị** nhắc phím nổi cạnh vật (như chữ "E  …" trong concept vòng 1–2) là ổn. **Không có hành động "Warm up"**: chữ đó trong concept là sai ví dụ (xem luật sưởi ở Sinh tồn). Màn hình mở đầu và menu đúng hướng; font chỉnh sau. | Đã chốt · 04/12/2026 |
 | UI14 | Túi đồ, cây kỹ năng, trang bị | Tính năng hiện tại đúng ý; chỉ làm lại cách trình bày cho bớt cứng. Ảnh concept túi đồ chỉ để tham khảo, không làm y hệt. | Đã chốt · 04/12/2026 |
 | UI15 | Bản đồ 2D | Ưu tiên thiết kế: tinh gọn thay vì bản đồ địa lý chi tiết, vì rất nhiều trạng thái được quản lý trên đó (M1–M24, vùng đồn, gói tin…). Cần nhiều ảnh concept. | Đã chốt hướng · 04/12/2026 |
+| UI16 | Bố cục HUD thường trực | Sau khi bỏ các thanh khác, HUD thường trực chỉ còn **trạng thái sinh tồn** (máu, mana, đói, khát, lạnh, mệt) và **bản đồ nhỏ**. **Bản đồ nhỏ đặt ở góc dưới bên trái. Các thanh sinh tồn đặt ở góc trên bên phải.** Thay vị trí trong các concept trước (sinh tồn dưới trái, bản đồ nhỏ trên phải). | Đã chốt · 04/12/2026 |
 
 ## HUD và luồng màn hình
 

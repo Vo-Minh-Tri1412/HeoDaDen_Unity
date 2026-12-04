@@ -32,7 +32,7 @@ Muốn biết thêm thì phải tự đi tìm: dùng mắt, quả cầu, thư, t
 
 | ID | Dạng | Nội dung | Trạng thái |
 | --- | --- | --- | --- |
-| BD1 | **Bản đồ nhỏ** (góc trên phải) | Luôn nổi bật và vẫn hiện khi tắt HUD (UI1, UI3). Hiện vị trí và hướng của Tuxedo, giờ và thời tiết. Cũng hiện những thứ đang ở gần: trứng, Mèo mướp, ngựa, mốc gần nhất, lính đang thấy tận mắt, vùng đồn đang đứng. Không hiện tin cũ hay tin đồn, để khỏi rối. | Đã chốt phần sống còn · 04/12/2026. Nội dung chi tiết: Đề xuất · 04/12/2026 |
+| BD1 | **Bản đồ nhỏ** (góc dưới bên trái, UI16) | Luôn nổi bật và vẫn hiện khi tắt HUD (UI1, UI3). Hiện vị trí và hướng của Tuxedo, giờ và thời tiết. Cũng hiện những thứ đang ở gần: trứng, Mèo mướp, ngựa, mốc gần nhất, lính đang thấy tận mắt, vùng đồn đang đứng. Không hiện tin cũ hay tin đồn, để khỏi rối. | Đã chốt phần sống còn · 04/12/2026. Nội dung chi tiết: Đề xuất · 04/12/2026 |
 | BD2 | **Bản đồ lớn** (phím M) | Đủ mọi lớp, mọi công cụ: lọc, tìm, kéo thời gian, sổ ghi, đặt mốc. Mở bản đồ lớn **không dừng thời gian** của thế giới. | Đã chốt mở bằng M · 02/12/2026. Thời gian chạy khi mở: Đề xuất · 04/12/2026 |
 | BD3 | **Chế độ gọn** (trong bản đồ lớn) | Chỉ giữ thứ thiết yếu để xem nhanh khi đang di chuyển: mình, trứng, Mèo mướp, mốc, tuyến định đi, lính đang thấy, vùng báo động. | Đề xuất · 04/12/2026 |
 

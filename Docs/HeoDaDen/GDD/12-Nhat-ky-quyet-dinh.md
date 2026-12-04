@@ -61,6 +61,7 @@ Mỗi dòng ghi thay đổi hoặc nhóm quyết định cùng ngày. File chủ
 | Không duyệt | Ảnh concept nhân vật vòng 4 (Tabby, The Blue) và ảnh concept bản đồ 2D của Antigravity không được duyệt. Tác giả yêu cầu ghi kỹ toàn bộ tính năng bản đồ trước; Lead viết danh mục BD1–BD91 (phần mới là Đề xuất, câu hỏi Q1–Q7). | [Bản đồ](06-He-thong/Ban-do-va-kien-thuc.md) |
 | Không duyệt | Bảng ứng viên asset do agent tìm (AssetBoard, 81 thẻ) không phù hợp. Tác giả tự tìm asset; danh sách asset chỉ còn là danh sách nhu cầu. | [Danh sách asset](../DANH_SACH_ASSET.md) |
 | Đã chốt | Lửa trong game: không hiện vùng sưởi (không vòng, không quầng theo tầm ấm); chưa làm lửa bám người; VFX chưa gắn gió. Game chưa có gió thế giới, Lead đề xuất thiết kế hệ gió. | [VFX production](09b-Danh-sach-VFX-production.md) |
+| Đã chốt | UI16: HUD thường trực chỉ còn sinh tồn và bản đồ nhỏ; bản đồ nhỏ góc dưới trái, thanh sinh tồn góc trên phải. | [Giao diện](08-Giao-dien-va-dieu-khien.md) |
 
 ## W1–W32 · Sổ thiết kế chiến thuật
 
