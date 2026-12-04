@@ -4,6 +4,8 @@ Mục tiêu: một khu chơi thống nhất "như game thật" (xem [UX audit](U
 
 **Yêu cầu chung cho mọi model:** realistic PBR, chạy được URP 17, giấy phép cho phép dùng trong game; nhân vật phải có rig **Humanoid** (để dùng chung clip động tác) hoặc rig riêng có clip đi kèm; có LOD hoặc đủ nhẹ cho máy tham chiếu RTX 3050.
 
+**Trạng thái 04/12/2026:** bảng ứng viên do agent tìm (`Docs/HeoDaDen/AssetBoard/`) **không được duyệt**: tác giả thấy không phù hợp. Tác giả sẽ **tự tìm asset**. Danh sách dưới đây chỉ còn là danh sách nhu cầu; agent không tự tìm hay đề xuất asset cụ thể nữa trừ khi tác giả yêu cầu.
+
 **Ưu tiên:** P1 cần cho khu chơi đầu tiên · P2 cần cho bản nộp · P3 để sau.
 
 ## Câu cần bạn trả lời trước khi tìm
