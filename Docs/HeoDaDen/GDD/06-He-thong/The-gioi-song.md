@@ -13,11 +13,13 @@ Chọn đường và giờ theo ánh sáng, sương, lạnh và gió. Dùng lử
 | ID | Luật | Trạng thái |
 | --- | --- | --- |
 | Đồng hồ | Chết, nghỉ và dỡ vùng vẫn cho thế giới tiến. Tuổi tin, lịch và hạn dùng theo cùng thời gian. | Đã chốt · 02/12/2026 |
-| Nhiệt | Dùng chung mô phỏng nhiệt Environment; vật chất và sinh vật giữ trạng thái khi đổi vị trí hoặc vật chứa. | Đã chốt · 02/12/2026 |
+| Nhiệt | **Xấp xỉ, không giả lập**: mỗi nguồn nhiệt (lửa thật) có tầm và độ suy theo khoảng cách theo cỡ lửa; chỉ vật ở gần bị ảnh hưởng, cập nhật vài lần mỗi giây. Vật chất và sinh vật giữ trạng thái khi đổi vị trí hoặc vật chứa. | Đã chốt · 04/12/2026 (thay bản mô phỏng năng lượng) |
 | W8 | Asset có nhãn vật chất và shader phản ứng. Hiệu ứng động như cháy, ướt, sương lạnh, tuyết tan và vết sạm sử dụng trạng thái thực; texture gốc giữ được chất bề mặt. | Đã chốt · 03/12/2026 |
 | Ánh sáng và thời tiết | Thử chu kỳ 16 phút, mặt trời, ánh sáng địa phương, sương và tuyết làm đổi tầm nhìn; gió làm đổi tiếng và mùi. Thời tiết chiếu vào hiển thị và giác quan từ cùng trạng thái. | Đề xuất · 03/12/2026 |
 | Vết môi trường | Thử dấu chân/vó theo lần chạm thật, phụ thuộc tuyết và vật liệu. Lộ thiên và dưới mái có tốc độ xuống cấp khác. Nhiệt, mưa và gió làm thế giới đổi ngoài camera. | Đề xuất · 03/12/2026 |
 | Sinh thái | Luật địa hình, vật liệu và phân bố dùng toàn đảo ở ô phù hợp. Cảnh cắt là bản xem trước. Động vật hành động theo loài; vault giữ quy luật sinh sản và tuyệt chủng. | Đã chốt · 03/12/2026 |
+| Gió thế giới | Một hướng và sức gió chung cho cả đảo, đổi chậm theo thời tiết; chỗ khuất (sau vách, nhà, rừng rậm) gió yếu hơn. Lửa lan nhanh hơn xuôi gió, khói bay theo gió. Chưa áp lên mùi, tiếng, dấu chân hay độ ấm. VFX chưa gắn gió. Lực gió lên người chơi và vật: đang bàn. | Đã chốt phần lửa/khói · 04/12/2026 |
+| Phép gió | Chỉ là luồng tạm tại chỗ: đẩy vật, thổi khói trong vùng nhỏ một lúc, rồi gió thế giới trở lại như cũ. | Đã chốt · 04/12/2026 |
 
 ## Phản ứng của thế giới
 
