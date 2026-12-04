@@ -17,7 +17,7 @@ namespace MochiGrove.Gameplay.Runtime.WorldObjects
             if (!float.IsFinite(radius) || radius <= 0 || !float.IsFinite(impulse) || impulse <= 0)
                 throw new InvalidOperationException("Wind requires a positive radius and impulse.");
             return new WindImpulseInfluence(radius, impulse, targetLayers, context.Occluders,
-                context.World as IWorldMatterActivator);
+                context.World as IWorldMatterActivator, context.Wind);
         }
     }
 }

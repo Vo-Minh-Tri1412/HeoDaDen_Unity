@@ -10,6 +10,8 @@ namespace MochiGrove.Environment.Integration
     {
         [SerializeField, TextArea] private string authoringNote;
         [SerializeField] private EnvironmentalMaterialDefinition thermalMaterial;
+        [SerializeField, Range(0, 1)] private float windFooting = .60f;
+        public float WindFooting => windFooting;
         [Header("Combustion")]
         [SerializeField] private bool canBurn;
         [SerializeField] private double ignitionCelsius = 78;

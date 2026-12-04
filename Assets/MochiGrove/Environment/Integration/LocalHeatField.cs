@@ -47,11 +47,16 @@ namespace MochiGrove.Environment.Integration
 
         internal void CopyFirePresentation(List<FireSourceSnapshot> active, List<FireReaction> reactions)
         {
+            CopyActiveFires(active);
+            reactions.AddRange(fireReactions);
+            fireReactions.Clear();
+        }
+
+        internal void CopyActiveFires(List<FireSourceSnapshot> active)
+        {
             foreach (var source in sources)
                 if (source.FireId != 0 && ActiveAt(source.To))
                     active.Add(new FireSourceSnapshot(source));
-            reactions.AddRange(fireReactions);
-            fireReactions.Clear();
         }
 
         internal void RecordFireReaction(Vector3 point, float intensity, bool snowMelt)
@@ -114,7 +119,11 @@ namespace MochiGrove.Environment.Integration
         internal double DeltaAt(Vector3 point, Component excludedEmitter = null) =>
             DeltaAt(point, null, default, excludedEmitter);
 
-        private double DeltaAt(Vector3 point, ThermalVolume? volume, EnvironmentKey target, Component excludedEmitter = null)
+        internal double IgnitionDelta(EnvironmentBodyBinding body) =>
+            DeltaAt(body.Volume.Centre, body.Volume, body.Key, ignitionAdjustment: true);
+
+        private double DeltaAt(Vector3 point, ThermalVolume? volume, EnvironmentKey target,
+            Component excludedEmitter = null, bool ignitionAdjustment = false)
         {
             var bounds = volume?.Bounds ?? new Bounds(point, Vector3.zero);
             var start = Bucket(bounds.min);
@@ -126,6 +135,7 @@ namespace MochiGrove.Environment.Integration
                 if (!buckets.TryGetValue(new Vector2Int(x, z), out var list)) continue;
                 foreach (var source in list)
                 {
+                    if (ignitionAdjustment && source.Profile.FireIntensity <= 0) continue;
                     // Count overlapping memberships once, at the first shared bucket.
                     var first = Bucket(source.Bounds.min);
                     if (x != Mathf.Max(first.x, start.x) || z != Mathf.Max(first.y, start.y)) continue;
@@ -144,6 +154,7 @@ namespace MochiGrove.Environment.Integration
                         (!host.Bodies.TryKey(wall.collider, out var blocker) ||
                          (!blocker.Equals(target) && blocker.BodyId != source.Owner))) continue;
                     double falloff = Math.Pow(1 - distance / source.Profile.Radius, source.Profile.FalloffExponent);
+                    if (ignitionAdjustment) falloff *= host.WindSpreadFactor(origin, receiver) - 1;
                     delta += source.Profile.PeakDeltaCelsius * falloff;
                 }
             }

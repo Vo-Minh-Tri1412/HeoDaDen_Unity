@@ -5239,10 +5239,14 @@ MonoBehaviour:
   lureEgg: {fileID: 11400000, guid: ee2a539d219ac7f49acd38c0017f2f58, type: 2}
   fireView: {fileID: 354906790}
   warmthPrefab: {fileID: 5683983422821702425, guid: 76c06fd8e4268794180c8d3bc35d0ea3, type: 3}
-  movableProps: []
+  movableProps:
+  - id: 463e7ff3dcac45e5883744fb229b4f74
+    prefab: {fileID: 6630699344042307081, guid: 334f329785bf4e2fb9259b3a8b8ea493, type: 3}
+    offset: {x: -2.5, y: 0, z: 1.8}
   iceTilePrefab: {fileID: 0}
   iceSubdivisions: {x: 3, y: 13}
   titanIceSupport: 0.98
+  windTuning: {fileID: 11400000, guid: d43c1cab95ae4b11ba4e1ead620fce58, type: 2}
   weather:
     daySeconds: 960
     startHour: 10

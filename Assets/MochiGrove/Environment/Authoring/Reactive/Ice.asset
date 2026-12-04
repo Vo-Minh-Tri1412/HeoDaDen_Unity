@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: MochiGrove.Environment.Integration::MochiGrove.Environment.Integration.ReactiveMaterialProfile
   authoringNote: 'TODO(author): placeholder, not calibrated'
   thermalMaterial: {fileID: 0}
+  windFooting: 0.12
   canBurn: 0
   ignitionCelsius: 78
   burnSeconds: 12

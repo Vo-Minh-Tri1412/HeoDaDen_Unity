@@ -112,6 +112,7 @@ namespace MochiGrove.Environment.Integration
                 if (binding.Bound && binding.Body) destination.Add(binding);
         }
         internal bool TryKey(Collider collider, out EnvironmentKey key) => colliders.TryGetValue(collider, out key);
+        internal bool TryBinding(EnvironmentKey key, out EnvironmentBodyBinding binding) => keys.TryGetValue(key, out binding);
         internal bool TryKey(EnvironmentBody body, out EnvironmentKey key)
         { if (bodies.TryGetValue(body, out var binding)) { key = binding.Key; return true; } key = default; return false; }
         internal bool TrySample(EnvironmentKey key, out EnvironmentSample sample)

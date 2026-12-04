@@ -15,6 +15,8 @@ namespace MochiGrove.Gameplay.Runtime.WorldObjects
         public double MaximumTravelSeconds { get; }
         public IReadOnlyList<Vector3> Path { get; }
 
+        public WorldWind Wind => (World as IWorldWindSource)?.Wind;
+
         public WorldInfluenceContext(Component world, LayerMask occluders, Bounds footprint,
             int actorId, long executionId, int effectIndex, double maximumTravelSeconds,
             IReadOnlyList<Vector3> path = null)

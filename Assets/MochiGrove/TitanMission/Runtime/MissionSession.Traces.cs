@@ -17,6 +17,16 @@ namespace MochiGrove.TitanMission.Runtime
         internal string TraceRegion => Tuning.Layout ? Tuning.Layout.ContentId : "sandbox";
         internal long TraceTick => ToTraceTick(Data.clock);
 
+        internal string RefreshWindSmoke(string id, Vector3 point, float range)
+        {
+            long tick = TraceTick;
+            if (id == null || !missionTraces.IsActive(id, tick)) id = NewTraceId();
+            missionTraces.TryPublish(new AgentTrace(id, nameof(MissionClue.Smoke), new AgentWorldPoint(TraceRegion, point),
+                new AgentId(id), tick, tick, tick + SimulationClock.TicksPerSecond, StimulusChannel.Sight, 1, range, 0),
+                allowSameTickRefresh: true);
+            return id;
+        }
+
         public void Signal(MissionClue kind, Vector3 position, float range, float lifetime = 0) =>
             Signal(kind, position, range, lifetime, default);
 

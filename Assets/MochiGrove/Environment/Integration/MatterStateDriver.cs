@@ -78,8 +78,10 @@ namespace MochiGrove.Environment.Integration
             }
 
             float burnRem = matter.RemainingBurnSeconds;
+            bool canIgnite = matter.Profile.CanBurn && matter.CurrentState is MatterState.Normal or MatterState.Wet;
             MatterState next = EvaluateTransition(matter.Profile, matter.CurrentState, snapshot.TemperatureCelsius,
-                matter.Wetness, ref burnRem, seconds, out bool _, out bool _);
+                matter.Wetness, ref burnRem, seconds, out bool _, out bool _,
+                canIgnite ? host.IgnitionTemperature(bodyKey, snapshot) : null);
             matter.RemainingBurnSeconds = burnRem;
 
             if (next != matter.CurrentState) Transition(next);
@@ -97,7 +99,7 @@ namespace MochiGrove.Environment.Integration
 
         public static MatterState EvaluateTransition(ReactiveMaterialProfile profile, MatterState current,
             double celsius, float wetness, ref float remainingBurnSeconds, double stepSeconds,
-            out bool ignitedNow, out bool spentNow)
+            out bool ignitedNow, out bool spentNow, double? ignitionCelsius = null)
         {
             ignitedNow = false;
             spentNow = false;
@@ -133,7 +135,7 @@ namespace MochiGrove.Environment.Integration
             if (profile.CanMelt && celsius >= profile.MeltAboveCelsius)
                 return MatterState.Melted;
 
-            if (profile.CanBurn && celsius >= profile.IgnitionCelsius && wetness < 0.35f)
+            if (profile.CanBurn && (ignitionCelsius ?? celsius) >= profile.IgnitionCelsius && wetness < 0.35f)
             {
                 ignitedNow = true;
                 remainingBurnSeconds = profile.BurnSeconds;

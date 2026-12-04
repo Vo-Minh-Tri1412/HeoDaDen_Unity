@@ -9,6 +9,7 @@ namespace MochiGrove.Gameplay.Runtime.WorldObjects
         [SerializeField] private string displayName;
         [SerializeField] private BoxCollider hull;
         [SerializeField] private bool manaInfused;
+        [SerializeField] private bool looseInWind;
         private Rigidbody body;
         private MatterControlLease control;
         private Vector3 controlTarget;
@@ -33,9 +34,21 @@ namespace MochiGrove.Gameplay.Runtime.WorldObjects
             body = GetComponent<Rigidbody>();
             if (!hull || hull.attachedRigidbody != body || string.IsNullOrWhiteSpace(displayName) || body.isKinematic)
                 throw new InvalidOperationException("A movable world object needs a name, dynamic rigidbody and hull.");
+            // Loose props can signal an approaching wind even after coming to rest.
+            if (looseInWind) body.sleepThreshold = 0;
         }
 
         bool IWorldImpulseReceiver.TryReceiveImpulse(Vector3 impulse) => TryPush(impulse);
+
+        public bool CanReceiveWind => Available && !IsControlled && !body.IsSleeping();
+
+        public void ApplyWind(Vector3 wind, float drag, float seconds)
+        {
+            Vector3 size = hull.bounds.size;
+            Vector3 direction = wind.normalized;
+            float area = size.y * (Mathf.Abs(direction.x) * size.z + Mathf.Abs(direction.z) * size.x);
+            TryPush(WindLoad.DragForce(wind, area, drag) * seconds);
+        }
 
         public bool TryPush(Vector3 impulse)
         {

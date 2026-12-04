@@ -267,9 +267,13 @@ namespace MochiGrove.Environment.Integration
         }
 
         internal bool TryPeekBiomeGrassAndSnow(Vector3 worldPos, out float grassWeight, out float snowWeight)
+            => TryPeekBiome(worldPos, out grassWeight, out snowWeight, out _);
+
+        internal bool TryPeekBiome(Vector3 worldPos, out float grassWeight, out float snowWeight, out float forestWeight)
         {
             grassWeight = 0f;
             snowWeight = 0f;
+            forestWeight = 0f;
             int gx = grid.X(worldPos.x);
             int gz = grid.Z(worldPos.z);
             var region = grid.Region(gx, gz);
@@ -290,8 +294,12 @@ namespace MochiGrove.Environment.Integration
             {
                 float w = weights[0, 0, i];
                 string sid = cell.SurfaceIds[i];
-                if (string.Equals(sid, "Meadow", StringComparison.Ordinal) ||
-                    string.Equals(sid, "Forest", StringComparison.Ordinal))
+                if (string.Equals(sid, "Forest", StringComparison.Ordinal))
+                {
+                    forestWeight += w;
+                    grassWeight += w;
+                }
+                else if (string.Equals(sid, "Meadow", StringComparison.Ordinal))
                     grassWeight += w;
                 else if (string.Equals(sid, "Tundra", StringComparison.Ordinal))
                     grassWeight += w * 0.72f;

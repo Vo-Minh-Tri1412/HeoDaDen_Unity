@@ -5217,6 +5217,7 @@ MonoBehaviour:
   iceTilePrefab: {fileID: 0}
   iceSubdivisions: {x: 3, y: 13}
   titanIceSupport: 0.98
+  windTuning: {fileID: 11400000, guid: d43c1cab95ae4b11ba4e1ead620fce58, type: 2}
   weather:
     daySeconds: 960
     startHour: 10

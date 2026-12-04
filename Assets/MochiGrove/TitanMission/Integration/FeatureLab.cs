@@ -30,12 +30,14 @@ namespace MochiGrove.TitanMission.Integration
         private bool resetting;
         private float nextSample;
         private int marker = -1;
+        private float windStrength;
         private readonly StringBuilder report = new();
         private readonly List<(Transform anchor, string text)> annotations = new();
 
         public bool OverlayVisible => readings.transform.parent.gameObject.activeSelf;
         public string OverlayText => readings.text;
         internal int Index => index;
+        internal bool HasWindControls => index is 1 or 2 or 3 or 5 or 6;
         internal Transform TorchTip => torchTip;
         internal float TorchRadius => torchHeat ? torchHeat.Snapshot().Radius : 0;
 
@@ -61,7 +63,8 @@ namespace MochiGrove.TitanMission.Integration
             header.font = readings.font = runtimeFont;
             foreach (var label in labels) label.font = runtimeFont;
             header.text = $"L{index + 1}  {FeatureLabScenes.Names[index]}   |   F9  Overlay   F10  Reset"
-                + (index == 3 ? "   F8  Next waypoint" : "");
+                + (index == 3 ? "   F8  Next waypoint" : "")
+                + (HasWindControls ? "   F6/F7  Wind −/+" : "");
             SetOverlay(true);
         }
 
@@ -88,6 +91,13 @@ namespace MochiGrove.TitanMission.Integration
             if (keyboard == null || resetting) return;
             if (keyboard.f9Key.wasPressedThisFrame) SetOverlay(!OverlayVisible);
             if (keyboard.f10Key.wasPressedThisFrame && host.ShellReady) ResetLab();
+            if (HasWindControls && host.ShellReady && (keyboard.f6Key.isPressed || keyboard.f7Key.isPressed))
+            {
+                var wind = host.Sandbox.Wind;
+                float change = keyboard.f7Key.isPressed ? 1 : -1;
+                windStrength = Mathf.Clamp01(windStrength + change * Time.unscaledDeltaTime * .75f);
+                host.SetLabWind(Vector3.forward * (windStrength * wind.Tuning.MaximumSpeed));
+            }
             if (index == 3 && host.ShellReady && keyboard.f8Key.wasPressedThisFrame)
             {
                 marker++;

@@ -268,6 +268,8 @@ namespace MochiGrove.Environment.Integration
 
             int burningCount = activeBurningIndices.Count;
             byte scorchStep = (byte)Mathf.Clamp(Mathf.RoundToInt(dt * 65f), 1, 255);
+            var windSpread = host ? host.WindSpreadFactor : null;
+            float earliest = windSpread == null ? SpreadIntervalSeconds : SpreadIntervalSeconds / 1.9f;
 
             for (int i = 0; i < activeBurningIndices.Count; i++)
             {
@@ -303,11 +305,13 @@ namespace MochiGrove.Environment.Integration
                 if (burnTimer[idx] <= 0f) continue;
 
                 spreadCooldown[idx] -= dt;
-                if (spreadCooldown[idx] <= 0f && burningCount + spreadTargets.Count < MaxBurningCells)
+                float elapsed = SpreadIntervalSeconds - spreadCooldown[idx];
+                if (elapsed >= earliest && burningCount + spreadTargets.Count < MaxBurningCells)
                 {
-                    spreadCooldown[idx] = SpreadIntervalSeconds;
                     int tx = idx % Resolution;
                     int tz = idx / Resolution;
+                    Vector3 source = TexelCenterToWorld(tx, tz);
+                    bool readyToReset = elapsed >= SpreadIntervalSeconds;
                     for (int d = 0; d < SpreadDirections.Length && burningCount + spreadTargets.Count < MaxBurningCells; d++)
                     {
                         int nx = tx + SpreadDirections[d].dx;
@@ -318,10 +322,16 @@ namespace MochiGrove.Environment.Integration
                         var nc = pixels[nIdx];
                         if (nc.a >= 100 || nc.b >= 190) continue;
                         Vector3 nPos = TexelCenterToWorld(nx, nz);
+                        if (windSpread != null && elapsed < SpreadIntervalSeconds / windSpread(source, nPos))
+                        {
+                            readyToReset = false;
+                            continue;
+                        }
                         if (!IsFlammableGrassTexel(nPos)) continue;
                         if (!spreadTargets.Contains((nx, nz)))
                             spreadTargets.Add((nx, nz));
                     }
+                    if (readyToReset) spreadCooldown[idx] = SpreadIntervalSeconds;
                 }
             }
 

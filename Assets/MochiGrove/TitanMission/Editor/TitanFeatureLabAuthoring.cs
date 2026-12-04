@@ -169,7 +169,12 @@ namespace MochiGrove.TitanMission.Editor
             foreach (string property in new[] { "reactiveWorld", "iceTilePrefab", "riverSupply", "riverChillSpell", "meadowGrass",
                          "groundScatter", "ambientPollenMaterial", "deliveryMarkerPrefab", "lightingProfile" })
                 Set(sandboxData, property, null);
-            sandboxData.FindProperty("movableProps").ClearArray();
+            var windProps = sandboxData.FindProperty("movableProps");
+            for (int i = windProps.arraySize - 1; i >= 0; i--)
+            {
+                var prefab = windProps.GetArrayElementAtIndex(i).FindPropertyRelative("prefab").objectReferenceValue;
+                if (lab != 6 || !prefab || prefab.name != "EmptyCrate") windProps.DeleteArrayElementAtIndex(i);
+            }
             sandboxData.FindProperty("weather").FindPropertyRelative("startHour").floatValue = lab == 4 ? 1 : 10;
             sandboxData.ApplyModifiedPropertiesWithoutUndo();
             CreateGround(streamer, focus, Ref<EnvironmentalSimulationProfile>(envData, "simulationProfile").Spacing * 2);

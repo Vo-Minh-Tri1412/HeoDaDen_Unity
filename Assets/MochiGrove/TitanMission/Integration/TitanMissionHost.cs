@@ -269,6 +269,7 @@ namespace MochiGrove.TitanMission.Integration
                 containerMarkers = new WorldContainerMarkerPresenter(inventory.Bag.Ledger, field,
                     groundPileMarkerPrefab, droppedBackpackMarkerPrefab);
                 sandbox.Bind(this, inventory, store?.WorldObjects ?? Array.Empty<WorldObjectChange>());
+                foreach (var witness in witnesses) witness.BindWind(sandbox.Wind);
                 titan.BindCreatureThermal(sandbox);
                 BindSandboxCombat();
                 BindSandboxMelee();
@@ -539,7 +540,7 @@ namespace MochiGrove.TitanMission.Integration
                 Say(GameStrings.Get("notice.rest_interrupted_titan"));
             }
             float cold = field.Exposure(actor.transform.position);
-            sandbox.Tick(clock, dt);
+            sandbox.Tick(clock, dt, sneaking);
             StepEggCondition();
             if (field.HasThermalCrossing) RecoverFromThaw(state);
             if (!recovering) vitals.Tick(dt, sandbox.WarmthStrength, cold, resting, inventory.Stats);

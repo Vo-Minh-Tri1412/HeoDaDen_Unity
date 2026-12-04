@@ -364,14 +364,10 @@ namespace MochiGrove.TitanMission.Integration
 
         private (AbilityFailure, IBurstReservation) PrepareWindBurst(BurstPlan plan, BurstRadialProfile profile, WindImpulseProfile wind)
         {
-            var targets = new Dictionary<string, IElementalReactive>(StringComparer.Ordinal);
-            var hits = new List<BurstHit>();
-            var status = ReadBurstTargets(plan, profile, wind.TargetLayers, targets, hits);
-            if (status != AbilityFailure.None) return (status, null);
+            Vector3 origin = plan.Origin;
             return (AbilityFailure.None, new BurstEffectLease(() =>
-            {
-                foreach (var hit in hits) targets[hit.TargetId].ApplyWindPush(hit.Direction * (hit.Weight * wind.Impulse));
-            }));
+                sandbox.Wind.Field.AddGust(origin, origin, Vector3.zero, plan.RadiusMeters,
+                    wind.Impulse, profile.FalloffExponent, actor.transform)));
         }
     }
 }

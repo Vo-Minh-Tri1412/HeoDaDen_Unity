@@ -10,6 +10,7 @@ namespace MochiGrove.Gameplay.Runtime.WorldObjects
         private readonly LayerMask occluders;
         private readonly IWorldMatterActivator activator;
         private readonly ActorPhysicsQuery targets;
+        private readonly WorldWind wind;
         private readonly HashSet<IWorldImpulseReceiver> affected = new();
         private readonly HashSet<IElementalReactive> pushedActors = new();
         private readonly HashSet<Rigidbody> pushedBodies = new();
@@ -17,12 +18,13 @@ namespace MochiGrove.Gameplay.Runtime.WorldObjects
         public bool IsActive { get; private set; } = true;
 
         internal WindImpulseInfluence(float radius, float impulse, LayerMask targetLayers, LayerMask occluders,
-            IWorldMatterActivator activator = null)
+            IWorldMatterActivator activator = null, WorldWind wind = null)
         {
             this.radius = radius;
             this.impulse = impulse;
             this.occluders = occluders;
             this.activator = activator;
+            this.wind = wind;
             targets = new ActorPhysicsQuery(null, targetLayers);
         }
 
@@ -32,6 +34,11 @@ namespace MochiGrove.Gameplay.Runtime.WorldObjects
             Vector3 span = to - from;
             Vector3 heading = Vector3.ProjectOnPlane(span, Vector3.up);
             if (heading.sqrMagnitude < .000001f) return true;
+            if (wind != null)
+            {
+                wind.AddGust(from, to, heading, radius, impulse, .45f);
+                return true;
+            }
             if (activator != null)
             {
                 var swept = new Bounds(from, Vector3.zero);
@@ -39,7 +46,7 @@ namespace MochiGrove.Gameplay.Runtime.WorldObjects
                 swept.Expand(radius * 2f);
                 activator.ActivateMatter(swept);
             }
-            Vector3 push = heading.normalized * impulse;
+            Vector3 push = WindLoad.DragForce(heading.normalized * Mathf.Sqrt(impulse), 1, 1);
             float spanLengthSquared = span.sqrMagnitude;
             int count = targets.OverlapCapsule(from, to, radius, out var colliders, QueryTriggerInteraction.Collide);
             for (int i = 0; i < count; i++)

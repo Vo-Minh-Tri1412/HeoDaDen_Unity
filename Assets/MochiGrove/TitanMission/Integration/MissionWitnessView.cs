@@ -34,6 +34,9 @@ namespace MochiGrove.TitanMission.Integration
         private Renderer[] visuals;
         private Collider[] colliders;
         private ElementalActorState elemental;
+        private SandboxWind wind;
+        private Vector3 windVelocity;
+        private Vector3 windRouteOffset;
         private bool visible = true;
 
         public string Identity => witnessId;
@@ -118,6 +121,7 @@ namespace MochiGrove.TitanMission.Integration
 
         internal void BindInformation(SandboxInformation value) => information = value;
         internal void BindRoutine(Func<MissionWitnessView, bool, bool> value) => stepRoutine = value;
+        internal void BindWind(SandboxWind value) => wind = value;
 
         internal void Step(MissionSession session)
         {
@@ -165,6 +169,23 @@ namespace MochiGrove.TitanMission.Integration
                 transform.rotation = postRotation;
             }
             if (present && state.sandbox != null && field != null) present = field.StreamAt(transform.position) == FieldReadiness.Ready;
+            if (present && wind != null)
+            {
+                // Routine positions are absolute each tick. Carry the supported displacement over that route.
+                bool onSchedule = !reporting && !investigating && route.role != WitnessRole.WallPublic && !followingPlayerIntent;
+                float dt = (float)SimulationClock.StepSeconds;
+                var offset = onSchedule ? Vector3.MoveTowards(windRouteOffset, Vector3.zero, .6f * dt) : Vector3.zero;
+                windRouteOffset = Vector3.zero;
+                Vector3 routePose = transform.position;
+                if (wind.Slide(transform, wind.Tuning.PersonBody, 0, .28f, dt, ref windVelocity,
+                        out var downwind, routeOffset: offset))
+                {
+                    transform.position = downwind + Vector3.up * .86f;
+                    if (onSchedule)
+                        windRouteOffset = Vector3.ClampMagnitude(Vector3.ProjectOnPlane(transform.position - routePose, Vector3.up), 1.5f);
+                }
+            }
+            else windRouteOffset = windVelocity = Vector3.zero;
             SetPresence(present);
         }
 

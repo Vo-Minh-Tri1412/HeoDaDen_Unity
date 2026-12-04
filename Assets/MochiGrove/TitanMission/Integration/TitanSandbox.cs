@@ -35,6 +35,7 @@ namespace MochiGrove.TitanMission.Integration
         [SerializeField] private Vector2Int iceSubdivisions = new Vector2Int(3, 13);
         [SerializeField, Range(0, 1)] private float titanIceSupport = .98f;
         [SerializeField] private WorldConditions weather = new();
+        [SerializeField] private WindTuning windTuning;
         [SerializeField] private LightingProfile lightingProfile;
         [SerializeField] private PatchMeadowGrassRenderer meadowGrass;
         [SerializeField] private InfinigenGroundScatterRenderer groundScatter;
@@ -82,6 +83,9 @@ namespace MochiGrove.TitanMission.Integration
         private readonly Guid runtimeScope = new Guid("22a491fa-283e-4fc5-a141-fdd814302cbd");
         private readonly FoundationStack[] empty = Array.Empty<FoundationStack>();
         private double nextSignal, pendingHeatSeconds;
+        internal SandboxWind Wind { get; private set; }
+
+        public Vector3 SampleWind(Vector3 point) => Wind?.Sample(point) ?? Vector3.zero;
         internal TitanScoutOrb Orb => orb;
         /// <summary>World component that owns influence state (passed to placed/channelled casts).</summary>
         internal Component InfluenceWorld => environment;
@@ -130,10 +134,11 @@ namespace MochiGrove.TitanMission.Integration
 
         internal void Bind(TitanMissionHost owner, FoundationProgress inventory, WorldObjectChange[] changes)
         {
-            if (!environment || !heat || !lureEgg || !fireView || !warmthPrefab || !orb ||
+            if (!environment || !heat || !lureEgg || !fireView || !warmthPrefab || !orb || !windTuning ||
                 owner.Session.Data.sandbox == null || !inventory.Items.ContainsKey(lureEgg.Id))
                 throw new InvalidOperationException("Sandbox scene bindings are incomplete.");
             host = owner; bag = inventory;
+            Wind = new SandboxWind(host, environment, windTuning);
             if (environment.UsesFirePresentation)
             {
                 fireVfx = new FireVfxPresenter(environment, transform);
@@ -174,6 +179,7 @@ namespace MochiGrove.TitanMission.Integration
             originalFog = RenderSettings.fog;
             ownsFog = true;
             SampleWeather();
+            Wind.Field.Step(Mission.Data.clock, weather.Fog);
             worldObjects = new WorldObjectRegistry(transform);
             if (reactiveWorld)
             {
@@ -278,7 +284,6 @@ namespace MochiGrove.TitanMission.Integration
         private void EmitIgniteClues(Vector3 point)
         {
             Mission.Signal(MissionClue.Light, point, 20, 6, CampfireSource);
-            Mission.Signal(MissionClue.Smoke, point + Vector3.up * 1.2f, 24, 8, CampfireSource);
         }
 
         private bool AimFire(out Vector3 point)
@@ -487,10 +492,11 @@ namespace MochiGrove.TitanMission.Integration
             return true;
         }
 
-        internal void Tick(SimulationClock clock, float dt)
+        internal void Tick(SimulationClock clock, float dt, bool crouched)
         {
             SampleWeather();
             props.Step(dt);
+            Wind.Step(clock.Tick, weather.Fog, crouched, props, dt);
             StepDelivery(dt);
             double now = Mission.Data.clock;
             if (fire != null)
@@ -515,7 +521,6 @@ namespace MochiGrove.TitanMission.Integration
             {
                 nextSignal = now + 5;
                 Mission.Signal(MissionClue.Light, State.firePosition, 26, 6, CampfireSource);
-                Mission.Signal(MissionClue.Smoke, State.firePosition + Vector3.up * 1.4f, 32, 8, CampfireSource);
             }
             // The egg's thermal body always exists where the egg physically is: on the ground, or with whoever
             // carries the container holding it (player, horse, a pile), so its temperature follows real exposure.
@@ -531,6 +536,7 @@ namespace MochiGrove.TitanMission.Integration
                 worldObjects.SetPlacement(BaitId, eggAt);
             StepRiverStroke(dt);
             environment.Step(clock.Tick);
+            Wind.StepSmoke(Mission);
             host.Field.StepThermalCrossing();
             riverJob?.Step();
             if (eggAt.HasValue && environment.TryReadBody(eggBody, out var bait) && bait.Active)

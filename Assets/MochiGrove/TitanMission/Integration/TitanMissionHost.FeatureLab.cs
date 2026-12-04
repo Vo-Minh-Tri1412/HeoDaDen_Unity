@@ -26,6 +26,12 @@ namespace MochiGrove.TitanMission.Integration
         private float labFrameSeconds;
         private string labTabbyReply, labTakedown;
         private float labManaBefore, labManaSpent;
+        internal bool IsFeatureLab => featureLab;
+
+        internal void SetLabWind(Vector3 wind)
+        {
+            if (featureLab) sandbox.Wind.Field.LabWind = wind;
+        }
 
         private void RecordLabMeleeHit(in HitResolved hit)
         {
@@ -147,6 +153,15 @@ namespace MochiGrove.TitanMission.Integration
                         LabRing(lines[i], labFootfalls[i] + Vector3.up * .035f, .105f, Color.cyan);
                     DescribeLabMaterials(text, materials);
                     break;
+            }
+            if (featureLab.HasWindControls)
+            {
+                var wind = sandbox.Wind;
+                Vector3 direction = wind.PlayerWind.normalized;
+                text.AppendLine($"Wind {wind.PlayerWind.magnitude:0.0} m/s · direction X {direction.x:+0.00;-0.00;0}, Z {direction.z:+0.00;-0.00;0}");
+                text.AppendLine($"Exposure {wind.PlayerExposure:0%} · push {wind.PlayerLoad.Force.magnitude:0} N / footing {wind.PlayerLoad.Support:0} N");
+                if (featureLab.Index is 1 or 2 or 5)
+                    text.AppendLine($"Nearest smoke drift · X {wind.LabSmokeOffset.x:+0.0;-0.0;0} m, Z {wind.LabSmokeOffset.z:+0.0;-0.0;0} m");
             }
         }
 

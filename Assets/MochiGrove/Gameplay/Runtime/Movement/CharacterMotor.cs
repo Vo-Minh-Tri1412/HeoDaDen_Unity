@@ -1,5 +1,6 @@
 using System;
 using MochiGrove.Gameplay.Runtime.Timing;
+using MochiGrove.Gameplay.Runtime.WorldObjects;
 using UnityEngine;
 namespace MochiGrove.Gameplay.Runtime.Movement
 {
@@ -10,6 +11,7 @@ namespace MochiGrove.Gameplay.Runtime.Movement
         private MovementSettings settings;
         private IMovementGate gate;
         private Vector3 horizontal;
+        private Vector3 windVelocity, windAcceleration, windWalkingBias;
         private float vertical;
         private float speedMultiplier = 1;
         private float statusMultiplier = 1;
@@ -30,6 +32,7 @@ namespace MochiGrove.Gameplay.Runtime.Movement
         public void ResetVelocity()
         {
             horizontal = Vector3.zero;
+            ClearWindLoad();
             vertical = 0;
             HorizontalSpeed = 0;
             LocalVelocity = Vector3.zero;
@@ -48,28 +51,47 @@ namespace MochiGrove.Gameplay.Runtime.Movement
             statusMultiplier = multiplier;
         }
 
+        public void SetWindLoad(Vector3 acceleration, Vector3 walkingBias)
+        {
+            windAcceleration = acceleration;
+            windWalkingBias = walkingBias;
+        }
+
+        public void ClearWindLoad()
+        {
+            windVelocity = windAcceleration = windWalkingBias = Vector3.zero;
+        }
+
         public void Step(MotorCommand command)
         {
             if (gate == null || !controller.enabled || command.Freeze)
             {
+                windVelocity = Vector3.zero;
                 HorizontalSpeed = 0;
                 LocalVelocity = Vector3.zero;
                 return;
             }
             float dt = (float)SimulationClock.StepSeconds;
             Vector3 wish = command.Direction; wish.y = 0; wish = Vector3.ClampMagnitude(wish, 1);
+            float windPace = 1 + Vector3.Dot(wish, windWalkingBias);
             horizontal = command.LockHorizontal ? Vector3.zero : Vector3.MoveTowards(horizontal,
-                wish * ((command.Sprint ? settings.Run : settings.Walk) * EffectiveMultiplier), settings.Acceleration * dt);
+                wish * ((command.Sprint ? settings.Run : settings.Walk) * EffectiveMultiplier * windPace), settings.Acceleration * dt);
             Vector3 facing = command.Facing; facing.y = 0;
             if (!command.LockHorizontal && facing.sqrMagnitude > 0.0001f)
                 transform.rotation = Quaternion.RotateTowards(transform.rotation, Quaternion.LookRotation(facing), settings.TurnSpeed * dt);
             if (Grounded && vertical < 0) vertical = -2;
             if (command.Jump && Grounded && !command.LockHorizontal) vertical = settings.Jump;
             vertical -= settings.Gravity * dt;
-            Vector3 movement = horizontal * dt + command.ActionDisplacement * statusMultiplier;
-            if (!gate.CanEnter(transform.position + movement)) { movement = Vector3.zero; horizontal = Vector3.zero; }
+            windVelocity = WindLoad.StepVelocity(windVelocity, windAcceleration, Grounded, dt);
+            Vector3 movement = (horizontal + windVelocity) * dt + command.ActionDisplacement * statusMultiplier;
+            if (!gate.CanEnter(transform.position + movement))
+            {
+                movement = Vector3.zero;
+                horizontal = windVelocity = Vector3.zero;
+            }
             Vector3 before = transform.position;
             var collisions = controller.Move(movement + Vector3.up * (vertical * dt));
+            if ((collisions & CollisionFlags.Sides) != 0) windVelocity = Vector3.zero;
             if ((collisions & CollisionFlags.Above) != 0 && vertical > 0) vertical = 0;
             Vector3 displacement = transform.position - before; displacement.y = 0;
             HorizontalSpeed = displacement.magnitude / dt;

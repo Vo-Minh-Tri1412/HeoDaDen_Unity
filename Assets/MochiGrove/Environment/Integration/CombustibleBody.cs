@@ -125,7 +125,7 @@ namespace MochiGrove.Environment.Integration
                     frostedVisual = false;
                     ApplyTint(Color.white, clear: true);
                 }
-                if (!frostedVisual && sample.TemperatureCelsius >= material.IgnitionCelsius)
+                if (!frostedVisual && host.IgnitionTemperature(heatKey, sample) >= material.IgnitionCelsius)
                 {
                     SecondsRemaining = material.BurnSeconds;
                     ShowFlame();

@@ -22,6 +22,7 @@ namespace MochiGrove.TitanMission.Integration
         private double nextTracks;
         private MissionNavigation navigator;
         private ElementalActorState elemental;
+        private Vector3 windVelocity;
         internal TimedAction Strike { get; } = new(new ActionCoordinator(), ActionKind.Melee);
         public bool Blocked { get; private set; }
         internal string Activity { get; private set; }
@@ -46,7 +47,7 @@ namespace MochiGrove.TitanMission.Integration
         }
 
         internal void Step(MissionSession session, Vector3 player, float delta, MissionField field,
-            Vector3? destination, bool freshScent)
+            Vector3? destination, bool freshScent, SandboxWind wind)
         {
             using var stepSample = StepMarker.Auto();
             elemental.Step(delta);
@@ -64,6 +65,12 @@ namespace MochiGrove.TitanMission.Integration
                 if (!Pursue(session, player, effectiveDelta, field)) Forage(session, effectiveDelta, field, destination, freshScent);
             }
             transform.position = state.titan;
+            if (state.titanHp > 0 && session.IsField &&
+                wind.Slide(transform, wind.Tuning.TitanBody, 2, 1, delta, ref windVelocity, out var downwind, heavy: true))
+            {
+                session.SetTitan(downwind, state.atWall);
+                transform.position = downwind;
+            }
             if (sandboxAnimator)
             {
                 int animation = state.titanHp <= 0 ? Death : Strike.Phase is ActionPhase.Windup or ActionPhase.Active ? Punch :

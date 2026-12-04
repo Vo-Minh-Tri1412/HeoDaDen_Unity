@@ -39,7 +39,7 @@ namespace MochiGrove.TitanMission.Integration
             StepPhysicalActions();
             StepExpedition(dt);
             var titanDestination = StepTitanScent();
-            titan.Step(Session, actor.transform.position, dt, field, titanDestination, titanFreshScent.HasValue);
+            titan.Step(Session, actor.transform.position, dt, field, titanDestination, titanFreshScent.HasValue, sandbox.Wind);
             information?.ScanDeaths();
             StepScavengerBirds();
             MarkRoutineTime();

@@ -10,7 +10,7 @@ using UnityEngine;
 
 namespace MochiGrove.Environment.Integration
 {
-    public sealed class EnvironmentWorldHost : MonoBehaviour, IDisposable, IWorldMatterActivator
+    public sealed class EnvironmentWorldHost : MonoBehaviour, IDisposable, IWorldMatterActivator, IWorldWindSource
     {
         [SerializeField] private EnvironmentalSimulationProfile simulationProfile;
         [SerializeField] private TerrainMaterialBinding terrainMapping;
@@ -53,6 +53,28 @@ namespace MochiGrove.Environment.Integration
         public ThermalWorld Simulation => domain;
         public bool UsesLocalHeat => LocalHeat != null;
         public bool UsesFirePresentation { get; private set; }
+        public WorldWind Wind { get; private set; }
+
+        public void BindWind(WorldWind wind, Func<Vector3, Vector3, float> spread)
+        {
+            Wind = wind;
+            WindSpreadFactor = spread;
+        }
+
+        internal Func<Vector3, Vector3, float> WindSpreadFactor { get; private set; }
+
+        public void ReadActiveFires(List<FireSourceSnapshot> active)
+        {
+            active.Clear();
+            if (Ready) LocalHeat?.CopyActiveFires(active);
+        }
+
+        internal double IgnitionTemperature(EnvironmentKey key, in ThermalSnapshot sample)
+        {
+            if (WindSpreadFactor == null || !Bodies.TryBinding(key, out var binding))
+                return sample.TemperatureCelsius;
+            return sample.TemperatureCelsius + LocalHeat.IgnitionDelta(binding);
+        }
 
         public void EnableFirePresentation() => UsesFirePresentation = true;
 
@@ -124,6 +146,8 @@ namespace MochiGrove.Environment.Integration
             snowWeight = 0f;
             return Ready && terrain != null && terrain.TryPeekBiomeGrassAndSnow(position, out grassWeight, out snowWeight);
         }
+        public float ForestCoverage(Vector3 position) =>
+            Ready && terrain != null && terrain.TryPeekBiome(position, out _, out _, out var forest) ? forest : 0;
         internal void ConfigureMatterPersistence(Func<Guid, WorldObjectChange> lookup, Action<ReactiveMatter, MatterState> onStateChanged) =>
             matterActivator?.SetPersistenceHooks(lookup, onStateChanged);
         public void RegisterPhaseSurface(ThermalSupportTile surface)
@@ -371,6 +395,7 @@ namespace MochiGrove.Environment.Integration
             if (!initialized) return; initialized = false;
             BeforeThermalStep = null;
             AfterThermalSolve = null;
+            BindWind(null, null);
             dynamicMatter?.Dispose();
             dynamicMatter = null;
             matterActivator?.Dispose();

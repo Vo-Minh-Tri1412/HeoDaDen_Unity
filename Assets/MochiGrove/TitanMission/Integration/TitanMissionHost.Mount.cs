@@ -18,6 +18,7 @@ namespace MochiGrove.TitanMission.Integration
         private Vector2 horseInput;
         private bool horseSprint;
         private float horseSpeed;
+        private Vector3 horseWindVelocity;
 
         private void BindMountTravel()
         {
@@ -139,6 +140,19 @@ namespace MochiGrove.TitanMission.Integration
                 mountTravel.Steer(TravellerSubject, new Vector2(direction.x, direction.z), horseSprint ? HorseRun : HorseWalk, tick);
             }
             mountTravel.Step(HorseSubject, tick);
+            if (sandbox.Wind is { } wind && !PairingMount)
+            {
+                var body = wind.Tuning.HorseBody;
+                body.x += supplies.Ledger.CarriedMass(ExpeditionSupplies.HorseHolder);
+                if (Mounted) body.x += wind.Tuning.PlayerBody.x + inventory.Bag.CarriedMass;
+                if (wind.Slide(horse, body, 1, AutoRideHorseRadius,
+                        (float)MochiGrove.Gameplay.Runtime.Timing.SimulationClock.StepSeconds,
+                        ref horseWindVelocity, out var downwind))
+                {
+                    state.mount = horse.position = downwind;
+                    if (Mounted) actor.transform.position = SaddleRoot();
+                }
+            }
             CommitHorseFootfall();
             if (mountTravel.TryRead(HorseSubject, out var seat)) state.mountStamina = seat.stamina01 * 100;
             if (!PairingMount && !Mounted && !actor.Motor.Controller.enabled) actor.Motor.Controller.enabled = true;

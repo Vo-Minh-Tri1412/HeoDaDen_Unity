@@ -143,6 +143,11 @@ namespace MochiGrove.TitanMission.Integration
                 Release();
         }
 
+        internal void StepWind(SandboxWind wind, float dt)
+        {
+            foreach (var entry in props) wind.PushProp(entry.prop, dt);
+        }
+
         private void UpdatePlacement()
         {
             foreach (var entry in props)

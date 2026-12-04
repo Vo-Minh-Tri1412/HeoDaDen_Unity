@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Ice
   m_EditorClassIdentifier: MochiGrove.Environment.Integration::MochiGrove.Environment.Integration.ReactiveMaterialProfile
   thermalMaterial: {fileID: 11400000, guid: 6f0dfb7e21014854dac79f7823e9c179, type: 2}
+  windFooting: 0.12
   canBurn: 0
   ignitionCelsius: 999
   burnSeconds: 1
