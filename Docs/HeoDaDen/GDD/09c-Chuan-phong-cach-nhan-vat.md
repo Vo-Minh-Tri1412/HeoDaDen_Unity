@@ -11,6 +11,7 @@
 | PC3 | Tay là **bàn tay thú có lông** (như găng tròn của Tuxedo), không bao giờ là tay người da trơn. Chân là bàn chân thú. |
 | PC4 | Không đuôi (theo quyết định Tuxedo 03/12), trừ khi tác giả nói khác cho một nhân vật. |
 | PC5 | Tư thế chuẩn chữ A, gối gập về trước như người, đủ khớp để rig **Humanoid**. |
+| PC5b | **Tuxedo là chuẩn dáng người cho mọi nhân vật** (tỷ lệ thân, độ dài và độ dày tay chân, khớp, dáng đứng), để dùng chung bộ xương và clip động tác. Nhân vật khác chỉ khác bộ lông, gương mặt, trang phục và chênh nhẹ chiều cao. Mèo mướp vòng 4 bị loại vì dáng không giống Tuxedo (mũm mĩm, hông to). Bỏ đuôi trong ảnh Tuxedo khi dùng làm mốc. | Đã chốt · 04/12/2026 |
 
 ## Chất liệu (phần "chân thực" của hướng C)
 
@@ -30,7 +31,7 @@
 
 ## Sinh vật lớn (The Blue)
 
-Cùng hướng C: khối hình lớn, rõ, dễ đọc; da và chất liệu chân thực (sần như đá núi lửa, vỏ cây cổ thụ). Cảm giác tác giả muốn: **sừng sững, uy nghi, nặng nề, như một ngọn núi sống**, đầu nhỏ so với thân, đứng giữa thời tiết dữ dội. Ảnh tham khảo cảm giác của tác giả chỉ để hiểu ý, **không sao chép** sinh vật của thương hiệu khác (không gai lưng đặc trưng, không khuôn mặt, không luồng thở của chúng). Hai chân, không đuôi, tay ngắn ôm trứng trước ngực (03/12–04/12).
+Cùng hướng C: khối hình lớn, rõ, dễ đọc; da và chất liệu chân thực (sần như đá núi lửa, vỏ cây cổ thụ). Cảm giác tác giả muốn: **sừng sững, uy nghi, nặng nề, như một ngọn núi sống**, đầu nhỏ so với thân (04/12/2026: The Blue vòng 4 bị loại vì **chưa ra ngọn núi sống**, thành quái vật cơ bắp), đứng giữa thời tiết dữ dội. Ảnh tham khảo cảm giác của tác giả chỉ để hiểu ý, **không sao chép** sinh vật của thương hiệu khác (không gai lưng đặc trưng, không khuôn mặt, không luồng thở của chúng). Hai chân, không đuôi, tay ngắn ôm trứng trước ngực (03/12–04/12).
 
 ## Việc kéo theo
 
