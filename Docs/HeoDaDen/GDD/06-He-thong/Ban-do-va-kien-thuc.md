@@ -197,6 +197,8 @@ Mỗi tính năng dưới đây ghi rõ: bản đồ hiện gì, Tuxedo có tin 
 
 Bản đồ lớn là **một bản đồ zoom liên tục**. Mở từ game (phím M) thì bản đồ bắt đầu ở tầm gần nhất quanh Tuxedo. Người chơi zoom ra dần để lên kế hoạch. Mỗi khoảng zoom là một tầm có mục đích riêng; chi tiết của tầm gần tự hiện dần khi zoom vào và tự gộp lại khi zoom ra. Góc bản đồ ghi tầm đang xem. Bấm một tin trong sổ ghi hoặc kết quả tìm thì bản đồ đưa tới đúng tầm của tin đó. Bản đồ nhỏ trên HUD là tầm thứ tư, tách riêng.
 
+**Ảnh concept bốn tầm (04/12/2026, `UI_Mockups/map-four-scales/` và bản nháp):** tác giả thấy tương đối đúng ý, nhưng **không làm y hệt**: ảnh còn **quá nhiều chữ**. Khi làm thật, ưu tiên biểu tượng và thẻ khi rê chuột, chữ trên mặt bản đồ tối thiểu.
+
 Luật đọc dùng chung cho mọi tầm (B1–B5, M1–M24): màu cho biết **ai**; **rõ = biết chắc, mờ = nghi ngờ, tin đồn hoặc tin cũ**; nét liền = đang thấy, nét đứt = lịch hoặc kế hoạch, nét chấm = tin đồn. Mọi thứ đều chỉ là điều Tuxedo biết (N1). Tin mới từ lần mở bản đồ trước được làm nổi để người chơi thấy ngay **có gì vừa đổi**.
 
 ### Tầm 1 · Bản đồ chiến lược (zoom xa nhất)
