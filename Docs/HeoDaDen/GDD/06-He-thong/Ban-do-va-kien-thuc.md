@@ -277,6 +277,53 @@ Bản đồ nhỏ không hiện tin cũ, tin đồn hay lịch. Ở mọi tầm,
 | Z-Q3 | Đã bỏ: không có vòng tiếng động của chính mình. Tuxedo trên mọi bản đồ chỉ là một chấm có hướng (tác giả · 04/12/2026). |
 | Z-Q4 | CT2: hiện "có giáp hay không" của từng nhóm khi đã quan sát? |
 
+## Thẻ thông tin của từng đối tượng
+
+**Nguyên tắc: tác giả chốt · 04/12/2026.** Mỗi đối tượng trên bản đồ có **đầy đủ thông tin**, nhưng chỉ hiện khi **rê chuột** vào (thẻ thông tin). Các trường **gắn với địa lý** (vị trí, tầm tuần tra, đường đi, chỗ hoạt động, hướng nhìn) thì vẽ thẳng lên bản đồ và **hiện tùy tầm bản đồ**. Các trường còn lại chỉ nằm trong thẻ, có ở mọi tầm.
+
+**Danh sách trường và cách hiện: Lead đề xuất · 04/12/2026, chờ tác giả góp ý.**
+
+### Luật chung của thẻ
+
+| ID | Luật |
+| --- | --- |
+| TT1 | Thẻ chỉ ghi điều Tuxedo biết (N1). Mỗi trường có **độ tin** riêng: rõ = biết chắc, mờ = nghi, nghe đồn hoặc cũ. Rê vào một trường thì thấy **nguồn** (tận mắt, Mèo mướp, thư, lịch kinh đô, lời dân) và **lúc biết**. |
+| TT2 | Trường chưa biết vẫn hiện, ghi **"chưa biết"** màu xám. Người chơi nhìn vào là thấy mình còn thiếu gì để đi trinh sát, hỏi dân hoặc giao Mèo mướp. |
+| TT3 | Rê chuột: thẻ ngắn hiện cạnh đối tượng. Bấm: ghim thẻ lại để so hai đối tượng hoặc mở đủ mọi trường. Thời gian dừng khi mở bản đồ nên đọc thẻ không bị mất lượt. |
+| TT4 | Ở tầm chiến lược, rê vào **một nhóm** (một đội tuần, một làng) thì thẻ tóm tắt cả nhóm và liệt kê từng người; bấm vào người nào thì mở thẻ người đó. |
+| TT5 | Trường địa lý trong thẻ cũng ghi bằng chữ ("tuần cầu Bắc 14:00–14:20"); rê vào dòng đó thì phần tương ứng sáng lên trên bản đồ, kể cả khi tầm hiện tại không vẽ nó. |
+| TT6 | Thẻ của đối tượng có thông tin **mới đổi** từ lần mở bản đồ trước thì đánh dấu trường vừa đổi. |
+
+### Trường địa lý hiện theo tầm bản đồ
+
+| Trường địa lý | Chiến lược | Chiến thuật | Chiến đấu | Bản đồ nhỏ |
+| --- | --- | --- | --- | --- |
+| Vị trí | Theo nhóm | Từng người | Từng người | Người đang thấy |
+| Tuyến đi, tuyến tuần theo lịch | Tuyến của nhóm, khung giờ ở chỗ giao với tuyến mình | Từng tuyến, giờ từng đoạn | Đoạn trong khung | — |
+| Tầm, khu vực tuần tra | Vùng của đồn | Vùng của từng đội | — | — |
+| Chỗ hoạt động (gác, nghỉ, làm việc, khu săn) | Chỉ làng, đồn, khu săn lớn | Từng chỗ | Chỗ trong khung | — |
+| Hoạt động đang làm | Biểu tượng nhỏ trên nhóm | Biểu tượng trên từng người | Biểu tượng trên từng người | — |
+| Hướng mặt, tầm nhìn | — | — | Người đang thấy | Hướng mặt |
+| Đường người đưa tin, gói tin | Mũi tên và giờ tới | Như chiến lược | Khi trong khung | Khi gần |
+
+### Trường trong thẻ theo loại đối tượng
+
+| ID | Đối tượng | Trường trong thẻ |
+| --- | --- | --- |
+| TT10 | **Lính** (tuần, chốt, trinh sát, người đưa tin, chỉ huy) | **Vai trò** và **thuộc đồn nào**; đi cùng mấy người. **Trang bị**: giáp (không, nhẹ, toàn thân, mũ kín), vũ khí (kiếm, giáo, cung), **mang tù và, pháo sáng hay lửa hiệu** (có báo động được không), mang đuốc, mang thư. **Tình trạng**: khỏe hay bị thương, một mình hay có đồng đội, đang gác, tuần hay nghỉ. **Cảnh giác** (C0–C3) và **thái độ với Tuxedo** (bình thường, chú ý, nghi ngờ, hoảng, thù địch). **Tính khí** (can đảm hay nhút nhát, kỷ luật hay lơ là) nếu đã biết. **Lịch**: ca trực, giờ đổi ca, **giờ báo cáo định kỳ** (vắng mặt lúc báo cáo là đồn cử người đi tìm). **Điều người này biết**: đã thấy Titan, đã gặp Tuxedo lúc nào. **Lần thấy cuối** và nguồn. |
+| TT11 | **Đồn** | Tên đồn, chỉ huy, **quân số ước lượng**, mức cảnh giác, **"Biết"** và **"Nghi"** về Tuxedo (biểu tượng truy nã), các đội đang ở ngoài và đi đâu, giờ đổi ca, đồn có lửa hiệu hay tù và không, **tin đang trên đường tới** và giờ tới. |
+| TT12 | **Dân** (tiều phu, thợ săn, đoàn buôn, học giả…) | Nghề, bán gì, **thái độ với Tuxedo**, **đã nghe tin gì** (về Titan, về "mèo đen trắng"), đã gặp Tuxedo chưa và lúc nào, **có uy tín không** (nhân chứng uy tín làm đồn tin ngay), tính khí, sẽ kể cho ai nếu thấy chuyện lạ, lịch rời và về làng. |
+| TT13 | **NPC đặc biệt** (người giao nhiệm vụ, Rich man…) | Ai, quan hệ với Tuxedo, thỏa thuận đang có, chỗ và giờ hẹn, lần gặp cuối. Nội dung cốt truyện do tác giả viết. |
+| TT14 | **Thú** (chỉ khi đã biết loài) | Loài, **đàn mấy con**, hiền hay hung hăng (ma lực biến động làm thú hung hơn), đang làm gì (ăn, ngủ, săn, di chuyển), **có lăn hay dời trứng không**, có theo mùi máu, ăn xác không, sợ The Blue. |
+| TT15 | **Mèo mướp** | Việc đang làm, mốc được giao, **giờ hẹn báo tin tiếp theo**, tình trạng (khỏe hay bị thương), **mana ước lượng** theo lần báo gần nhất, đang ở với ngựa không, tin cuối cô gửi. Thiện cảm không hiện bằng số; người chơi cảm nhận qua lời và hành động của cô. |
+| TT16 | **The Blue** | Đang làm gì (tìm trứng, nghỉ, đuổi, giận, canh tổ), đang theo **mùi trứng ở đâu**, mệt hay khỏe, bị thương không, hướng đi, lần thấy cuối. |
+| TT17 | **Trứng** | Ai hoặc cái gì đang giữ (Tuxedo, yên ngựa, Mèo mướp, đặt trên đất, trong tổ), **nhiệt độ và độ tươi**, **mùi mạnh hay yếu** (The Blue lần theo được tới đâu), nguy cơ (lạnh quá, thú gần). |
+| TT18 | **Ngựa** | Của ai, đang chở gì (trứng?), tải, sức, đang tự đi theo mốc hay đứng đợi, có đang hoảng không. |
+| TT19 | **Dấu vết** | Loại (chân, khói, máu, xác, xác đã giấu), **của ai** nếu đọc được, mới hay cũ, lúc phát hiện, **nằm trên tuyến tuần nào** và có thể bị phát hiện lúc nào. |
+| TT20 | **Tín hiệu** (pháo sáng, lửa hiệu, tù và) | Loại, lúc phát, phát từ đâu, phát về hướng đồn nào, ai có thể đã thấy hoặc nghe. |
+| TT21 | **Gói tin** | Từ ai tới ai, lúc gửi, lúc tới hoặc thời gian còn lại, trạng thái (đang bay, đã tới, mất), nội dung khi đã tới. |
+| TT22 | **Chỗ trên bản đồ** (cầu, đèo, khúc sông, khu rừng) | Tên, trạng thái (cầu gãy, băng chịu được sức nặng không, nước sâu), **ai qua đây lúc nào** theo các lịch đã biết, dấu vết gần đó. |
+
 ## Những điều bản đồ không làm
 
 - Không hiện người, thú hay vật mà Tuxedo chưa biết.
