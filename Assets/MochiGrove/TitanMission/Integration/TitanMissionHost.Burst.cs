@@ -195,7 +195,12 @@ namespace MochiGrove.TitanMission.Integration
             }
             Feedback.Publish(new CombatFeedbackEvent(FeedbackKind.CastCommitted, plan.Origin, Vector3.up,
                 elementId: plan.ElementId, heavy: true));
-            if (featureLab) labManaSpent = plan.CostMana;
+            if (featureLab)
+            {
+                labManaSpent = plan.CostMana;
+                labBurst = plan;
+                labBurstReleaseTick = clock.Tick;
+            }
         }
 
         internal bool BurstConcealsTraveller => burstEffects?.ConcealsBody(TravellerSubject, clock.Tick) == true;

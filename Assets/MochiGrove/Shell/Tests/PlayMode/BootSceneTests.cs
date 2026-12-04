@@ -94,12 +94,18 @@ namespace MochiGrove.Shell.Tests.PlayMode
             Press(keyboard.f9Key, queueEventOnly: true);
             yield return WaitFor(() => !lab.OverlayVisible, "F9 did not toggle the diagnostics.");
             Release(keyboard.f9Key, queueEventOnly: true);
+            Press(keyboard.escapeKey, queueEventOnly: true);
+            yield return WaitFor(() => FindButton("Resume") != null, "Lab pause did not open.");
+            Release(keyboard.escapeKey, queueEventOnly: true);
+            yield return null;
+            Assert.That(FindButton("Save"), Is.Null);
             Press(keyboard.f10Key, queueEventOnly: true);
             yield return WaitFor(() => !lab, "F10 did not unload the original lab.");
             Release(keyboard.f10Key, queueEventOnly: true);
             yield return WaitForPlay();
             Assert.That(Object.FindAnyObjectByType<FeatureLab>().OverlayVisible, Is.True);
             Assert.That(new SaveSlotService(root).MostRecent(), Is.Zero);
+            Assert.That(FindButton("Resume"), Is.Null, "Reset must close the preceding pause screen.");
             Press(keyboard.escapeKey, queueEventOnly: true);
             yield return WaitFor(() => FindButton("Resume") != null, "Lab pause did not open after reset.");
             Release(keyboard.escapeKey, queueEventOnly: true);

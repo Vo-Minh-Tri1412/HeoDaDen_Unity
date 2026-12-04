@@ -1,0 +1,83 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 26766e446119253448402f1cd1b9e04a, type: 3}
+  m_Name: L2 Rules
+  m_EditorClassIdentifier: MochiGrove.TitanMission.Runtime::MochiGrove.TitanMission.Runtime.MissionTuning
+  requiredGroups: 4
+  minimumGroupSize: 25
+  maximumGroupSize: 50
+  groupWindow: 180
+  toleratedGuardDeaths: 2
+  bodiesForSearch: 2
+  titanSpeed: 2.5
+  lureRange: 70
+  safeDistance: 7
+  interactRadius: 4
+  scoutRange: 105
+  scoutMana: 12
+  coverMana: 14
+  freezeMana: 16
+  clueLifetime: 25
+  flameLifetime: 28
+  duelHp: 65
+  titanHp: 160
+  meleeThreat: 14
+  attackInterval: 1.35
+  restDuration: 8
+  kingdomSupportDamage: 8
+  kingdomSupportInterval: 2.2
+  searchSightMultiplier: 1.35
+  eggSlots:
+  - {x: 1, y: 0, z: -2}
+  sandbox: 1
+  flow: {fileID: 0}
+  layout: {fileID: 0}
+  legacySandboxNest: {x: 46, y: 0, z: 49}
+  sandboxNestGuardRadius: 12
+  sandboxNestGuardSeconds: 12
+  sandboxNestRestSeconds: 10
+  sandboxSearchSeconds: 11
+  sandboxPursuitRange: 32
+  sandboxStrikeRange: 4.35
+  sandboxStrikeWindup: 0.55
+  legacyWitnesses:
+  - id: guard-route
+    label: Scout Guard
+    role: 2
+    people: 1
+    departure: 0
+    fieldDuration: 899
+    recurrence: 900
+    transit: 0.2
+    reactionDelay: 4
+    health: 10
+    post: {x: -2, y: 0, z: 1.5}
+    home: {x: -2, y: 0, z: 1.5}
+    useReturnWaypoint: 0
+    returnWaypoint: {x: 2080.707, y: 769.726, z: 4728.724}
+    routine: {fileID: 0}
+  - id: civilian-farmers
+    label: Farmers
+    role: 0
+    people: 30
+    departure: 0
+    fieldDuration: 899
+    recurrence: 900
+    transit: 0.2
+    reactionDelay: 3
+    health: 10
+    post: {x: 2, y: 0, z: 1.5}
+    home: {x: 2, y: 0, z: 1.5}
+    useReturnWaypoint: 0
+    returnWaypoint: {x: 0, y: 0, z: 0}
+    routine: {fileID: 0}
+  expedition: {fileID: 11400000, guid: 822e5964d5e1cf742bb768635c33726f, type: 2}

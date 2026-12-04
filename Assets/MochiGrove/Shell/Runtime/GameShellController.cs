@@ -114,6 +114,12 @@ namespace MochiGrove.Shell.Runtime
             if (!host) return;
             if (isLab)
             {
+                if (!busy)
+                {
+                    pauseVisible = false;
+                    back = null;
+                    view.Clear();
+                }
                 host.ConfigureShell(null, false, null, OnHostBack, MissionInputsReady);
                 return;
             }

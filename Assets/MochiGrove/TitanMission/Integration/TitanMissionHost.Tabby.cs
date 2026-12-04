@@ -76,6 +76,7 @@ namespace MochiGrove.TitanMission.Integration
 
         internal void AddTabbyInteraction(List<WorldInteraction> actions)
         {
+            if (featureLab && featureLab.Index != 3) return;
             actions.Add(new WorldInteraction("companion.scout", "interact.tabby_scout",
                 () => tabbyAvatar && tabbyAvatar.gameObject.activeSelf ? tabbyAvatar.position : null,
                 RequestTabbyScout));
@@ -101,7 +102,8 @@ namespace MochiGrove.TitanMission.Integration
             }
             if (reply.Answer != Answer.Accepted)
             {
-                if (featureLab) labTabbyReply = $"Tabby replied {reply.Answer}.";
+                if (featureLab)
+                    labTabbyReply = $"{reply.Answer} · {GameStrings.Get(reply.ReasonId ?? "notice.tabby_refused")}";
                 if (!RaiseTabbyDialogue(false)) Say(GameStrings.Get("notice.tabby_refused"));
                 return false;
             }
