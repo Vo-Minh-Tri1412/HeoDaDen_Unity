@@ -23,7 +23,10 @@ Tác giả: UI hiện tại cứng, cái gì cũng đóng khung nên giống b�
 | UI13 | Nhắc tương tác | **Kiểu hiển thị** nhắc phím nổi cạnh vật (như chữ "E  …" trong concept vòng 1–2) là ổn. **Không có hành động "Warm up"**: chữ đó trong concept là sai ví dụ (xem luật sưởi ở Sinh tồn). Màn hình mở đầu và menu đúng hướng; font chỉnh sau. | Đã chốt · 04/12/2026 |
 | UI14 | Túi đồ, cây kỹ năng, trang bị | Tính năng hiện tại đúng ý; chỉ làm lại cách trình bày cho bớt cứng. Ảnh concept túi đồ chỉ để tham khảo, không làm y hệt. | Đã chốt · 04/12/2026 |
 | UI15 | Bản đồ 2D | Ưu tiên thiết kế: tinh gọn thay vì bản đồ địa lý chi tiết, vì rất nhiều trạng thái được quản lý trên đó (M1–M24, vùng đồn, gói tin…). Cần nhiều ảnh concept. | Đã chốt hướng · 04/12/2026 |
-| UI16 | Bố cục HUD thường trực | Sau khi bỏ các thanh khác, HUD thường trực chỉ còn **trạng thái sinh tồn** (máu, mana, đói, khát, lạnh, mệt) và **bản đồ nhỏ**. **Bản đồ nhỏ đặt ở góc dưới bên trái. Các thanh sinh tồn đặt ở góc trên bên phải.** Thay vị trí trong các concept trước (sinh tồn dưới trái, bản đồ nhỏ trên phải). | Đã chốt · 04/12/2026 |
+| UI16 | Bố cục HUD thường trực | **Máu và mana giữ như hiện tại ở góc trên trái. Các thanh sinh tồn (đói, khát, lạnh, mệt) chuyển lên góc trên phải. Bản đồ nhỏ ở góc dưới trái.** (Sửa 04/12/2026: bản trước ghi cả máu, mana lên góc phải là sai.) | Đã chốt · 04/12/2026 |
+| UI17 | Biểu tượng bị truy | Khi Tuxedo đứng trong vùng của một đồn đang nghi hoặc biết về mình, hiện **hàng biểu tượng nhỏ thống nhất** (Titan, mặt người, đầu lâu… mờ hoặc rõ như bản đồ) ngay **dưới thanh máu và mana ở góc trên trái**, để người chơi biết mình đang bị nghi điều gì. | Đã chốt · 04/12/2026 |
+| UI18 | Thoại | Thoại nằm ở **dưới màn hình**, né bản đồ nhỏ ở góc dưới trái. Chữ nổi lên khi nói chuyện với NPC và menu vào game làm theo ảnh concept tác giả đã chốt hướng; làm xong phải chụp cho tác giả so. | Đã chốt · 04/12/2026 |
+| UI19 | Bản đồ là ưu tiên | Bản đồ lớn (bốn tầm, thẻ rê chuột) phải **nối thẳng với hệ thống gameplay** và hoàn thiện sớm: nó giúp người chơi hiểu chuyện gì đang xảy ra, đồng thời giúp tác giả debug các hệ thống. | Đã chốt · 04/12/2026 |
 
 ## HUD và luồng màn hình
 
