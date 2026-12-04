@@ -65,6 +65,7 @@ Mỗi dòng ghi thay đổi hoặc nhóm quyết định cùng ngày. File chủ
 | Đã chốt | Bản đồ có bốn tầm theo mục đích: chiến lược (lên kế hoạch chặng), chiến thuật (lén qua một khu), chiến đấu (kiểu MOBA, hướng và tầm nhìn của địch đang thấy), bản đồ nhỏ (kiểu FPS). Mở M bắt đầu ở tầm gần rồi zoom ra; thời gian dừng khi mở; không ghi giờ dự kiến tới của người chơi; Tuxedo chỉ là một chấm có hướng. Mỗi đối tượng có thẻ thông tin đầy đủ khi rê chuột; trường địa lý vẽ lên bản đồ tùy tầm. Tính năng cụ thể từng tầm và trường của thẻ là đề xuất của Lead. | [Bản đồ](06-He-thong/Ban-do-va-kien-thuc.md) |
 | Duyệt | Tác giả duyệt hình lửa trong game (FX1, 6733d1ed): lửa V6 tự gắn vào mọi đám lửa thật qua trường nhiệt. Cách đưa một hiện tượng VFX vào game theo luật thế giới được dùng cho các hiện tượng sau. | [VFX production](09b-Danh-sach-VFX-production.md) |
 | Đã chốt | Đảo v005 là đảo chính thức; bỏ đảo v004 và mọi thứ thuộc về nó. Trước mắt đưa 1–2 vùng nhỏ của v005 vào chơi được (ENV3d), đốt và đóng băng được. | [Môi trường](10-Moi-truong.md) |
+| Đã chốt | Trứng to cỡ vài mét để The Blue ôm trước ngực; Tuxedo không bế hay chở trên yên được nữa; mô hình trứng làm đơn giản, không dùng Meshy. Cách Tuxedo di chuyển trứng: đang bàn. | [The Blue](05-Nhan-vat/The-Blue.md) |
 
 ## W1–W32 · Sổ thiết kế chiến thuật
 
